@@ -1,0 +1,274 @@
+{
+  "theme": "燒肉／鐵板燒壽星生日優惠",
+  "offers": [
+    {
+      "brand": "老乾杯",
+      "category": "bbq",
+      "offer": "當月壽星贈特製甜點1份，當日壽星點數3倍送",
+      "cond": "需為KANPAI GO! CLUB會員，訂位時主動告知壽星",
+      "tags": [
+        "member",
+        "month",
+        "birthday",
+        "free"
+      ],
+      "region": "全台",
+      "sourceUrl": "https://kanpai-go-club.com.tw/zh/kanpaiclassic",
+      "sourceLabel": "乾杯集團 KANPAI GO! CLUB 官網",
+      "officialUrl": "https://kanpai-go-club.com.tw/zh/kanpaiclassic",
+      "evidence": "當月壽星 特製甜點 1 份 ※需事先預約，請於訂位時主動說明；當日壽星 再享 KANPAI POINTS 3 倍送，最高可領取 1,000 點",
+      "note": "生日禮兌換限生日當月份使用，點數翻倍每日最多一次"
+    },
+    {
+      "brand": "鹿兒島燒肉專賣店",
+      "category": "bbq",
+      "offer": "當月壽星持VIP貴賓卡至各分店用餐享8折",
+      "cond": "需先申辦VIP貴賓卡，當月壽星本人，出示證件",
+      "tags": [
+        "member",
+        "month"
+      ],
+      "region": "北部",
+      "sourceUrl": "https://www.yuanchuang.com.tw/zh-TW/pages/%E9%B9%BF%E5%85%92%E5%B3%B6%E7%87%92%E8%82%89-%E6%9C%80%E6%96%B0%E5%84%AA%E6%83%A0",
+      "sourceLabel": "鹿兒島燒肉官網｜最新優惠",
+      "officialUrl": "https://www.yuanchuang.com.tw/",
+      "evidence": "2️⃣ 當月壽星，持 VIP 卡來店消費，用餐可享8折優惠；憑卡至鹿兒島燒肉各分店消費，不限用餐人數，即享VIP 9折優惠",
+      "note": "折扣不含酒類與服務費，不可與其他行銷優惠併用"
+    },
+    {
+      "brand": "極野宴燒肉專賣店",
+      "category": "bbq",
+      "offer": "VIP會員當月壽星本人用餐享6折優惠，生日券當月有效",
+      "cond": "需為野宴VIP會員，生日當月1日發券，當月底前使用",
+      "tags": [
+        "member",
+        "coupon",
+        "month"
+      ],
+      "region": "全台",
+      "sourceUrl": "https://happybirthday.com.tw/events/557",
+      "sourceLabel": "生日優惠情報站｜極野宴VIP壽星優惠",
+      "officialUrl": "http://www.yayan.com.tw/",
+      "evidence": "VIP 會員當月壽星即享6折優惠；生日好禮於會員生日月份的1號發送，使用期限至會員當月生日月底為主，每年贈送乙次",
+      "note": "生日當月才加入VIP者，生日好禮需等次年生日當月才生效"
+    },
+    {
+      "brand": "上吉燒肉",
+      "category": "bbq",
+      "offer": "當月壽星訂位用餐，即免費贈送生日蛋糕1份",
+      "cond": "當月壽星，需經FunNow預訂並於備註填寫壽星",
+      "tags": [
+        "free",
+        "month"
+      ],
+      "region": "台北市",
+      "sourceUrl": "https://blog.myfunnow.com/en/blog/5500",
+      "sourceLabel": "FunNow Blog｜2026生日優惠餐廳推薦",
+      "officialUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E5%90%89%E7%87%92%E8%82%89",
+      "evidence": "上吉燒肉｜台北｜贈送蛋糕 1 份｜當月壽星；上吉弐 上吉燒肉二店｜台北｜贈送蛋糕 1 份｜當月壽星",
+      "note": "用餐當日需攜帶實體證件供核對"
+    },
+    {
+      "brand": "焼肉ショジョ Yakiniku SHOJO",
+      "category": "bbq",
+      "offer": "當日壽星出示證件，免費贈SHOJO特製生日塔1份",
+      "cond": "限生日當天，需提供證件給工作人員確認",
+      "tags": [
+        "free",
+        "birthday",
+        "id"
+      ],
+      "region": "全台",
+      "sourceUrl": "https://shojo.com.tw/523/%E7%94%9F%E6%97%A5%E7%95%B6%E5%A4%A9%E4%BE%86%E7%84%BC%E8%82%89%E3%82%B7%E3%83%A7%E3%82%B8%E3%83%A7%E8%B4%88%E7%94%9F%E6%97%A5%E5%A1%941%E4%BB%BD/",
+      "sourceLabel": "焼肉ショジョ官網｜店鋪活動",
+      "officialUrl": "https://shojo.com.tw/",
+      "evidence": "凡是本日壽星入內用餐，請提供證件給工作人員確認，即可免費贈送「SHOJO特製生日塔」一份",
+      "note": "台中、台南、高雄門市適用，用餐前可再向餐廳確認優惠狀態"
+    },
+    {
+      "brand": "墨賞新鐵板料理",
+      "category": "bbq",
+      "offer": "當月壽星本人用餐8.5折，再送生日蛋糕1個",
+      "cond": "當月壽星本人，出示有照片實體證件，蛋糕需2天前預約",
+      "tags": [
+        "month",
+        "free",
+        "id"
+      ],
+      "region": "台北市",
+      "sourceUrl": "https://www.mosun.com.tw/tc/p3-latest_news-detail.asp?PKey=129",
+      "sourceLabel": "墨賞新鐵板料理官網",
+      "officialUrl": "https://www.mosun.com.tw/",
+      "evidence": "活動內容：當月壽星本人一律8.5折，再加送生日蛋糕! 生日蛋糕需於2天前事先預約告知本店（每組限贈送一顆生日蛋糕）",
+      "note": "商業午餐、兒童餐不適用，特殊節日共10日不適用，不可與其他優惠併用"
+    },
+    {
+      "brand": "夏慕尼新香榭鐵板燒",
+      "category": "bbq",
+      "offer": "當月壽星憑王品瘋美食APP券，單客套餐享88折",
+      "cond": "需加入王品瘋美食APP會員，當月壽星本人領券",
+      "tags": [
+        "member",
+        "coupon",
+        "month"
+      ],
+      "region": "全台",
+      "sourceUrl": "https://happybirthday.com.tw/events/62",
+      "sourceLabel": "生日優惠情報站｜夏慕尼壽星生日禮",
+      "officialUrl": "https://www.chamonix.com.tw/",
+      "evidence": "當月壽星至『王品瘋美食APP』領取優惠券：憑券內用消費單客套餐 88 折，原價10%服務費另計，單筆消費每人每次限兌換乙份",
+      "note": "券效期依APP票匣公告，不得與其他折扣活動併用"
+    },
+    {
+      "brand": "大埔鐵板燒",
+      "category": "bbq",
+      "offer": "當月壽星點餐前出示證件，鮮蚵或蛤蠣免費送1份",
+      "cond": "當月壽星本人，2人以上同行內用，點餐前出示身分證",
+      "tags": [
+        "free",
+        "month",
+        "id"
+      ],
+      "region": "南部",
+      "sourceUrl": "https://www.facebook.com/100082829499212/posts/1005128615591446/",
+      "sourceLabel": "Facebook｜大埔鐵板燒",
+      "officialUrl": "https://www.facebook.com/100082829499212",
+      "evidence": "來大埔鐵板燒慶生，當月壽星符合活動資格即可享有：鮮蚵或蛤蠣好禮二選一免費送！活動辦法：當月壽星本人點餐前出示身分證，二人（含）以上同行內用",
+      "note": "以高雄小港、鳳頂、鳥松、明誠等門市公告為準"
+    },
+    {
+      "brand": "好客燒肉",
+      "category": "bbq",
+      "offer": "當月壽星個人消費85折，當日壽星個人消費75折",
+      "cond": "需線上預約勾選壽星活動，出示證件，FB或IG打卡tag店家",
+      "tags": [
+        "member",
+        "month",
+        "birthday",
+        "review",
+        "id"
+      ],
+      "region": "南部",
+      "sourceUrl": "https://www.my-friends.com.tw/member-birthday-gift/",
+      "sourceLabel": "好客燒肉官網｜會員精選壽星活動",
+      "officialUrl": "https://www.my-friends.com.tw/storefront/",
+      "evidence": "『當月』壽星用餐預約，個人消費85折(平日一到五適用)；『當日』壽星用餐預約，個人消費75折",
+      "note": "當月85折限週一至週五，國定假日與連假不適用，服務費另計"
+    },
+    {
+      "brand": "尼匠燒肉",
+      "category": "bbq",
+      "offer": "當月壽星點雙人套餐以上，贈精心準備甜點1份",
+      "cond": "用餐前一日預約告知，點雙人套餐以上，出示證件正本，網路分享評論",
+      "tags": [
+        "free",
+        "month",
+        "id",
+        "review"
+      ],
+      "region": "桃園市",
+      "sourceUrl": "https://www.facebook.com/nijiang.yakiniku/videos/2862367897496134/",
+      "sourceLabel": "Facebook｜尼匠燒肉Nijiang Yakiniku",
+      "officialUrl": "https://www.facebook.com/nijiang.yakiniku/",
+      "evidence": "當月壽星符合以下條件，即贈精心準備的甜點：於用餐前一日完成預約，並告知有當月壽星、點選雙人套餐（含）以上餐點、點餐時出示壽星本人正本證件、於網路分享用餐體驗",
+      "note": "地址為桃園市桃園區國際路二段27-1號，電話訂位03-3709097"
+    },
+    {
+      "brand": "八和和牛燒肉專門店",
+      "category": "bbq",
+      "offer": "當月壽星免費招待一整顆巴斯克蛋糕，需訂位告知",
+      "cond": "當月壽星，訂位時需事先告知有壽星",
+      "tags": [
+        "free",
+        "month"
+      ],
+      "region": "北部",
+      "sourceUrl": "https://www.threads.com/@vivian_8628/post/DTu4b_DCbsB/",
+      "sourceLabel": "Threads｜@vivian_8628",
+      "officialUrl": "https://www.facebook.com/baho.yakiniku2/",
+      "evidence": "當月壽星一定要去吃八和燒肉 因為太划算了 當月生日就免費招待一顆大巴斯克蛋糕 超讚而且很好吃（訂位時要告知有壽星）",
+      "note": "網友分享自備蛋糕時店家改送法式吐司，紀念日也可能送蛋糕，建議訂位時先確認"
+    },
+    {
+      "brand": "好想燒肉",
+      "category": "bbq",
+      "offer": "當日壽星9折再送肉或蛋糕，當月壽星送主廚甜點",
+      "cond": "當日或當月壽星，需事先訂位並告知壽星",
+      "tags": [
+        "free",
+        "birthday",
+        "month"
+      ],
+      "region": "高雄市",
+      "sourceUrl": "https://www.threads.com/@hao.yakiniku/post/DYyd9eYmhDK/",
+      "sourceLabel": "Threads｜@hao.yakiniku",
+      "officialUrl": "https://www.facebook.com/HaoYakiniku/",
+      "evidence": "好想燒肉 當日壽星打九折 再送肉或蛋糕～ 當月壽星送主廚甜點 再送肉券～",
+      "note": "美術總店與楠梓店，實際內容依店家現場公告"
+    },
+    {
+      "brand": "金洹苑",
+      "category": "bbq",
+      "offer": "五人同行預付訂金，壽星本人免費；未滿五人壽星8折",
+      "cond": "當月壽星，消費2,280元以上頂級方案，需預付訂金",
+      "tags": [
+        "free",
+        "month"
+      ],
+      "region": "台北市",
+      "sourceUrl": "https://happybirthday.com.tw/article/587",
+      "sourceLabel": "生日優惠情報站｜12月壽星燒肉篇",
+      "officialUrl": "https://www.facebook.com/KINKANEN/",
+      "evidence": "消費$2280起頂級方案，五人同行預付訂金，即招待一位「壽星本人」用餐免費！（若未滿五人，即享當月份壽星本人8折及招待巨型海大蝦或A5和牛牛排）",
+      "note": "活動依每月公告調整，需預付訂金且不得剩食"
+    },
+    {
+      "brand": "八八口頂級燒肉",
+      "category": "bbq",
+      "offer": "當月壽星本人用餐享9折優惠，需出示證件核對",
+      "cond": "當月壽星本人，結帳前出示證件核對",
+      "tags": [
+        "month",
+        "id"
+      ],
+      "region": "高雄市",
+      "sourceUrl": "https://happybirthday.com.tw/article/587",
+      "sourceLabel": "生日優惠情報站｜12月壽星燒肉篇",
+      "officialUrl": "https://www.facebook.com/Barbacoa.KH/",
+      "evidence": "八八口頂級燒肉 - 當月壽星來店用餐，壽星本人可9折優惠！（需攜帶證件）",
+      "note": "部分資訊為付現9折、刷卡95折，依店家現場公告為準"
+    },
+    {
+      "brand": "高麗園銅盤烤肉",
+      "category": "bbq",
+      "offer": "當月壽星本人用餐享8折優惠，全台門市通用",
+      "cond": "當月壽星本人，結帳前出示相關證件確認",
+      "tags": [
+        "month",
+        "id"
+      ],
+      "region": "全台",
+      "sourceUrl": "https://happybirthday.com.tw/article/587",
+      "sourceLabel": "生日優惠情報站｜12月壽星燒肉篇",
+      "officialUrl": "https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%BA%97%E5%9C%92%E9%8A%85%E7%9B%A4%E7%83%A4%E8%82%89",
+      "evidence": "【當月壽星享8折優惠】全台高麗園門市通用，即日起，凡當月壽星來店用餐者，壽星本人享有8折優惠，還請於結帳前出示相關證件做確認",
+      "note": "優惠內容以門市現場公告為準"
+    },
+    {
+      "brand": "昭日堂燒肉",
+      "category": "bbq",
+      "offer": "當月壽星用餐贈西點1份、日本A5和牛1份",
+      "cond": "當月壽星，需經FunNow預訂並於備註填寫壽星",
+      "tags": [
+        "free",
+        "month"
+      ],
+      "region": "台中市",
+      "sourceUrl": "https://blog.myfunnow.com/en/blog/5500",
+      "sourceLabel": "FunNow Blog｜2026生日優惠餐廳推薦",
+      "officialUrl": "https://www.google.com/maps/search/?api=1&query=%E6%98%AD%E6%97%A5%E5%A0%82%E7%87%92%E8%82%89",
+      "evidence": "昭日堂燒肉｜台中｜贈西點 1 份、日本 A5 和牛 1 份｜當月壽星",
+      "note": "用餐當日需攜帶實體證件供核對"
+    }
+  ]
+}
