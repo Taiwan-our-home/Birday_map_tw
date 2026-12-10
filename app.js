@@ -294,6 +294,26 @@
   var branchOnly = false;
   var branchSavedView = null;
 
+  // 定位失敗提示：自動載入時最多跳一次，避免一直打擾；使用者自己按「定位」則每次失敗都提示
+  var locFailPanel = document.getElementById('locFailPanel');
+  var locFailShown = false;
+
+  function openLocFail(unsupported) {
+    if (!locFailPanel) return;
+    document.getElementById('locFailReason').textContent = unsupported
+      ? '這個瀏覽器不支援定位，請改用下面的方式找附近的優惠。'
+      : '定位失敗，可能是定位權限被拒絕、手機定位服務沒開，或是網路太慢逾時。';
+    document.getElementById('locFailRetry').style.display = unsupported ? 'none' : '';
+    locFailPanel.classList.add('show');
+    locFailPanel.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeLocFail() {
+    if (!locFailPanel) return;
+    locFailPanel.classList.remove('show');
+    locFailPanel.setAttribute('aria-hidden', 'true');
+  }
+
   // 只看某品牌分店時，把其他品牌的釘子暫時收起來，只留該品牌的分店圓點
   function enterBranchMode() {
     branchOnly = true;
@@ -476,8 +496,8 @@
 
   function locate(showError) {
     if (!navigator.geolocation) {
-      if (showError) toast('這個瀏覽器不支援定位');
       statusEl.textContent = '瀏覽器不支援定位，先用台北車站幫你排';
+      if (showError || !locFailShown) { locFailShown = true; openLocFail(true); }
       return;
     }
     statusEl.textContent = '正在取得你的位置…';
@@ -498,9 +518,10 @@
       document.getElementById('citySel').value = 'me';
       goTo(lat, lng, 14);
       render();
-    }, function () {
+    }, function (err) {
       statusEl.textContent = '定位未開啟，先用台北車站排序（可改選縣市）';
-      if (showError) toast('定位失敗，先以台北車站排序');
+      if (showError || (err && err.code === 1 && !locFailShown)) { locFailShown = true; openLocFail(false); }
+      else if (showError) toast('定位失敗，先以台北車站排序');
       if (!state.located && !state.sel) {
         goTo(state.ref.lat, state.ref.lng, 14);
         render();
@@ -589,7 +610,7 @@
     });
 
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') { closeBranches(); closeContact(); }
+      if (ev.key === 'Escape') { closeBranches(); closeContact(); closeLocFail(); }
     });
 
     var pickBtn = document.getElementById('pickBtn');
@@ -598,6 +619,25 @@
       pickBtn.classList.toggle('active', state.picking);
       map.getContainer().classList.toggle('picking', state.picking);
       toast(state.picking ? '點地圖上任一點，就用那裡幫你找最近的優惠' : '已取消選點');
+    });
+
+    // 定位失敗提示的三個按鈕
+    document.getElementById('locFailClose').addEventListener('click', closeLocFail);
+    locFailPanel.addEventListener('click', function (ev) {
+      if (ev.target === locFailPanel) closeLocFail();
+    });
+    document.getElementById('locFailRetry').addEventListener('click', function () {
+      closeLocFail();
+      locate(true);
+    });
+    document.getElementById('locFailCity').addEventListener('click', function () {
+      closeLocFail();
+      document.getElementById('citySel').focus();
+      toast('請從清單上方選單選縣市');
+    });
+    document.getElementById('locFailPick').addEventListener('click', function () {
+      closeLocFail();
+      if (!state.picking) pickBtn.click();
     });
 
     map.on('click', function (e) {
