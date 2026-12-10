@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-<link rel="stylesheet" href="styles.css?v=20261210d" />
+<link rel="stylesheet" href="styles.css?v=20261210e" />
 </head>
 <body>
 <div class="app">
@@ -23,6 +23,9 @@
       <p class="status" id="status">正在取得你的位置…</p>
     </div>
     <div class="top-actions">
+      <button class="icon-btn" id="contactBtn" type="button" aria-haspopup="dialog" aria-label="與我聯絡">
+        <span aria-hidden="true">✉</span><span class="btn-label" aria-hidden="true">與我聯絡</span>
+      </button>
       <button class="icon-btn" id="shareBtn" type="button" aria-label="分享這個地圖">↗</button>
       <button class="icon-btn primary" id="locBtn" type="button" aria-label="使用我的位置">
         <span class="dot" aria-hidden="true"></span>定位
@@ -69,9 +72,39 @@
   </div>
 </div>
 
+<div class="branch-panel" id="contactPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="contactTitle">
+  <div class="branch-sheet contact-sheet">
+    <div class="branch-head">
+      <div>
+        <h2 id="contactTitle">與我聯絡</h2>
+        <p>資料是大家一起補齊的，發現新優惠或優惠已失效，都歡迎告訴我！</p>
+      </div>
+      <button class="icon-btn" id="contactClose" type="button" aria-label="關閉聯絡視窗">✕</button>
+    </div>
+    <div class="contact-list">
+      <a class="contact-opt js-contact-link" target="_blank" rel="noopener">
+        <span class="contact-emoji" aria-hidden="true">🎁</span>
+        <span class="contact-text"><b>回報新的生日優惠</b><span>某間餐廳／店家也有壽星優惠，但地圖上還沒收錄</span></span>
+        <span class="contact-go" aria-hidden="true">›</span>
+      </a>
+      <a class="contact-opt js-contact-link" target="_blank" rel="noopener">
+        <span class="contact-emoji" aria-hidden="true">🚫</span>
+        <span class="contact-text"><b>回報優惠已失效</b><span>店家歇業、活動結束、內容或條件有變</span></span>
+        <span class="contact-go" aria-hidden="true">›</span>
+      </a>
+      <a class="contact-opt js-contact-link" target="_blank" rel="noopener">
+        <span class="contact-emoji" aria-hidden="true">💬</span>
+        <span class="contact-text"><b>其他建議或合作</b><span>網站問題、功能建議，或想聯絡作者</span></span>
+        <span class="contact-go" aria-hidden="true">›</span>
+      </a>
+      <p class="contact-note">以上都會開啟同一份 Notion 表單（新分頁），填寫時請選擇回報類型，並盡量附上店名、分店與出處連結。</p>
+    </div>
+  </div>
+</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="data.js?v=20261210d"></script>
-<script src="app.js?v=20261210d"></script>
+<script src="data.js?v=20261210e"></script>
+<script src="app.js?v=20261210e"></script>
 </body>
 </html>
