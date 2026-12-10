@@ -693,6 +693,8 @@ button.card-count {
 
 .contact-opt:hover { background: #FFF1E3; }
 .contact-opt:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+/* 定位失敗提示用 <button> 當選項列：去掉瀏覽器預設按鈕樣式，和 <a> 版長一樣 */
+button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100%; cursor: pointer; }
 .contact-emoji { font-size: 22px; flex: none; }
 .contact-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .contact-text b { font-size: 14px; }
