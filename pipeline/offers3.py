@@ -204,6 +204,7 @@ NEW3 = [
     ('jinhufandian', '金湖飯店', 'hotel', '當月壽星入住免費升等房型，贈蛋糕、生日小禮與行政酒廊體驗', '當月壽星，入住出示證明文件，每位壽星限訂一間', ['free', 'month', 'id'], '金湖飯店線上訂房系統', 'https://www.gobooking.com.tw/EverRich/ER-GL/Package/Details/f885388c-8ea6-45c7-a101-8fdcb4a9bcd0', '金湖飯店 台灣', '金湖飯', '金門縣'),
     ('zhangyuelvzhan', '長悅旅棧', 'hotel', '當月壽星入住標準客房2,780元並免費升等豪華客房，贈蛋糕與啤酒', '當月壽星，限週日至週四，需3天前訂房', ['free', 'month', 'id'], '長悅旅棧官網', 'http://www.changyuhotel.com/promotion/birthday-stay/', '長悅旅棧 台灣', '長悅旅', '台南市'),
     ('yangmingshantianla', '陽明山天籟渡假酒店', 'hotel', '壽星住房專案平日7,200元起，贈生日佈置、蛋糕、鮮果盤與賀卡', '當月壽星，需3天前預訂，入住提供壽星證件', ['free', 'month', 'id'], '陽明山天籟渡假酒店官網', 'https://www.tienlai.com.tw/news/ins.php?index_id=497&index_m_id=0', '陽明山天籟渡假酒店 台灣', '陽明山', '新北市'),
+    ('marugame', '丸龜製麵', 'noodle', 'LINE會員壽星禮：豆皮烏龍麵（中碗）或素湯烏龍麵（中碗）買一送一，二選一', '需加入丸亀製麵LINE官方帳號並綁定會員、設定生日，生日當月使用；兌換券在LINE「我的禮物盒」，兌換時出示附生日之證件，每支手機限領一次，誠品西門店不適用', ['member', 'month', 'id'], '丸龜製麵官網｜FAQ', 'https://www.toridoll.com.tw/marugame/tw/faq', '丸龜製麵 台灣', '丸龜', '全台'),
 ]
 _seen = {o["id"] for o in OFFERS2}
 OFFERS3 = list(OFFERS2)

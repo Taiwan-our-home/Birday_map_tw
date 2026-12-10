@@ -19,6 +19,7 @@ SUN = ('Threads｜sunny921104 生日優惠蒐集', 'https://www.threads.com/@sun
 JIQ = ('Threads｜jiq_.in 壽星優惠', 'https://www.threads.com/@jiq_.in/post/DgVdegQARy5')
 MX = ('Threads｜mzx_9052 原始討論串', 'https://www.threads.com/@mzx_9052/post/DgpyQqCmB-B')
 GW = ('Threads｜gwyulai 分享串', 'https://www.threads.com/@gwyulai/post/DgtO5PPEnUz')
+RACH = ('2026生日壽星優惠懶人包｜貪食瑞秋', 'https://rachel.tw/birthday/')
 
 BASE = []
 for (oid, brand, cat, offer, cond, tags, sl, su, q, tok) in OLD:
@@ -168,7 +169,7 @@ NEW = [
     ('shuncheng', '順成蛋糕', 'dessert', '免費整條提拉米蘇（生日當月）', '需會員，當月壽星', ['month', 'free'], RF, '順成蛋糕', '順成'),
     ('tosilia', '吐司利亞', 'dessert', '免費生日蛋糕', '需會員，當月壽星', ['month', 'free'], RF, '吐司利亞', '吐司利亞'),
     ('mateas', 'Mateas 茶飲', 'tea', '生日飲料買一送一', '需會員，當月壽星', ['bogo', 'member'], RF, 'Mateas', 'Mateas'),
-    ('chayatohui', '茶湯會', 'tea', '生日優惠券（依券面）', '需會員，當月壽星', ['member', 'coupon'], JIQ, '茶湯會', '茶湯會'),
+    ('chayatohui', '茶湯會', 'tea', '生日優惠券：飲品單杯85折、單杯折10元、免費加料（依券面）', '需 Ocard 會員，當月壽星，憑券兌換', ['member', 'coupon'], RACH, '茶湯會', '茶湯會'),
     ('gui_ji', '龜記茗品', 'tea', '會員生日禮飲品折價券', '需會員，當月壽星', ['month', 'member'], T5, '龜記茗品', '龜記'),
     ('dayuanzi', '大苑子', 'tea', '會員生日禮飲品優惠券', '需會員，當月壽星', ['month', 'member'], T5, '大苑子', '大苑子'),
     ('chatime', '日出茶太', 'tea', '會員生日禮 8 折優惠券', '需會員，當月壽星', ['month', 'member'], T5, '日出茶太', '日出茶太'),
@@ -218,7 +219,7 @@ EVIDENCE = {
     '聚 北海道昆布鍋': T4, '藝奇': T4, '夏慕尼': T4, '品田牧場': C, '享鴨': T4,
     '莆田': T4, '丰禾台式小館': T4, '瓦城': T3, '非常泰': T3, '大心泰式麵食': T3,
     '饗泰多': T3, '添好運': T4, '三商巧福': T4, '福勝亭': T2, '爭鮮': C,
-    '再睡5分鐘': T5, 'UG 三窨十五茉': T5, '季緣': RF, '銷魂麵舖': RF, '泡芙爺爺': RF,
+    '再睡5分鐘': T5, 'UG 三窨十五茉': T5, '季緣': RF, '泡芙爺爺': RF,
     '珍煮丹': T5, '鮮茶道': SUN, '大茗本位製茶堂': SUN, '頂呱呱': T5,
 }
 for o in BASE:
