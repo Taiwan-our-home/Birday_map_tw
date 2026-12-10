@@ -252,11 +252,15 @@
       });
       map.closePopup();
       map.fitBounds(L.latLngBounds(offer.points.map(function (p) { return p.ll; })), { padding: [30, 30] });
+      enterBranchMode();
       toast('已在地圖上標出 ' + offer.brand + ' 的 ' + offer.points.length + ' 間分店');
     });
   }
 
   function drawPins(items) {
+    // 清單重畫（換篩選／縣市／定位）時一定回到全部優惠，避免使用者卡在只看分店的狀態
+    if (branchOnly) exitBranchMode();
+    map.addLayer(pinLayer);
     pinLayer.clearLayers();
     markersById = {};
     items.forEach(function (item) {
@@ -286,6 +290,24 @@
   var branchTitle = document.getElementById('branchTitle');
   var branchSub = document.getElementById('branchSub');
   var branchList = document.getElementById('branchList');
+  var showAllBtn = document.getElementById('showAllBtn');
+  var branchOnly = false;
+
+  // 只看某品牌分店時，把其他品牌的釘子暫時收起來，只留該品牌的分店圓點
+  function enterBranchMode() {
+    branchOnly = true;
+    map.removeLayer(pinLayer);
+    showAllBtn.hidden = false;
+  }
+
+  // 回到顯示全部優惠：清掉分店圓點、把釘子加回地圖、藏起回復按鈕
+  function exitBranchMode() {
+    if (!branchOnly) return;
+    branchOnly = false;
+    brandLayer.clearLayers();
+    map.addLayer(pinLayer);
+    showAllBtn.hidden = true;
+  }
 
   function openBranches(offer) {
     var pts = offer.points.slice().map(function (p) {
@@ -367,6 +389,8 @@
   function selectOffer(id) {
     var offer = DATA.offers.filter(function (o) { return o.id === id; })[0];
     if (!offer) return;
+    // 若正在只看分店，先回到全部優惠，否則地圖上沒有該優惠的釘子可定位
+    if (branchOnly) exitBranchMode();
     state.sel = id;
     markCard();
     if (history.replaceState) history.replaceState(null, '', '#' + id);
@@ -527,6 +551,10 @@
 
     document.getElementById('legendBtn').addEventListener('click', function () {
       toast('釘子顏色代表類別：' + CATS.map(function (c) { return c.emoji + c.label; }).join(' '));
+    });
+
+    showAllBtn.addEventListener('click', function () {
+      exitBranchMode();
     });
 
     document.getElementById('branchClose').addEventListener('click', closeBranches);
