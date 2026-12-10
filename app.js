@@ -1,6 +1,9 @@
 (function () {
   'use strict';
 
+  // 「與我聯絡」按鈕連到的 Notion 表單網址（Notion 表單「分享」→ 複製連結後貼在這裡）
+  var CONTACT_FORM_URL = 'https://heady-beginner-fc6.notion.site/432fc93384c7816991edc92d3a238ab4';
+
   var DATA = window.BDAY_DATA;
   var CATS = DATA.cats;
   var CATMAP = {};
@@ -528,8 +531,30 @@
     branchPanel.addEventListener('click', function (ev) {
       if (ev.target === branchPanel) closeBranches();
     });
+    var contactPanel = document.getElementById('contactPanel');
+    var contactBtn = document.getElementById('contactBtn');
+    function openContact() {
+      contactPanel.classList.add('show');
+      contactPanel.setAttribute('aria-hidden', 'false');
+      document.getElementById('contactClose').focus();
+    }
+    function closeContact() {
+      if (!contactPanel.classList.contains('show')) return;
+      contactPanel.classList.remove('show');
+      contactPanel.setAttribute('aria-hidden', 'true');
+      contactBtn.focus();
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.js-contact-link'), function (a) {
+      a.href = CONTACT_FORM_URL;
+    });
+    contactBtn.addEventListener('click', openContact);
+    document.getElementById('contactClose').addEventListener('click', closeContact);
+    contactPanel.addEventListener('click', function (ev) {
+      if (ev.target === contactPanel) closeContact();
+    });
+
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') closeBranches();
+      if (ev.key === 'Escape') { closeBranches(); closeContact(); }
     });
 
     var pickBtn = document.getElementById('pickBtn');
