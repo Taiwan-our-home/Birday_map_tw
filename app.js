@@ -243,13 +243,15 @@
       brandLayer.clearLayers();
       offer.points.forEach(function (p) {
         L.circleMarker(p.ll, {
-          radius: 5,
+          radius: 7,
           color: '#fff',
           weight: 1.5,
           fillColor: CATMAP[offer.cat].color,
           fillOpacity: 1
         }).bindTooltip(p.n, { direction: 'top' }).addTo(brandLayer);
       });
+      map.closePopup();
+      map.fitBounds(L.latLngBounds(offer.points.map(function (p) { return p.ll; })), { padding: [30, 30] });
       toast('已在地圖上標出 ' + offer.brand + ' 的 ' + offer.points.length + ' 間分店');
     });
   }
