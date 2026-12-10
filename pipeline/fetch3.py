@@ -3,8 +3,8 @@
 import json, math, os, re, time, urllib.parse, urllib.request
 from offers2 import OFFERS2
 
-BASE = os.environ['MANUS_API_URL']
-KEY = os.environ['MANUS_API_KEY']
+BASE = os.environ['PLACES_PROXY_URL']
+KEY = os.environ['PLACES_PROXY_KEY']
 BBOX = (21.5, 25.6, 119.0, 122.5)
 P = '/home/ubuntu/bday/places.json'
 places = json.load(open(P))

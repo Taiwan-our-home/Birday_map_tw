@@ -2,8 +2,8 @@
 """補抓 fetch_new.py 查無門市的品牌：改用較寬鬆的名稱比對（品牌前 2 字或英文詞）。"""
 import json, math, os, re, time, urllib.parse, urllib.request
 
-BASE = os.environ['MANUS_API_URL']
-KEY = os.environ['MANUS_API_KEY']
+BASE = os.environ['PLACES_PROXY_URL']
+KEY = os.environ['PLACES_PROXY_KEY']
 BBOX = (21.5, 25.6, 119.0, 122.5)
 SRC = '/home/ubuntu/bday/new_brands.json'
 P = '/home/ubuntu/bday/places_new.json'

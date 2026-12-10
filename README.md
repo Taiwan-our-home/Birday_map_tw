@@ -2,7 +2,9 @@
 
 把台灣各家餐廳、飲料店、樂園、飯店的「壽星生日優惠」整理成可互動地圖：開啟定位或選擇地點後，按距離由近到遠排序，點卡片就看得到優惠內容、使用條件、原始出處連結，以及離你最近的門市。
 
-線上版：<https://bdaymap-7vijaph8.manus.space>
+線上版：<https://bday-map-tw.pages.dev>
+
+作者：Joker
 
 ## 功能
 
@@ -29,7 +31,7 @@
 ├── styles.css          # 樣式（手機 flex 版面／桌機 grid 版面）
 ├── app.js              # 地圖互動：定位、排序、彈窗、分店面板、篩選
 ├── data.js             # 網站資料（由 pipeline 產生，勿手改）
-├── manus-routes.json   # 靜態路由設定
+├── routes.json        # 靜態路由設定
 ├── app.config.ts       # 網站設定
 └── pipeline/           # 資料蒐集與產生程式（Python / Node）
 ```
@@ -44,6 +46,16 @@ Leaflet 1.9.4 ＋ markercluster（分群），底圖用 Esri World Street Map，
 python3 -m http.server 3000
 # 開啟 http://localhost:3000
 ```
+
+## 部署
+
+靜態檔案直接上傳到 Cloudflare Pages（專案 `bday-map-tw`），不需要建置流程：
+
+```bash
+npx wrangler pages deploy . --project-name bday-map-tw --branch main
+```
+
+網址：<https://bday-map-tw.pages.dev>
 
 ## 資料產生流程（pipeline/）
 
@@ -83,7 +95,7 @@ python3 gen_data4.py         # 產生 ../data.js
 node smoke.js                # 煙霧測試
 ```
 
-> `fetch_new.py` 需要環境變數 `MANUS_API_URL`、`MANUS_API_KEY`（Google Places 代理）；金鑰不在版控內。pipeline 內的腳本使用絕對路徑 `/home/ubuntu/bday/…`，搬到其他機器時請自行改成相對路徑。
+> `fetch_new.py` 需要環境變數 `PLACES_PROXY_URL`、`PLACES_PROXY_KEY`（Google Places 代理）；金鑰不在版控內。pipeline 內的腳本使用絕對路徑 `/home/ubuntu/bday/…`，搬到其他機器時請自行改成相對路徑。
 
 ## 授權
 

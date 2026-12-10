@@ -4,8 +4,8 @@ import json, math, os, re, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from offers2 import OFFERS2
 
-BASE = os.environ['MANUS_API_URL']
-KEY = os.environ['MANUS_API_KEY']
+BASE = os.environ['PLACES_PROXY_URL']
+KEY = os.environ['PLACES_PROXY_KEY']
 BBOX = (21.5, 25.6, 119.0, 122.5)
 CITY_Q = ['台北', '桃園', '台中', '台南', '高雄', '花蓮']
 BIG = {'mcd', 'kfc', 'pizzahut', 'mos', 'mcdonald', 'ikea', 'family'}

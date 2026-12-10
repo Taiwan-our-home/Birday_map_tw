@@ -14,7 +14,7 @@
 
 ## 座標來源
 - OpenStreetMap（Overpass 鏡像 maps.mail.ru）：1,097 個門市點，覆蓋麥當勞、肯德基、必勝客、摩斯、鮮茶道、三商巧福等大型連鎖。
-- Google Places Text Search（Manus Maps 代理）：75 個品牌逐一查詢，大型連鎖以 6 個城市分別查詢並翻頁；合併 OSM 後共 1,799 個門市點。
+- Google Places Text Search（Google Maps 代理）：75 個品牌逐一查詢，大型連鎖以 6 個城市分別查詢並翻頁；合併 OSM 後共 1,799 個門市點。
 - 門市合併規則：兩點距離 150 公尺內視為同一間，優先保留 Google 的分店名稱與地址。
 
 ## 已確認的優惠（節錄）
