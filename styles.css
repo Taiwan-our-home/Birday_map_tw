@@ -690,6 +690,7 @@ button.card-count {
 @media (max-width: 480px) {
   #contactBtn .btn-label { display: none; }
   .github-btn .btn-label { display: none; }
+  .more-btn .btn-label { display: none; }
 }
 
 @media (min-width: 900px) {
