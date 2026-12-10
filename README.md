@@ -2,7 +2,7 @@
 
 把台灣各家餐廳、飲料店、樂園、飯店的「壽星生日優惠」整理成可互動地圖：開啟定位或選擇地點後，按距離由近到遠排序，點卡片就看得到優惠內容、使用條件、原始出處連結，以及離你最近的門市。
 
-線上版：<https://bday-map-tw.pages.dev>
+線上版：<https://birthday-tw.joker-23c.workers.dev>
 
 作者：Joker
 
@@ -55,7 +55,7 @@ python3 -m http.server 3000
 npx wrangler pages deploy . --project-name bday-map-tw --branch main
 ```
 
-網址：<https://bday-map-tw.pages.dev>
+網址：<https://birthday-tw.joker-23c.workers.dev/>
 
 ## 資料產生流程（pipeline/）
 
