@@ -1,0 +1,997 @@
+{
+ "momoparadise": {
+  "brand": "MO MO PARADISE",
+  "search": "MO MO PARADISE 台灣",
+  "token": "MO"
+ },
+ "wendinghuangshangj": {
+  "brand": "問鼎皇上吉祥宮廷火鍋",
+  "search": "問鼎皇上吉祥宮廷火鍋 台灣",
+  "token": "問鼎皇"
+ },
+ "xianglaheniumalagu": {
+  "brand": "嚮辣和牛麻辣鍋",
+  "search": "嚮辣和牛麻辣鍋 台灣",
+  "token": "嚮辣和"
+ },
+ "sichuanlongfu": {
+  "brand": "四川龍府",
+  "search": "四川龍府 台灣",
+  "token": "四川龍"
+ },
+ "haoshiduoshuanshua": {
+  "brand": "好食多涮涮屋",
+  "search": "好食多涮涮屋 台灣",
+  "token": "好食多"
+ },
+ "xiaofulimalaguo": {
+  "brand": "小福利麻辣鍋",
+  "search": "小福利麻辣鍋 台灣",
+  "token": "小福利"
+ },
+ "zenmala": {
+  "brand": "怎麻辣",
+  "search": "怎麻辣 台灣",
+  "token": "怎麻辣"
+ },
+ "youzhiheniuguowufa": {
+  "brand": "有之和牛鍋物放題",
+  "search": "有之和牛鍋物放題 台灣",
+  "token": "有之和"
+ },
+ "haidilaohuoguo": {
+  "brand": "海底撈火鍋",
+  "search": "海底撈火鍋 台灣",
+  "token": "海底撈"
+ },
+ "wenyecairibenshuan": {
+  "brand": "温野菜日本涮涮鍋",
+  "search": "温野菜日本涮涮鍋 台灣",
+  "token": "温野菜"
+ },
+ "liuliusuancaiyuzhu": {
+  "brand": "溜溜酸菜魚專賣店",
+  "search": "溜溜酸菜魚專賣店 台灣",
+  "token": "溜溜酸"
+ },
+ "chaoroushouxishao": {
+  "brand": "潮肉壽喜燒",
+  "search": "潮肉壽喜燒 台灣",
+  "token": "潮肉壽"
+ },
+ "laohuiweimalayuany": {
+  "brand": "老洄味麻辣鴛鴦鍋",
+  "search": "老洄味麻辣鴛鴦鍋 台灣",
+  "token": "老洄味"
+ },
+ "huiyedalaosuancaiy": {
+  "brand": "輝葉大佬酸菜魚",
+  "search": "輝葉大佬酸菜魚 台灣",
+  "token": "輝葉大"
+ },
+ "qiandourishishuans": {
+  "brand": "錢都日式涮涮鍋",
+  "search": "錢都日式涮涮鍋 台灣",
+  "token": "錢都日"
+ },
+ "aguanhuoguo": {
+  "brand": "阿官火鍋",
+  "search": "阿官火鍋 台灣",
+  "token": "阿官火"
+ },
+ "kunkunsuancaiyu": {
+  "brand": "鯤鯤酸菜魚",
+  "search": "鯤鯤酸菜魚 台灣",
+  "token": "鯤鯤酸"
+ },
+ "dingshengshiliguow": {
+  "brand": "鼎盛十里鍋の物",
+  "search": "鼎盛十里鍋の物 台灣",
+  "token": "鼎盛十"
+ },
+ "shangjishaorou": {
+  "brand": "上吉燒肉",
+  "search": "上吉燒肉 台灣",
+  "token": "上吉燒"
+ },
+ "babakoudingjishaor": {
+  "brand": "八八口頂級燒肉",
+  "search": "八八口頂級燒肉 台灣",
+  "token": "八八口"
+ },
+ "baheheniushaorouzh": {
+  "brand": "八和和牛燒肉專門店",
+  "search": "八和和牛燒肉專門店 台灣",
+  "token": "八和和"
+ },
+ "moshangxintiebanli": {
+  "brand": "墨賞新鐵板料理",
+  "search": "墨賞新鐵板料理 台灣",
+  "token": "墨賞新"
+ },
+ "xiamunixinxiangxie": {
+  "brand": "夏慕尼新香榭鐵板燒",
+  "search": "夏慕尼新香榭鐵板燒 台灣",
+  "token": "夏慕尼"
+ },
+ "dabutiebanshao": {
+  "brand": "大埔鐵板燒",
+  "search": "大埔鐵板燒 台灣",
+  "token": "大埔鐵"
+ },
+ "haokeshaorou": {
+  "brand": "好客燒肉",
+  "search": "好客燒肉 台灣",
+  "token": "好客燒"
+ },
+ "haoxiangshaorou": {
+  "brand": "好想燒肉",
+  "search": "好想燒肉 台灣",
+  "token": "好想燒"
+ },
+ "nijiangshaorou": {
+  "brand": "尼匠燒肉",
+  "search": "尼匠燒肉 台灣",
+  "token": "尼匠燒"
+ },
+ "zhaoritangshaorou": {
+  "brand": "昭日堂燒肉",
+  "search": "昭日堂燒肉 台灣",
+  "token": "昭日堂"
+ },
+ "jiyeyanshaorouzhua": {
+  "brand": "極野宴燒肉專賣店",
+  "search": "極野宴燒肉專賣店 台灣",
+  "token": "極野宴"
+ },
+ "shaorouyakinikusho": {
+  "brand": "焼肉ショジョ Yakiniku SHOJO",
+  "search": "焼肉ショジョ Yakiniku SHOJO 台灣",
+  "token": "焼肉"
+ },
+ "laoqianbei": {
+  "brand": "老乾杯",
+  "search": "老乾杯 台灣",
+  "token": "老乾杯"
+ },
+ "jinhuanyuan": {
+  "brand": "金洹苑",
+  "search": "金洹苑 台灣",
+  "token": "金洹苑"
+ },
+ "luerdaoshaorouzhua": {
+  "brand": "鹿兒島燒肉專賣店",
+  "search": "鹿兒島燒肉專賣店 台灣",
+  "token": "鹿兒島"
+ },
+ "19housezhishaoniup": {
+  "brand": "19house 炙燒牛排",
+  "search": "19house 炙燒牛排 台灣",
+  "token": "炙燒牛排"
+ },
+ "19to1xianxuanniupa": {
+  "brand": "19to1鮮選牛排專賣店",
+  "search": "19to1鮮選牛排專賣店 台灣",
+  "token": "19to1"
+ },
+ "acutniupaiguan": {
+  "brand": "A CUT 牛排館",
+  "search": "A CUT 牛排館 台灣",
+  "token": "牛排館"
+ },
+ "jiekexiongdiniupai": {
+  "brand": "傑克兄弟牛排",
+  "search": "傑克兄弟牛排 台灣",
+  "token": "傑克兄"
+ },
+ "chuangyimian": {
+  "brand": "創義麵",
+  "search": "創義麵 台灣",
+  "token": "創義麵"
+ },
+ "shidikexianshengni": {
+  "brand": "史堤克先生牛排",
+  "search": "史堤克先生牛排 台灣",
+  "token": "史堤克"
+ },
+ "yushuyuanshishangn": {
+  "brand": "御書園時尚牛排",
+  "search": "御書園時尚牛排 台灣",
+  "token": "御書園"
+ },
+ "chenggongniupai": {
+  "brand": "成功牛排",
+  "search": "成功牛排 台灣",
+  "token": "成功牛"
+ },
+ "wojianiupai": {
+  "brand": "我家牛排",
+  "search": "我家牛排 台灣",
+  "token": "我家牛"
+ },
+ "duoyiniupai": {
+  "brand": "朵頤牛排",
+  "search": "朵頤牛排 台灣",
+  "token": "朵頤牛"
+ },
+ "yangcongniupai": {
+  "brand": "洋蔥牛排",
+  "search": "洋蔥牛排 台灣",
+  "token": "洋蔥牛"
+ },
+ "yanniupaiguan": {
+  "brand": "焰牛排館",
+  "search": "焰牛排館 台灣",
+  "token": "焰牛排"
+ },
+ "rusikuijingdianniu": {
+  "brand": "茹絲葵經典牛排館",
+  "search": "茹絲葵經典牛排館 台灣",
+  "token": "茹絲葵"
+ },
+ "baoduoyi": {
+  "brand": "薄多義",
+  "search": "薄多義 台灣",
+  "token": "薄多義"
+ },
+ "xidiniupai": {
+  "brand": "西堤牛排",
+  "search": "西堤牛排 台灣",
+  "token": "西堤牛"
+ },
+ "taobanwu": {
+  "brand": "陶板屋",
+  "search": "陶板屋 台灣",
+  "token": "陶板屋"
+ },
+ "50loucaf": {
+  "brand": "50樓Café",
+  "search": "50樓Café 台灣",
+  "token": "50Caf"
+ },
+ "jrdongribendafandi": {
+  "brand": "JR東日本大飯店台北 鉑麗安",
+  "search": "JR東日本大飯店台北 鉑麗安 台灣",
+  "token": "鉑麗安"
+ },
+ "nagomiheshixiangya": {
+  "brand": "NAGOMI 和食饗宴",
+  "search": "NAGOMI 和食饗宴 台灣",
+  "token": "和食饗宴"
+ },
+ "taizhonglinjiudian": {
+  "brand": "台中林酒店 森林百匯",
+  "search": "台中林酒店 森林百匯 台灣",
+  "token": "森林百匯"
+ },
+ "taizhongyuyuanhuay": {
+  "brand": "台中裕元花園酒店 溫莎咖啡廳",
+  "search": "台中裕元花園酒店 溫莎咖啡廳 台灣",
+  "token": "溫莎咖啡廳"
+ },
+ "taibeijunyuejiudia": {
+  "brand": "台北君悅酒店 凱菲屋",
+  "search": "台北君悅酒店 凱菲屋 台灣",
+  "token": "凱菲屋"
+ },
+ "taibeixilaidengdaf": {
+  "brand": "台北喜來登大飯店 十二廚",
+  "search": "台北喜來登大飯店 十二廚 台灣",
+  "token": "十二廚"
+ },
+ "taibeixinbanxierdu": {
+  "brand": "台北新板希爾頓酒店 悅市集",
+  "search": "台北新板希爾頓酒店 悅市集 台灣",
+  "token": "悅市集"
+ },
+ "tainandayuanhuangg": {
+  "brand": "台南大員皇冠假日酒店 元素全日餐廳",
+  "search": "台南大員皇冠假日酒店 元素全日餐廳 台灣",
+  "token": "元素全日餐廳"
+ },
+ "tainanyuandongxian": {
+  "brand": "台南遠東香格里拉 遠東Café",
+  "search": "台南遠東香格里拉 遠東Café 台灣",
+  "token": "遠東Caf"
+ },
+ "naluwandajiudianzh": {
+  "brand": "娜路彎大酒店 中庭咖啡廳",
+  "search": "娜路彎大酒店 中庭咖啡廳 台灣",
+  "token": "中庭咖啡廳"
+ },
+ "yilanliliweisiting": {
+  "brand": "宜蘭力麗威斯汀度假酒店 知味西餐廳",
+  "search": "宜蘭力麗威斯汀度假酒店 知味西餐廳 台灣",
+  "token": "知味西餐廳"
+ },
+ "xinzhufengyixilaid": {
+  "brand": "新竹豐邑喜來登大飯店 盛宴自助餐廳",
+  "search": "新竹豐邑喜來登大飯店 盛宴自助餐廳 台灣",
+  "token": "盛宴自助餐廳"
+ },
+ "penghufupengxilaid": {
+  "brand": "澎湖福朋喜來登酒店 宜客樂海港百匯",
+  "search": "澎湖福朋喜來登酒店 宜客樂海港百匯 台灣",
+  "token": "宜客樂海港百"
+ },
+ "jiaoxihanmujiudian": {
+  "brand": "礁溪寒沐酒店 MU TABLE",
+  "search": "礁溪寒沐酒店 MU TABLE 台灣",
+  "token": "礁溪寒沐酒店"
+ },
+ "yidahuangjiajiudia": {
+  "brand": "義大皇家酒店 星亞自助餐廳",
+  "search": "義大皇家酒店 星亞自助餐廳 台灣",
+  "token": "星亞自助餐廳"
+ },
+ "jinhufandianhuguan": {
+  "brand": "金湖飯店 湖光餐廳",
+  "search": "金湖飯店 湖光餐廳 台灣",
+  "token": "湖光餐廳"
+ },
+ "zhangrongfenghuang": {
+  "brand": "長榮鳳凰酒店（礁溪）桂冠自助餐廳",
+  "search": "長榮鳳凰酒店（礁溪）桂冠自助餐廳 台灣",
+  "token": "長榮鳳"
+ },
+ "gaoxiongwanhaojiud": {
+  "brand": "高雄萬豪酒店 豪享自助餐廳",
+  "search": "高雄萬豪酒店 豪享自助餐廳 台灣",
+  "token": "豪享自助餐廳"
+ },
+ "ndoo": {
+  "brand": "NÜDOO",
+  "search": "NÜDOO 台灣",
+  "token": "NDOO"
+ },
+ "jingwushengji": {
+  "brand": "かつ丼屋勝急",
+  "search": "かつ丼屋勝急 台灣",
+  "token": ""
+ },
+ "yihuanlamian": {
+  "brand": "一幻拉麵",
+  "search": "一幻拉麵 台灣",
+  "token": "一幻拉"
+ },
+ "wanguizhimian": {
+  "brand": "丸亀製麵",
+  "search": "丸亀製麵 台灣",
+  "token": "丸亀製"
+ },
+ "wanfankalizhuanmai": {
+  "brand": "丸飯咖哩專賣店",
+  "search": "丸飯咖哩專賣店 台灣",
+  "token": "丸飯咖"
+ },
+ "yishilushengshiris": {
+  "brand": "伊勢路勝勢日式豬排",
+  "search": "伊勢路勝勢日式豬排 台灣",
+  "token": "伊勢路"
+ },
+ "mukali": {
+  "brand": "暮咖哩",
+  "search": "暮咖哩 台灣",
+  "token": "暮咖哩"
+ },
+ "lexialamian": {
+  "brand": "樂蝦拉麵",
+  "search": "樂蝦拉麵 台灣",
+  "token": "樂蝦拉"
+ },
+ "shuishirishiliaoli": {
+  "brand": "水恃日式料理",
+  "search": "水恃日式料理 台灣",
+  "token": "水恃日"
+ },
+ "wuershousi": {
+  "brand": "無二壽司",
+  "search": "無二壽司 台灣",
+  "token": "無二壽"
+ },
+ "milunjingfanwu": {
+  "brand": "米崙丼飯屋",
+  "search": "米崙丼飯屋 台灣",
+  "token": "米崙丼"
+ },
+ "zhuangshousi": {
+  "brand": "莊壽司",
+  "search": "莊壽司 台灣",
+  "token": "莊壽司"
+ },
+ "kaijing": {
+  "brand": "開丼",
+  "search": "開丼 台灣",
+  "token": "開丼"
+ },
+ "jinggangshengzheng": {
+  "brand": "靜岡勝政日式豬排",
+  "search": "靜岡勝政日式豬排 台灣",
+  "token": "靜岡勝"
+ },
+ "mofakali": {
+  "brand": "魔法咖哩",
+  "search": "魔法咖哩 台灣",
+  "token": "魔法咖"
+ },
+ "mianwuwucang": {
+  "brand": "麵屋武藏",
+  "search": "麵屋武藏 台灣",
+  "token": "麵屋武"
+ },
+ "mrpigzhuxianshengh": {
+  "brand": "Mr.pig豬先生韓式烤肉吃到飽",
+  "search": "Mr.pig豬先生韓式烤肉吃到飽 台灣",
+  "token": "Mrpig"
+ },
+ "jingxinggangshiyin": {
+  "brand": "京星港式飲茶",
+  "search": "京星港式飲茶 台灣",
+  "token": "京星港"
+ },
+ "dazhaimenqianguoya": {
+  "brand": "大宅門乾鍋鴨頭",
+  "search": "大宅門乾鍋鴨頭 台灣",
+  "token": "大宅門"
+ },
+ "dahanmingguohanshi": {
+  "brand": "大韓名鍋韓式料理",
+  "search": "大韓名鍋韓式料理 台灣",
+  "token": "大韓名"
+ },
+ "qingyanyueshiliaol": {
+  "brand": "晴宴越式料理",
+  "search": "晴宴越式料理 台灣",
+  "token": "晴宴越"
+ },
+ "bojichacanting": {
+  "brand": "波記茶餐廳",
+  "search": "波記茶餐廳 台灣",
+  "token": "波記茶"
+ },
+ "taishetaishiliaoli": {
+  "brand": "泰舍泰式料理",
+  "search": "泰舍泰式料理 台灣",
+  "token": "泰舍泰"
+ },
+ "gangsoulgangshilia": {
+  "brand": "港soul港式料理",
+  "search": "港soul港式料理 台灣",
+  "token": "港so"
+ },
+ "ganglaodagangyinba": {
+  "brand": "港佬大港飲百匯",
+  "search": "港佬大港飲百匯 台灣",
+  "token": "港佬大"
+ },
+ "gangdouchalou": {
+  "brand": "港都茶樓",
+  "search": "港都茶樓 台灣",
+  "token": "港都茶"
+ },
+ "chaotaicai": {
+  "brand": "潮台菜",
+  "search": "潮台菜 台灣",
+  "token": "潮台菜"
+ },
+ "yudoufuhanshiliaol": {
+  "brand": "玉豆腐韓式料理",
+  "search": "玉豆腐韓式料理 台灣",
+  "token": "玉豆腐"
+ },
+ "hejichacanting": {
+  "brand": "禾記茶餐廳",
+  "search": "禾記茶餐廳 台灣",
+  "token": "禾記茶"
+ },
+ "meimeixingangshiyi": {
+  "brand": "美美心港式飲茶",
+  "search": "美美心港式飲茶 台灣",
+  "token": "美美心"
+ },
+ "shuchuanxiangsuanc": {
+  "brand": "蜀川香酸菜魚",
+  "search": "蜀川香酸菜魚 台灣",
+  "token": "蜀川香"
+ },
+ "qijiaji": {
+  "brand": "起家雞",
+  "search": "起家雞 台灣",
+  "token": "起家雞"
+ },
+ "yuehaochiyuenanlia": {
+  "brand": "越好吃越南料理",
+  "search": "越好吃越南料理 台灣",
+  "token": "越好吃"
+ },
+ "yueyuexinyuenanlia": {
+  "brand": "越越．新越南料理",
+  "search": "越越．新越南料理 台灣",
+  "token": "越越新"
+ },
+ "jinchunxihanchu": {
+  "brand": "金春喜韓廚",
+  "search": "金春喜韓廚 台灣",
+  "token": "金春喜"
+ },
+ "feijihefen": {
+  "brand": "飛機河粉",
+  "search": "飛機河粉 台灣",
+  "token": "飛機河"
+ },
+ "gaoliyuantongpanka": {
+  "brand": "高麗園銅盤烤肉",
+  "search": "高麗園銅盤烤肉 台灣",
+  "token": "高麗園"
+ },
+ "21shijifengweiguan": {
+  "brand": "21世紀風味館",
+  "search": "21世紀風味館 台灣",
+  "token": "21"
+ },
+ "popeyes": {
+  "brand": "Popeyes",
+  "search": "Popeyes 台灣",
+  "token": "Popeyes"
+ },
+ "bbqchicken": {
+  "brand": "bb.q CHICKEN",
+  "search": "bb.q CHICKEN 台灣",
+  "token": "bbq"
+ },
+ "sanshangzhaji": {
+  "brand": "三商炸雞",
+  "search": "三商炸雞 台灣",
+  "token": "三商炸"
+ },
+ "xiaoyongshidezhouz": {
+  "brand": "小勇士德州炸雞",
+  "search": "小勇士德州炸雞 台灣",
+  "token": "小勇士"
+ },
+ "dezhoumeimozhaji": {
+  "brand": "德州美墨炸雞",
+  "search": "德州美墨炸雞 台灣",
+  "token": "德州美"
+ },
+ "napolipisa": {
+  "brand": "拿坡里披薩",
+  "search": "拿坡里披薩 台灣",
+  "token": "拿坡里"
+ },
+ "lehanbao": {
+  "brand": "樂漢堡",
+  "search": "樂漢堡 台灣",
+  "token": "樂漢堡"
+ },
+ "qiaocunzhaji": {
+  "brand": "橋村炸雞",
+  "search": "橋村炸雞 台灣",
+  "token": "橋村炸"
+ },
+ "fadazhaji": {
+  "brand": "法大炸雞",
+  "search": "法大炸雞 台灣",
+  "token": "法大炸"
+ },
+ "malizhenpisa": {
+  "brand": "瑪莉珍披薩",
+  "search": "瑪莉珍披薩 台灣",
+  "token": "瑪莉珍"
+ },
+ "jiguangxiangxiangj": {
+  "brand": "繼光香香雞",
+  "search": "繼光香香雞 台灣",
+  "token": "繼光香"
+ },
+ "dameilepisa": {
+  "brand": "達美樂披薩",
+  "search": "達美樂披薩 台灣",
+  "token": "達美樂"
+ },
+ "cafenyingkafei": {
+  "brand": "CAFE!N 硬咖啡",
+  "search": "CAFE!N 硬咖啡 台灣",
+  "token": "硬咖啡"
+ },
+ "chitchatcafe": {
+  "brand": "CHIT CHAT Cafe",
+  "search": "CHIT CHAT Cafe 台灣",
+  "token": "CHIT"
+ },
+ "teatopdiyiwei": {
+  "brand": "TEA TOP 第一味",
+  "search": "TEA TOP 第一味 台灣",
+  "token": "第一味"
+ },
+ "camacaf": {
+  "brand": "cama café",
+  "search": "cama café 台灣",
+  "token": "cama"
+ },
+ "qiusenchashi": {
+  "brand": "丘森茶室",
+  "search": "丘森茶室 台灣",
+  "token": "丘森茶"
+ },
+ "liushengchayuan": {
+  "brand": "六盛茶苑",
+  "search": "六盛茶苑 台灣",
+  "token": "六盛茶"
+ },
+ "kebukeshuchenghong": {
+  "brand": "可不可熟成紅茶",
+  "search": "可不可熟成紅茶 台灣",
+  "token": "可不可"
+ },
+ "wujiahongchabing": {
+  "brand": "吳家紅茶冰",
+  "search": "吳家紅茶冰 台灣",
+  "token": "吳家紅"
+ },
+ "shanqikafeisuo": {
+  "brand": "山崎咖啡所",
+  "search": "山崎咖啡所 台灣",
+  "token": "山崎咖"
+ },
+ "chengzhenkafei": {
+  "brand": "成真咖啡",
+  "search": "成真咖啡 台灣",
+  "token": "成真咖"
+ },
+ "qingxinfuquan": {
+  "brand": "清心福全",
+  "search": "清心福全 台灣",
+  "token": "清心福"
+ },
+ "chajuchage": {
+  "brand": "茶聚 CHA'GE",
+  "search": "茶聚 CHA'GE 台灣",
+  "token": "茶聚"
+ },
+ "wanbodaoyuhongcha": {
+  "brand": "萬波島嶼紅茶",
+  "search": "萬波島嶼紅茶 台灣",
+  "token": "萬波島"
+ },
+ "heiwokafei": {
+  "brand": "黑沃咖啡",
+  "search": "黑沃咖啡 台灣",
+  "token": "黑沃咖"
+ },
+ "habibiptisserie": {
+  "brand": "HABIBI Pâtisserie",
+  "search": "HABIBI Pâtisserie 台灣",
+  "token": "HABIBI"
+ },
+ "paul": {
+  "brand": "PAUL",
+  "search": "PAUL 台灣",
+  "token": "PAUL"
+ },
+ "semeurshengna": {
+  "brand": "Semeur 聖娜",
+  "search": "Semeur 聖娜 台灣",
+  "token": "聖娜"
+ },
+ "yizhixuan": {
+  "brand": "一之軒",
+  "search": "一之軒 台灣",
+  "token": "一之軒"
+ },
+ "hakenpu": {
+  "brand": "哈肯舖",
+  "search": "哈肯舖 台灣",
+  "token": "哈肯舖"
+ },
+ "shanguowu": {
+  "brand": "善菓屋",
+  "search": "善菓屋 台灣",
+  "token": "善菓屋"
+ },
+ "duonazhidonutes": {
+  "brand": "多那之 DONUTES",
+  "search": "多那之 DONUTES 台灣",
+  "token": "多那之"
+ },
+ "shanhaidouhua": {
+  "brand": "山海豆花",
+  "search": "山海豆花 台灣",
+  "token": "山海豆"
+ },
+ "yuqianshangcha": {
+  "brand": "御前上茶",
+  "search": "御前上茶 台灣",
+  "token": "御前上"
+ },
+ "mingxingxidiankafe": {
+  "brand": "明星西點咖啡",
+  "search": "明星西點咖啡 台灣",
+  "token": "明星西"
+ },
+ "liangshitie": {
+  "brand": "涼食帖",
+  "search": "涼食帖 台灣",
+  "token": "涼食帖"
+ },
+ "shengmalisunmerry": {
+  "brand": "聖瑪莉 SUNMERRY",
+  "search": "聖瑪莉 SUNMERRY 台灣",
+  "token": "聖瑪莉"
+ },
+ "zijizuohongbeijule": {
+  "brand": "自己做烘焙聚樂部",
+  "search": "自己做烘焙聚樂部 台灣",
+  "token": "自己做"
+ },
+ "ailidangaoellyfami": {
+  "brand": "艾立蛋糕 Elly Family",
+  "search": "艾立蛋糕 Elly Family 台灣",
+  "token": "艾立蛋糕"
+ },
+ "huabimianbaofang": {
+  "brand": "花比麵包坊",
+  "search": "花比麵包坊 台灣",
+  "token": "花比麵"
+ },
+ "boluomianbaobolopa": {
+  "brand": "菠蘿麵包 ぼろパン BOLO PAN",
+  "search": "菠蘿麵包 ぼろパン BOLO PAN 台灣",
+  "token": "菠蘿麵包"
+ },
+ "kushengshicoldston": {
+  "brand": "酷聖石 Cold Stone",
+  "search": "酷聖石 Cold Stone 台灣",
+  "token": "酷聖石"
+ },
+ "xianyuxian": {
+  "brand": "鮮芋仙",
+  "search": "鮮芋仙 台灣",
+  "token": "鮮芋仙"
+ },
+ "e7play": {
+  "brand": "E7PLAY",
+  "search": "E7PLAY 台灣",
+  "token": "E7PLAY"
+ },
+ "escapeholicsmishit": {
+  "brand": "Escapeholics 密室逃脫",
+  "search": "Escapeholics 密室逃脫 台灣",
+  "token": "密室逃脫"
+ },
+ "funlockfanglegongz": {
+  "brand": "FunLock 放樂工作室",
+  "search": "FunLock 放樂工作室 台灣",
+  "token": "放樂工作室"
+ },
+ "muviecinemas": {
+  "brand": "MUVIE CINEMAS",
+  "search": "MUVIE CINEMAS 台灣",
+  "token": "MUVIE"
+ },
+ "singgojuchangpaidu": {
+  "brand": "Sing Go 聚唱派對",
+  "search": "Sing Go 聚唱派對 台灣",
+  "token": "聚唱派對"
+ },
+ "in89haohuayingchen": {
+  "brand": "in89豪華影城",
+  "search": "in89豪華影城 台灣",
+  "token": "in89"
+ },
+ "xiangwenxinktv": {
+  "brand": "享溫馨 KTV",
+  "search": "享溫馨 KTV 台灣",
+  "token": "享溫馨"
+ },
+ "liufucunzhutiyoule": {
+  "brand": "六福村主題遊樂園",
+  "search": "六福村主題遊樂園 台灣",
+  "token": "六福村"
+ },
+ "jianhushanshijie": {
+  "brand": "劍湖山世界",
+  "search": "劍湖山世界 台灣",
+  "token": "劍湖山"
+ },
+ "xingjudianktv": {
+  "brand": "星聚點 KTV",
+  "search": "星聚點 KTV 台灣",
+  "token": "星聚點"
+ },
+ "tangmuxionghuanles": {
+  "brand": "湯姆熊歡樂世界",
+  "search": "湯姆熊歡樂世界 台灣",
+  "token": "湯姆熊"
+ },
+ "huanqiuyingcheng": {
+  "brand": "環球影城",
+  "search": "環球影城 台灣",
+  "token": "環球影"
+ },
+ "yuanxionghaiyanggo": {
+  "brand": "遠雄海洋公園",
+  "search": "遠雄海洋公園 台灣",
+  "token": "遠雄海"
+ },
+ "wanpishijieyesheng": {
+  "brand": "頑皮世界野生動物園",
+  "search": "頑皮世界野生動物園 台灣",
+  "token": "頑皮世"
+ },
+ "libaoleyuan": {
+  "brand": "麗寶樂園",
+  "search": "麗寶樂園 台灣",
+  "token": "麗寶樂"
+ },
+ "giordano": {
+  "brand": "GIORDANO",
+  "search": "GIORDANO 台灣",
+  "token": "GIORDANO"
+ },
+ "holatelihele": {
+  "brand": "HOLA 特力和樂",
+  "search": "HOLA 特力和樂 台灣",
+  "token": "特力和樂"
+ },
+ "owndays": {
+  "brand": "OWNDAYS",
+  "search": "OWNDAYS 台灣",
+  "token": "OWNDAYS"
+ },
+ "dingdingyaoju": {
+  "brand": "丁丁藥局",
+  "search": "丁丁藥局 台灣",
+  "token": "丁丁藥"
+ },
+ "quanguodianzi": {
+  "brand": "全國電子",
+  "search": "全國電子 台灣",
+  "token": "全國電"
+ },
+ "dashuyaoju": {
+  "brand": "大樹藥局",
+  "search": "大樹藥局 台灣",
+  "token": "大樹藥"
+ },
+ "yidelijiaju": {
+  "brand": "宜得利家居",
+  "search": "宜得利家居 台灣",
+  "token": "宜得利"
+ },
+ "baodaoyanjing": {
+  "brand": "寶島眼鏡",
+  "search": "寶島眼鏡 台灣",
+  "token": "寶島眼"
+ },
+ "baoya": {
+  "brand": "寶雅",
+  "search": "寶雅 台灣",
+  "token": "寶雅"
+ },
+ "xiaobeibaihuo": {
+  "brand": "小北百貨",
+  "search": "小北百貨 台灣",
+  "token": "小北百"
+ },
+ "quchenshi": {
+  "brand": "屈臣氏",
+  "search": "屈臣氏 台灣",
+  "token": "屈臣氏"
+ },
+ "kangshimei": {
+  "brand": "康是美",
+  "search": "康是美 台灣",
+  "token": "康是美"
+ },
+ "chengpin": {
+  "brand": "誠品",
+  "search": "誠品 台灣",
+  "token": "誠品"
+ },
+ "ashoupixie": {
+  "brand": "阿瘦皮鞋",
+  "search": "阿瘦皮鞋 台灣",
+  "token": "阿瘦皮"
+ },
+ "zhongtianwenquandu": {
+  "brand": "中天溫泉度假飯店",
+  "search": "中天溫泉度假飯店 台灣",
+  "token": "中天溫"
+ },
+ "beitouyataifandian": {
+  "brand": "北投亞太飯店",
+  "search": "北投亞太飯店 台灣",
+  "token": "北投亞"
+ },
+ "beitoudadijiudian": {
+  "brand": "北投大地酒店",
+  "search": "北投大地酒店 台灣",
+  "token": "北投大"
+ },
+ "taizhonggangjiudia": {
+  "brand": "台中港酒店",
+  "search": "台中港酒店 台灣",
+  "token": "台中港"
+ },
+ "taibeilaoyedajiudi": {
+  "brand": "台北老爺大酒店",
+  "search": "台北老爺大酒店 台灣",
+  "token": "台北老"
+ },
+ "tainanyuandongxian2": {
+  "brand": "台南遠東香格里拉",
+  "search": "台南遠東香格里拉 台灣",
+  "token": "台南遠"
+ },
+ "xianghainayang": {
+  "brand": "向海那漾",
+  "search": "向海那漾 台灣",
+  "token": "向海那"
+ },
+ "heyifandian": {
+  "brand": "和逸飯店",
+  "search": "和逸飯店 台灣",
+  "token": "和逸飯"
+ },
+ "kendingzhangtanxiu": {
+  "brand": "墾丁長灘休閒飯店",
+  "search": "墾丁長灘休閒飯店 台灣",
+  "token": "墾丁長"
+ },
+ "naluwandajiudian": {
+  "brand": "娜路彎大酒店",
+  "search": "娜路彎大酒店 台灣",
+  "token": "娜路彎"
+ },
+ "rishengshengjiahew": {
+  "brand": "日勝生加賀屋",
+  "search": "日勝生加賀屋 台灣",
+  "token": "日勝生"
+ },
+ "dubaishishangliang": {
+  "brand": "杜拜時尚戀館",
+  "search": "杜拜時尚戀館 台灣",
+  "token": "杜拜時"
+ },
+ "dongyoujiwenquandu": {
+  "brand": "東遊季溫泉渡假村",
+  "search": "東遊季溫泉渡假村 台灣",
+  "token": "東遊季"
+ },
+ "fenghuataiyidujiac": {
+  "brand": "楓樺台一渡假村",
+  "search": "楓樺台一渡假村 台灣",
+  "token": "楓樺台"
+ },
+ "penghufupengxilaid2": {
+  "brand": "澎湖福朋喜來登酒店",
+  "search": "澎湖福朋喜來登酒店 台灣",
+  "token": "澎湖福"
+ },
+ "jiaoxilaoyejiudian": {
+  "brand": "礁溪老爺酒店",
+  "search": "礁溪老爺酒店 台灣",
+  "token": "礁溪老"
+ },
+ "saerzibaozhuangyua": {
+  "brand": "薩爾茲堡莊園",
+  "search": "薩爾茲堡莊園 台灣",
+  "token": "薩爾茲"
+ },
+ "jinhufandian": {
+  "brand": "金湖飯店",
+  "search": "金湖飯店 台灣",
+  "token": "金湖飯"
+ },
+ "zhangyuelvzhan": {
+  "brand": "長悅旅棧",
+  "search": "長悅旅棧 台灣",
+  "token": "長悅旅"
+ },
+ "yangmingshantianla": {
+  "brand": "陽明山天籟渡假酒店",
+  "search": "陽明山天籟渡假酒店 台灣",
+  "token": "陽明山"
+ }
+}

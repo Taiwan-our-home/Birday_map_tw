@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>生日優惠地圖｜全台壽星優惠，就近找、附出處</title>
+<meta name="description" content="把 Threads、IG、部落格整理的台灣壽星生日優惠，變成可以定位、由近到遠排序、一鍵導航的互動地圖；每筆附原始出處，連鎖品牌列出全台分店地址。" />
+<meta name="theme-color" content="#FFF7EF" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+<link rel="stylesheet" href="styles.css?v=20261210d" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="title-wrap">
+      <h1 class="title"><span class="tape" aria-hidden="true"></span>壽星生日<em>優惠地圖</em></h1>
+      <p class="status" id="status">正在取得你的位置…</p>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="shareBtn" type="button" aria-label="分享這個地圖">↗</button>
+      <button class="icon-btn primary" id="locBtn" type="button" aria-label="使用我的位置">
+        <span class="dot" aria-hidden="true"></span>定位
+      </button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="chips" id="catChips" role="tablist" aria-label="優惠類別"></div>
+    <div class="chips tags" id="tagChips" aria-label="條件篩選"></div>
+  </div>
+
+  <main class="main">
+    <div id="map" aria-label="生日優惠門市地圖"></div>
+    <button class="map-legend" id="legendBtn" type="button" aria-label="圖例說明">?</button>
+    <button class="map-pick" id="pickBtn" type="button" aria-label="在地圖上選一個地點排序">📌</button>
+
+    <section class="sheet" id="sheet" aria-label="優惠清單">
+      <button class="sheet-handle" id="sheetHandle" type="button" aria-label="展開或收合清單"><span></span></button>
+      <div class="sheet-head">
+        <div>
+          <h2 id="listTitle">離你最近</h2>
+          <p id="listSub">共 31 個優惠</p>
+        </div>
+        <select id="citySel" aria-label="選擇縣市"></select>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="branch-panel" id="branchPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="branchTitle">
+  <div class="branch-sheet">
+    <div class="branch-head">
+      <div>
+        <h2 id="branchTitle">分店清單</h2>
+        <p id="branchSub"></p>
+      </div>
+      <button class="icon-btn" id="branchClose" type="button" aria-label="關閉分店清單">✕</button>
+    </div>
+    <div class="branch-list" id="branchList"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="data.js?v=20261210d"></script>
+<script src="app.js?v=20261210d"></script>
+</body>
+</html>

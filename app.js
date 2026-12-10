@@ -1,0 +1,597 @@
+(function () {
+  'use strict';
+
+  var DATA = window.BDAY_DATA;
+  var CATS = DATA.cats;
+  var CATMAP = {};
+  CATS.forEach(function (c) { CATMAP[c.id] = c; });
+
+  var TAG_LABEL = {
+    free: '免費',
+    bogo: '買一送一',
+    member: '需先加會員',
+    coupon: '兌換券',
+    birthday: '生日當日',
+    month: '整個月',
+    review: '需 Google 評論',
+    id: '需證件'
+  };
+
+  var CITIES = [
+    { id: 'all', name: '全台', lat: 23.75, lng: 120.95, zoom: 7 },
+    { id: 'tpe', name: '台北市', lat: 25.033, lng: 121.5654, zoom: 13 },
+    { id: 'ntpc', name: '新北市', lat: 25.0115, lng: 121.4618, zoom: 12 },
+    { id: 'tyn', name: '桃園市', lat: 24.9936, lng: 121.301, zoom: 12 },
+    { id: 'hsinchu', name: '新竹市', lat: 24.8138, lng: 120.9675, zoom: 13 },
+    { id: 'tcg', name: '台中市', lat: 24.1477, lng: 120.6736, zoom: 12 },
+    { id: 'changhua', name: '彰化縣', lat: 24.0756, lng: 120.544, zoom: 12 },
+    { id: 'chiayi', name: '嘉義市', lat: 23.4801, lng: 120.4491, zoom: 13 },
+    { id: 'tnn', name: '台南市', lat: 22.9999, lng: 120.2269, zoom: 12 },
+    { id: 'khh', name: '高雄市', lat: 22.6273, lng: 120.3014, zoom: 12 },
+    { id: 'pingtung', name: '屏東縣', lat: 22.6761, lng: 120.4942, zoom: 12 },
+    { id: 'yilan', name: '宜蘭縣', lat: 24.7021, lng: 121.7378, zoom: 12 },
+    { id: 'hualien', name: '花蓮縣', lat: 23.9911, lng: 121.6112, zoom: 12 },
+    { id: 'taitung', name: '台東縣', lat: 22.7583, lng: 121.1444, zoom: 12 },
+    { id: 'keelung', name: '基隆市', lat: 25.1276, lng: 121.7392, zoom: 13 }
+  ];
+
+  var state = {
+    ref: { lat: 25.0478, lng: 121.517 },
+    refName: '台北車站',
+    located: false,
+    city: 'tpe',
+    cat: 'all',
+    tags: {},
+    sel: null,
+    picking: false
+  };
+
+  var map = L.map('map', {
+    zoomControl: false,
+    attributionControl: true,
+    scrollWheelZoom: true
+  }).setView([25.0478, 121.517], 14);
+
+  L.control.zoom({ position: 'bottomleft' }).addTo(map);
+
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19,
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, OpenStreetMap contributors'
+  }).addTo(map);
+
+  var markersById = {};
+
+  var pinLayer = L.markerClusterGroup({
+    maxClusterRadius: 46,
+    spiderfyOnMaxZoom: true,
+    showCoverageOnHover: false,
+    zoomToBoundsOnClick: true,
+    disableClusteringAtZoom: 16,
+    iconCreateFunction: function (cluster) {
+      var n = cluster.getChildCount();
+      var size = n < 5 ? 'small' : (n < 10 ? 'medium' : 'large');
+      return L.divIcon({
+        html: '<div class="cluster-inner"><span>' + n + '</span></div>',
+        className: 'bday-cluster bday-cluster-' + size,
+        iconSize: L.point(42, 42)
+      });
+    }
+  }).addTo(map);
+  var brandLayer = L.layerGroup().addTo(map);
+  var meMarker = null;
+  var pickMarker = null;
+
+  var listEl = document.getElementById('list');
+  var statusEl = document.getElementById('status');
+  var listSub = document.getElementById('listSub');
+  var listTitle = document.getElementById('listTitle');
+  var sheet = document.getElementById('sheet');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  function hav(a, b) {
+    var R = 6371;
+    var dLat = (b.lat - a.lat) * Math.PI / 180;
+    var dLng = (b.lng - a.lng) * Math.PI / 180;
+    var la1 = a.lat * Math.PI / 180;
+    var la2 = b.lat * Math.PI / 180;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(la1) * Math.cos(la2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  function fmtDist(km) {
+    if (km < 1) return Math.round(km * 1000) + ' m';
+    if (km < 10) return km.toFixed(1) + ' km';
+    return Math.round(km) + ' km';
+  }
+
+  function cityOf(pt) {
+    var best = null;
+    CITIES.forEach(function (c) {
+      if (c.id === 'all') return;
+      var d = hav({ lat: pt.ll[0], lng: pt.ll[1] }, { lat: c.lat, lng: c.lng });
+      if (!best || d < best.d) best = { d: d, name: c.name };
+    });
+    return best ? best.name : '台灣';
+  }
+
+  function goTo(lat, lng, zoom) {
+    map.invalidateSize();
+    map.setView([lat, lng], zoom, { animate: false, reset: true });
+  }
+
+  // 點選優惠時，把店家移到地圖「可見區域」中央（避開下方清單面板）
+  function centerOnPoint(lat, lng, zoom) {
+    map.invalidateSize();
+    var z = zoom || Math.max(map.getZoom(), 16);
+    var size = map.getSize();
+    // 地圖容器本身不含下方清單（面板在 flex 版面下方），
+    // 因此直接把店家放在容器 72% 高度，上方留給資訊窗
+    var targetY = size.y < 520 ? size.y - 34 : size.y * 0.58;
+    var pinPx = map.project([lat, lng], z);
+    var centerPx = pinPx.add([0, size.y / 2 - targetY]);
+    map.setView(map.unproject(centerPx, z), z, { animate: false });
+  }
+
+  // 開啟資訊窗後，依實際尺寸微調，確保整個彈窗都在地圖可見範圍內
+  function ensurePopupVisible() {
+    var pop = document.querySelector('.leaflet-popup');
+    if (!pop) return;
+    var pr = pop.getBoundingClientRect();
+    var mr = map.getContainer().getBoundingClientRect();
+    var top = mr.top + 8;
+    var bottom = mr.bottom - 8;
+    var dy = 0;
+    if (pr.top < top) dy = pr.top - top;
+    else if (pr.bottom > bottom) dy = pr.bottom - bottom;
+    if (dy) map.panBy([0, dy], { animate: false });
+  }
+
+  function nearestFor(offer) {
+    var best = null;
+    offer.points.forEach(function (p) {
+      var d = hav(state.ref, { lat: p.ll[0], lng: p.ll[1] });
+      if (!best || d < best.d) best = { pt: p, d: d };
+    });
+    return best;
+  }
+
+  function gmapsDir(pt) {
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + pt.ll[0] + ',' + pt.ll[1] + '&travelmode=driving';
+  }
+
+  function gmapsSearch(offer) {
+    return 'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(offer.search + ' ' + (state.located ? '附近' : state.refName));
+  }
+
+  function gmapsPlace(pt) {
+    if (pt.pid) return 'https://www.google.com/maps/place/?q=place_id:' + pt.pid;
+    return 'https://www.google.com/maps/search/?api=1&query=' + pt.ll[0] + ',' + pt.ll[1];
+  }
+
+  function tagsHTML(offer) {
+    return offer.tags.map(function (t) {
+      return '<span class="tag ' + t + '">' + TAG_LABEL[t] + '</span>';
+    }).join('');
+  }
+
+  function visibleOffers() {
+    var activeTags = Object.keys(state.tags).filter(function (k) { return state.tags[k]; });
+    return DATA.offers.filter(function (o) {
+      if (state.cat !== 'all' && o.cat !== state.cat) return false;
+      if (activeTags.length && !activeTags.some(function (t) { return o.tags.indexOf(t) > -1; })) return false;
+      return true;
+    }).map(function (o) {
+      return { o: o, near: nearestFor(o) };
+    }).sort(function (a, b) {
+      var da = a.near ? a.near.d : Infinity;
+      var db = b.near ? b.near.d : Infinity;
+      return da - db;
+    });
+  }
+
+  function popupHTML(offer, near) {
+    var cat = CATMAP[offer.cat];
+    var sub = near ? fmtDist(near.d) + ' · ' + cityOf(near.pt) + (near.pt.n && near.pt.n !== offer.brand ? ' · ' + near.pt.n : '') : '需查詢附近分店';
+    var dir = near ? gmapsDir(near.pt) : gmapsSearch(offer);
+    var extra = near && offer.points.length > 1
+      ? '<a href="#" data-more="' + offer.id + '">在地圖看 ' + offer.points.length + ' 間</a>'
+      : '<a href="' + gmapsSearch(offer) + '" target="_blank" rel="noopener">查分店</a>';
+    return '' +
+      '<div class="pop" style="--c:' + cat.color + '">' +
+        '<div class="pop-top">' +
+          '<span class="pop-emoji">' + cat.emoji + '</span>' +
+          '<div><b>' + offer.brand + '</b><small>' + sub + '</small></div>' +
+        '</div>' +
+        '<p class="pop-offer">' + offer.offer + '</p>' +
+        '<div class="pop-tags">' + tagsHTML(offer) + '</div>' +
+        '<p class="pop-cond">' + offer.cond + '</p>' +
+        (near ? '<p class="pop-addr">📍 <a href="' + gmapsPlace(near.pt) + '" target="_blank" rel="noopener">' + (near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
+        '<p class="pop-src">出處：<a href="' + offer.srcUrl + '" target="_blank" rel="noopener">' + offer.srcLabel + '</a>' +
+          (offer.points.length ? ' · <a href="#" data-branches="' + offer.id + '">共 ' + offer.points.length + ' 間分店</a>' : '') + '</p>' +
+        '<div class="pop-actions">' +
+          '<a class="go" href="' + dir + '" target="_blank" rel="noopener">導航過去</a>' +
+          extra +
+        '</div>' +
+      '</div>';
+  }
+
+  function bindPopupActions(offer) {
+    var bnode = document.querySelector('[data-branches="' + offer.id + '"]');
+    if (bnode) {
+      bnode.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        openBranches(offer);
+      });
+    }
+    var node = document.querySelector('[data-more="' + offer.id + '"]');
+    if (!node) return;
+    node.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      brandLayer.clearLayers();
+      offer.points.forEach(function (p) {
+        L.circleMarker(p.ll, {
+          radius: 5,
+          color: '#fff',
+          weight: 1.5,
+          fillColor: CATMAP[offer.cat].color,
+          fillOpacity: 1
+        }).bindTooltip(p.n, { direction: 'top' }).addTo(brandLayer);
+      });
+      toast('已在地圖上標出 ' + offer.brand + ' 的 ' + offer.points.length + ' 間分店');
+    });
+  }
+
+  function drawPins(items) {
+    pinLayer.clearLayers();
+    markersById = {};
+    items.forEach(function (item) {
+      if (!item.near) return;
+      var cat = CATMAP[item.o.cat];
+      var icon = L.divIcon({
+        className: '',
+        html: '<div class="pin' + (state.sel === item.o.id ? ' is-sel' : '') + '" style="--c:' + cat.color + '"><span>' + cat.emoji + '</span></div>',
+        iconSize: [38, 38],
+        iconAnchor: [19, 34],
+        popupAnchor: [0, -30]
+      });
+      var m = L.marker(item.near.pt.ll, { icon: icon, title: item.o.brand });
+      m.__offerId = item.o.id;
+      m.bindPopup(popupHTML(item.o, item.near), {
+        maxWidth: 270,
+        autoPan: true,
+        autoPanPaddingTopLeft: [14, 14],
+        autoPanPaddingBottomRight: [14, 14]
+      });
+      markersById[item.o.id] = m;
+      pinLayer.addLayer(m);
+    });
+  }
+
+  var branchPanel = document.getElementById('branchPanel');
+  var branchTitle = document.getElementById('branchTitle');
+  var branchSub = document.getElementById('branchSub');
+  var branchList = document.getElementById('branchList');
+
+  function openBranches(offer) {
+    var pts = offer.points.slice().map(function (p) {
+      return { p: p, d: hav(state.ref, { lat: p.ll[0], lng: p.ll[1] }) };
+    }).sort(function (a, b) { return a.d - b.d; });
+    branchTitle.textContent = offer.brand + ' 全台 ' + pts.length + ' 間分店';
+    branchSub.textContent = '依「' + state.refName + '」由近到遠排序，點導航直接出發';
+    branchList.innerHTML = pts.map(function (x, i) {
+      var name = x.p.n && x.p.n !== offer.brand ? x.p.n : offer.brand + ' 第 ' + (i + 1) + ' 間';
+      return '<div class="branch">' +
+        '<div class="branch-main"><b>' + name + '</b>' +
+        '<span>' + (x.p.addr || '地址待補（Google 地圖可查）') + '</span></div>' +
+        '<div class="branch-side"><em>' + fmtDist(x.d) + '</em>' +
+        '<a href="' + gmapsDir(x.p) + '" target="_blank" rel="noopener">導航</a></div>' +
+      '</div>';
+    }).join('');
+    branchPanel.classList.add('show');
+    branchPanel.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeBranches() {
+    branchPanel.classList.remove('show');
+    branchPanel.setAttribute('aria-hidden', 'true');
+  }
+
+  function markCard() {
+    Array.prototype.forEach.call(listEl.querySelectorAll('.card'), function (el) {
+      el.classList.toggle('is-sel', el.getAttribute('data-id') === state.sel);
+    });
+  }
+
+  function cardHTML(item, rank) {
+    var o = item.o;
+    var cat = CATMAP[o.cat];
+    var distTxt = item.near
+      ? fmtDist(item.near.d) + ' · ' + cityOf(item.near.pt)
+      : (o.note || '需線上查詢門市');
+    var extra = item.near ? '' :
+      '<a class="card-link" href="' + gmapsSearch(o) + '" target="_blank" rel="noopener">在 Google 地圖查附近分店 ↗</a>';
+    var regionTag = o.region && o.region !== '全台' ? '<span class="region">' + o.region + '專屬</span>' : '';
+    var count = o.points.length
+      ? '<button class="card-count" data-branches="' + o.id + '" type="button">共 ' + o.points.length + ' 間分店</button>'
+      : '<span class="card-count">待查門市</span>';
+    return '' +
+      '<div class="card' + (state.sel === o.id ? ' is-sel' : '') + '" data-id="' + o.id + '" role="button" tabindex="0" style="--c:' + cat.color + '">' +
+        '<div class="card-top">' +
+          '<span class="card-emoji">' + cat.emoji + '</span>' +
+          '<div class="card-title"><h3>' + o.brand + regionTag + '</h3><p class="dist">' + distTxt + '</p></div>' +
+          '<span class="card-rank">#' + rank + '</span>' +
+        '</div>' +
+        '<p class="card-offer">' + o.offer + '</p>' +
+        '<p class="card-cond">' + o.cond + '</p>' +
+        '<div class="card-tags">' + tagsHTML(o) + '</div>' +
+        '<div class="card-foot"><a class="card-src" href="' + o.srcUrl + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + o.srcLabel + '</span>' + count + '</div>' +
+        extra +
+      '</div>';
+  }
+
+  function render() {
+    var items = visibleOffers();
+    drawPins(items);
+    var html = '';
+    html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。</div>';
+    items.forEach(function (item, i) { html += cardHTML(item, i + 1); });
+    if (!items.length) html += '<p class="empty">這個組合沒有符合的優惠，換個條件試試。</p>';
+    html += '<div class="note-card" style="border-color:#EADCCB;background:#FFFDFA;color:#6B5B52;margin-top:6px">主要出處：' +
+      '<a href="https://www.threads.com/@mzx_9052/post/DgpyQqCmB-B" target="_blank" rel="noopener" style="color:#FF5A5F">mzx_9052 討論串</a>、' +
+      '<a href="https://www.threads.com/@couplelovemoney/post/DgU6nCck5wl" target="_blank" rel="noopener" style="color:#FF5A5F">couplelovemoney 優惠圖文</a>、' +
+      '<a href="https://www.threads.com/@ttzz.12.80/post/DghlmDQk1_8" target="_blank" rel="noopener" style="color:#FF5A5F">ttzz.12.80 懶人包</a>、' +
+      '<a href="https://www.threads.com/@record.food_j/post/DV29V8SkqBz" target="_blank" rel="noopener" style="color:#FF5A5F">record.food_j</a>、' +
+      '<a href="https://www.beauty321.com/post/73819" target="_blank" rel="noopener" style="color:#FF5A5F">BEAUTY 美人圈</a>、' +
+      '<a href="https://supertaste.tvbs.com.tw/food/361436" target="_blank" rel="noopener" style="color:#FF5A5F">食尚玩家</a>。</div>';
+    listEl.innerHTML = html;
+
+    listTitle.textContent = state.located ? '離你最近' : '離' + state.refName + '最近';
+    listSub.textContent = '共 ' + items.length + ' 個優惠 · 點卡片看地圖';
+  }
+
+  function selectOffer(id) {
+    var offer = DATA.offers.filter(function (o) { return o.id === id; })[0];
+    if (!offer) return;
+    state.sel = id;
+    markCard();
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    var near = nearestFor(offer);
+    if (!near) {
+      toast(offer.brand + ' 沒有門市座標，請用卡片上的地圖連結查詢');
+      return;
+    }
+    var marker = markersById[id];
+    if (marker) {
+      pinLayer.zoomToShowLayer(marker, function () {
+        centerOnPoint(near.pt.ll[0], near.pt.ll[1], Math.max(map.getZoom(), 16));
+        marker.openPopup();
+        setTimeout(ensurePopupVisible, 400);
+      });
+    }
+    if (window.innerWidth < 900 && sheet.classList.contains('expanded')) {
+      sheet.classList.remove('expanded');
+      setTimeout(function () {
+        map.invalidateSize();
+        centerOnPoint(near.pt.ll[0], near.pt.ll[1], Math.max(map.getZoom(), 16));
+        setTimeout(ensurePopupVisible, 120);
+      }, 360);
+    }
+  }
+
+  function buildChips() {
+    var catBox = document.getElementById('catChips');
+    var all = '<button class="chip" data-cat="all" aria-pressed="true">全部</button>';
+    catBox.innerHTML = all + CATS.map(function (c) {
+      return '<button class="chip" data-cat="' + c.id + '" aria-pressed="false"><span class="em">' + c.emoji + '</span>' + c.label + '</button>';
+    }).join('');
+    catBox.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.chip');
+      if (!btn) return;
+      state.cat = btn.getAttribute('data-cat');
+      Array.prototype.forEach.call(catBox.children, function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      render();
+    });
+
+    var tagBox = document.getElementById('tagChips');
+    var tagKeys = ['free', 'bogo', 'member', 'birthday', 'month'];
+    tagBox.innerHTML = tagKeys.map(function (k) {
+      return '<button class="chip" data-tag="' + k + '" aria-pressed="false">' + TAG_LABEL[k] + '</button>';
+    }).join('');
+    tagBox.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.chip');
+      if (!btn) return;
+      var k = btn.getAttribute('data-tag');
+      state.tags[k] = !state.tags[k];
+      btn.setAttribute('aria-pressed', String(!!state.tags[k]));
+      render();
+    });
+  }
+
+  function buildCitySelect() {
+    var sel = document.getElementById('citySel');
+    var html = '<option value="me">📍 我的位置</option>';
+    CITIES.forEach(function (c) {
+      html += '<option value="' + c.id + '">' + c.name + '</option>';
+    });
+    sel.innerHTML = html;
+    sel.value = 'me';
+    sel.addEventListener('change', function () {
+      if (sel.value === 'me') { locate(false); return; }
+      var c = CITIES.filter(function (x) { return x.id === sel.value; })[0];
+      if (!c) return;
+      state.city = c.id;
+      state.located = false;
+      state.ref = { lat: c.lat, lng: c.lng };
+      state.refName = c.name === '全台' ? '台灣中心' : c.name;
+      goTo(c.lat, c.lng, c.zoom);
+      if (meMarker) { meMarker.remove(); meMarker = null; }
+      if (pickMarker) { pickMarker.remove(); pickMarker = null; }
+      render();
+    });
+  }
+
+  function locate(showError) {
+    if (!navigator.geolocation) {
+      if (showError) toast('這個瀏覽器不支援定位');
+      statusEl.textContent = '瀏覽器不支援定位，先用台北車站幫你排';
+      return;
+    }
+    statusEl.textContent = '正在取得你的位置…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var lat = pos.coords.latitude;
+      var lng = pos.coords.longitude;
+      state.ref = { lat: lat, lng: lng };
+      state.refName = '你的位置';
+      state.located = true;
+      if (pickMarker) { pickMarker.remove(); pickMarker = null; }
+      if (meMarker) meMarker.remove();
+      meMarker = L.marker([lat, lng], {
+        icon: L.divIcon({ className: '', html: '<div class="pin-me"></div>', iconSize: [20, 20], iconAnchor: [10, 10] }),
+        zIndexOffset: 1000,
+        interactive: false
+      }).addTo(map);
+      statusEl.textContent = '已用你的位置排序（誤差約 ' + Math.round(pos.coords.accuracy) + ' 公尺）';
+      document.getElementById('citySel').value = 'me';
+      goTo(lat, lng, 14);
+      render();
+    }, function () {
+      statusEl.textContent = '定位未開啟，先用台北車站排序（可改選縣市）';
+      if (showError) toast('定位失敗，先以台北車站排序');
+      if (!state.located && !state.sel) {
+        goTo(state.ref.lat, state.ref.lng, 14);
+        render();
+      }
+    }, { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 });
+  }
+
+  function bindUI() {
+    window.addEventListener('resize', function () { map.invalidateSize(); });
+    setTimeout(function () { map.invalidateSize(); }, 600);
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { map.invalidateSize(); }).observe(document.getElementById('map'));
+    }
+    listEl.addEventListener('click', function (ev) {
+      if (ev.target.closest('.card-link')) return;
+      var b = ev.target.closest('.card-count[data-branches]');
+      if (b) {
+        ev.stopPropagation();
+        var bo = DATA.offers.filter(function (o) { return o.id === b.getAttribute('data-branches'); })[0];
+        if (bo) openBranches(bo);
+        return;
+      }
+      var card = ev.target.closest('.card');
+      if (card) selectOffer(card.getAttribute('data-id'));
+    });
+    listEl.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      var card = ev.target.closest('.card');
+      if (card) { ev.preventDefault(); selectOffer(card.getAttribute('data-id')); }
+    });
+
+    document.getElementById('locBtn').addEventListener('click', function () { locate(true); });
+
+    document.getElementById('sheetHandle').addEventListener('click', function () {
+      sheet.classList.toggle('expanded');
+      setTimeout(function () { map.invalidateSize(); }, 360);
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', function () {
+      var data = {
+        title: '生日優惠地圖',
+        text: '台灣壽星生日優惠，地圖上就近找、一鍵導航，每筆都附出處。',
+        url: location.href
+      };
+      if (navigator.share) {
+        navigator.share(data).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(location.href).then(function () { toast('連結已複製'); });
+      }
+    });
+
+    document.getElementById('legendBtn').addEventListener('click', function () {
+      toast('釘子顏色代表類別：' + CATS.map(function (c) { return c.emoji + c.label; }).join(' '));
+    });
+
+    document.getElementById('branchClose').addEventListener('click', closeBranches);
+    branchPanel.addEventListener('click', function (ev) {
+      if (ev.target === branchPanel) closeBranches();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeBranches();
+    });
+
+    var pickBtn = document.getElementById('pickBtn');
+    pickBtn.addEventListener('click', function () {
+      state.picking = !state.picking;
+      pickBtn.classList.toggle('active', state.picking);
+      map.getContainer().classList.toggle('picking', state.picking);
+      toast(state.picking ? '點地圖上任一點，就用那裡幫你找最近的優惠' : '已取消選點');
+    });
+
+    map.on('click', function (e) {
+      if (!state.picking) return;
+      var lat = e.latlng.lat;
+      var lng = e.latlng.lng;
+      state.picking = false;
+      pickBtn.classList.remove('active');
+      map.getContainer().classList.remove('picking');
+      state.ref = { lat: lat, lng: lng };
+      state.refName = '你選的地點';
+      state.located = false;
+      if (pickMarker) pickMarker.remove();
+      pickMarker = L.marker([lat, lng], {
+        icon: L.divIcon({ className: '', html: '<div class="pin-pick"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }),
+        zIndexOffset: 1000,
+        interactive: false
+      }).addTo(map);
+      goTo(lat, lng, Math.max(map.getZoom(), 13));
+      render();
+      toast('已用你選的地點重新排序');
+    });
+
+    map.on('popupopen', function (e) {
+      var src = e.popup._source;
+      setTimeout(ensurePopupVisible, 30);
+      var id = src && src.__offerId;
+      if (id) {
+        state.sel = id;
+        markCard();
+        var card = listEl.querySelector('.card[data-id="' + id + '"]');
+        if (card) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        var offer = DATA.offers.filter(function (o) { return o.id === id; })[0];
+        bindPopupActions(offer);
+      }
+    });
+
+  }
+
+  function openFromHash() {
+    var id = (location.hash || '').replace('#', '');
+    if (!id) return;
+    var found = DATA.offers.some(function (o) { return o.id === id; });
+    if (found) selectOffer(id);
+  }
+
+  setTimeout(function () {
+    if (!state.located && !state.sel) goTo(state.ref.lat, state.ref.lng, 14);
+  }, 700);
+
+  buildChips();
+  buildCitySelect();
+  bindUI();
+  render();
+  locate(false);
+  setTimeout(openFromHash, 1000);
+})();

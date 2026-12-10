@@ -1,0 +1,3536 @@
+{
+ "failures": [],
+ "themes": [
+  {
+   "offers": [
+    {
+     "brand": "溜溜酸菜魚專賣店",
+     "category": "hotpot",
+     "cond": "當月壽星本人出示身分證或健保卡，限內用單點，套餐、飲品與特價品不適用",
+     "evidence": "當月壽星出示證件，單點享全桌 88 折優惠，重點看過來，整月不限次數超好康",
+     "note": "須加收原價10%服務費，88折僅適用內用單點，不與其他優惠併用",
+     "offer": "當月壽星出示證件，內用單點全桌享88折優惠，整月不限次數",
+     "officialUrl": "https://www.hilai-foods.com/",
+     "region": "高雄、桃園",
+     "sourceLabel": "漢來美食官網｜溜溜酸菜魚專賣店",
+     "sourceUrl": "https://www.hilai-foods.com/news-article/1225",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "鯤鯤酸菜魚",
+     "category": "hotpot",
+     "cond": "生日當月限定，點購指定酸菜魚鍋物，並出示有生日的證件",
+     "evidence": "生日當月限定，來鯤鯤點一鍋『頂港酸菜魚』或『下港梅子魚』直接送你一碗討論度超高的『仙草雪花冰』",
+     "note": "記得帶證件，否則無法兌換",
+     "offer": "當月壽星點頂港酸菜魚或下港梅子魚，免費送仙草雪花冰一碗",
+     "officialUrl": "https://www.google.com/maps/search/%E9%AF%A4%E9%AF%A4%E9%85%B8%E8%8F%9C%E9%AD%9A",
+     "region": "台南、高雄",
+     "sourceLabel": "生日壽星優惠情報站｜鯤鯤酸菜魚",
+     "sourceUrl": "https://happybirthday.com.tw/events/646",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "輝葉大佬酸菜魚",
+     "category": "hotpot",
+     "cond": "生日當日及前後各一天，出示身分證件，商業午餐與個人鍋不適用",
+     "evidence": "生日當天、前一天或後一天來吃，出示身分證件，壽星享全桌9折優惠",
+     "note": "商業午餐、個人鍋不適用，本優惠不得與其他優惠併用",
+     "offer": "生日當天、前一天或後一天到店，出示證件全桌餐點享9折優惠",
+     "officialUrl": "https://www.google.com/maps/search/%E8%BC%9D%E8%91%89%E5%A4%A7%E4%BD%AC%E9%85%B8%E8%8F%9C%E9%AD%9A",
+     "region": "台北市",
+     "sourceLabel": "Facebook｜慶城街一號 URBAN 1粉絲同樂會",
+     "sourceUrl": "https://www.facebook.com/urbanone/posts/-%E7%94%9F%E6%97%A5%E5%B0%B1%E8%A6%81%E5%A5%BD%E5%A5%BD%E5%90%83%E4%B8%80%E9%A0%93%E8%BC%9D%E8%91%89%E5%A4%A7%E4%BD%AC%E9%85%B8%E8%8F%9C%E9%AD%9A-%E5%A3%BD%E6%98%9F%E5%84%AA%E6%83%A0%E7%9B%B4%E6%8E%A5%E5%AE%89%E6%8E%92%E7%94%9F%E6%97%A5%E7%95%B6%E5%A4%A9%E5%89%8D%E4%B8%80%E5%A4%A9%E6%88%96%E5%BE%8C%E4%B8%80%E5%A4%A9%E4%BE%86%E5%90%83%E5%87%BA%E7%A4%BA%E8%BA%AB%E5%88%86%E8%AD%89%E4%BB%B6%E5%A3%BD%E6%98%9F%E4%BA%AB%E5%85%A8%E6%A1%8C9%E6%8A%98%E5%84%AA%E6%83%A0%E6%BF%83%E9%83%81%E5%A5%B6%E9%A6%99%E9%85%B8%E8%8F%9C%E9%AD%9A%E9%85%B8%E9%A6%99%E9%96%8B%E8%83%83%E8%B6%8A%E5%90%83%E8%B6%8A%E6%B6%AE%E5%98%B4%E7%94%9F%E6%97%A5%E4%B8%8D%E7%94%A8%E8%87%AA%E5%B7%B1%E9%81%8E%E8%B6%95%E5%BF%AB%E6%8A%AA/1517020400446921/",
+     "tags": [
+      "id"
+     ]
+    },
+    {
+     "brand": "問鼎皇上吉祥宮廷火鍋",
+     "category": "hotpot",
+     "cond": "當月壽星，提前至少一日訂位並告知參加生日優惠，出示證件並公開打卡",
+     "evidence": "同桌每成人滿1000元，出示有照片之證件並拍照加公開打卡，即贈「手工精品生日肉蛋糕」乙份！(售價680元)",
+     "note": "官網活動頁為歷年公告，訂位前請先向門市確認當月是否續辦",
+     "offer": "含壽星3成人同行、每人均消滿1000元，打卡送680元手工生日肉蛋糕",
+     "officialUrl": "https://www.mala.com.tw/",
+     "region": "北部、南部",
+     "sourceLabel": "馬辣餐飲集團官網｜問鼎麻辣鍋",
+     "sourceUrl": "https://www.mala.com.tw/Home/DiscountActivity/563?categoryType=0&verificationCode=0A4416D374C671128F7EF0D324670606",
+     "tags": [
+      "free",
+      "month",
+      "review",
+      "id"
+     ]
+    },
+    {
+     "brand": "海底撈火鍋",
+     "category": "hotpot",
+     "cond": "限生日當天內用，單桌消費滿1500元，出示本人身分證件",
+     "evidence": "只要當日壽星內用消費滿1,500元，並出示本人身分證件，符合條件就能領取專屬的「生日驚喜大禮包」",
+     "note": "禮包內容不定期更換，建議訂位時先向門市確認活動與供應狀況",
+     "offer": "生日當天內用消費滿1500元，出示證件即贈生日驚喜大禮包一份",
+     "officialUrl": "https://www.haidilao.com/tw/",
+     "region": "全台",
+     "sourceLabel": "熱血台中｜海底撈生日禮包開箱",
+     "sourceUrl": "https://taiwan17go.com/haidilaobirthdaygiftbag/",
+     "tags": [
+      "free",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "錢都日式涮涮鍋",
+     "category": "hotpot",
+     "cond": "需下載錢都APP註冊會員，當月壽星，點餐前出示兌換券",
+     "evidence": "壽星生日券，憑 APP 生日券可享免費肉品or小圓蔬任選一份。內用/外帶皆可使用",
+     "note": "生日禮於註冊後3日內匯入，每份套餐限兌換一次，票券不納入低消計算",
+     "offer": "當月壽星憑APP生日券，免費兌換肉品或小圓蔬一份，肉品三選一",
+     "officialUrl": "https://www.chientu.com.tw/",
+     "region": "全台",
+     "sourceLabel": "生日壽星優惠情報站｜錢都日式涮涮鍋",
+     "sourceUrl": "https://happybirthday.com.tw/events/508",
+     "tags": [
+      "free",
+      "member",
+      "month",
+      "coupon"
+     ]
+    },
+    {
+     "brand": "鼎盛十里鍋の物",
+     "category": "hotpot",
+     "cond": "當月壽星，需一天前訂位，整桌消費滿1000元，出示身分證",
+     "evidence": "當月壽星來鼎盛用餐，幾歲就送幾隻蝦；本活動需於一天前事先訂位，消費需滿千即可參加活動",
+     "note": "不與其他優惠併用，新竹店與嘉義店皆適用",
+     "offer": "當月壽星幾歲就送幾隻蝦，提前一天訂位且消費滿千元即可參加",
+     "officialUrl": "https://www.chien-yen.com.tw/index.php?route=information/information&information_id=16",
+     "region": "新竹、嘉義",
+     "sourceLabel": "生日壽星優惠情報站｜鼎盛十里鍋の物",
+     "sourceUrl": "https://happybirthday.com.tw/events/56",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "温野菜日本涮涮鍋",
+     "category": "hotpot",
+     "cond": "壽星本人在國曆生日當天及前後7天內用餐，出示證件，壽星不可再用其他優惠",
+     "evidence": "凡是壽星在國曆生日當天前後推算7天內來温野菜用餐，壽星本人即可享受9折優惠！再贈送壽星「法式巧克力千層蛋糕」一份",
+     "note": "高島屋店、美麗華店、台中愛買復興店適用；同行者可另外使用其他優惠",
+     "offer": "生日前後7天內用餐，壽星本人享9折並贈法式巧克力千層蛋糕",
+     "officialUrl": "http://www.onyasai.com.tw/",
+     "region": "北部、中部",
+     "sourceLabel": "Facebook｜温野菜日本涮涮鍋專門店 Taiwan",
+     "sourceUrl": "https://www.facebook.com/onyasai.taiwan/posts/%E6%B8%A9%E9%87%8E%E8%8F%9C%E5%A3%BD%E6%98%9F%E7%A6%AE%E5%A4%A7%E6%96%B9%E9%80%81%E5%BE%9E2024107%E8%B5%B7%E5%87%A1%E6%98%AF%E5%A3%BD%E6%98%9F%E5%9C%A8%E5%9C%8B%E6%9B%86%E7%94%9F%E6%97%A5%E7%95%B6%E5%A4%A9%E5%89%8D%E5%BE%8C%E6%8E%A8%E7%AE%977%E5%A4%A9%E5%85%A7%E4%BE%86%E6%B8%A9%E9%87%8E%E8%8F%9C%E7%94%A8%E9%A4%90%E5%A3%BD%E6%98%9F%E6%9C%AC%E4%BA%BA%E5%8D%B3%E5%8F%AF%E4%BA%AB%E5%8F%97-9%E6%8A%98%E5%84%AA%E6%83%A0%E5%86%8D%E8%B4%88%E9%80%81%E5%A3%BD%E6%98%9F-%E6%B3%95%E5%BC%8F%E5%B7%A7%E5%85%8B%E5%8A%9B%E5%8D%83%E5%B1%A4%E8%9B%8B%E7%B3%95-%E4%B8%80%E4%BB%BD-%E6%B4%BB%E5%8B%95%E6%9C%9F%E9%96%93%E7%94%9F%E6%97%A5/554518023813461/",
+     "tags": [
+      "id"
+     ]
+    },
+    {
+     "brand": "四川龍府",
+     "category": "hotpot",
+     "cond": "當月壽星，提前一天訂位並告知歲數，整桌消費滿1300元，出示身分證",
+     "evidence": "歡迎當月壽星來慶生，四川龍府不只給你最棒的壽星活動，幾歲就送幾隻蝦 or 幾歲就送幾顆干貝",
+     "note": "訂位時須先告知壽星歲數，不與團購、APP點數、餐券等優惠併用",
+     "offer": "當月壽星幾歲就送幾隻蝦或幾歲送幾顆干貝，可選全蝦或蝦貝各半",
+     "officialUrl": "https://www.google.com/maps/search/%E5%9B%9B%E5%B7%9D%E9%BE%8D%E5%BA%9C",
+     "region": "台北市",
+     "sourceLabel": "生日壽星優惠情報站｜四川龍府",
+     "sourceUrl": "https://happybirthday.com.tw/events/412",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "老洄味麻辣鴛鴦鍋",
+     "category": "hotpot",
+     "cond": "壽星出示證件，當日壽星每人低消600元，一桌限一位壽星，需Google評論",
+     "evidence": "當日壽星禮：幾歲就送幾隻蝦；當月壽星好禮：培根牛五花、梅花豬二選一",
+     "note": "使用當日壽星優惠每人須達低消600元，一桌限一位壽星採最高計算",
+     "offer": "當日壽星幾歲送幾隻白蝦，當月壽星另贈培根牛或梅花豬二選一",
+     "officialUrl": "https://www.google.com/maps/search/%E8%80%81%E6%B4%84%E5%91%B3%E9%BA%BB%E8%BE%A3%E9%B4%9B%E9%B4%A6%E9%8D%8B",
+     "region": "新竹",
+     "sourceLabel": "生日壽星優惠情報站｜老洄味麻辣鴛鴦鍋",
+     "sourceUrl": "https://happybirthday.com.tw/events/691",
+     "tags": [
+      "free",
+      "month",
+      "id",
+      "review"
+     ]
+    },
+    {
+     "brand": "怎麻辣",
+     "category": "hotpot",
+     "cond": "當月壽星，需提前致電預訂，內用消費滿1200元，每日限量10組",
+     "evidence": "幾歲就送幾隻壽星蝦，僅供應內用，需提前致電預訂，當月壽星即可參加，消費滿 $1200 即可兌換一組",
+     "note": "每日限量10組，需先電話預訂；外帶滿1200元贈小肥牛或豬梅花一份",
+     "offer": "當月壽星幾歲就送幾隻蝦，內用消費滿1200元即可兌換一組",
+     "officialUrl": "https://www.facebook.com/106732588050889/",
+     "region": "桃園市",
+     "sourceLabel": "生日壽星優惠情報站｜怎麻辣",
+     "sourceUrl": "https://happybirthday.com.tw/events/479",
+     "tags": [
+      "free",
+      "month"
+     ]
+    },
+    {
+     "brand": "好食多涮涮屋",
+     "category": "hotpot",
+     "cond": "壽星出示有照片證件，需2天前預訂並告知歲數，至少2人同行、每人點一份套餐",
+     "evidence": "當日壽星A方案：不只免費送蝦or蛤蜊，還加碼送湯底＋甜點，來店用餐每點一份主餐就送一份小肉盤",
+     "note": "需於2天前預訂且不可現場告知，無法共鍋，商業午餐與素食鍋不適用",
+     "offer": "當日壽星幾歲送幾隻蝦或蛤蜊，加碼免費升級湯底並贈甜點",
+     "officialUrl": "https://www.google.com/maps/search/%E5%A5%BD%E9%A3%9F%E5%A4%9A%E6%B6%AE%E6%B6%AE%E5%B1%8B",
+     "region": "台北市",
+     "sourceLabel": "生日壽星優惠情報站｜好食多涮涮屋",
+     "sourceUrl": "https://happybirthday.com.tw/events/458",
+     "tags": [
+      "free",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "潮肉壽喜燒",
+     "category": "hotpot",
+     "cond": "當月壽星，結帳時出示有照片之證件正本供核對",
+     "evidence": "壽星生日趴必選潮肉吃到飽，當月壽星持證件用餐享全桌免服務費",
+     "note": "訂位時先告知壽星優惠，不得與店內其他優惠活動併用",
+     "offer": "當月壽星出示證件用餐，全桌免收一成服務費",
+     "officialUrl": "https://chaorau.com/",
+     "region": "台北市",
+     "sourceLabel": "生日壽星優惠情報站｜潮肉壽喜燒",
+     "sourceUrl": "https://happybirthday.com.tw/events/1",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "MO MO PARADISE",
+     "category": "hotpot",
+     "cond": "需加入三澧餐飲集團行動會員，壽星本人生日當月消費",
+     "evidence": "生日禮：點數2倍送(壽星本人生日當月消費)",
+     "note": "2026年1月起新會員制，1點可折抵1元，點數可於官網行動會員查詢",
+     "offer": "生日當月壽星本人消費，會員點數2倍送，可折抵餐費",
+     "officialUrl": "https://www.mo-mo.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Facebook｜MO MO PARADISE",
+     "sourceUrl": "https://www.facebook.com/MoMoParadiseTW/posts/-%E6%96%B0%E6%9C%83%E5%93%A1%E5%88%B6%E5%BA%A6-2026%E5%B9%B41%E6%9C%88%E5%8D%B3%E5%B0%87%E4%B8%8A%E7%B7%9A-%E6%89%8B%E6%A9%9F%E5%B0%B1%E6%98%AF%E6%9C%83%E5%93%A1%E5%8D%A1%E5%84%AA%E6%83%A0%E6%9B%B4%E5%8D%87%E7%B4%9A%E5%85%A5%E6%9C%83%E7%A6%AE600%E5%85%83200%E5%85%83%E9%A4%90%E9%A3%B2%E6%8A%B5%E7%94%A8%E5%88%B83%E5%BC%B5%E7%94%9F%E6%97%A5%E7%A6%AE%E9%BB%9E%E6%95%B82%E5%80%8D%E9%80%81%E5%A3%BD%E6%98%9F%E6%9C%AC%E4%BA%BA%E7%94%9F%E6%97%A5%E7%95%B6%E6%9C%88%E6%B6%88%E8%B2%BB%E6%B6%88%E8%B2%BB%E7%A6%AE%E6%AF%8F%E6%B6%88%E8%B2%BB100%E5%85%83%E5%9B%9E%E9%A5%88%E7%82%B91/1262631292560263/",
+     "tags": [
+      "member",
+      "month"
+     ]
+    },
+    {
+     "brand": "小福利麻辣鍋",
+     "category": "hotpot",
+     "cond": "需加入iEAT饗愛吃APP會員，當月壽星，出示身分證件，同行以8人為上限",
+     "evidence": "小福利麻辣鍋96折優惠券各乙張，憑券至對應品牌以原價內用消費，可享單筆單桌餐費96折優惠",
+     "note": "優惠人數上限8人，第9人以上以原價計；跨年與農曆春節等加價期間不適用",
+     "offer": "iEAT會員生日當月可領生日券，內用單筆單桌餐費享96折",
+     "officialUrl": "https://www.facebook.com/xiaofree.tw/",
+     "region": "全台",
+     "sourceLabel": "COOL潮流生活網｜2026生日優惠100+間餐廳整理",
+     "sourceUrl": "https://coolsis.cool-style.com.tw/life-style/food/32021",
+     "tags": [
+      "member",
+      "coupon",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "嚮辣和牛麻辣鍋",
+     "category": "hotpot",
+     "cond": "需下載王品瘋美食APP領券，當月壽星，出示身分證件",
+     "evidence": "向辣麻辣鍋吃到飽：憑券內用消費獨享壽星單客($598/$698/$798/$998/$1,580)套餐9折，原價10%服務費另計",
+     "note": "每人每次限兌換乙份，需先於APP優惠好康領取生日券",
+     "offer": "憑王品瘋美食生日券，內用單客套餐享9折優惠",
+     "officialUrl": "https://www.xiangla.com.tw/",
+     "region": "全台",
+     "sourceLabel": "COOL潮流生活網｜2026生日優惠100+間餐廳整理",
+     "sourceUrl": "https://coolsis.cool-style.com.tw/life-style/food/32021",
+     "tags": [
+      "member",
+      "coupon",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "有之和牛鍋物放題",
+     "category": "hotpot",
+     "cond": "當日壽星，出示身分證或健保卡，同桌限一位壽星兌換",
+     "evidence": "「當日壽星」憑身份證／健保卡88折優惠，同桌限一位壽星兌換，88折最高人數以6人為限",
+     "note": "例：訂位8人、1位當日壽星，可享6位88折；不可與其他優惠或點數合併",
+     "offer": "當日壽星出示證件，同桌最多6人一起享88折優惠",
+     "officialUrl": "https://www.yuiituwagyu.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Calling Taiwan｜2026壽星優惠整理",
+     "sourceUrl": "https://www.callingtaiwan.com.tw/%E5%A3%BD%E6%98%9F%E7%94%9F%E6%97%A5%E9%A4%90%E9%A3%B2%E6%99%AF%E9%BB%9E%E5%84%AA%E6%83%A0/",
+     "tags": [
+      "id",
+      "birthday"
+     ]
+    },
+    {
+     "brand": "阿官火鍋",
+     "category": "hotpot",
+     "cond": "需加入阿官LINE官方帳號會員，當月壽星，內用點購火鍋套餐",
+     "evidence": "阿官餐飲集團會員當月壽星消費火鍋套餐送肉肉蛋糕",
+     "note": "需先加入阿官LINE會員並出示證件，肉肉蛋糕數量依門市供應為準",
+     "offer": "當月壽星加入LINE會員，點火鍋套餐免費送肉肉蛋糕一份",
+     "officialUrl": "http://www.a-kuan.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Calling Taiwan｜2026壽星優惠整理",
+     "sourceUrl": "https://www.callingtaiwan.com.tw/%E5%A3%BD%E6%98%9F%E7%94%9F%E6%97%A5%E9%A4%90%E9%A3%B2%E6%99%AF%E9%BB%9E%E5%84%AA%E6%83%A0/",
+     "tags": [
+      "free",
+      "member",
+      "month"
+     ]
+    }
+   ],
+   "theme": "火鍋／鍋物壽星生日優惠（麻辣鍋、個人鍋、壽喜燒、涮涮鍋、酸菜魚）"
+  },
+  {
+   "offers": [
+    {
+     "brand": "老乾杯",
+     "category": "bbq",
+     "cond": "需為KANPAI GO! CLUB會員，訂位時主動告知壽星",
+     "evidence": "當月壽星 特製甜點 1 份 ※需事先預約，請於訂位時主動說明；當日壽星 再享 KANPAI POINTS 3 倍送，最高可領取 1,000 點",
+     "note": "生日禮兌換限生日當月份使用，點數翻倍每日最多一次",
+     "offer": "當月壽星贈特製甜點1份，當日壽星點數3倍送",
+     "officialUrl": "https://kanpai-go-club.com.tw/zh/kanpaiclassic",
+     "region": "全台",
+     "sourceLabel": "乾杯集團 KANPAI GO! CLUB 官網",
+     "sourceUrl": "https://kanpai-go-club.com.tw/zh/kanpaiclassic",
+     "tags": [
+      "member",
+      "month",
+      "birthday",
+      "free"
+     ]
+    },
+    {
+     "brand": "鹿兒島燒肉專賣店",
+     "category": "bbq",
+     "cond": "需先申辦VIP貴賓卡，當月壽星本人，出示證件",
+     "evidence": "2️⃣ 當月壽星，持 VIP 卡來店消費，用餐可享8折優惠；憑卡至鹿兒島燒肉各分店消費，不限用餐人數，即享VIP 9折優惠",
+     "note": "折扣不含酒類與服務費，不可與其他行銷優惠併用",
+     "offer": "當月壽星持VIP貴賓卡至各分店用餐享8折",
+     "officialUrl": "https://www.yuanchuang.com.tw/",
+     "region": "北部",
+     "sourceLabel": "鹿兒島燒肉官網｜最新優惠",
+     "sourceUrl": "https://www.yuanchuang.com.tw/zh-TW/pages/%E9%B9%BF%E5%85%92%E5%B3%B6%E7%87%92%E8%82%89-%E6%9C%80%E6%96%B0%E5%84%AA%E6%83%A0",
+     "tags": [
+      "member",
+      "month"
+     ]
+    },
+    {
+     "brand": "極野宴燒肉專賣店",
+     "category": "bbq",
+     "cond": "需為野宴VIP會員，生日當月1日發券，當月底前使用",
+     "evidence": "VIP 會員當月壽星即享6折優惠；生日好禮於會員生日月份的1號發送，使用期限至會員當月生日月底為主，每年贈送乙次",
+     "note": "生日當月才加入VIP者，生日好禮需等次年生日當月才生效",
+     "offer": "VIP會員當月壽星本人用餐享6折優惠，生日券當月有效",
+     "officialUrl": "http://www.yayan.com.tw/",
+     "region": "全台",
+     "sourceLabel": "生日優惠情報站｜極野宴VIP壽星優惠",
+     "sourceUrl": "https://happybirthday.com.tw/events/557",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "上吉燒肉",
+     "category": "bbq",
+     "cond": "當月壽星，需經FunNow預訂並於備註填寫壽星",
+     "evidence": "上吉燒肉｜台北｜贈送蛋糕 1 份｜當月壽星；上吉弐 上吉燒肉二店｜台北｜贈送蛋糕 1 份｜當月壽星",
+     "note": "用餐當日需攜帶實體證件供核對",
+     "offer": "當月壽星訂位用餐，即免費贈送生日蛋糕1份",
+     "officialUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E5%90%89%E7%87%92%E8%82%89",
+     "region": "台北市",
+     "sourceLabel": "FunNow Blog｜2026生日優惠餐廳推薦",
+     "sourceUrl": "https://blog.myfunnow.com/en/blog/5500",
+     "tags": [
+      "free",
+      "month"
+     ]
+    },
+    {
+     "brand": "焼肉ショジョ Yakiniku SHOJO",
+     "category": "bbq",
+     "cond": "限生日當天，需提供證件給工作人員確認",
+     "evidence": "凡是本日壽星入內用餐，請提供證件給工作人員確認，即可免費贈送「SHOJO特製生日塔」一份",
+     "note": "台中、台南、高雄門市適用，用餐前可再向餐廳確認優惠狀態",
+     "offer": "當日壽星出示證件，免費贈SHOJO特製生日塔1份",
+     "officialUrl": "https://shojo.com.tw/",
+     "region": "全台",
+     "sourceLabel": "焼肉ショジョ官網｜店鋪活動",
+     "sourceUrl": "https://shojo.com.tw/523/%E7%94%9F%E6%97%A5%E7%95%B6%E5%A4%A9%E4%BE%86%E7%84%BC%E8%82%89%E3%82%B7%E3%83%A7%E3%82%B8%E3%83%A7%E8%B4%88%E7%94%9F%E6%97%A5%E5%A1%941%E4%BB%BD/",
+     "tags": [
+      "free",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "墨賞新鐵板料理",
+     "category": "bbq",
+     "cond": "當月壽星本人，出示有照片實體證件，蛋糕需2天前預約",
+     "evidence": "活動內容：當月壽星本人一律8.5折，再加送生日蛋糕! 生日蛋糕需於2天前事先預約告知本店（每組限贈送一顆生日蛋糕）",
+     "note": "商業午餐、兒童餐不適用，特殊節日共10日不適用，不可與其他優惠併用",
+     "offer": "當月壽星本人用餐8.5折，再送生日蛋糕1個",
+     "officialUrl": "https://www.mosun.com.tw/",
+     "region": "台北市",
+     "sourceLabel": "墨賞新鐵板料理官網",
+     "sourceUrl": "https://www.mosun.com.tw/tc/p3-latest_news-detail.asp?PKey=129",
+     "tags": [
+      "month",
+      "free",
+      "id"
+     ]
+    },
+    {
+     "brand": "夏慕尼新香榭鐵板燒",
+     "category": "bbq",
+     "cond": "需加入王品瘋美食APP會員，當月壽星本人領券",
+     "evidence": "當月壽星至『王品瘋美食APP』領取優惠券：憑券內用消費單客套餐 88 折，原價10%服務費另計，單筆消費每人每次限兌換乙份",
+     "note": "券效期依APP票匣公告，不得與其他折扣活動併用",
+     "offer": "當月壽星憑王品瘋美食APP券，單客套餐享88折",
+     "officialUrl": "https://www.chamonix.com.tw/",
+     "region": "全台",
+     "sourceLabel": "生日優惠情報站｜夏慕尼壽星生日禮",
+     "sourceUrl": "https://happybirthday.com.tw/events/62",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "大埔鐵板燒",
+     "category": "bbq",
+     "cond": "當月壽星本人，2人以上同行內用，點餐前出示身分證",
+     "evidence": "來大埔鐵板燒慶生，當月壽星符合活動資格即可享有：鮮蚵或蛤蠣好禮二選一免費送！活動辦法：當月壽星本人點餐前出示身分證，二人（含）以上同行內用",
+     "note": "以高雄小港、鳳頂、鳥松、明誠等門市公告為準",
+     "offer": "當月壽星點餐前出示證件，鮮蚵或蛤蠣免費送1份",
+     "officialUrl": "https://www.facebook.com/100082829499212",
+     "region": "南部",
+     "sourceLabel": "Facebook｜大埔鐵板燒",
+     "sourceUrl": "https://www.facebook.com/100082829499212/posts/1005128615591446/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "好客燒肉",
+     "category": "bbq",
+     "cond": "需線上預約勾選壽星活動，出示證件，FB或IG打卡tag店家",
+     "evidence": "『當月』壽星用餐預約，個人消費85折(平日一到五適用)；『當日』壽星用餐預約，個人消費75折",
+     "note": "當月85折限週一至週五，國定假日與連假不適用，服務費另計",
+     "offer": "當月壽星個人消費85折，當日壽星個人消費75折",
+     "officialUrl": "https://www.my-friends.com.tw/storefront/",
+     "region": "南部",
+     "sourceLabel": "好客燒肉官網｜會員精選壽星活動",
+     "sourceUrl": "https://www.my-friends.com.tw/member-birthday-gift/",
+     "tags": [
+      "member",
+      "month",
+      "birthday",
+      "review",
+      "id"
+     ]
+    },
+    {
+     "brand": "尼匠燒肉",
+     "category": "bbq",
+     "cond": "用餐前一日預約告知，點雙人套餐以上，出示證件正本，網路分享評論",
+     "evidence": "當月壽星符合以下條件，即贈精心準備的甜點：於用餐前一日完成預約，並告知有當月壽星、點選雙人套餐（含）以上餐點、點餐時出示壽星本人正本證件、於網路分享用餐體驗",
+     "note": "地址為桃園市桃園區國際路二段27-1號，電話訂位03-3709097",
+     "offer": "當月壽星點雙人套餐以上，贈精心準備甜點1份",
+     "officialUrl": "https://www.facebook.com/nijiang.yakiniku/",
+     "region": "桃園市",
+     "sourceLabel": "Facebook｜尼匠燒肉Nijiang Yakiniku",
+     "sourceUrl": "https://www.facebook.com/nijiang.yakiniku/videos/2862367897496134/",
+     "tags": [
+      "free",
+      "month",
+      "id",
+      "review"
+     ]
+    },
+    {
+     "brand": "八和和牛燒肉專門店",
+     "category": "bbq",
+     "cond": "當月壽星，訂位時需事先告知有壽星",
+     "evidence": "當月壽星一定要去吃八和燒肉 因為太划算了 當月生日就免費招待一顆大巴斯克蛋糕 超讚而且很好吃（訂位時要告知有壽星）",
+     "note": "網友分享自備蛋糕時店家改送法式吐司，紀念日也可能送蛋糕，建議訂位時先確認",
+     "offer": "當月壽星免費招待一整顆巴斯克蛋糕，需訂位告知",
+     "officialUrl": "https://www.facebook.com/baho.yakiniku2/",
+     "region": "北部",
+     "sourceLabel": "Threads｜@vivian_8628",
+     "sourceUrl": "https://www.threads.com/@vivian_8628/post/DTu4b_DCbsB/",
+     "tags": [
+      "free",
+      "month"
+     ]
+    },
+    {
+     "brand": "好想燒肉",
+     "category": "bbq",
+     "cond": "當日或當月壽星，需事先訂位並告知壽星",
+     "evidence": "好想燒肉 當日壽星打九折 再送肉或蛋糕～ 當月壽星送主廚甜點 再送肉券～",
+     "note": "美術總店與楠梓店，實際內容依店家現場公告",
+     "offer": "當日壽星9折再送肉或蛋糕，當月壽星送主廚甜點",
+     "officialUrl": "https://www.facebook.com/HaoYakiniku/",
+     "region": "高雄市",
+     "sourceLabel": "Threads｜@hao.yakiniku",
+     "sourceUrl": "https://www.threads.com/@hao.yakiniku/post/DYyd9eYmhDK/",
+     "tags": [
+      "free",
+      "birthday",
+      "month"
+     ]
+    },
+    {
+     "brand": "金洹苑",
+     "category": "bbq",
+     "cond": "當月壽星，消費2,280元以上頂級方案，需預付訂金",
+     "evidence": "消費$2280起頂級方案，五人同行預付訂金，即招待一位「壽星本人」用餐免費！（若未滿五人，即享當月份壽星本人8折及招待巨型海大蝦或A5和牛牛排）",
+     "note": "活動依每月公告調整，需預付訂金且不得剩食",
+     "offer": "五人同行預付訂金，壽星本人免費；未滿五人壽星8折",
+     "officialUrl": "https://www.facebook.com/KINKANEN/",
+     "region": "台北市",
+     "sourceLabel": "生日優惠情報站｜12月壽星燒肉篇",
+     "sourceUrl": "https://happybirthday.com.tw/article/587",
+     "tags": [
+      "free",
+      "month"
+     ]
+    },
+    {
+     "brand": "八八口頂級燒肉",
+     "category": "bbq",
+     "cond": "當月壽星本人，結帳前出示證件核對",
+     "evidence": "八八口頂級燒肉 - 當月壽星來店用餐，壽星本人可9折優惠！（需攜帶證件）",
+     "note": "部分資訊為付現9折、刷卡95折，依店家現場公告為準",
+     "offer": "當月壽星本人用餐享9折優惠，需出示證件核對",
+     "officialUrl": "https://www.facebook.com/Barbacoa.KH/",
+     "region": "高雄市",
+     "sourceLabel": "生日優惠情報站｜12月壽星燒肉篇",
+     "sourceUrl": "https://happybirthday.com.tw/article/587",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "高麗園銅盤烤肉",
+     "category": "bbq",
+     "cond": "當月壽星本人，結帳前出示相關證件確認",
+     "evidence": "【當月壽星享8折優惠】全台高麗園門市通用，即日起，凡當月壽星來店用餐者，壽星本人享有8折優惠，還請於結帳前出示相關證件做確認",
+     "note": "優惠內容以門市現場公告為準",
+     "offer": "當月壽星本人用餐享8折優惠，全台門市通用",
+     "officialUrl": "https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%BA%97%E5%9C%92%E9%8A%85%E7%9B%A4%E7%83%A4%E8%82%89",
+     "region": "全台",
+     "sourceLabel": "生日優惠情報站｜12月壽星燒肉篇",
+     "sourceUrl": "https://happybirthday.com.tw/article/587",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "昭日堂燒肉",
+     "category": "bbq",
+     "cond": "當月壽星，需經FunNow預訂並於備註填寫壽星",
+     "evidence": "昭日堂燒肉｜台中｜贈西點 1 份、日本 A5 和牛 1 份｜當月壽星",
+     "note": "用餐當日需攜帶實體證件供核對",
+     "offer": "當月壽星用餐贈西點1份、日本A5和牛1份",
+     "officialUrl": "https://www.google.com/maps/search/?api=1&query=%E6%98%AD%E6%97%A5%E5%A0%82%E7%87%92%E8%82%89",
+     "region": "台中市",
+     "sourceLabel": "FunNow Blog｜2026生日優惠餐廳推薦",
+     "sourceUrl": "https://blog.myfunnow.com/en/blog/5500",
+     "tags": [
+      "free",
+      "month"
+     ]
+    }
+   ],
+   "theme": "燒肉／鐵板燒壽星生日優惠"
+  },
+  {
+   "offers": [
+    {
+     "brand": "西堤牛排",
+     "category": "steak",
+     "cond": "需王品瘋美食會員並領取生日券，內用，不與其他優惠併用",
+     "evidence": "憑瘋美食APP兌換券，內用消費獨享單客經典套餐9折，主餐升級加價亦適用，原價10%服務費另計。",
+     "note": "生日券於生日當月派發，每人每次限兌換乙份",
+     "offer": "當月壽星憑瘋美食APP生日券，內用單客經典套餐9折",
+     "officialUrl": "https://www.tasty.com.tw/",
+     "region": "全台",
+     "sourceLabel": "TASTy 西堤牛排官網｜最新消息",
+     "sourceUrl": "https://www.tasty.com.tw/news/content.php?newsurl=2026HBD",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "陶板屋",
+     "category": "steak",
+     "cond": "需王品瘋美食會員，當月壽星，內用出示生日券",
+     "evidence": "陶板屋：憑券內用消費獨享單客經典套餐9折，主餐升級加價亦適用，原價10%服務費另計。",
+     "note": "生日券由瘋美食APP自動派發至會員票匣",
+     "offer": "當月壽星憑王品瘋美食生日券，內用單客經典套餐享9折",
+     "officialUrl": "https://www.tokiya.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Cool Sis 酷姊妹｜2026生日優惠整理",
+     "sourceUrl": "https://coolsis.cool-style.com.tw/life-style/food/32021",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "我家牛排",
+     "category": "steak",
+     "cond": "限生日當天，壽星本人出示證件，各分店做法略有不同",
+     "evidence": "我家牛排當日壽星半價，點便宜排餐加一成服務費大概兩百而已",
+     "note": "網友實際消費分享，官網門市頁也標示部分分店提供壽星優惠",
+     "offer": "生日當天壽星本人排餐半價，另收原價一成服務費",
+     "officialUrl": "https://steakmyhome.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Threads｜@luluma0531",
+     "sourceUrl": "https://www.threads.com/@luluma0531/post/DZAI636lKox/",
+     "tags": [
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "成功牛排",
+     "category": "steak",
+     "cond": "當月壽星，出示壽星證明，四人同行，不得與其他優惠併用",
+     "evidence": "四人同行，壽星排餐半價！出示壽星證明、四人同行用餐、以價格較高之餐點計算半價、當月壽星可使用",
+     "note": "貼文為台中北屯東山店公告，其他分店依現場公告",
+     "offer": "四人同行用餐，壽星排餐半價，以同桌較高價餐點計算",
+     "officialUrl": "https://www.google.com/maps/search/成功牛排",
+     "region": "台中市",
+     "sourceLabel": "Facebook｜成功牛排 東山店",
+     "sourceUrl": "https://www.facebook.com/dongshon264/posts/1474578014681969/",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "史堤克先生牛排",
+     "category": "steak",
+     "cond": "需於南投埔里店用餐並告知壽星身分，出示證件",
+     "evidence": "壽星好禮三選一：干貝乙份、焦糖布丁、紅酒乙杯；當月壽星3選1，當日壽星3選2",
+     "note": "品牌另有尊爵會員年度生日好禮，其他分店內容依公告",
+     "offer": "當月壽星用餐贈干貝、焦糖布丁、紅酒三選一，當日壽星可選兩樣",
+     "officialUrl": "https://www.mrsteak.com.tw/",
+     "region": "南投縣",
+     "sourceLabel": "Facebook｜史堤克牛排 埔里店",
+     "sourceUrl": "https://www.facebook.com/61583424733376/posts/122137224951114157/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "傑克兄弟牛排",
+     "category": "steak",
+     "cond": "內用，壽星出示身分證，節慶與特殊日期不適用",
+     "evidence": "傑克兄弟牛排館推出壽星限定優惠，生日當天及前後三日，指定菲力、紐約客或肋眼系列牛排任選一道享五折",
+     "note": "適用台北信義、台中公益、高雄愛河店，建議提前訂位",
+     "offer": "生日當天及前後三日，指定菲力、紐約客或肋眼牛排任選一道5折",
+     "officialUrl": "https://www.google.com/maps/search/傑克兄弟牛排館",
+     "region": "全台",
+     "sourceLabel": "聯合新聞網｜旅遊美食",
+     "sourceUrl": "https://travel.udn.com/travel/story/7193/8517187",
+     "tags": [
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "御書園時尚牛排",
+     "category": "steak",
+     "cond": "當月壽星，需點精緻美食套餐並提前一天預約，當天出示證件",
+     "evidence": "凡生日當月至御書園時尚牛排用餐，兩人同行1人半價，四人同行1人免費。",
+     "note": "以低價餐點折扣，服務費另計，節慶假日不適用",
+     "offer": "生日當月用餐，兩人同行一人半價，四人同行一人免費",
+     "officialUrl": "https://www.rgarden.com.tw/",
+     "region": "台北市",
+     "sourceLabel": "御書園時尚牛排官網｜優惠及消息",
+     "sourceUrl": "https://www.rgarden.com.tw/contentA.php?id=8545",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "茹絲葵經典牛排館",
+     "category": "steak",
+     "cond": "當月壽星，訂位時於特殊需求欄備註壽星人數",
+     "evidence": "當月壽星招待生日甜點一份！於 EZTABLE 會員專區填寫生日，當月壽星還可領取壽星折價券【滿 NT$2,000 現折 NT$100】",
+     "note": "甜點種類依現場為準，慶生請於訂位時備註",
+     "offer": "當月壽星用餐招待生日甜點一份，另可領滿2000折100元壽星券",
+     "officialUrl": "https://www.ruthschris.com.tw/",
+     "region": "全台",
+     "sourceLabel": "EZTABLE｜茹絲葵訂位頁",
+     "sourceUrl": "https://tw.eztable.com/channel/3270",
+     "tags": [
+      "free",
+      "month",
+      "coupon"
+     ]
+    },
+    {
+     "brand": "焰牛排館",
+     "category": "steak",
+     "cond": "限生日當天，需兩天前訂位並備註慶生，出示附照片證件",
+     "evidence": "當日壽星來店慶生出示附照片之本人身份證件，可獲得生日精緻甜點一份（敬請於2天前預訂，並於訂位時備註）",
+     "note": "位於高雄漢來大飯店45樓，另可搭配信用卡折扣",
+     "offer": "當日壽星出示證件，用餐招待生日精緻甜點一份",
+     "officialUrl": "https://www.facebook.com/hilaiflamma/",
+     "region": "高雄市",
+     "sourceLabel": "EZTABLE｜焰牛排館訂位頁",
+     "sourceUrl": "https://tw.eztable.com/restaurant/17730",
+     "tags": [
+      "free",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "19to1鮮選牛排專賣店",
+     "category": "steak",
+     "cond": "需為一般會員並出示生日券及證件，內用，雙人餐與外送不適用",
+     "evidence": "一般會員生日前後六天享第二份5折，須憑生日券及證件點選兩客指定商品，折扣價低者商品",
+     "note": "實體會員卡與VIP會員可享單客套餐5折，折扣更優",
+     "offer": "生日前後六天內用，點兩客指定排餐，第二份主餐半價",
+     "officialUrl": "https://www.google.com/maps/search/19to1鮮選牛排專賣店",
+     "region": "高雄市",
+     "sourceLabel": "生日壽星優惠情報站｜19to1",
+     "sourceUrl": "https://happybirthday.com.tw/events/590",
+     "tags": [
+      "member",
+      "coupon",
+      "id"
+     ]
+    },
+    {
+     "brand": "洋蔥牛排",
+     "category": "steak",
+     "cond": "壽星本人出示證件，88折與甜點雙重優惠僅能擇一",
+     "evidence": "當月及當日壽星出示證件後，壽星本人用餐可享有88折優惠喔！另還加贈甜點乙份喔！",
+     "note": "貼文為歷年公告，天母、士林店建議訂位時再確認",
+     "offer": "當月及當日壽星本人用餐88折，並加贈甜點一份",
+     "officialUrl": "https://www.facebook.com/cafe.onion/",
+     "region": "台北市",
+     "sourceLabel": "Facebook｜洋蔥牛排(創始店)",
+     "sourceUrl": "https://www.facebook.com/cafe.onion/posts/5250345394992712/",
+     "tags": [
+      "month",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "A CUT 牛排館",
+     "category": "steak",
+     "cond": "壽星本人用餐，訂位時告知慶生需求",
+     "evidence": "凡是壽星前來用餐，A Cut 會為您準備一份由主廚精心設計的生日蛋糕",
+     "note": "蛋糕屬隱藏版菜單，貼文為官方粉專說明，訂位時可先告知慶生",
+     "offer": "壽星前來用餐，贈主廚設計的巧克力生日蛋糕一份",
+     "officialUrl": "https://www.ambassador-hotels.com/tc/taipei/dining/a-cut-steakhouse",
+     "region": "台北市",
+     "sourceLabel": "Facebook｜A Cut 牛排館",
+     "sourceUrl": "https://www.facebook.com/ACUT.com.tw/posts/3016418398424744/",
+     "tags": [
+      "free",
+      "birthday"
+     ]
+    },
+    {
+     "brand": "19house 炙燒牛排",
+     "category": "steak",
+     "cond": "壽星本人出示證件，建議提前訂位",
+     "evidence": "壽星當日85折／當月用餐尊享生日優惠9折，出示證件即可享有專屬禮遇",
+     "note": "折扣詳細範圍請洽現場人員",
+     "offer": "當日壽星整單85折，當月壽星用餐享9折生日優惠",
+     "officialUrl": "https://www.google.com/maps/search/19house炙燒牛排金門店",
+     "region": "金門縣",
+     "sourceLabel": "Facebook｜19house炙燒牛排 金門店",
+     "sourceUrl": "https://www.facebook.com/61576662838514/posts/122158381778888761/",
+     "tags": [
+      "birthday",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "薄多義",
+     "category": "steak",
+     "cond": "壽星本人到場出示證件，需提前3天電話預約，每桌低消2000元",
+     "evidence": "當月壽星本人到場，須出示本人證件供現場核對；壽星幾歲送幾隻雞翅，腿翅隨機提供，不得指定",
+     "note": "僅接受電話或門市預約，不接受線上訂位或當天報名",
+     "offer": "當月壽星幾歲就送幾隻雞翅，整個月可重複預約參加",
+     "officialUrl": "https://www.bite2eatpizza.com/",
+     "region": "全台",
+     "sourceLabel": "薄多義 Bite 2 Eat 官網｜生日雞翅活動",
+     "sourceUrl": "https://www.bite2eatpizza.com/blogs/news/%E6%AF%8F%E6%9C%88%E5%A3%BD%E6%98%9F",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "朵頤牛排",
+     "category": "steak",
+     "cond": "需饗賓iEAT饗愛吃APP會員，出示證件，優惠上限8人",
+     "evidence": "會員生日當月於全集團任一品牌消費，出示iEAT饗愛吃APP會員條碼享愛吃點數兩倍送，指定品牌生日96折優惠券",
+     "note": "生日96折券生日當月全月有效，跨年與春節加價期間不適用",
+     "offer": "當月壽星憑iEAT APP生日券，單桌餐費享96折並點數兩倍送",
+     "officialUrl": "https://doricious-steak.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Cool Sis 酷姊妹｜2026生日優惠整理",
+     "sourceUrl": "https://coolsis.cool-style.com.tw/life-style/food/32021",
+     "tags": [
+      "member",
+      "coupon",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "創義麵",
+     "category": "steak",
+     "cond": "需Ocard會員，生日當月領券，隔日起可用，三張生日券可併用",
+     "evidence": "只要加入 Ocard 會員，當月壽星即可獲得三張優惠券：季節料理一份、招牌甜點一份、免費升級A套餐",
+     "note": "生日禮券領取翌日才可使用，其他禮物券不可併用",
+     "offer": "加入Ocard會員，當月壽星可領季節料理、甜點與套餐升級三張券",
+     "officialUrl": "https://www.creativepas.com/",
+     "region": "北部",
+     "sourceLabel": "Cool Sis 酷姊妹｜2026生日優惠整理",
+     "sourceUrl": "https://coolsis.cool-style.com.tw/life-style/food/32021",
+     "tags": [
+      "member",
+      "coupon",
+      "free",
+      "month"
+     ]
+    }
+   ],
+   "theme": "牛排"
+  },
+  {
+   "offers": [
+    {
+     "brand": "台北君悅酒店 凱菲屋",
+     "category": "buffet",
+     "cond": "需4位成人同行，出示身分證件，當月壽星",
+     "evidence": "2026年期間，「當月壽星」預訂午餐、晚餐或下午茶時段，可享４人同行、壽星本人免費優惠。",
+     "note": "每桌至少4位成人，最高折扣75折；特殊節日與跨年不適用",
+     "offer": "當月壽星預訂午晚餐或下午茶，4人同行壽星本人免費",
+     "officialUrl": "https://www.hyatt.com/zh-HK/hotel/taiwan/grand-hyatt-taipei/taigh/dining",
+     "region": "北部",
+     "sourceLabel": "食尚玩家｜2026台北飯店吃到飽壽星優惠懶人包",
+     "sourceUrl": "https://supertaste.tvbs.com.tw/hot/358807",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "JR東日本大飯店台北 鉑麗安",
+     "category": "buffet",
+     "cond": "4人含壽星同行，出示證件，當月壽星",
+     "evidence": "鉑麗安全日餐廳 午餐與晚餐，四人(含)同行，當月乙位壽星免費。※壽星免費但仍須支付原價一成服務費。",
+     "note": "活動至2026/12/30，元旦、春節、母親節、聖誕節等除外日不適用",
+     "offer": "當月壽星午餐或晚餐4人同行，可享1位壽星本人免費",
+     "officialUrl": "https://taipei.metropolitan.tw/",
+     "region": "北部",
+     "sourceLabel": "Calling Taiwan｜2026壽星優惠：飯店Buffet吃到飽生日優惠",
+     "sourceUrl": "https://www.callingtaiwan.com.tw/%E5%A3%BD%E6%98%9F%E7%94%9F%E6%97%A5%E9%A4%90%E9%A3%B2%E6%99%AF%E9%BB%9E%E5%84%AA%E6%83%A0/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "台北喜來登大飯店 十二廚",
+     "category": "buffet",
+     "cond": "需出示附照片有效證件，當月壽星，依國曆生日計算",
+     "evidence": "【壽星專屬優惠】即日起，當月壽星出示附有照片之有效證件，壽星本人即可享有餐費85折優惠！",
+     "note": "午晚餐與下午茶皆適用，國定假日與連假不適用，需付原價服務費且不得與其他優惠併用",
+     "offer": "當月壽星出示附照片證件，壽星本人餐費享85折",
+     "officialUrl": "https://www.sheratongrandtaipei.com/",
+     "region": "北部",
+     "sourceLabel": "台北喜來登線上訂位須知（TableCheck）",
+     "sourceUrl": "https://www.tablecheck.com/zh-TW/sheraton-grand-taipei-hotel-kitchen-12/reserve/landing",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "台北新板希爾頓酒店 悅市集",
+     "category": "buffet",
+     "cond": "4人同行含壽星，出示有效身分證件，需提前1日訂位並告知",
+     "evidence": "台北新板希爾頓「悅．市集全日餐廳 Market Flavor」推出當月壽星用餐享四人同行一人免費優惠，需出示有效身份證件。",
+     "note": "8人同行需2名壽星方可享2人免費，以此類推；連續假日與特殊假日不適用",
+     "offer": "當月壽星至悅市集用餐，不分平假日4人同行享1人免費",
+     "officialUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E6%96%B0%E6%9D%BF%E5%B8%8C%E7%88%BE%E9%A0%93%E9%85%92%E5%BA%97+%E6%82%85%E5%B8%82%E9%9B%86",
+     "region": "北部",
+     "sourceLabel": "NOWnews 今日新聞｜2026全台55大餐飲生日優惠",
+     "sourceUrl": "https://www.nownews.com/news/6771393",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "50樓Café",
+     "category": "buffet",
+     "cond": "需2位成人同行，出示身分證件，當月壽星",
+     "evidence": "壽星禮遇 二位成人同行,當月壽星一人6折 備註:免費或半價兒童恕不列入人數計算",
+     "note": "服務費無折扣，不可與其他優惠或餐券併用；餐廳每月公告，用餐前請再確認",
+     "offer": "當月壽星2位成人同行，壽星本人餐費享6折",
+     "officialUrl": "https://www.mega50.com.tw/",
+     "region": "北部",
+     "sourceLabel": "生日優惠情報站 happybirthday.com.tw",
+     "sourceUrl": "https://happybirthday.com.tw/events/822",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "台南遠東香格里拉 遠東Café",
+     "category": "buffet",
+     "cond": "需3天前預訂，至少2人用餐、含壽星至多10人，出示證件",
+     "evidence": "生日當天享8折，當月88折。不僅壽星可享受專屬禮遇，同行親友也能共享優惠。",
+     "note": "當日壽星另可享驚喜好禮抽獎乙次；折扣不含10%服務費，活動至2026/12/30",
+     "offer": "壽星生日當天用餐享8折，生日當月享88折，同行親友同享",
+     "officialUrl": "https://sltn.fareasternhotel.com.tw/tc/restaurant/cafe-at-far-eastern/",
+     "region": "南部",
+     "sourceLabel": "台南遠東香格里拉官網｜遠東Café生日用餐優惠",
+     "sourceUrl": "https://sltn.fareasternhotel.com.tw/tc/news-detail/Birthday_Dining_Offer__1/",
+     "tags": [
+      "month",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "新竹豐邑喜來登大飯店 盛宴自助餐廳",
+     "category": "buffet",
+     "cond": "需1天前預約並告知，出示證件，人數僅計成人",
+     "evidence": "2F 盛宴自助餐廳 單獨用餐享85折；二人同行，一位壽星享7折；三人以上同行，一位壽星由飯店免費招待。",
+     "note": "提前一日預訂另贈3.5吋巴斯克蛋糕；不含早餐與下午茶，當日壽星遇排除日可調整至前後3天",
+     "offer": "當日壽星3人以上同行免費招待；當月壽星3人以上同行壽星享5折",
+     "officialUrl": "https://www.sheraton-hsinchu.com/",
+     "region": "新竹縣",
+     "sourceLabel": "新竹豐邑喜來登官網｜2026壽星專屬厚禮獨享",
+     "sourceUrl": "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=news&id=775",
+     "tags": [
+      "free",
+      "birthday",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "礁溪寒沐酒店 MU TABLE",
+     "category": "buffet",
+     "cond": "限成人壽星，出示證件，需付原價1成服務費",
+     "evidence": "成人壽星於「生日當月」至餐廳享用午餐或晚餐，壽星獨享餐費85折（需支付原價1成服務費）。",
+     "note": "主題美食節、國定假日與連假不適用，用餐前建議向餐廳再次確認",
+     "offer": "當月壽星午餐或晚餐，壽星本人餐費享85折",
+     "officialUrl": "https://www.muhotels.com/zh-tw/pages/24",
+     "region": "宜蘭縣",
+     "sourceLabel": "跟著領隊Sky玩｜2026全台Buffet壽星優惠懶人包",
+     "sourceUrl": "https://taiwantour.net/buffet-2/",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "長榮鳳凰酒店（礁溪）桂冠自助餐廳",
+     "category": "buffet",
+     "cond": "需訂位時事先告知，出示健保卡或身分證，住宿房客不適用",
+     "evidence": "當月壽星 於桂冠自助餐廳晚餐或鳳凰軒新宜蘭菜用餐，贈壽星專屬禮品一份；須於訂位時事先告知，住宿房客恕不適用。",
+     "note": "農曆春節期間不適用；禮品樣式依現場提供為準",
+     "offer": "當月壽星於桂冠自助餐廳晚餐用餐，贈壽星專屬禮品一份",
+     "officialUrl": "https://jiaosi.evergreen-hotels.com/",
+     "region": "宜蘭縣",
+     "sourceLabel": "長榮鳳凰酒店（礁溪）官網｜2026餐飲優惠",
+     "sourceUrl": "https://jiaosi.evergreen-hotels.com/news/dining/dining-offers",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "宜蘭力麗威斯汀度假酒店 知味西餐廳",
+     "category": "buffet",
+     "cond": "需現場出示證件，壽星加贈4吋小蛋糕須提前預訂告知",
+     "evidence": "|活動優惠| 壽星：本人享當日免費、當月 5折優惠。*適用以上優惠需現場出示證件",
+     "note": "活動至2027/12/30；折扣後另加原價10%服務費，不再享會員折扣",
+     "offer": "週末午餐自助餐，壽星生日當天本人免費、當月本人5折",
+     "officialUrl": "https://www.westin-yilan.com/",
+     "region": "宜蘭縣",
+     "sourceLabel": "宜蘭力麗威斯汀官網｜週末午餐自助",
+     "sourceUrl": "https://www.westin-yilan.com/specialDetail.php?specialId=1024&language=tw",
+     "tags": [
+      "free",
+      "birthday",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "台南大員皇冠假日酒店 元素全日餐廳",
+     "category": "buffet",
+     "cond": "需出示身分證明文件，當月壽星，同桌8人內同享",
+     "evidence": "專案內容：當月壽星 9折。壽星定義：生日當月均有效，用餐時須出示身分證明文件。同桌 8人同享優惠。",
+     "note": "不含早餐，需另收原價10%服務費，不與餐券或其他優惠併用",
+     "offer": "當月壽星至元素餐廳用餐享9折，同桌8人同享優惠",
+     "officialUrl": "https://www.cptainan.com/restaurant-detail/element/",
+     "region": "台南市",
+     "sourceLabel": "台南大員皇冠假日酒店官網｜2026您生日我招待",
+     "sourceUrl": "https://www.cptainan.com/news-detail/birthday/",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "NAGOMI 和食饗宴",
+     "category": "buffet",
+     "cond": "需訂位時告知當日壽星慶生，用餐當天出示壽星證件",
+     "evidence": "於訂位時告知當日壽星慶生，並在用餐日當天出示壽星證件，即招待乙份「奶香焗烤龍蝦」。",
+     "note": "欣葉日本料理另有當月壽星免費抽生日扭蛋活動，數量有限",
+     "offer": "當日壽星訂位時告知，用餐當天招待奶香焗烤龍蝦一份",
+     "officialUrl": "https://www.shinyeh.com.tw/content/zh/Brand/Index.aspx?BrandId=14",
+     "region": "北部",
+     "sourceLabel": "欣葉國際餐飲官網｜NAGOMI 當日壽星禮",
+     "sourceUrl": "https://www.shinyeh.com.tw/content/zh/brand/NewsDetail.aspx?BrandId=14&Id=3593",
+     "tags": [
+      "free",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "台中林酒店 森林百匯",
+     "category": "buffet",
+     "cond": "需出示身分證明文件，當月壽星",
+     "evidence": "當月壽星 贈送蛋糕 當月壽星至森林百匯用餐可獲贈蛋糕一份。需出示身分證明文件",
+     "note": "官方FB另公告4人同行壽星半價活動，實際內容依現場公告為準",
+     "offer": "當月壽星至森林百匯用餐，贈蛋糕一份，出示證件即享",
+     "officialUrl": "https://buffet.thelin.com.tw/",
+     "region": "台中市",
+     "sourceLabel": "森林百匯官網｜2026餐飲禮遇公告",
+     "sourceUrl": "https://buffet.thelin.com.tw/credit-card-offers",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "義大皇家酒店 星亞自助餐廳",
+     "category": "buffet",
+     "cond": "當月壽星，需出示證件",
+     "evidence": "❮星亞自助餐廳❯ 壽星有禮 生日我最大 當月壽星用餐優惠大放送！星亞自助餐，本人85折、同行者9折！",
+     "note": "活動期間2026/01/01～2026/12/30",
+     "offer": "當月壽星本人用餐享85折，同行者同享9折優惠",
+     "officialUrl": "https://www.edaroyal.com.tw/news-detail/337/",
+     "region": "高雄市",
+     "sourceLabel": "義大皇家酒店官網｜餐飲優惠",
+     "sourceUrl": "https://www.edaroyal.com.tw/news/restaurant-announcement/?page=2",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "台中裕元花園酒店 溫莎咖啡廳",
+     "category": "buffet",
+     "cond": "需事先訂位告知，結帳出示證件，僅限成人價",
+     "evidence": "自115/01/02至115/12/30止，當月壽星憑證件 午餐、晚餐可享四人同行，一位壽星免費。",
+     "note": "壽星仍需付原價1成服務費；8人同行2人免費，依此類推，不可用餐券或其他優惠",
+     "offer": "當月壽星憑證件於午餐或晚餐4人同行，可享1位壽星免費",
+     "officialUrl": "https://www.windsortaiwan.com/",
+     "region": "台中市",
+     "sourceLabel": "裕元花園酒店官網｜壽星專屬餐飲優惠",
+     "sourceUrl": "https://www.windsortaiwan.com/tw/news/article/DfC5c84877367377",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "澎湖福朋喜來登酒店 宜客樂海港百匯",
+     "category": "buffet",
+     "cond": "限成人，需3日前訂位告知並出示證件，至少1位同行者",
+     "evidence": "成人生日 前後一週用餐享 本人用餐5折、同行者9折優惠。*成人一位5折至少需有一位9折同行用餐",
+     "note": "需加收原價1成服務費，優惠最多限8位含壽星本人，兒童不適用",
+     "offer": "壽星生日前後一週用餐，本人5折、同行者9折",
+     "officialUrl": "https://www.fourpoints-penghu.com/",
+     "region": "澎湖縣",
+     "sourceLabel": "澎湖福朋喜來登官網｜壽星尊享．美味優惠",
+     "sourceUrl": "https://www.fourpoints-penghu.com/news_content768.html",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "娜路彎大酒店 中庭咖啡廳",
+     "category": "buffet",
+     "cond": "需出示含生日與照片之正本證件，壽星本人",
+     "evidence": "當月壽星享用自助式午、晚餐，壽星及同行親友可享 75 折優惠價。當日壽星享 5 折優惠，再送專屬蛋糕畫乙份、特調乙杯。",
+     "note": "需另加原價10%服務費，不適用除夕、春節與母親節",
+     "offer": "當月壽星自助午晚餐壽星與親友75折，當日壽星本人5折",
+     "officialUrl": "https://www.naruwan-hotel.com.tw/",
+     "region": "台東縣",
+     "sourceLabel": "娜路彎大酒店官網｜壽星優惠專案",
+     "sourceUrl": "https://www.naruwan-hotel.com.tw/tw_new/hotel_main/ProjectFood/Birthday.html",
+     "tags": [
+      "month",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "高雄萬豪酒店 豪享自助餐廳",
+     "category": "buffet",
+     "cond": "需出示壽星證件，限12歲以上壽星，30人內適用",
+     "evidence": "12歲(含)以上當月壽星，壽星本人可享用餐8折優惠！（須另加原價一成服務費）同行者可享該用餐時段，餐價免一成服務費優惠。",
+     "note": "京享蔬食百匯同步適用；國定假日、連假與特殊假日不適用",
+     "offer": "當月壽星本人餐費8折，同行者免收1成服務費",
+     "officialUrl": "https://www.khhmarriott.com/",
+     "region": "高雄市",
+     "sourceLabel": "高雄萬豪酒店官網｜壽星優惠",
+     "sourceUrl": "https://www.khhmarriott.com/News/Content/8304bc25-01d3-4f43-9f33-948656820dce",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "金湖飯店 湖光餐廳",
+     "category": "buffet",
+     "cond": "限生日當天，需出示證件並完成社群打卡",
+     "evidence": "憑證件+社群打卡，即享 #精美小禮，更好康的是 #9折優惠【中式單點全桌】；【豪華自助餐限壽星本人】",
+     "note": "豪華自助餐僅週六、週日晚間供應，中式單點則全桌同享9折；粉專回覆當日壽星優惠仍持續",
+     "offer": "當日壽星憑證件並社群打卡，豪華自助餐享9折再送精美小禮",
+     "officialUrl": "https://www.facebook.com/goldenlakehotel/",
+     "region": "金門縣",
+     "sourceLabel": "Facebook｜金湖飯店 粉專",
+     "sourceUrl": "https://www.facebook.com/goldenlakehotel/posts/677328441207142/",
+     "tags": [
+      "birthday",
+      "review",
+      "id"
+     ]
+    }
+   ],
+   "theme": "台灣吃到飽／自助餐／飯店 Buffet 壽星生日優惠（未收錄品牌）"
+  },
+  {
+   "offers": [
+    {
+     "brand": "NÜDOO",
+     "category": "noodle",
+     "cond": "需追蹤IG並出示粉絲證明與有效證件，生日當月內用",
+     "evidence": "只要生日當月到店內用，出示NÜDOO IG粉絲證明與有效證件，馬上享壽星免費拉麵乙碗",
+     "note": "脆友實測無低消、免服務費，僅需簽名；部分時段可能有限制",
+     "offer": "當月壽星出示IG追蹤與證件，免費招待任一碗拉麵，無低消",
+     "officialUrl": "https://www.facebook.com/nudoovegramen",
+     "region": "台北市",
+     "sourceLabel": "Facebook｜NÜDOO 素食拉麵",
+     "sourceUrl": "https://www.facebook.com/nudoovegramen/posts/122169801974801154/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "麵屋武藏",
+     "category": "noodle",
+     "cond": "需加入OCard會員，生日當月消費任一拉麵",
+     "evidence": "當月壽星免費送70元小菜！煎餃配拉麵超日本吃法，彈牙沾麵免費加大",
+     "note": "實際兌換多為炸餃子5粒，品項依券面與分店公告",
+     "offer": "OCard會員當月壽星點任一拉麵，免費招待70元小菜一份",
+     "officialUrl": "https://www.facebook.com/menya634taiwan",
+     "region": "全台",
+     "sourceLabel": "部落格｜省錢王Jet吃喝玩樂趣",
+     "sourceUrl": "https://jetpeter.pixnet.net/blog/posts/11406041487",
+     "tags": [
+      "member",
+      "coupon",
+      "month",
+      "free"
+     ]
+    },
+    {
+     "brand": "開丼",
+     "category": "noodle",
+     "cond": "需加入OCard會員，生日當月領券，部分門市需點餐達低消",
+     "evidence": "新入會送10點+當月壽星送10點，有五種丼飯定食可兌換，不用消費可直接換",
+     "note": "各店低消規定不一，新莊宏匯可免消費兌換，台中、華泰部分門市需點套餐",
+     "offer": "OCard會員當月壽星送10點，可免費兌換燒肉丼飯或定食一份",
+     "officialUrl": "https://www.kaidonno1.com",
+     "region": "全台",
+     "sourceLabel": "Threads｜@foodie_junjun",
+     "sourceUrl": "https://www.threads.com/@foodie_junjun/post/DXo2p6tGcgM/",
+     "tags": [
+      "member",
+      "coupon",
+      "month",
+      "free"
+     ]
+    },
+    {
+     "brand": "魔法咖哩",
+     "category": "noodle",
+     "cond": "需提前加入魔法咖哩會員滿一個月，生日當月用餐",
+     "evidence": "現在只要是本月份壽星，魔法咖哩請您吃飯，來店消費用餐立即折抵$100唷！",
+     "note": "須在生日前一個月完成註冊，當月才會收到生日優惠",
+     "offer": "當月壽星來店用餐，消費金額立即折抵100元",
+     "officialUrl": "https://www.magiccurry.com.tw",
+     "region": "全台",
+     "sourceLabel": "生日優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/232",
+     "tags": [
+      "member",
+      "month"
+     ]
+    },
+    {
+     "brand": "米崙丼飯屋",
+     "category": "noodle",
+     "cond": "限生日當天內用，點套餐並主動告知壽星身分",
+     "evidence": "當日壽星來店內用餐，即可獲得一份特製的鮭魚親子蛋糕，本活動取代原生日五折優惠",
+     "note": "2025年11月起改送蛋糕，2025年初舊公告為套餐5折，現以蛋糕為主",
+     "offer": "當日壽星來店內用，贈特製鮭魚親子蛋糕一份，取代原五折優惠",
+     "officialUrl": "https://www.instagram.com/donfanwu_fdc/",
+     "region": "花蓮縣",
+     "sourceLabel": "Instagram｜@donfanwu_fdc（米崙丼飯屋）",
+     "sourceUrl": "https://www.instagram.com/p/DQZHN3FAJCB/",
+     "tags": [
+      "free",
+      "birthday"
+     ]
+    },
+    {
+     "brand": "暮咖哩",
+     "category": "noodle",
+     "cond": "用餐前出示證件，生日當月，不需會員或預約",
+     "evidence": "只要是當月壽星，來暮咖哩用餐前出示證件，就贈送烤布蕾，不需要下載App、不需要事先預約",
+     "note": "店家強調生日當月想來幾次就來幾次，不限兌換次數",
+     "offer": "當月壽星出示證件，贈烤布蕾一份，生日當月不限兌換次數",
+     "officialUrl": "https://www.instagram.com/mu.curry/",
+     "region": "桃園市",
+     "sourceLabel": "Instagram｜@mu.curry（暮咖哩）",
+     "sourceUrl": "https://www.instagram.com/p/DcPo9RKDjhZ/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "靜岡勝政日式豬排",
+     "category": "noodle",
+     "cond": "需加入慕里諾PRO級老饕會員，當月壽星內用並出示證件",
+     "evidence": "加入慕里諾 PRO 級老饕會員，當月壽星內用免費贈送蛋糕一份",
+     "note": "蛋糕多為巴斯克或巧克力蛋糕，依門市現場供應；會員須先以LINE加入",
+     "offer": "慕里諾會員當月壽星內用，免費贈送蛋糕一份",
+     "officialUrl": "https://www.mulino.tw/tw/brand/katsumasa",
+     "region": "全台",
+     "sourceLabel": "COOLSIS",
+     "sourceUrl": "https://coolsis.cool-style.com.tw/life-style/food/32021",
+     "tags": [
+      "member",
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "伊勢路勝勢日式豬排",
+     "category": "noodle",
+     "cond": "需加入慕里諾PRO級老饕會員，當月壽星內用",
+     "evidence": "伊勢路勝勢日式豬排，加入慕里諾 PRO 級老饕會員，當月壽星內用免費贈送蛋糕一份",
+     "note": "2026年7月脆友實測兌換紐約起司蛋糕一份，品項依券面",
+     "offer": "慕里諾會員當月壽星內用，免費贈送蛋糕一份",
+     "officialUrl": "https://www.mulino.tw/tw/brand/katsusei",
+     "region": "全台",
+     "sourceLabel": "COOLSIS",
+     "sourceUrl": "https://coolsis.cool-style.com.tw/life-style/food/32021",
+     "tags": [
+      "member",
+      "free",
+      "month"
+     ]
+    },
+    {
+     "brand": "かつ丼屋勝急",
+     "category": "noodle",
+     "cond": "需加入慕里諾PRO級老饕會員，當月壽星內用",
+     "evidence": "當月壽星內用免費贈送蛋糕一份，以及可獲得千元生日禮",
+     "note": "集團生日禮為多張票券組合；部分脆友回報實際兌換為可樂一罐，依門市券面為準",
+     "offer": "會員當月壽星內用免費贈蛋糕一份，另可領集團生日禮",
+     "officialUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%A4%E4%B8%BC%E5%B1%8B%E5%8B%9D%E6%80%A5",
+     "region": "全台",
+     "sourceLabel": "COOLSIS",
+     "sourceUrl": "https://coolsis.cool-style.com.tw/life-style/food/32021",
+     "tags": [
+      "member",
+      "free",
+      "month"
+     ]
+    },
+    {
+     "brand": "水恃日式料理",
+     "category": "noodle",
+     "cond": "限生日當天內用，出示實體證件，打卡贈干貝",
+     "evidence": "即日起當日壽星出示證件即可獲得一份生魚片小蛋糕，閃閃發光的金箔如同閃閃發光的壽星們",
+     "note": "店家FB自2023年起公告為常態活動；當月壽星打卡另招待冷燻干貝",
+     "offer": "當日壽星出示證件贈生魚片小蛋糕，打卡再送冷燻干貝一份",
+     "officialUrl": "https://www.facebook.com/shuishisushi",
+     "region": "台南市",
+     "sourceLabel": "生日優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/355",
+     "tags": [
+      "free",
+      "birthday",
+      "review",
+      "id"
+     ]
+    },
+    {
+     "brand": "無二壽司",
+     "category": "noodle",
+     "cond": "生日當月內用，出示證件",
+     "evidence": "當月壽星出示證件，免費招待一份生魚片小蛋糕，讓無二壽司陪您過一整個月的生日",
+     "note": "漢口店與華美店皆適用，營業至深夜，建議先電話確認",
+     "offer": "當月壽星出示證件，免費招待生魚片小蛋糕一份，款式隨機",
+     "officialUrl": "https://www.instagram.com/wuersushi/",
+     "region": "台中市",
+     "sourceLabel": "Instagram｜@wuersushi（無二壽司）",
+     "sourceUrl": "https://www.instagram.com/p/DAGia0rTndB/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "莊壽司",
+     "category": "noodle",
+     "cond": "需內用並出示實體證件，生日當月",
+     "evidence": "當月壽星出示證件，即贈海膽干貝杯一份，本活動僅供內用，壽星請務必出示實體證件",
+     "note": "店家位於蘆洲民族路，建議用餐前電話確認當月品項",
+     "offer": "當月壽星出示證件，內用贈海膽干貝杯一份",
+     "officialUrl": "https://www.facebook.com/61576900089482",
+     "region": "新北市",
+     "sourceLabel": "生日優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/790",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "丸飯咖哩專賣店",
+     "category": "noodle",
+     "cond": "四人同行，同行者皆需點主食，壽星為當月生日",
+     "evidence": "當月壽星揪伴4人同行消費，壽星本人招待檸檬雞腿排咖哩乙份，同行朋友均需消費主食",
+     "note": "限崇學店內用；店家2026年於貼文回覆活動仍持續",
+     "offer": "當月壽星四人同行消費，免費招待檸檬雞腿排咖哩一份",
+     "officialUrl": "https://www.facebook.com/wanfanfood",
+     "region": "台南市",
+     "sourceLabel": "Facebook｜丸飯食事處",
+     "sourceUrl": "https://www.facebook.com/wanfanfood/posts/1200578455422108/",
+     "tags": [
+      "free",
+      "month"
+     ]
+    },
+    {
+     "brand": "丸亀製麵",
+     "category": "noodle",
+     "cond": "需加入丸亀製麵LINE會員，生日當月出示證件",
+     "evidence": "丸亀製麵Line加入會員生日月就可以拿到生日禮，購買任一炸物中碗豆皮烏龍麵買一送一",
+     "note": "另有素食方案：點任一素關東煮，中碗素湯烏龍麵買一送一，兩案擇一",
+     "offer": "LINE會員生日當月買任一炸物，中碗豆皮烏龍麵買一送一",
+     "officialUrl": "https://www.marugame.com.tw",
+     "region": "全台",
+     "sourceLabel": "Threads｜@aa__ooo__bb",
+     "sourceUrl": "https://www.threads.com/@aa__ooo__bb/post/DelypmqkdHC/",
+     "tags": [
+      "member",
+      "bogo",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "一幻拉麵",
+     "category": "noodle",
+     "cond": "需加入一幻會員（LINE），生日當月憑券內用",
+     "evidence": "加入一幻會員，生日當月享拉麵買一送一，憑會員生日優惠券，內用單點拉麵",
+     "note": "貼文以台中米平方店為主，其他門市是否同步依券面說明",
+     "offer": "會員生日當月憑券內用單點拉麵，贈原味醬油拉麵一碗",
+     "officialUrl": "https://www.facebook.com/ebisobaichigen",
+     "region": "台中市",
+     "sourceLabel": "Instagram｜@ichigentw（一幻拉麵）",
+     "sourceUrl": "https://www.instagram.com/p/DegE7lagVXS/",
+     "tags": [
+      "member",
+      "bogo",
+      "month",
+      "coupon"
+     ]
+    },
+    {
+     "brand": "樂蝦拉麵",
+     "category": "noodle",
+     "cond": "需加入樂天餐飲集團會員，生日當月內用",
+     "evidence": "從今年7月起，當月壽星加入會員，全台門店即贈四大天王酥炸拼盤",
+     "note": "拼盤含炸雞塊、里肌酥肉、金黃魚片與牛蒡天婦羅；現有微風南山、新莊宏匯兩店",
+     "offer": "當月壽星加入會員，內用贈四大天王酥炸拼盤一份",
+     "officialUrl": "https://www.facebook.com/leshrimptw",
+     "region": "北部",
+     "sourceLabel": "上報 Up Media",
+     "sourceUrl": "https://www.upmedia.mg/tw/lifestyle/food/235550",
+     "tags": [
+      "member",
+      "free",
+      "month"
+     ]
+    }
+   ],
+   "theme": "日式料理／拉麵／豬排／壽司壽星生日優惠"
+  },
+  {
+   "offers": [
+    {
+     "brand": "港佬大港飲百匯",
+     "category": "world",
+     "cond": "當月壽星本人，用餐出示身分證；免費禮券限下次平日使用",
+     "evidence": "當月壽星本人享8折優惠（不限次數），生日當天入席再加碼贈送「港飲百匯平日免費禮券」乙張",
+     "note": "自2027年1月1日起適用新版壽星方案",
+     "offer": "當月壽星本人用餐8折不限次數，生日當天再送平日免費禮券一張",
+     "officialUrl": "https://www.hongkongboss.com/",
+     "region": "台中市",
+     "sourceLabel": "港佬大官方網站",
+     "sourceUrl": "https://www.hongkongboss.com/activity",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "美美心港式飲茶",
+     "category": "world",
+     "cond": "當月壽星本人使用，4歲以下孩童不計入人數，需出示證件",
+     "evidence": "自2025三月開始，來美美心用餐，四人同行壽星8折，十人同行，壽星免費",
+     "note": "折扣不折服務費，不可與其他優惠及餐券合併使用",
+     "offer": "4人同行壽星本人8折，10人同行壽星本人免費",
+     "officialUrl": "https://www.facebook.com/meimeisumyumcha",
+     "region": "台中市",
+     "sourceLabel": "生日壽星優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/404",
+     "tags": [
+      "month",
+      "free",
+      "id"
+     ]
+    },
+    {
+     "brand": "京星港式飲茶",
+     "category": "world",
+     "cond": "需下載Ocard註冊會員並填寫生日，生日當月憑券兌換",
+     "evidence": "生日加碼再免費贈送「生日派對狂歡聖代（京星1店&吉星店）+奇異果沙瓦（大巨蛋店）」",
+     "note": "入會禮與生日禮可併用，大巨蛋店生日禮為奇異果沙瓦",
+     "offer": "Ocard會員生日禮免費兌換生日派對狂歡聖代一份，價值200元",
+     "officialUrl": "https://www.citystar.com.tw/",
+     "region": "台北市",
+     "sourceLabel": "痞客邦｜雯雯愛吃食記",
+     "sourceUrl": "https://foodiewen1028.pixnet.net/blog/posts/17346298449",
+     "tags": [
+      "member",
+      "coupon",
+      "free",
+      "month"
+     ]
+    },
+    {
+     "brand": "港soul港式料理",
+     "category": "world",
+     "cond": "當月壽星，內用用餐",
+     "evidence": "來港soul港式料理餐廳用餐當月壽星就送「港壽桃」乙顆。",
+     "note": "中壢店，地址桃園市中壢區中台路13號",
+     "offer": "當月壽星來店內用用餐，即贈港式壽桃一顆，象徵福氣長壽",
+     "officialUrl": "https://www.instagram.com/hksoul2022/",
+     "region": "桃園市",
+     "sourceLabel": "Instagram｜@hksoul2022",
+     "sourceUrl": "https://www.instagram.com/p/CsSaB4BBURH/",
+     "tags": [
+      "month",
+      "free"
+     ]
+    },
+    {
+     "brand": "禾記茶餐廳",
+     "category": "world",
+     "cond": "當月壽星，內用用餐並完成拍照打卡",
+     "evidence": "只要你是本月壽星，來店用餐並拍照打卡，就送你一份超人氣【西多士】",
+     "note": "活動期間2026/5/1至2026/12/31",
+     "offer": "當月壽星用餐並拍照打卡，即贈人氣西多士一份",
+     "officialUrl": "https://www.google.com/maps/search/禾記茶餐廳+台北市大安區光復南路280巷25號",
+     "region": "台北市",
+     "sourceLabel": "生日壽星優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/635",
+     "tags": [
+      "month",
+      "free",
+      "review"
+     ]
+    },
+    {
+     "brand": "波記茶餐廳",
+     "category": "world",
+     "cond": "內用出示身分證明；6吋蛋糕需3天前預購",
+     "evidence": "【當日壽星】：內用出示身分證明，即免費贈送「檸檬慕斯奶酪」一片！",
+     "note": "限延吉街門市，內用限定且不與其他優惠併用",
+     "offer": "當日壽星免費送檸檬慕斯奶酪一片，當月4人滿千送6吋蛋糕",
+     "officialUrl": "https://www.facebook.com/bokeytea",
+     "region": "台北市",
+     "sourceLabel": "Facebook｜波記茶餐廳",
+     "sourceUrl": "https://www.facebook.com/bokeytea/posts/1447270223871977/",
+     "tags": [
+      "birthday",
+      "month",
+      "free",
+      "id"
+     ]
+    },
+    {
+     "brand": "港都茶樓",
+     "category": "world",
+     "cond": "當月壽星，結帳前出示附照片及出生日期的身分證件",
+     "evidence": "當月壽星來店用餐，同桌可享小點、中點、大點85折優惠。",
+     "note": "活動至2026/12/31，不適用外帶與特殊節日，折扣後另加原價10%服務費",
+     "offer": "當月壽星用餐，同桌小點、中點、大點享85折優惠",
+     "officialUrl": "https://kaohsiung.chateaudechine.com/",
+     "region": "高雄市",
+     "sourceLabel": "生日壽星優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/112",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "潮台菜",
+     "category": "world",
+     "cond": "壽星同行用餐且消費滿3000元，每桌限兌換一份",
+     "evidence": "潮台菜 壽星專屬款待 消費滿 $3000 直接送「豬腳麵線」乙份",
+     "note": "限明誠店，現做約需20分鐘",
+     "offer": "壽星用餐單筆消費滿3000元，贈豬腳麵線一份",
+     "officialUrl": "https://www.instagram.com/paultsai_ttc03/",
+     "region": "高雄市",
+     "sourceLabel": "Instagram｜@paultsai_ttc03",
+     "sourceUrl": "https://www.instagram.com/p/DYQ1H54AaAX/",
+     "tags": [
+      "free"
+     ]
+    },
+    {
+     "brand": "大宅門乾鍋鴨頭",
+     "category": "world",
+     "cond": "當月壽星出示證件，需提前一天訂位，低消1500元",
+     "evidence": "海味：年齡即戰力！幾歲送幾隻蝦（最少30隻無上限）陸戰：經典豬腳麵線",
+     "note": "一桌限招待一份，限內用",
+     "offer": "當月壽星幾歲送幾隻蝦，最少30隻，也可改送豬腳麵線",
+     "officialUrl": "https://www.dazhaimen.com.tw/",
+     "region": "高雄市",
+     "sourceLabel": "大宅門乾鍋鴨頭官網",
+     "sourceUrl": "https://www.dazhaimen.com.tw/news/detail-n0000505",
+     "tags": [
+      "month",
+      "free",
+      "id"
+     ]
+    },
+    {
+     "brand": "蜀川香酸菜魚",
+     "category": "world",
+     "cond": "需加入Ocard會員，3人同行內用且每人滿低消300元",
+     "evidence": "蜀川香 酸菜魚：壽星憑券三人同行，每人皆滿低消 $300，即贈「香蔥涎雞」乙份",
+     "note": "米塔集團品牌，生日券由Ocard系統發送",
+     "offer": "壽星憑券3人同行、每人低消300元，贈香蔥涎雞一份",
+     "officialUrl": "https://sites.google.com/view/mita-brand/",
+     "region": "全台",
+     "sourceLabel": "珍妮特的精彩人生",
+     "sourceUrl": "https://janetchen0707.com/birthday-deals-taiwan/",
+     "tags": [
+      "member",
+      "coupon",
+      "month",
+      "free"
+     ]
+    },
+    {
+     "brand": "高麗園銅盤烤肉",
+     "category": "world",
+     "cond": "當月壽星，入場前出示身分證件，敬老價與學生價不適用",
+     "evidence": "只要您在生日月內蒞臨高麗園內用用餐，出示身分證件，您即可享有本人專屬的「壽星8折優惠」",
+     "note": "不得與其他優惠併用",
+     "offer": "當月壽星本人內用用餐，出示證件即享8折優惠",
+     "officialUrl": "https://www.google.com/maps/search/高麗園銅盤烤肉",
+     "region": "全台",
+     "sourceLabel": "生日壽星優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/465",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "起家雞",
+     "category": "world",
+     "cond": "需加入LINE/Ocard會員並填寫生日，生日當月憑券使用",
+     "evidence": "生日禮：韓式手作飯糰乙份。（生日當月第一天依據當下會員等級發放生日禮物券）",
+     "note": "雞室長以上會員生日禮升級為炸雞，生日券限當月使用",
+     "offer": "會員生日當月贈韓式手作飯糰一份，可於門市兌換",
+     "officialUrl": "https://www.cheogajip.com.tw/",
+     "region": "全台",
+     "sourceLabel": "起家雞官網",
+     "sourceUrl": "https://www.cheogajip.com.tw/news-detail/member/",
+     "tags": [
+      "member",
+      "coupon",
+      "free",
+      "month"
+     ]
+    },
+    {
+     "brand": "橋村炸雞",
+     "category": "world",
+     "cond": "需註冊美食通會員，當月壽星",
+     "evidence": "❶月會員大賞活動開跑：🎂 當月壽星：全單享8折！",
+     "note": "官方1月活動文宣，各月份內容依官方公告為準",
+     "offer": "加入美食通會員後，當月壽星全單享8折優惠",
+     "officialUrl": "https://www.facebook.com/KyochonTaiwan",
+     "region": "全台",
+     "sourceLabel": "Facebook｜Kyochon Taiwan 橋村炸雞",
+     "sourceUrl": "https://www.facebook.com/KyochonTaiwan/posts/740851212407111/",
+     "tags": [
+      "member",
+      "month"
+     ]
+    },
+    {
+     "brand": "玉豆腐韓式料理",
+     "category": "world",
+     "cond": "需提前2天訂位，2人以上同行並達低消，當日出示證件",
+     "evidence": "只要2人同行就送蝦！6人以上送50隻蝦蝦！…適用於生日當天往前往後算7天",
+     "note": "送蝦與當月壽星贈飲品擇一，不與其他優惠併用",
+     "offer": "生日前後7天訂位用餐，2人送12隻蝦、6人以上送50隻蝦",
+     "officialUrl": "https://www.google.com/maps/search/玉豆腐韓式料理+高雄",
+     "region": "高雄市",
+     "sourceLabel": "生日壽星優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/125",
+     "tags": [
+      "birthday",
+      "free",
+      "id"
+     ]
+    },
+    {
+     "brand": "大韓名鍋韓式料理",
+     "category": "world",
+     "cond": "需加入會員，壽星生日當天前後2日內，限台南東安店",
+     "evidence": "壽星🎂（含生日當天前後兩日內）免費贈送『韓式炸雞』乙份",
+     "note": "填寫基本資料即可加入會員，不得與其他優惠合併使用",
+     "offer": "會員壽星於生日前後2日內用餐，贈韓式炸雞一份",
+     "officialUrl": "https://www.google.com/maps/search/大韓名鍋韓式料理+台南東安店",
+     "region": "台南市",
+     "sourceLabel": "生日壽星優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/760",
+     "tags": [
+      "member",
+      "free",
+      "birthday"
+     ]
+    },
+    {
+     "brand": "Mr.pig豬先生韓式烤肉吃到飽",
+     "category": "world",
+     "cond": "需提前一天告知，4人同行，壽星本人到場",
+     "evidence": "當日生日：四人同行，壽星本人享五折優惠。當月生日：贈送骰子牛/霜降豬/鮮嫩魷魚（三選一）",
+     "note": "需提前一天告知，優惠方案不得並用",
+     "offer": "當日壽星4人同行本人5折，當月壽星贈骰子牛等三選一",
+     "officialUrl": "https://www.facebook.com/mrpig0513",
+     "region": "新北市",
+     "sourceLabel": "生日壽星優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/489",
+     "tags": [
+      "birthday",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "金春喜韓廚",
+     "category": "world",
+     "cond": "需加入Ocard會員，內用消費任一主餐",
+     "evidence": "金春喜韓廚 豬肉湯飯：內用消費任一主餐，壽星憑券即可兌換「金沙韓國炸年糕」乙份",
+     "note": "米塔集團品牌，生日券由Ocard系統發送",
+     "offer": "壽星憑券內用任一主餐，贈金沙韓國炸年糕一份",
+     "officialUrl": "https://sites.google.com/view/mita-brand/",
+     "region": "全台",
+     "sourceLabel": "珍妮特的精彩人生",
+     "sourceUrl": "https://janetchen0707.com/birthday-deals-taiwan/",
+     "tags": [
+      "member",
+      "coupon",
+      "month",
+      "free"
+     ]
+    },
+    {
+     "brand": "泰舍泰式料理",
+     "category": "world",
+     "cond": "需加入Ocard會員，3人同行內用消費",
+     "evidence": "泰舍 泰式料理：壽星憑券三人同行內用消費，即贈「泰舍松阪豬」乙份",
+     "note": "米塔集團品牌，生日券由Ocard系統發送",
+     "offer": "壽星憑券3人同行內用消費，贈泰舍松阪豬一份",
+     "officialUrl": "https://sites.google.com/view/mita-brand/",
+     "region": "全台",
+     "sourceLabel": "珍妮特的精彩人生",
+     "sourceUrl": "https://janetchen0707.com/birthday-deals-taiwan/",
+     "tags": [
+      "member",
+      "coupon",
+      "month",
+      "free"
+     ]
+    },
+    {
+     "brand": "越越．新越南料理",
+     "category": "world",
+     "cond": "當月壽星，單筆消費滿千元（不含服務費）",
+     "evidence": "於生日當月蒞臨門市，單筆消費滿千（不含服務費），即可任選由越越暖心招待的越法甜點／份",
+     "note": "門市位於台北市中山區植福路8號大直典華2樓",
+     "offer": "生日當月消費滿1000元，贈任選越法甜點一份",
+     "officialUrl": "https://vietviet.com.tw/",
+     "region": "台北市",
+     "sourceLabel": "越越新越南料理官網",
+     "sourceUrl": "https://vietviet.com.tw/326/",
+     "tags": [
+      "month",
+      "free"
+     ]
+    },
+    {
+     "brand": "晴宴越式料理",
+     "category": "world",
+     "cond": "當月壽星，結帳時主動告知服務人員",
+     "evidence": "當月壽星專屬 當筆消費 滿千折百 每滿 1,000 元，即折 100 元",
+     "note": "三重區正義北路，店內免收服務費",
+     "offer": "當月壽星當筆消費每滿1000元折100元，可累折",
+     "officialUrl": "https://quan-nang.tw/",
+     "region": "新北市",
+     "sourceLabel": "晴宴越式料理官網",
+     "sourceUrl": "https://quan-nang.tw/news/3/5/",
+     "tags": [
+      "month"
+     ]
+    },
+    {
+     "brand": "越好吃越南料理",
+     "category": "world",
+     "cond": "當月壽星，出示證件",
+     "evidence": "不限當日真的太棒了，當月壽星出示證件即贈送一份小點心",
+     "note": "贈送品項依現場安排，部落客當次獲贈涼拌青木瓜",
+     "offer": "當月壽星出示證件，贈小點心一份，不限生日當天",
+     "officialUrl": "https://www.google.com/maps/search/越好吃越南料理+台南店",
+     "region": "台南市",
+     "sourceLabel": "udn 女子漾｜線線",
+     "sourceUrl": "https://woman.udn.com/woman/story/123162/9204753",
+     "tags": [
+      "month",
+      "free",
+      "id"
+     ]
+    },
+    {
+     "brand": "飛機河粉",
+     "category": "world",
+     "cond": "需下載豆府鐵粉卡APP並填寫生日，內用消費滿低消",
+     "evidence": "加入豆府鐵粉卡APP會員，憑券兌換…飛機河粉：內用滿低消贈「越南炸雞」1份",
+     "note": "豆府餐飲集團品牌，生日券於APP內領取",
+     "offer": "APP會員生日禮，內用滿低消即贈越南炸雞一份",
+     "officialUrl": "https://www.dubuhouse.com.tw/phomaybay/",
+     "region": "全台",
+     "sourceLabel": "珍妮特的精彩人生",
+     "sourceUrl": "https://janetchen0707.com/birthday-deals-taiwan/",
+     "tags": [
+      "member",
+      "coupon",
+      "free",
+      "month"
+     ]
+    }
+   ],
+   "theme": "中式／台式／港式／異國料理壽星生日優惠"
+  },
+  {
+   "offers": [
+    {
+     "brand": "達美樂披薩",
+     "category": "fast",
+     "cond": "需下載達美樂APP註冊會員，生日當月收到電子券，單筆滿399元",
+     "evidence": "壽星消費滿399元，免費贈送「一個9吋小披薩」（可選超值四喜或白醬彩蔬口味）",
+     "note": "生日券於生日當月發送至APP券匣，外帶外送皆可折抵",
+     "offer": "生日當月消費滿399元，免費換9吋小披薩一個",
+     "officialUrl": "https://www.dominos.com.tw/",
+     "region": "全台",
+     "sourceLabel": "部落格｜敗生活 SUSU",
+     "sourceUrl": "https://buyfunlife.com/taiwan-birthday-restaurant/",
+     "tags": [
+      "free",
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "拿坡里披薩",
+     "category": "fast",
+     "cond": "需三商i美食卡會員，當月壽星，限外帶",
+     "evidence": "拿坡里披薩：「重乳酪蛋糕」外帶特價 $250",
+     "note": "每年3月另有品牌生日慶蛋塔買一送一活動",
+     "offer": "生日月憑三商i美食卡生日券，外帶重乳酪蛋糕特價250元",
+     "officialUrl": "https://www.0800076666.com.tw/",
+     "region": "全台",
+     "sourceLabel": "部落格｜Janet 的美食旅遊生活",
+     "sourceUrl": "https://janetchen0707.com/birthday-deals-taiwan/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "三商炸雞",
+     "category": "fast",
+     "cond": "需三商i美食卡會員，生日月於APP領取生日券",
+     "evidence": "2026年生日月可憑APP生日券享指定炸物好康，購買灑粉棒腿1份，即可免費獲得原味胡椒咔啦雞柳條1份",
+     "note": "活動期程標示2025/12/31至2026/12/31，兌換前請確認券面",
+     "offer": "憑APP生日券買灑粉棒腿一份，送原味胡椒咔啦雞柳條一份",
+     "officialUrl": "https://www.33friedchicken.com.tw/",
+     "region": "全台",
+     "sourceLabel": "食尚玩家",
+     "sourceUrl": "https://supertaste.tvbs.com.tw/offers/14491",
+     "tags": [
+      "bogo",
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "21世紀風味館",
+     "category": "fast",
+     "cond": "當月壽星本人出示證件，限門市內用",
+     "evidence": "生日烤雞分享餐 $477（原價$825）…壽星出示證件享生日優惠",
+     "note": "另有生日烤炸分享餐467元（原價720元）可選",
+     "offer": "當月壽星出示證件，生日烤雞分享餐特價477元（原價825元）",
+     "officialUrl": "https://www.pec21c.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Facebook｜21風味館",
+     "sourceUrl": "https://www.facebook.com/pec21c/posts/1259648566202124/",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "bb.q CHICKEN",
+     "category": "fast",
+     "cond": "需享聚卡APP會員，當月壽星出示身分證件，單筆滿399元",
+     "evidence": "當月壽星持身分證明文件，單筆訂餐滿399元即贈年度生日禮一份",
+     "note": "板橋板農、松山、南昌聯合店不適用，生日禮內容依券面",
+     "offer": "當月壽星單筆滿399元，憑APP券贈年度生日禮一份",
+     "officialUrl": "https://www.google.com/maps/search/bb.q+CHICKEN+台灣",
+     "region": "全台",
+     "sourceLabel": "生日壽星優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/670",
+     "tags": [
+      "free",
+      "member",
+      "coupon",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "薄多義",
+     "category": "fast",
+     "cond": "當月壽星出示證件，4人同行，每桌低消2000元，提前3天電話預約",
+     "evidence": "當月壽星不限生日當天，壽星幾歲送幾隻雞翅，需提前3天電話預約",
+     "note": "各門市低消與預約規則略有差異，建議先電話確認",
+     "offer": "當月壽星幾歲就送幾隻炸雞翅，內用需提前預約",
+     "officialUrl": "https://www.bite2eatpizza.com/",
+     "region": "全台",
+     "sourceLabel": "薄多義官方網站",
+     "sourceUrl": "https://www.bite2eatpizza.com/blogs/news/%E6%AF%8F%E6%9C%88%E5%A3%BD%E6%98%9F",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "樂漢堡",
+     "category": "fast",
+     "cond": "當月壽星出示證件，4人同行，每人低消350元，提前3天預約",
+     "evidence": "當月壽星專屬優惠：幾歲就送幾塊卡滋炸雞！",
+     "note": "限內用，國小以下兒童不列入四人同行計算",
+     "offer": "當月壽星幾歲就送幾塊卡滋炸雞，內用4人同行",
+     "officialUrl": "https://www.facebook.com/LovssBurger",
+     "region": "全台",
+     "sourceLabel": "Facebook｜樂漢堡美式餐廳",
+     "sourceUrl": "https://www.facebook.com/LovssBurger/posts/1575667744568823/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "繼光香香雞",
+     "category": "fast",
+     "cond": "需加入香香會員（LINE或Ocard），當月壽星",
+     "evidence": "福利①｜當月壽星 8 折優惠 當月壽星，香香寵：生日當月享專屬 8 折優惠",
+     "note": "不可與其他優惠合併使用",
+     "offer": "加入香香會員，當月壽星消費整單享8折優惠",
+     "officialUrl": "https://www.facebook.com/Jgssgtw",
+     "region": "全台",
+     "sourceLabel": "Facebook｜繼光香香雞 J&G Fried Chicken",
+     "sourceUrl": "https://www.facebook.com/Jgssgtw/posts/1598778522288885/",
+     "tags": [
+      "member",
+      "month"
+     ]
+    },
+    {
+     "brand": "小勇士德州炸雞",
+     "category": "fast",
+     "cond": "單筆消費滿200元，當日壽星本人出示證件",
+     "evidence": "生日壽星 單筆消費200元 當日壽星 炸雞1塊免費",
+     "note": "限台北市大安區信義路門市，出發前建議先電話確認",
+     "offer": "單筆消費滿200元，當日壽星免費送炸雞1塊",
+     "officialUrl": "https://www.google.com/maps/search/小勇士德州炸雞",
+     "region": "台北市",
+     "sourceLabel": "生日壽星優惠情報站",
+     "sourceUrl": "https://happybirthday.com.tw/events/854",
+     "tags": [
+      "free",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "法大炸雞",
+     "category": "fast",
+     "cond": "需加入Ocard會員，當月壽星於APP領取生日券",
+     "evidence": "生日月 法大炸雞 優惠券領取：ocard 生日禮：【個人飽足餐】買一送一",
+     "note": "分店適用狀況依Ocard券面說明",
+     "offer": "加入Ocard會員，生日禮個人飽足餐買一送一",
+     "officialUrl": "https://www.google.com/maps/search/法大炸雞",
+     "region": "北部、中部",
+     "sourceLabel": "Threads｜@jeanjamdog_jean_0831",
+     "sourceUrl": "https://www.threads.com/@jeanjamdog_jean_0831/post/DUCN0GXkviZ/",
+     "tags": [
+      "bogo",
+      "member",
+      "month",
+      "coupon"
+     ]
+    },
+    {
+     "brand": "Popeyes",
+     "category": "fast",
+     "cond": "需加入Popeyes台灣LINE官方帳號會員，當月壽星",
+     "evidence": "打開Popeyes Line好友>>會員中心>>優惠票券 就會看到生日禮兌換券",
+     "note": "不需消費即可兌換，兌換券限生日當月使用",
+     "offer": "加入LINE會員，當月壽星免費送私房秘製比司吉1個",
+     "officialUrl": "https://www.facebook.com/popeyestw2024",
+     "region": "全台",
+     "sourceLabel": "Facebook｜Popeyes 台灣",
+     "sourceUrl": "https://www.facebook.com/popeyestw2024/posts/728471113591279/",
+     "tags": [
+      "free",
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "橋村炸雞",
+     "category": "fast",
+     "cond": "需加入六角美食通APP會員，當月壽星",
+     "evidence": "❶月會員大賞活動開跑：當月壽星：全單享8折！慶生吃炸雞最划算",
+     "note": "新會員另贈100元抵用券",
+     "offer": "當月壽星於美食通APP領券，全單享8折優惠",
+     "officialUrl": "https://www.facebook.com/KyochonTaiwan",
+     "region": "全台",
+     "sourceLabel": "Facebook｜Kyochon Taiwan 橋村炸雞",
+     "sourceUrl": "https://www.facebook.com/KyochonTaiwan/posts/740851212407111/",
+     "tags": [
+      "member",
+      "month"
+     ]
+    },
+    {
+     "brand": "起家雞",
+     "category": "fast",
+     "cond": "需加入起家雞Ocard會員，生日當月第一天發券",
+     "evidence": "(2) 生日禮：韓式手作飯糰乙份。（生日當月第一天依據當下會員等級發放生日禮物券）",
+     "note": "會員等級越高生日禮越升級，最高為頂級洋釀半半炸雞",
+     "offer": "加入Ocard會員，生日禮贈韓式手作飯糰一份",
+     "officialUrl": "https://www.cheogajip.com.tw/",
+     "region": "全台",
+     "sourceLabel": "起家雞官方網站",
+     "sourceUrl": "https://www.cheogajip.com.tw/news-detail/member/",
+     "tags": [
+      "free",
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "德州美墨炸雞",
+     "category": "fast",
+     "cond": "需Ocard會員，當月壽星出示證件，單筆消費滿150元",
+     "evidence": "德州美墨炸雞 - 消費$150送小雞塊…Ocard搜尋：德州美墨炸雞 加入就可以囉！",
+     "note": "小雞塊為椒鹽口味，兌換生日禮需出示證件",
+     "offer": "憑Ocard生日券，消費滿150元換小雞塊一份",
+     "officialUrl": "https://www.google.com/maps/search/德州美墨炸雞",
+     "region": "台北市",
+     "sourceLabel": "Threads｜@___.justjuieats",
+     "sourceUrl": "https://www.threads.com/@___.justjuieats/post/DOH-GHCExXv/",
+     "tags": [
+      "free",
+      "member",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "瑪莉珍披薩",
+     "category": "fast",
+     "cond": "壽星本人，生日當天或前後一天，限內用，午間套餐不適用",
+     "evidence": "自6/28起，壽星用餐可享八折優惠！…壽星優惠限當日或生日的前後一天內使用",
+     "note": "官方貼文為2019年，現行方案建議先電話確認",
+     "offer": "壽星本人用餐享8折，內用限定，生日前後一天內可用",
+     "officialUrl": "https://www.facebook.com/maryjanepizza2004",
+     "region": "台北市",
+     "sourceLabel": "Facebook｜Maryjane Pizza 瑪莉珍披薩",
+     "sourceUrl": "https://www.facebook.com/maryjanepizza2004/posts/10156567250006645/",
+     "tags": [
+      "birthday"
+     ]
+    }
+   ],
+   "theme": "速食／披薩／炸雞 壽星生日優惠"
+  },
+  {
+   "offers": [
+    {
+     "brand": "清心福全",
+     "category": "tea",
+     "cond": "需註冊清心福全線上點餐會員並填生日，生日當月1日發券，部分門市不適用",
+     "evidence": "以上3種會員等級還可享生日禮9折券各2張，優惠券使用期限皆為1個月",
+     "note": "生日過後才加入會員者，生日禮順延至次年度發送",
+     "offer": "生日當月贈9折券2張，全品項飲品可折抵，券期1個月",
+     "officialUrl": "https://www.chingshin.tw/",
+     "region": "全台",
+     "sourceLabel": "ETtoday旅遊雲",
+     "sourceUrl": "https://travel.ettoday.net/article/3161531.htm",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "可不可熟成紅茶",
+     "category": "tea",
+     "cond": "需加入熟成俱樂部並升等五分熟以上會員，生日前一天發券，30天內用完",
+     "evidence": "1️⃣ 可不可熟成紅茶｜當月壽星送「買一送一券」",
+     "note": "部分門市不適用，外送平台與外送票券不適用會員優惠",
+     "offer": "當月壽星贈指定飲品買一送一券，門市點一杯再送一杯",
+     "officialUrl": "https://kebuke.com/",
+     "region": "全台",
+     "sourceLabel": "Facebook｜Ocard 生活饗樂平台",
+     "sourceUrl": "https://www.facebook.com/Ocard.life/posts/921507099996978/",
+     "tags": [
+      "member",
+      "bogo",
+      "month",
+      "coupon"
+     ]
+    },
+    {
+     "brand": "茶聚 CHA'GE",
+     "category": "tea",
+     "cond": "需加入LINE會員，且須在生日前一個月完成註冊，當月壽星使用",
+     "evidence": "成為茶聚CHA'GE會員，指定品項相同茶飲買一送一券(每月不同依官方規定)，注意當月加的會員隔年才領得到生日禮唷！",
+     "note": "生日當月才加入者，需等到隔年生日才能領券",
+     "offer": "生日當月贈指定品項相同茶飲買一送一券，品項每月公告",
+     "officialUrl": "https://www.chage.com.tw/",
+     "region": "全台",
+     "sourceLabel": "好康情報誌",
+     "sourceUrl": "https://info.talk.tw/2026birthday/",
+     "tags": [
+      "member",
+      "bogo",
+      "month",
+      "coupon"
+     ]
+    },
+    {
+     "brand": "山崎咖啡所",
+     "category": "tea",
+     "cond": "需內用消費並主動告知，出示本人證件，生日當月不限次數",
+     "evidence": "當月壽星來店用餐，贈招牌手工司康一顆！當月不限次數！",
+     "note": "門市位於新北市板橋區長江路二段126號",
+     "offer": "當月壽星來店用餐，免費贈招牌手工司康一顆，當月不限次數",
+     "officialUrl": "https://www.google.com/maps/search/山崎咖啡所",
+     "region": "新北市",
+     "sourceLabel": "好康情報誌",
+     "sourceUrl": "https://info.talk.tw/2026birthday/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "TEA TOP 第一味",
+     "category": "tea",
+     "cond": "需加入TEA TOP官方LINE會員並填寫生日，生日當月發券",
+     "evidence": "tea top：加入line會員發送三張券（珍珠奶茶特價$40 x2、高山青 $25）",
+     "note": "券為指定品項折價，非整單折抵",
+     "offer": "生日當月送3張券：珍珠奶茶特價40元2張、高山青25元1張",
+     "officialUrl": "https://www.teatop.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Instagram｜@snowpear_foodie",
+     "sourceUrl": "https://www.instagram.com/p/DcQZCfDD8NT/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "萬波島嶼紅茶",
+     "category": "tea",
+     "cond": "需加入萬波「你訂」線上點餐會員並填生日，生日前3天發券",
+     "evidence": "萬波島嶼紅茶：成為會員即可享 5 元折價券 2 張 ＋ 10 元免費加料券 2 張。",
+     "note": "折價券與加料券分開使用，實際品項依券面",
+     "offer": "生日禮送5元折價券2張＋10元免費加料券2張",
+     "officialUrl": "https://wanpotea.com/",
+     "region": "全台",
+     "sourceLabel": "Instagram｜@nidin520",
+     "sourceUrl": "https://www.instagram.com/p/DTxA1JCgNgN/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "成真咖啡",
+     "category": "tea",
+     "cond": "需為夢想金卡會員（累積消費滿6,001元），生日當月兌換",
+     "evidence": "生日禮-價值320元舒芙蕾+1杯飲品(一份)",
+     "note": "銀卡會員僅贈舒芙蕾1份，生日當日消費另加贈20點",
+     "offer": "金卡會員生日禮為價值320元舒芙蕾1份＋飲品1杯",
+     "officialUrl": "https://www.cometrue-coffee.com/",
+     "region": "全台",
+     "sourceLabel": "生日優惠情報站 happybirthday.com.tw",
+     "sourceUrl": "https://happybirthday.com.tw/events/265",
+     "tags": [
+      "member",
+      "free",
+      "month"
+     ]
+    },
+    {
+     "brand": "黑沃咖啡",
+     "category": "tea",
+     "cond": "需為金卡會員（一年內消費滿5,000元），點數限生日當月用完",
+     "evidence": "生日禮：金卡會員於生日當月系統將自動贈送10,000點，不限使用商品，需於生日當月使用完畢。",
+     "note": "官網說明5,000點價值50元，點數可折抵所有商品",
+     "offer": "金卡會員生日當月贈10,000點，可折抵全品項約100元",
+     "officialUrl": "https://www.hwccoffee-shop.com/",
+     "region": "全台",
+     "sourceLabel": "黑沃咖啡官網",
+     "sourceUrl": "https://www.hwccoffee-shop.com/Article/Detail/91133",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "CAFE!N 硬咖啡",
+     "category": "tea",
+     "cond": "需下載CAFE!N APP註冊會員，並在生日當月1日前完成註冊",
+     "evidence": "下載官方app註冊會員 生日當月會收到100元折價券 分別是門市（無限制）官網/APP各$50（滿五百折）",
+     "note": "貼文註明由硬咖啡提供，生日禮於當月1日發送",
+     "offer": "生日當月送100元折價券：門市50元不限金額、官網50元滿500折",
+     "officialUrl": "https://www.cafein.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Instagram｜@galaboykimo",
+     "sourceUrl": "https://www.instagram.com/p/DUIPDS7D_oF/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "cama café",
+     "category": "tea",
+     "cond": "需為玩咖會員（一年內消費滿3,000元）或大咖會員，生日當月使用",
+     "evidence": "《玩咖》▸生日禮 : 會員生日當月享$25元禮券*2",
+     "note": "大咖會員生日另享飲品買一送一券2張",
+     "offer": "玩咖會員生日當月送25元禮券2張，大咖會員加送買一送一券2張",
+     "officialUrl": "https://www.camacafe.com/",
+     "region": "全台",
+     "sourceLabel": "cama café 官網",
+     "sourceUrl": "https://www.camacafe.com/NewDetail/231",
+     "tags": [
+      "member",
+      "coupon",
+      "bogo",
+      "month"
+     ]
+    },
+    {
+     "brand": "CHIT CHAT Cafe",
+     "category": "tea",
+     "cond": "需加入Ocard會員，憑券至南京店、寶清店兌換",
+     "evidence": "他們家的生日禮是「飲料買一送一」，是以價低者折抵優先。",
+     "note": "目前僅南京店、寶清店可兌換",
+     "offer": "生日當月贈飲品買一送一券1張，兩杯以價低者折抵",
+     "officialUrl": "https://www.facebook.com/CHITCHATCafe2020/",
+     "region": "台北市",
+     "sourceLabel": "Dcard｜美食板",
+     "sourceUrl": "https://www.dcard.tw/f/food/p/261175639",
+     "tags": [
+      "member",
+      "bogo",
+      "month",
+      "coupon"
+     ]
+    },
+    {
+     "brand": "六盛茶苑",
+     "category": "tea",
+     "cond": "限生日當天，本人出示證件，內用或外帶自取皆可",
+     "evidence": "生日六盛幫您過，當日壽星本人舒芙蕾5折!",
+     "note": "活動門市為高雄富民、鹽埕埔、文山、楠梓及屏東等店",
+     "offer": "當日壽星本人購買舒芙蕾鬆餅任一口味，整份享5折優惠",
+     "officialUrl": "https://www.liushengtea.com/",
+     "region": "南部",
+     "sourceLabel": "六盛茶苑官網",
+     "sourceUrl": "https://www.liushengtea.com/news_detail/1",
+     "tags": [
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "丘森茶室",
+     "category": "tea",
+     "cond": "需加入Ocard會員並填生日，當月壽星至門市兌換",
+     "evidence": "丘森茶室台中金典店 Ocard會員 當月壽星 買一送一",
+     "note": "貼文為台中金典店實例，實際兌換品項依門市公告",
+     "offer": "當月壽星飲料買一送一，同品項第二杯由店家招待",
+     "officialUrl": "https://chosen-tea.com/",
+     "region": "全台",
+     "sourceLabel": "Threads｜@yuan0a0",
+     "sourceUrl": "https://www.threads.com/@yuan0a0/post/DakUvlRj6OH/",
+     "tags": [
+      "member",
+      "bogo",
+      "month"
+     ]
+    },
+    {
+     "brand": "吳家紅茶冰",
+     "category": "tea",
+     "cond": "需加入Ocard會員，生日前1天前完成註冊，當月壽星使用",
+     "evidence": "吳家紅茶冰有30元 一杯純茶…吳家紅茶冰好像是生日每月1日發送",
+     "note": "依推文，生日禮券於生日當月1日發送",
+     "offer": "生日當月送30元純茶兌換券1張，可免費換一杯紅茶",
+     "officialUrl": "https://www.google.com/maps/search/吳家紅茶冰",
+     "region": "全台",
+     "sourceLabel": "PTT｜省錢板 Lifeismoney",
+     "sourceUrl": "https://www.ptt.cc/bbs/Lifeismoney/M.1784384891.A.D19.html",
+     "tags": [
+      "member",
+      "free",
+      "month",
+      "coupon"
+     ]
+    },
+    {
+     "brand": "Semeur 聖娜",
+     "category": "tea",
+     "cond": "需加入Semeur Ocard會員並填寫生日，當月系統自動發券",
+     "evidence": "加入聖娜的OCARD會員，記得填寫生日資料，在生日當月內，OCARD app系統會自動發券",
+     "note": "麵包店附設咖啡，券可兌換大杯特選美式",
+     "offer": "生日當月免費兌換大杯特選美式咖啡1杯，冰熱不限",
+     "officialUrl": "https://www.google.com/maps/search/聖娜 Semeur",
+     "region": "全台",
+     "sourceLabel": "痞客邦｜Azumin",
+     "sourceUrl": "https://ayiyusw.pixnet.net/blog/posts/17347533378",
+     "tags": [
+      "member",
+      "free",
+      "month"
+     ]
+    }
+   ],
+   "theme": "台灣手搖飲／咖啡壽星生日優惠（2026）"
+  },
+  {
+   "offers": [
+    {
+     "brand": "一之軒",
+     "category": "dessert",
+     "cond": "需加入一之軒LINE官方帳號會員，達優植會員等級，生日當月收券",
+     "evidence": "優植會員：會員在生日當月月初前三天可收到系統自動發送的當月生日蛋糕800元電子折價券",
+     "note": "生日券限8吋以下蛋糕，發券後35天內用完；品植8折、超植5折",
+     "offer": "優植會員生日當月可領800元蛋糕折價券，折抵8吋以下蛋糕",
+     "officialUrl": "https://www.ijysheng.com/",
+     "region": "北部",
+     "sourceLabel": "一之軒官網｜會員權益",
+     "sourceUrl": "https://www.ijysheng.com/pages/%E6%9C%83%E5%93%A1%E6%AC%8A%E7%9B%8A",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "酷聖石 Cold Stone",
+     "category": "dessert",
+     "cond": "需為會員本人，生日當月於門市出示正本證件，限直營門市",
+     "evidence": "生日當月享蛋糕/冰心捲折200元優惠，會員本人限定，於生日當月出示正本證件，可享優惠",
+     "note": "優惠至2026/12/31，不適用店中店與外送平台，不得與其他優惠併用",
+     "offer": "生日當月買冰淇淋蛋糕或冰心捲現折200元，切片蛋糕除外",
+     "officialUrl": "https://www.coldstone.com.tw/",
+     "region": "全台",
+     "sourceLabel": "COLD STONE 官網｜會員專屬訊息",
+     "sourceUrl": "https://www.coldstone.com.tw/member.html",
+     "tags": [
+      "member",
+      "id",
+      "month"
+     ]
+    },
+    {
+     "brand": "多那之 DONUTES",
+     "category": "dessert",
+     "cond": "需下載享點APP註冊會員，生日當月登入APP自行領取生日禮",
+     "evidence": "享點會員生日禮：單筆消費95折券乙張、$10蛋糕折價券乙張；金點會員生日禮：85折券乙張、$100蛋糕折價券乙張",
+     "note": "金點會員需當年度累積滿200點；生日禮皆須登入APP領取",
+     "offer": "生日當月APP領券享單筆95折加10元蛋糕折價，金點會員85折加100元",
+     "officialUrl": "https://www.donutes.com.tw/",
+     "region": "全台",
+     "sourceLabel": "多那之官網｜享點會員權益公告",
+     "sourceUrl": "https://www.donutes.com.tw/tw/news/%E4%BA%AB%E9%BB%9E%E6%9C%83%E5%93%A1%E5%88%86%E7%B4%9A%E5%88%B6%E5%BA%A6%E8%88%87%E5%B0%88%E5%B1%AC%E6%AC%8A%E7%9B%8A?category=group",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "鮮芋仙",
+     "category": "dessert",
+     "cond": "需加入鮮芋仙Ocard會員，當月壽星於APP領券後使用",
+     "evidence": "\\ 8月生日優惠 / ▶開丼｜入會禮2點+生日禮10點 ▶鮮芋仙｜單筆消費88折",
+     "note": "88折券限台北、新北門市使用，台北松菸店不適用",
+     "offer": "生日當月憑Ocard會員券，門市單筆消費享88折優惠",
+     "officialUrl": "https://www.facebook.com/meetfreshtaiwan/",
+     "region": "北部",
+     "sourceLabel": "Threads｜@___.justjuieats",
+     "sourceUrl": "https://www.threads.com/@___.justjuieats/post/DcydkjJmiR6/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "哈肯舖",
+     "category": "dessert",
+     "cond": "需加入哈肯舖Ocard會員，當月壽星於APP領取生日券",
+     "evidence": "▶這味泰泰｜買一送一 ▶哈肯舖｜入會禮20點+生日禮9折",
+     "note": "生日禮為9折券，使用限制依Ocard券面說明",
+     "offer": "生日當月憑Ocard生日券，門市單筆消費享9折優惠",
+     "officialUrl": "https://www.hoganbakery.com.tw/",
+     "region": "北部",
+     "sourceLabel": "Threads｜@___.justjuieats",
+     "sourceUrl": "https://www.threads.com/@___.justjuieats/post/DcydkjJmiR6/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "Semeur 聖娜",
+     "category": "dessert",
+     "cond": "需下載Ocard APP並加入會員，生日當月領券，可免消費兌換咖啡",
+     "evidence": "✨Semeur 聖娜 ✨生日禮：任選麵包買三送一、免消費換大杯特選美式",
+     "note": "建議使用前兩天先加入Ocard會員，避免生日券尚未生效",
+     "offer": "生日當月免費換大杯特選美式1杯，另享麵包任選買3送1",
+     "officialUrl": "https://www.semeur.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Threads｜@yebe_1922",
+     "sourceUrl": "https://www.threads.com/@yebe_1922/post/Da-9acSD_fJ/",
+     "tags": [
+      "free",
+      "member",
+      "bogo",
+      "month"
+     ]
+    },
+    {
+     "brand": "自己做烘焙聚樂部",
+     "category": "dessert",
+     "cond": "需註冊官網會員並出示本人證件，限12歲以上壽星本人",
+     "evidence": "生日當天，不分國籍，只要出示本人證件和官網會員資訊，即可享受以下四選一優惠：1. 免費製作我的生日蛋糕",
+     "note": "陪同者需另做一份甜點；僅限生日當天，無當月優惠",
+     "offer": "生日當天免費製作4吋生日蛋糕1個，或69折換購其他甜點",
+     "officialUrl": "https://www.mydiybc.com/",
+     "region": "全台",
+     "sourceLabel": "自己做烘焙聚樂部官網｜當日壽星優惠",
+     "sourceUrl": "https://www.mydiybc.com/home/menu?id=01c6d0fe-5c2f-4313-85e0-8b39f08a851c",
+     "tags": [
+      "free",
+      "birthday",
+      "id",
+      "member"
+     ]
+    },
+    {
+     "brand": "艾立蛋糕 Elly Family",
+     "category": "dessert",
+     "cond": "需為艾立Ocard銀卡會員，生日當天出示證件兌換",
+     "evidence": "9️⃣艾立蛋糕：銀卡-不限金額消費贈柑橘瑪德蓮",
+     "note": "門市分布台北內湖與新竹；實際效期依會員券面為準",
+     "offer": "生日當天不限金額消費，即贈柑橘瑪德蓮2入一盒",
+     "officialUrl": "https://www.elly.com.tw/",
+     "region": "北部",
+     "sourceLabel": "Threads｜@172_pic",
+     "sourceUrl": "https://www.threads.com/@172_pic/post/DeQpnHLk4zQ",
+     "tags": [
+      "free",
+      "member",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "聖瑪莉 SUNMERRY",
+     "category": "dessert",
+     "cond": "需加入Ocard APP會員，生日當月領券，買1送1限購1組",
+     "evidence": "SUNMERRY 聖瑪莉針對Ocard APP會員推出生日月優惠，壽星在生日當月可享指定商品買1送1",
+     "note": "買1送1為指定商品五選一，限購1次1組",
+     "offer": "生日當月指定麵包買1送1，購買6吋以上圓形蛋糕再享85折",
+     "officialUrl": "https://www.sunmerry.com.tw/",
+     "region": "全台",
+     "sourceLabel": "食尚玩家｜2026壽星甜點優惠懶人包",
+     "sourceUrl": "https://supertaste.tvbs.com.tw/food/361502",
+     "tags": [
+      "bogo",
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "花比麵包坊",
+     "category": "dessert",
+     "cond": "需下載Cosmos CLUB APP綁定會員，本人出示含生日證件",
+     "evidence": "花比麵包坊 (下載Cosmos CLUB) 註冊登入並輸入推薦碼 註冊贈點100點 可以免費換一整個大麵包 生日再送免費蛋糕",
+     "note": "新會員註冊可得100點，另可兌換麵包或甜點",
+     "offer": "生日當月免費兌換單片生日蛋糕1份，不需另外消費",
+     "officialUrl": "https://www.taipeigarden.com.tw/restaurants/hanabby-bakery/",
+     "region": "台北市",
+     "sourceLabel": "Threads｜@syt10_15",
+     "sourceUrl": "https://www.threads.com/@syt10_15/post/DgHWkf_k-AG",
+     "tags": [
+      "free",
+      "member",
+      "coupon",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "善菓屋",
+     "category": "dessert",
+     "cond": "需下載善菓蔬食APP加入會員，並任消費一品項",
+     "evidence": "善菓屋｜生日禮（焦糖達克瓦茲）補充：善菓屋入會禮、生日禮可同時兌換，需任消費一品項",
+     "note": "門市位於台北松江、京站、南西等商圈",
+     "offer": "生日禮免費兌換焦糖達克瓦茲1份，可與入會禮同時領",
+     "officialUrl": "https://www.gooddeedstw.com/pages/sharingnature",
+     "region": "北部",
+     "sourceLabel": "Threads｜@lin.1.31",
+     "sourceUrl": "https://www.threads.com/@lin.1.31/post/DUAp2u_kpYA/",
+     "tags": [
+      "free",
+      "member",
+      "month"
+     ]
+    },
+    {
+     "brand": "HABIBI Pâtisserie",
+     "category": "dessert",
+     "cond": "需LINE搜尋@habibimacaron加入會員，前一個月27日前加入",
+     "evidence": "歡迎 Line搜尋 @habibimacaron 加入會員，即享1入生日禮盒（每月27日發送隔月壽星，逾期恕不補發）",
+     "note": "系統每月27日發送隔月壽星券，當月才加入會領不到",
+     "offer": "生日當月免費兌換馬卡龍1入生日禮盒，無低消限制",
+     "officialUrl": "https://www.instagram.com/habibipatisserie/",
+     "region": "台北市",
+     "sourceLabel": "Threads｜@habibipatisserie",
+     "sourceUrl": "https://www.threads.com/@habibipatisserie/post/DbAEGtFkYCf",
+     "tags": [
+      "free",
+      "member",
+      "month"
+     ]
+    },
+    {
+     "brand": "菠蘿麵包 ぼろパン BOLO PAN",
+     "category": "dessert",
+     "cond": "需加入Ocard APP會員，生日當月領券，需達50元低消",
+     "evidence": "單筆消費低消滿 $50，即可免費兌換「冰火菠蘿油」1 個",
+     "note": "入會禮為滿50元送海鹽奶油卷1個",
+     "offer": "生日當月單筆消費滿50元，免費兌換冰火菠蘿油1個",
+     "officialUrl": "https://www.bolopan.com/",
+     "region": "台北市",
+     "sourceLabel": "Janet Chen 部落格｜2026壽星生日優惠懶人包",
+     "sourceUrl": "https://janetchen0707.com/birthday-deals-taiwan/",
+     "tags": [
+      "free",
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "涼食帖",
+     "category": "dessert",
+     "cond": "需加入Ocard APP會員，生日當月領券，限忠孝門市使用",
+     "evidence": "涼食帖：加入 Ocard APP會員，憑券兌換，僅限忠孝門市使用；優惠內容為甜品買三送三",
+     "note": "入會禮為購買兩件八折兌換券",
+     "offer": "生日當月甜品買3送3，一次可帶走6份甜品",
+     "officialUrl": "https://www.facebook.com/blinghousetw/",
+     "region": "台北市",
+     "sourceLabel": "Janet Chen 部落格｜2026壽星生日優惠懶人包",
+     "sourceUrl": "https://janetchen0707.com/birthday-deals-taiwan/",
+     "tags": [
+      "bogo",
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "明星西點咖啡",
+     "category": "dessert",
+     "cond": "需加入Ocard APP會員，當月壽星憑生日券兌換",
+     "evidence": "生日當月來店消費享擇一贈送：送切片蛋糕一份、送私房前菜一份(俄羅斯魚凍限內用)",
+     "note": "入會禮贈明星濾掛咖啡乙包",
+     "offer": "生日當月消費可擇一兌換切片蛋糕1份或私房前菜1份",
+     "officialUrl": "https://www.astoria.com.tw/",
+     "region": "台北市",
+     "sourceLabel": "Janet Chen 部落格｜2026壽星生日優惠懶人包",
+     "sourceUrl": "https://janetchen0707.com/birthday-deals-taiwan/",
+     "tags": [
+      "free",
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "山海豆花",
+     "category": "dessert",
+     "cond": "需加入忠泰生活圈APP會員，出示APP條碼與證件領券",
+     "evidence": "C.5F 山海豆花 白玉粉圓絹豆花；憑券可免費兌換以下品項5選1",
+     "note": "生日禮票券效期至次月7日，需至NOKE 2F服務中心領取",
+     "offer": "當月壽星免費兌換白玉粉圓絹豆花1碗，僅限外帶",
+     "officialUrl": "https://noke.jutretail.com.tw/brand/117",
+     "region": "台北市",
+     "sourceLabel": "NOKE 忠泰樂生活官網｜2026會員生日禮",
+     "sourceUrl": "https://noke.jutretail.com.tw/news/606",
+     "tags": [
+      "free",
+      "member",
+      "coupon",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "PAUL",
+     "category": "dessert",
+     "cond": "需加入PAUL Ocard會員，生日當月憑生日券使用，每日限1次",
+     "evidence": "PAUL針對會員推出生日月專屬優惠，壽星在生日當月憑生日禮物券，單筆消費滿500元，就能免費獲得精選甜點1份",
+     "note": "不包含現做甜點，品項依門市供應為準，內用外帶皆可",
+     "offer": "生日當月單筆消費滿500元，免費贈320元以內精選甜點1份",
+     "officialUrl": "https://www.paultaiwan.com/",
+     "region": "全台",
+     "sourceLabel": "食尚玩家｜2026壽星甜點優惠懶人包",
+     "sourceUrl": "https://supertaste.tvbs.com.tw/food/361502",
+     "tags": [
+      "free",
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "御前上茶",
+     "category": "dessert",
+     "cond": "需加入御前上茶會員領取生日券，當月壽星本人使用",
+     "evidence": "【甜點】①⑨泡芙爺爺 買2送1顆日式泡芙 ②⓪御前上茶 霜淇淋買一送一、飲品送生乳捲",
+     "note": "貼文為10月壽星實測，實際內容依當月會員券面為準",
+     "offer": "生日當月霜淇淋買1送1，點飲品再送生乳捲1份",
+     "officialUrl": "https://gozenkamicha.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Threads｜@shu__ning",
+     "sourceUrl": "https://www.threads.com/@shu__ning/post/DfxDdqxn_O3",
+     "tags": [
+      "bogo",
+      "member",
+      "coupon",
+      "month"
+     ]
+    }
+   ],
+   "theme": "dessert"
+  },
+  {
+   "offers": [
+    {
+     "brand": "星聚點 KTV",
+     "category": "entertainment",
+     "cond": "壽星生日月（前月21日至次月10日），消費人數達5人以上，訂位時告知並出示證件",
+     "evidence": "消費人數達5人以上即贈表演秀…壽星本人生日月訂位，贈送玫瑰花乙支；選擇個人計價消費贈送炸點雙拼盤乙份",
+     "note": "表演秀限週日20:00起、週五週六20:00起時段，需點餐式包廂或歡唱包套消費",
+     "offer": "生日月壽星免費看7分鐘生日秀，個人計價送炸點雙拼盤，包廂計價送珍珠香腸與歡樂壺",
+     "officialUrl": "https://www.newcbparty.com/",
+     "region": "台北市",
+     "sourceLabel": "星聚點官網｜生日秀與生日禮",
+     "sourceUrl": "http://www.newcbparty.com/mobile/reward/birthday.html",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "享溫馨 KTV",
+     "category": "entertainment",
+     "cond": "需提前訂位並告知慶生需求，現場出示證件",
+     "evidence": "本公司提供以下溫馨服務…◇代訂蛋糕。◇免費Wifi無線上網。◇生日提供免費慶生服務。",
+     "note": "官方粉專曾公告生日歡唱預約送蛋糕，各店做法略有差異，建議訂位時先確認",
+     "offer": "生日預約歡唱提供免費慶生服務，並可代訂生日蛋糕一起慶生",
+     "officialUrl": "https://www.sws.com.tw/",
+     "region": "南部",
+     "sourceLabel": "享溫馨庭園式KTV 官網｜溫馨服務",
+     "sourceUrl": "https://www.sws.com.tw/service.html",
+     "tags": [
+      "free",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "Sing Go 聚唱派對",
+     "category": "entertainment",
+     "cond": "需訂位前24小時加入樂享會員，週日至週五14:59前進場，每位99元餐飲低消",
+     "evidence": "壽星優惠『4H 包廂費$1099元券』活動內容 A.壽星本人須於訂位日前一天辦會員方可使用",
+     "note": "大包廂以上不適用，需另加10%服務費；信義、西門、板橋等門市皆可",
+     "offer": "壽星會員贈4小時包廂費1099元券，另享明碼計費買2小時送2小時",
+     "officialUrl": "https://www.singgopartyktv.com/",
+     "region": "北部",
+     "sourceLabel": "Sing Go 聚唱派對｜會員專區壽星優惠",
+     "sourceUrl": "https://www.singgoparty.com/%E6%9C%83%E5%93%A1%E5%B0%88%E5%8D%80%E3%80%90%E5%A3%BD%E6%98%9F%E5%84%AA%E6%83%A0%E3%80%91/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "MUVIE CINEMAS",
+     "category": "entertainment",
+     "cond": "當月壽星，觀影當日出示證件，非會員也可使用",
+     "evidence": "凡當月壽星至MUCROWN影廳購買【單人套票】觀影並享用餐飲美饌，加碼贈送「專屬甜點+拍立得生日卡」乙份",
+     "note": "限MUVIE CINEMAS台北松仁10樓MUCROWN影廳，團劃、包廳與免費票不適用",
+     "offer": "當月壽星買MUCROWN單人套票觀影加用餐，贈專屬甜點與拍立得生日卡",
+     "officialUrl": "https://www.vscinemas.com.tw/",
+     "region": "台北市",
+     "sourceLabel": "威秀影城官網｜MUCROWN 2026壽星禮遇",
+     "sourceUrl": "https://www.vscinemas.com.tw/event/detail.aspx?id=3921",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "環球影城",
+     "category": "entertainment",
+     "cond": "需為影城會員，生日當天出示證件，每年限領一次",
+     "evidence": "會員於生日當天享公司招待電影票一張(限兌換當日場次)，遇片長超過2.5小時、3D須補差額",
+     "note": "生日禮領取以一次/年為限，重複辦卡不可重複領取",
+     "offer": "會員生日當天免費招待一般電影票一張，限兌換當日場次",
+     "officialUrl": "https://www.u-movie.com.tw/cinema/index.php?portal=cinema",
+     "region": "高雄市",
+     "sourceLabel": "高雄環球影城官網｜會員權益",
+     "sourceUrl": "https://u-movie.com.tw/cinema/page.php?ver=tw&data_nav=509&page_type=page&vid=6595&portal=cinema",
+     "tags": [
+      "free",
+      "member",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "in89豪華影城",
+     "category": "entertainment",
+     "cond": "需會員，生日當月本人帶實體證件至原辦卡影城服務台領取",
+     "evidence": "【映卡】：一般電影票一張…生日當月份於原辦卡影城營業時間內，本人攜帶實體身份證件至影城服務櫃檯領取",
+     "note": "生日當月才入會者，生日禮次年生日月才發送；贈票各地區不通用",
+     "offer": "映卡會員生日當月贈一般電影票1張、金映卡2張，再送爆米花或紅利金3選1",
+     "officialUrl": "https://www.in89cinemax.com/",
+     "region": "桃園市",
+     "sourceLabel": "in89豪華影城官網｜會員生日禮",
+     "sourceUrl": "https://www.in89cinemax.com/member_gift.aspx?TheaterId=1",
+     "tags": [
+      "free",
+      "member",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "麗寶樂園",
+     "category": "entertainment",
+     "cond": "當月壽星，現場出示證件正本或於官網線上購票",
+     "evidence": "當月壽星 享 專屬 購票優惠 探索世界/馬拉灣(水陸擇一) ▷ 本人$650元 (原價$1,300元)；同行親友享$799元",
+     "note": "活動至2026/12/31，天空之夢摩天輪壽星與同行3人享200元",
+     "offer": "當月壽星探索世界或馬拉灣門票650元，同行親友799元，水陸雙園999元",
+     "officialUrl": "https://www.lihpaoresort.com/",
+     "region": "台中市",
+     "sourceLabel": "麗寶樂園官網｜2026生日我最大",
+     "sourceUrl": "https://www.lihpaoresort.com/LihpaolandApp/fenotice/discoverdetail?SystemId=df40156f-e7af-11f0-815d-005056854148",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "劍湖山世界",
+     "category": "entertainment",
+     "cond": "限本人，以身分證國曆生日為準，現場出示證件",
+     "evidence": "當日壽星，全日暢玩100元/人 當月壽星，全日暢玩399元/人…驗票時請出示本人身分證",
+     "note": "頁面公告活動至2026/11/30，2027年方案以官網最新公告為準",
+     "offer": "當日壽星全日暢玩100元，當月壽星399元，限本人現場購票入園",
+     "officialUrl": "https://www.janfusun.com.tw/",
+     "region": "雲林縣",
+     "sourceLabel": "劍湖山世界官網｜樂園優惠一覽",
+     "sourceUrl": "https://www.janfusun.com.tw/html/news/show.php?unid=2&kid=2&nid=638",
+     "tags": [
+      "birthday",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "六福村主題遊樂園",
+     "category": "entertainment",
+     "cond": "限本人，需出示身分證或健保卡，現場購票",
+     "evidence": "活動期間，生肖屬馬、當月壽星於現場購票本人可享優惠$690，同行親友可享優惠價$799(至多4位)",
+     "note": "活動至2026/12/30，六福水樂園不適用，入園後不再受理",
+     "offer": "當月壽星現場購票690元，同行親友799元，最多4位同享優惠",
+     "officialUrl": "https://www.leofoovillage.com.tw/",
+     "region": "新竹縣",
+     "sourceLabel": "六福村官網｜現場購票優惠總整理",
+     "sourceUrl": "https://www.leofoovillage.com.tw/Infos/News/onsitesales",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "頑皮世界野生動物園",
+     "category": "entertainment",
+     "cond": "當月壽星出示證件，春節初一至初五不適用",
+     "evidence": "年滿六歲當月壽星出示證件可享350元優惠，同行一位同享優惠。農曆春節初一至初五不適用",
+     "note": "優惠至2026/12/31，各項優惠不得併用",
+     "offer": "滿6歲當月壽星門票350元，同行1人同享350元優惠價",
+     "officialUrl": "https://www.wanpiworldzoo.com.tw/",
+     "region": "台南市",
+     "sourceLabel": "頑皮世界官網｜票價優惠方案",
+     "sourceUrl": "https://www.wanpiworldzoo.com.tw/article_d.php?lang=tw&tb=1&id=33",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "遠雄海洋公園",
+     "category": "entertainment",
+     "cond": "12月出生壽星，現場或官網商城購票，需出示證件",
+     "evidence": "【生日我最大】12月壽星限定 全票買一送一 凡12月出生的壽星，享兩人同行 全票990元入園優惠！",
+     "note": "限2026/12/1-12/31，網路商城限量，不得與其他優惠併用",
+     "offer": "12月壽星全票買一送一，兩人同行入園只要990元",
+     "officialUrl": "https://www.farglory-oceanpark.com.tw/",
+     "region": "花蓮縣",
+     "sourceLabel": "遠雄海洋公園官網｜週年慶優惠",
+     "sourceUrl": "https://www.farglory-oceanpark.com.tw/zh-Hant/info-in/d25zI8AHsbQJ4gI8/857yn93NX3Ms2pId",
+     "tags": [
+      "bogo",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "湯姆熊歡樂世界",
+     "category": "entertainment",
+     "cond": "需湯姆熊VIP會員，本人持卡並出示身分證，不可代領",
+     "evidence": "湯姆熊VIP會員生日當月 持卡至門市單筆消費滿#300元 即贈 ❰ 500張彩票➕生日卡 ❱",
+     "note": "生日卡含兌幣券與商品抵用券，部分小型門市不適用",
+     "offer": "VIP會員生日當月單筆消費滿300元，贈500張彩票與生日卡",
+     "officialUrl": "https://www.tomsworld.com.tw/",
+     "region": "全台",
+     "sourceLabel": "湯姆熊官網｜VIP會員生日優惠",
+     "sourceUrl": "https://www.tomsworld.com.tw/news_in.aspx?modid=7&nid=2426&mnuid=1081&noframe2=1&doprint=1",
+     "tags": [
+      "member",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "FunLock 放樂工作室",
+     "category": "entertainment",
+     "cond": "需提前預約且預約人為壽星本人，3人以上開場，出示證件並分享貼文",
+     "evidence": "當日壽星可享有免費玩「一場」密室之優惠。需提前預約，預約人須為「當日壽星本人」",
+     "note": "每場限1位壽星，台北館與台中館皆適用，當日臨時預約不適用",
+     "offer": "當日壽星免費玩一場密室，8款指定主題任選",
+     "officialUrl": "https://funlockstudio.com/",
+     "region": "北部、中部",
+     "sourceLabel": "FunLock 放樂工作室官網｜密室優惠活動",
+     "sourceUrl": "https://funlockstudio.com/coupon/",
+     "tags": [
+      "free",
+      "birthday",
+      "id",
+      "review"
+     ]
+    },
+    {
+     "brand": "Escapeholics 密室逃脫",
+     "category": "entertainment",
+     "cond": "需輸入優惠碼birthday2026預約，出示證件並完成五星評論",
+     "evidence": "凡於 2026 年當月生日之壽星…完成上述任務，壽星本人當場次遊玩費用【直接半價】",
+     "note": "每位壽星每日限用一次、每場限一人，不得與學生或文化幣優惠併用",
+     "offer": "當月壽星本人該場次密室遊玩費用直接半價，每場限一位",
+     "officialUrl": "https://booking.escapeholics.com/",
+     "region": "台北市",
+     "sourceLabel": "Facebook｜Escapeholics 密室逃脫",
+     "sourceUrl": "https://www.facebook.com/Escapeholics/posts/-2026-%E5%A3%BD%E6%98%9F%E5%BC%B7%E5%8A%9B%E6%87%89%E6%8F%B4-%E6%B4%BB%E5%8B%95%E5%B0%8D%E8%B1%A1%E5%87%A1%E6%96%BC-2026-%E5%B9%B4%E7%95%B6%E6%9C%88%E7%94%9F%E6%97%A5%E4%B9%8B%E5%A3%BD%E6%98%9F-%E6%B4%BB%E5%8B%95%E6%9C%9F%E9%96%93%E5%8D%B3%E6%97%A5%E8%B5%B7-%E8%87%B3-2026-%E5%B9%B4-12-%E6%9C%88-31-%E6%97%A5%E6%AD%A2-%E6%8C%87%E5%AE%9A%E4%BB%BB%E5%8B%991-%E6%96%BC-escapeholi/920876247271990/",
+     "tags": [
+      "month",
+      "id",
+      "review",
+      "coupon"
+     ]
+    },
+    {
+     "brand": "E7PLAY",
+     "category": "entertainment",
+     "cond": "需E7PLAY紅卡或金卡會員，壽星本人於生日前後7天內使用",
+     "evidence": "紅、金卡會員壽星本人「生日前、後7天」，攜伴同行，「2人同行、1人免費」入館暢玩",
+     "note": "集滿2章可免費升紅卡；高雄三多店亦適用，與門票買一送一券不同",
+     "offer": "紅卡、金卡會員壽星生日前後7天，2人同行1人免費入館暢玩",
+     "officialUrl": "https://www.e7play.com.tw/",
+     "region": "北部",
+     "sourceLabel": "E7PLAY官網｜紅金卡生日禮公告",
+     "sourceUrl": "https://www.e7play.com.tw/index.php/newslist/11-hot-news/789-20250506-rgmemberbday",
+     "tags": [
+      "member",
+      "bogo"
+     ]
+    }
+   ],
+   "theme": "娛樂類（KTV、樂園、影城、密室逃脫、保齡球、健身房）壽星生日優惠"
+  },
+  {
+   "offers": [
+    {
+     "brand": "屈臣氏",
+     "category": "shopping",
+     "cond": "需寵i會員，且於生日前一個月25日前完成開卡，當月壽星",
+     "evidence": "寵i會員於生日當月可於屈臣氏APP電子錢包獲得電子折價券乙張，一般寵i會員享9折電子折價券",
+     "note": "點金VIP壽星為85折券、最高折500元；生日當月才加入的會員恕不適用",
+     "offer": "生日當月APP發送9折電子折價券，單筆消費最高可折抵300元",
+     "officialUrl": "https://www.watsons.com.tw/",
+     "region": "全台",
+     "sourceLabel": "屈臣氏官網｜寵i會員權益",
+     "sourceUrl": "https://www.watsons.com.tw/member-benefits",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "康是美",
+     "category": "shopping",
+     "cond": "需uniopen會員，限生日當月5號當天結帳出示會員卡",
+     "evidence": "生日點數30倍送：生日當月5號任選1次消費領取，結帳前出示會員卡過刷，消費(折抵後)滿2元以上，每消費1元可累積30倍OPENPOINT",
+     "note": "實體門市與網購eShop擇一領取；不得同時參加週二點數6倍送",
+     "offer": "生日當月5號消費不限金額，每1元累積30倍OPENPOINT，最高回饋957點",
+     "officialUrl": "https://www.cosmed.com.tw/",
+     "region": "全台",
+     "sourceLabel": "康是美官網｜一般會員福利",
+     "sourceUrl": "https://www.cosmed.com.tw/welfare.aspx",
+     "tags": [
+      "member",
+      "month"
+     ]
+    },
+    {
+     "brand": "寶雅",
+     "category": "shopping",
+     "cond": "需POYA數位會員，當月壽星，於APP領券後門市或線上使用",
+     "evidence": "生日禮_生日購物金：生日當月1號，於APP發放$250折價券，【門市】或【線上買】單筆消費滿$2,000可折$250",
+     "note": "每卡每年限贈乙次；生日當月5號消費另有普卡5倍、金卡36倍點數回饋",
+     "offer": "生日當月APP發放250元折價券，單筆消費滿2,000元可折250元",
+     "officialUrl": "https://www.poyabuy.com.tw/",
+     "region": "全台",
+     "sourceLabel": "寶雅官網｜2026年寶雅會員權益",
+     "sourceUrl": "https://www.poyabuy.com.tw/site/membership",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "大樹藥局",
+     "category": "shopping",
+     "cond": "需下載大樹藥局App註冊會員，當月壽星出示證件",
+     "evidence": "2️⃣月月領好禮 🎁每月領$50折價券 🎁生日再領$100生日禮",
+     "note": "另一則貼文說明生日當月出示身分證、健保卡或駕照擇一即可領取",
+     "offer": "生日當月可領100元生日禮折價券，不限消費金額即可領取",
+     "officialUrl": "https://www.greattree.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Instagram｜@greattree_tw",
+     "sourceUrl": "https://www.instagram.com/p/DZWdet6jjVP/",
+     "tags": [
+      "member",
+      "coupon",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "丁丁藥局",
+     "category": "shopping",
+     "cond": "需下載丁丁APP並註冊會員，當月壽星",
+     "evidence": "只要下載 丁丁APP 並註冊會員 即可領取【壽星限定折價券】現折 $100！",
+     "note": "不適用藥品、奶粉、紙尿褲、紙類用品，且不可與其他優惠併用",
+     "offer": "生日當月APP發送壽星限定折價券，消費現折100元",
+     "officialUrl": "https://www.facebook.com/norbelbaby.tintin",
+     "region": "全台",
+     "sourceLabel": "Facebook｜丁丁藥局",
+     "sourceUrl": "https://www.facebook.com/norbelbaby.tintin/posts/1130228422471704/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "寶島眼鏡",
+     "category": "shopping",
+     "cond": "需寶島眼鏡會員，當月壽星，消費任一指定商品",
+     "evidence": "✨當月壽星消費贈面膜一盒 面膜有3款可以選 一盒5片",
+     "note": "會員權益另含指定品牌太陽眼鏡65折、生日首筆消費點數2倍",
+     "offer": "生日當月來店消費任選鏡架、鏡片或隱形眼鏡等，即贈生日禮一份",
+     "officialUrl": "https://www.formosa-optical.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Threads｜@yjj_0320",
+     "sourceUrl": "https://www.threads.com/@yjj_0320/post/DVxsltEE_UX/",
+     "tags": [
+      "member",
+      "month"
+     ]
+    },
+    {
+     "brand": "OWNDAYS",
+     "category": "shopping",
+     "cond": "需OWNDAYS會員，生日當月前加入，限本人配鏡使用",
+     "evidence": "恭喜你！生日當月獲得會員專屬『優惠券20% OFF』",
+     "note": "券於生日當月第一週發放，限當月底前使用，不適用聯名款、特價品與單購鏡框",
+     "offer": "生日當月發送8折優惠券，購買1,790元以上眼鏡或太陽眼鏡可折抵",
+     "officialUrl": "https://www.owndays.com/tw/zh_tw",
+     "region": "全台",
+     "sourceLabel": "OWNDAYS台灣官網｜生日優惠",
+     "sourceUrl": "https://www.owndays.com/tw/zh_tw/information/332",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "宜得利家居",
+     "category": "shopping",
+     "cond": "需完成會員註冊、填生日、綁信箱並訂閱EDM，當月壽星",
+     "evidence": "只要完成以下 4 項條件，🎁 生日當月1號即會收到「滿500折100元」優惠券！",
+     "note": "生日當月才完成上述設定者，將於2至3個工作日內補發",
+     "offer": "生日當月1號發送滿500折100元優惠券，全台門市與官網皆可使用",
+     "officialUrl": "https://www.nitori-net.tw/",
+     "region": "全台",
+     "sourceLabel": "Facebook｜宜得利家居",
+     "sourceUrl": "https://www.facebook.com/NITORI.TW/posts/1641983591290850/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "HOLA 特力和樂",
+     "category": "shopping",
+     "cond": "需HOLA會員，當月壽星登入官網或APP領取",
+     "evidence": "從5月份開始，壽星當月送1000元大禮包 折價券總共有4張，最划算的是這兩張 -官網滿799折200 -門市滿799折100",
+     "note": "折價券限生日當月使用，逾期恕不補發",
+     "offer": "生日當月送千元大禮包4張折價券，含官網滿799折200、門市滿799折100",
+     "officialUrl": "https://www.hola.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Threads｜@hola.taiwan",
+     "sourceUrl": "https://www.threads.com/@hola.taiwan/post/DYj_uB6mdnz/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "小北百貨",
+     "category": "shopping",
+     "cond": "需小北百貨APP會員，當月壽星",
+     "evidence": "小北百貨app 🎁銅級會員：生日禮金$10（無低消直接抵）✅原本應付：10元 ➡️最後實付：0元",
+     "note": "生日禮金設有不可折抵商品清單，結帳前請先查看活動說明",
+     "offer": "APP銅級會員生日當月發送10元生日禮金，無低消可直接折抵",
+     "officialUrl": "https://www.google.com/maps/search/小北百貨",
+     "region": "全台",
+     "sourceLabel": "Threads｜@172_pic",
+     "sourceUrl": "https://www.threads.com/@172_pic/post/Dc060j4k9Lm/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "GIORDANO",
+     "category": "shopping",
+     "cond": "需GIORDANO會員，當月壽星至實體門市領取",
+     "evidence": "邀您回店領取生日購物金 🎁 為這個月，多一點屬於自己的儀式感 📍 #門市限定活動",
+     "note": "壽星專屬日為一日限定，當日另享精選機能外套6折、冰冰褲第二件5折",
+     "offer": "生日當月回店領取生日購物金，壽星專屬日再享積分5倍、生日金雙倍折抵",
+     "officialUrl": "https://www.giordano.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Facebook｜GIORDANO",
+     "sourceUrl": "https://www.facebook.com/giordano.tw/posts/1505743141594029/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "阿瘦皮鞋",
+     "category": "shopping",
+     "cond": "需阿瘦會員，當月壽星，消費滿千可使用一張",
+     "evidence": "✅ 專屬生日購物金 鑽石會員—500元2張 白金會員—300元2張 購物金是阿瘦送給會員的生日金喔！消費滿千可使用一張",
+     "note": "壽星預約來店另贈鞋拔、愛鞋包保養與足部健康檢測，限會員本人領取",
+     "offer": "生日當月送生日購物金，白金會員300元2張、鑽石會員500元2張",
+     "officialUrl": "https://www.aso.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Facebook社團｜頭份在地大小事",
+     "sourceUrl": "https://www.facebook.com/groups/1939517963029284/posts/4119388865042172/",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    },
+    {
+     "brand": "全國電子",
+     "category": "shopping",
+     "cond": "限10、11月壽星，結帳前出示相關證件",
+     "evidence": "買3C商品結帳享好康（結帳前需出示相關證件）✨ 桌機生日禮金現折300元 ✨ 筆電生日禮金現折500元",
+     "note": "每年生日慶檔期與優惠內容略有不同，實際依當月門市公告為準",
+     "offer": "10、11月壽星買筆電現折500元、桌機現折300元，指定羅技新品再9折",
+     "officialUrl": "https://www.elifemall.com.tw/",
+     "region": "全台",
+     "sourceLabel": "Facebook｜全國電子",
+     "sourceUrl": "https://www.facebook.com/elifemall.com.tw/posts/8245005175540414/",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "誠品",
+     "category": "shopping",
+     "cond": "需誠品會員，生日當月於台灣門市出示APP電子優惠券",
+     "evidence": "壽星 書店 滿額折 $100優惠券 🎁 於以下指定通路 單筆消費滿 $1,000現折 $100",
+     "note": "白卡壽星為誠品線上50元券，各卡別生日禮不同，依券面說明為準",
+     "offer": "壽星於誠品書店單筆滿1,000元折100元，另有多項門市生日禮",
+     "officialUrl": "https://www.eslite.com/",
+     "region": "全台",
+     "sourceLabel": "迷誠品｜2026年誠品黑卡壽星會員獨享優惠",
+     "sourceUrl": "https://meet.eslite.com/tw/tc/news/202510310003",
+     "tags": [
+      "member",
+      "coupon",
+      "month"
+     ]
+    }
+   ],
+   "theme": "購物類壽星生日優惠（美妝藥妝、服飾鞋履、生活百貨、家電、眼鏡）"
+  },
+  {
+   "offers": [
+    {
+     "brand": "台北老爺大酒店",
+     "category": "hotel",
+     "cond": "限當月壽星本人入住，需三天前訂房，入住出示證件",
+     "evidence": "凡壽星於生日當月入住，享有生日蛋糕、歐舒丹旅行組生日小禮；預訂套房、加贈紅酒及慶生佈置。",
+     "note": "每日限量5間；2/16-2/19、5/8-5/10不適用",
+     "offer": "生日當月入住贈5吋蛋糕與歐舒丹旅行組，生日當天入住再升等房型",
+     "officialUrl": "https://www.royal-taipei.com.tw/",
+     "region": "台北市",
+     "sourceLabel": "台北老爺大酒店官網",
+     "sourceUrl": "https://www.royal-taipei.com.tw/news-detail/0__72/",
+     "tags": [
+      "free",
+      "month",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "和逸飯店",
+     "category": "hotel",
+     "cond": "限當月壽星，須7天前預訂，入住於櫃台出示身分證明",
+     "evidence": "贈送精緻生日蛋糕，當月壽星尊享房型升等、當日壽星可享延遲退房",
+     "note": "台北民生館、忠孝館皆有此專案；升等最高至和逸客房",
+     "offer": "壽星入住享房價8折、贈生日蛋糕，當月升等房型、當日延遲退房2小時",
+     "officialUrl": "https://cozzi.cathayhotel.com.tw/",
+     "region": "北部",
+     "sourceLabel": "和逸飯店官網｜台北忠孝館",
+     "sourceUrl": "https://cozzi.cathayhotel.com.tw/cozzi/zhongxiao/news-content/2026birthdaypackage_cz02",
+     "tags": [
+      "free",
+      "month",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "北投亞太飯店",
+     "category": "hotel",
+     "cond": "當月壽星，入住出示身分證明，每位壽星限訂一間一晚",
+     "evidence": "入住時贈送生日蛋糕(4吋)及紅酒一瓶，提供於房內使用。",
+     "note": "平日9,600元起；SPA雙人深層舒放按摩享8折，春節與跨年不適用",
+     "offer": "當月壽星入住豪華雙人房一泊二食享優惠價，贈4吋蛋糕與紅酒一瓶",
+     "officialUrl": "https://www.apresort.com.tw/",
+     "region": "台北市",
+     "sourceLabel": "北投亞太飯店官網",
+     "sourceUrl": "https://www.apresort.com.tw/news.php?serial=398",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "北投大地酒店",
+     "category": "hotel",
+     "cond": "平日入住，需出示身分證，每日限量3間",
+     "evidence": "贈送 4 吋生日蛋糕一個 (可協助寫上壽星名字) 訂房時請再告知壽星 性別/生日/姓名",
+     "note": "生日前後三日平日入住才享升等；假日每房加價2,000元",
+     "offer": "生日專案入住贈4吋蛋糕、雙人下午茶與氣泡酒，平日可升等房型一級",
+     "officialUrl": "https://www.thegaiahotel.com/",
+     "region": "台北市",
+     "sourceLabel": "北投大地酒店官網",
+     "sourceUrl": "https://www.thegaiahotel.com/news-detail/birthdaystay4-92026/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "陽明山天籟渡假酒店",
+     "category": "hotel",
+     "cond": "當月壽星，需3天前預訂，入住提供壽星證件",
+     "evidence": "限量贈送~「壽星生日佈置」「壽星專屬生日蛋糕」「壽星鮮果盤」「壽星專屬賀卡」",
+     "note": "每日限量3間、假日加價2,200元；餐飲壽星半價、泡湯平日買一送一",
+     "offer": "壽星住房專案平日7,200元起，贈生日佈置、蛋糕、鮮果盤與賀卡",
+     "officialUrl": "https://www.tienlai.com.tw/",
+     "region": "新北市",
+     "sourceLabel": "陽明山天籟渡假酒店官網",
+     "sourceUrl": "https://www.tienlai.com.tw/news/ins.php?index_id=497&index_m_id=0",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "日勝生加賀屋",
+     "category": "hotel",
+     "cond": "壽星入住，需官網或電話預訂，入住出示身分證正本",
+     "evidence": "壽星專屬生日禮：壽星4吋蛋糕 1個 (享寫字服務)...精選伴手禮 1份...溫馨客房佈置 乙次",
+     "note": "每日限額5間；提前30天預訂再折房費1,000元並延後退房",
+     "offer": "壽星一泊二食專案贈4吋蛋糕、精選伴手禮與客房溫馨佈置",
+     "officialUrl": "https://www.kagaya.com.tw/",
+     "region": "台北市",
+     "sourceLabel": "日勝生加賀屋官網",
+     "sourceUrl": "https://www.kagaya.com.tw/news/252bir2/",
+     "tags": [
+      "free",
+      "id"
+     ]
+    },
+    {
+     "brand": "礁溪老爺酒店",
+     "category": "hotel",
+     "cond": "至少一位當月壽星，入住出示證件，每日限量10間",
+     "evidence": "✔ 6吋生日蛋糕乙個 ✔ 精選紅酒乙瓶 ✔ 寬SPA$600折價券",
+     "note": "需入住3天前預訂才有客房佈置；每房11,600元+10%起",
+     "offer": "壽星入住贈6吋蛋糕、紅酒、客房生日佈置及SPA 600元折價券",
+     "officialUrl": "https://www.hotelroyal.com.tw/zh-tw/chiaohsi",
+     "region": "宜蘭縣",
+     "sourceLabel": "礁溪老爺酒店官網",
+     "sourceUrl": "https://www.hotelroyal.com.tw/zh-tw/chiaohsi/Promotions/5017",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "中天溫泉度假飯店",
+     "category": "hotel",
+     "cond": "限當月壽星，需3天前官網預訂並出示證件",
+     "evidence": "贈慶祝禮遇 －客房慶祝佈置＋3吋歡慶蛋糕＋CABALIE’2020紅酒187ml",
+     "note": "每日限量；壽星至樂沛西餐廳用餐再享8折",
+     "offer": "壽星入住贈客房慶祝佈置、3吋蛋糕與紅酒，雙人房再升等房型",
+     "officialUrl": "https://www.hotel-valletta.com/",
+     "region": "宜蘭縣",
+     "sourceLabel": "中天溫泉渡假飯店官網",
+     "sourceUrl": "https://www.hotel-valletta.com/tw/promotions/2025-x.html",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "台中港酒店",
+     "category": "hotel",
+     "cond": "當月壽星，入住出示本人身分證，每日限量5間",
+     "evidence": "每日限量5間，壽星專屬佈置...台中港酒店吉祥物「鷗嗨喲」乙隻...生日蛋糕乙塊",
+     "note": "憑證再換生日明信片，Pier88餐酒館8折、當日延遲退房1小時",
+     "offer": "當月壽星入住贈生日佈置、吉祥物玩偶、蛋糕與派對帽",
+     "officialUrl": "https://tchhotel.com/",
+     "region": "台中市",
+     "sourceLabel": "台中港酒店官網",
+     "sourceUrl": "https://tchhotel.com/news_detail/461",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "杜拜時尚戀館",
+     "category": "hotel",
+     "cond": "當月壽星出示證件，需電話訂房並全額匯款",
+     "evidence": "即日起當月壽星只要出示證件，可享免費升等房型乙次，詳細內容請來電預定，並全額匯款即完成訂房",
+     "note": "優惠不得與其他專案併用",
+     "offer": "當月壽星出示證件即可免費升等房型乙次，需來電預訂",
+     "officialUrl": "https://dubaimotel.com.tw/",
+     "region": "宜蘭縣",
+     "sourceLabel": "杜拜時尚戀館官網",
+     "sourceUrl": "https://dubaimotel.com.tw/event",
+     "tags": [
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "向海那漾",
+     "category": "hotel",
+     "cond": "需入住四人帳並加購4客下午茶與晚餐，入住出示證件",
+     "evidence": "若您是當月壽星，並入住四人帳，將會獲得我們精心準備的生日福利",
+     "note": "預訂需備註壽星姓名與生日；未出示證件需補1,500元",
+     "offer": "當月壽星入住四人帳並加購晚餐，贈帳篷生日佈置與蛋糕DIY",
+     "officialUrl": "https://www.nayangbeach.com.tw/",
+     "region": "台中市",
+     "sourceLabel": "向海那漾官網",
+     "sourceUrl": "https://www.nayangbeach.com.tw/index.php?module=news&mn=3&f=content&id=41578",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "台南遠東香格里拉",
+     "category": "hotel",
+     "cond": "限當月壽星入住，需3天前預訂並出示證件",
+     "evidence": "住房期間贈送精緻 4 吋生日蛋糕一顆...住房期間贈送精選紅酒一瓶",
+     "note": "當月壽星餐飲88折；房價另加10%服務費與5%稅金",
+     "offer": "當月壽星入住贈4吋蛋糕與紅酒，當日壽星館內餐廳8折",
+     "officialUrl": "https://sltn.fareasternhotel.com.tw/tc/",
+     "region": "台南市",
+     "sourceLabel": "台南遠東香格里拉官網",
+     "sourceUrl": "https://sltn.fareasternhotel.com.tw/tc/news-detail/BirthdayStaycation/",
+     "tags": [
+      "free",
+      "month",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "澎湖福朋喜來登酒店",
+     "category": "hotel",
+     "cond": "需3天前訂位並主動告知，結帳出示身分證件",
+     "evidence": "成人生日前後一週用餐享本人用餐5折、同行者9折優惠",
+     "note": "需加收原價一成服務費；燈塔鐵板燒8折、酒吧送特調shot",
+     "offer": "生日前後一週宜客樂用餐壽星本人5折、同行者9折",
+     "officialUrl": "https://www.fourpoints-penghu.com/",
+     "region": "澎湖縣",
+     "sourceLabel": "澎湖福朋喜來登酒店官網",
+     "sourceUrl": "https://www.fourpoints-penghu.com/news_content768.html",
+     "tags": [
+      "id"
+     ]
+    },
+    {
+     "brand": "楓樺台一渡假村",
+     "category": "hotel",
+     "cond": "限當月壽星本人入住，需3天前預訂並出示證件",
+     "evidence": "享有平日升等典藏或臻藏套房(每日限量二間)...蛋糕*1個",
+     "note": "每日限量3間，每位壽星限訂一房；除夕至初四不適用",
+     "offer": "當月壽星入住花泉卉館贈蛋糕，平日再升等典藏或臻藏套房",
+     "officialUrl": "https://www.taiifarm.com/",
+     "region": "南投縣",
+     "sourceLabel": "楓樺台一渡假村官網",
+     "sourceUrl": "https://www.taiifarm.com/news-detail/Birthday2026/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "薩爾茲堡莊園",
+     "category": "hotel",
+     "cond": "限官網訂房，公開分享貼文滿12小時並出示證件與截圖",
+     "evidence": "完成以上步驟（擇一），即可享生日當月入住95折、生日當日入住9折優惠",
+     "note": "每房限一名壽星；國定假日、春節與連假不適用",
+     "offer": "完成粉專或IG分享，生日當月入住95折、生日當天入住9折",
+     "officialUrl": "https://www.salzburg.com.tw/",
+     "region": "花蓮縣",
+     "sourceLabel": "薩爾茲堡莊園官網",
+     "sourceUrl": "https://www.salzburg.com.tw/mobile/news-detail-1.php?index_no=207",
+     "tags": [
+      "review",
+      "month",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "長悅旅棧",
+     "category": "hotel",
+     "cond": "當月壽星，限週日至週四，需3天前訂房",
+     "evidence": "生日當月入住【標準客房】享優惠房價NT$2,780 (原價10,000)，可免費升等【豪華客房】",
+     "note": "每房贈4吋蛋糕1個及精釀啤酒1瓶；週五、週六及連假不適用",
+     "offer": "當月壽星入住標準客房2,780元並免費升等豪華客房，贈蛋糕與啤酒",
+     "officialUrl": "http://www.changyuhotel.com/",
+     "region": "台南市",
+     "sourceLabel": "長悅旅棧官網",
+     "sourceUrl": "http://www.changyuhotel.com/promotion/birthday-stay/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "金湖飯店",
+     "category": "hotel",
+     "cond": "當月壽星，入住出示證明文件，每位壽星限訂一間",
+     "evidence": "免費升等房型...個人單片蛋糕乙個、迎賓點心乙次...金湖飯店精選秘密生日小禮 乙份",
+     "note": "菁英湖景客房4,900元起；行政套房加贈600元抵用券與紅酒禮盒",
+     "offer": "當月壽星入住免費升等房型，贈蛋糕、生日小禮與行政酒廊體驗",
+     "officialUrl": "https://www.goldenlakehotel.com/",
+     "region": "金門縣",
+     "sourceLabel": "金湖飯店線上訂房系統",
+     "sourceUrl": "https://www.gobooking.com.tw/EverRich/ER-GL/Package/Details/f885388c-8ea6-45c7-a101-8fdcb4a9bcd0",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "墾丁長灘休閒飯店",
+     "category": "hotel",
+     "cond": "當月壽星，需5天前訂房並出示證件，每日限訂1房",
+     "evidence": "預定房型『愛情海客房』享有升等海景客房優惠...歡樂生日佈置（英文字母+造型氣球+造型佈置）一組",
+     "note": "無壽星入住需補佈置差額1,200元；甩尾車票買一送一",
+     "offer": "當月壽星入住愛情海客房升等海景房，贈生日佈置一組",
+     "officialUrl": "https://kentinglongbeach.com/",
+     "region": "屏東縣",
+     "sourceLabel": "墾丁長灘休閒飯店官網",
+     "sourceUrl": "https://kentinglongbeach.com/latest-news/room-offers/%E5%A3%BD%E6%98%9F%E5%B0%88%E5%B1%AC%EF%BC%81%E7%94%9F%E6%97%A5%E5%81%87%E6%9C%9F%E4%BD%8F%E6%88%BF%E5%B0%88%E6%A1%88/",
+     "tags": [
+      "free",
+      "month",
+      "id"
+     ]
+    },
+    {
+     "brand": "東遊季溫泉渡假村",
+     "category": "hotel",
+     "cond": "當月壽星，需2天前訂房並出示身分證件",
+     "evidence": "當月壽星入住出示身分證件，享平日住宿2,799起；假日3,399元起",
+     "note": "2027年專案，2027/1/1起適用；田媽媽晚餐95折，當日壽星蛋糕需訂房時先告知",
+     "offer": "當月壽星入住平日2,799元起，當天生日再贈6吋蛋糕",
+     "officialUrl": "https://www.toyugi.com.tw/",
+     "region": "台東縣",
+     "sourceLabel": "台東縣農會東遊季溫泉渡假村官網",
+     "sourceUrl": "https://www.toyugi.com.tw/news-detail/SBDAY/",
+     "tags": [
+      "free",
+      "month",
+      "birthday",
+      "id"
+     ]
+    },
+    {
+     "brand": "娜路彎大酒店",
+     "category": "hotel",
+     "cond": "需出示有生日與照片的證件正本，另加原價一成服務費",
+     "evidence": "當月壽星享用自助式午、晚餐，壽星及同行親友可享 75 折優惠價。當日壽星享 5 折優惠",
+     "note": "除夕、春節、母親節不適用；酒水不適用",
+     "offer": "當月壽星於中庭咖啡廳用餐享75折，當日壽星5折再送蛋糕畫",
+     "officialUrl": "https://www.naruwan-hotel.com.tw/",
+     "region": "台東縣",
+     "sourceLabel": "娜路彎大酒店官網",
+     "sourceUrl": "https://www.naruwan-hotel.com.tw/tw_new/hotel_main/ProjectFood/Birthday.html",
+     "tags": [
+      "birthday",
+      "id"
+     ]
+    }
+   ],
+   "theme": "飯店住宿／溫泉／休閒農場 壽星生日優惠"
+  }
+ ]
+}
