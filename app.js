@@ -251,8 +251,8 @@
         }).bindTooltip(p.n, { direction: 'top' }).addTo(brandLayer);
       });
       map.closePopup();
-      map.fitBounds(L.latLngBounds(offer.points.map(function (p) { return p.ll; })), { padding: [30, 30] });
       enterBranchMode();
+      map.fitBounds(L.latLngBounds(offer.points.map(function (p) { return p.ll; })), { padding: [30, 30] });
       toast('已在地圖上標出 ' + offer.brand + ' 的 ' + offer.points.length + ' 間分店');
     });
   }
@@ -292,10 +292,12 @@
   var branchList = document.getElementById('branchList');
   var showAllBtn = document.getElementById('showAllBtn');
   var branchOnly = false;
+  var branchSavedView = null;
 
   // 只看某品牌分店時，把其他品牌的釘子暫時收起來，只留該品牌的分店圓點
   function enterBranchMode() {
     branchOnly = true;
+    branchSavedView = { center: map.getCenter(), zoom: map.getZoom() };
     map.removeLayer(pinLayer);
     showAllBtn.hidden = false;
   }
@@ -304,6 +306,7 @@
   function exitBranchMode() {
     if (!branchOnly) return;
     branchOnly = false;
+    branchSavedView = null;
     brandLayer.clearLayers();
     map.addLayer(pinLayer);
     showAllBtn.hidden = true;
@@ -554,7 +557,9 @@
     });
 
     showAllBtn.addEventListener('click', function () {
+      var saved = branchSavedView;
       exitBranchMode();
+      if (saved) map.setView(saved.center, saved.zoom, { animate: false });
     });
 
     document.getElementById('branchClose').addEventListener('click', closeBranches);
