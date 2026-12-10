@@ -259,6 +259,7 @@
 
   function drawPins(items) {
     // 清單重畫（換篩選／縣市／定位）時一定回到全部優惠，避免使用者卡在只看分店的狀態
+    clearBranchZoom();
     if (branchOnly) exitBranchMode();
     map.addLayer(pinLayer);
     pinLayer.clearLayers();
@@ -290,6 +291,9 @@
   var branchTitle = document.getElementById('branchTitle');
   var branchSub = document.getElementById('branchSub');
   var branchList = document.getElementById('branchList');
+  var branchZoomMarker = null; // 點分店清單跳過去時，暫時標在該分店上的釘子
+  var branchZoomOffer = null; // 目前分店清單屬於哪個優惠（取類別顏色／圖示用）
+  var branchZoomPts = []; // 目前分店清單排序後的分店（與列表 data-i 對應）
   var showAllBtn = document.getElementById('showAllBtn');
   var branchOnly = false;
   var branchSavedView = null;
@@ -327,20 +331,62 @@
     if (!branchOnly) return;
     branchOnly = false;
     branchSavedView = null;
+    clearBranchZoom();
     brandLayer.clearLayers();
     map.addLayer(pinLayer);
     showAllBtn.hidden = true;
+  }
+
+  // 清掉點分店清單時暫時標上的釘子（換篩選／縣市／定位、開別的優惠、再點另一間分店時呼叫）
+  function clearBranchZoom() {
+    if (!branchZoomMarker) return;
+    map.removeLayer(branchZoomMarker);
+    branchZoomMarker = null;
+  }
+
+  // 點分店清單某一列：關清單、把地圖 zoom 到該分店（街道層級），並在該點釘一個暫時標記
+  function zoomToBranch(x) {
+    if (!x || !x.p || !x.p.ll || !branchZoomOffer) return;
+    closeBranches();
+    clearBranchZoom();
+    var cat = CATMAP[branchZoomOffer.cat];
+    var name = x.p.n || branchZoomOffer.brand;
+    var icon = L.divIcon({
+      className: '',
+      html: '<div class="pin is-sel" style="--c:' + cat.color + '"><span>' + cat.emoji + '</span></div>',
+      iconSize: [38, 38],
+      iconAnchor: [19, 34],
+      popupAnchor: [0, -30]
+    });
+    branchZoomMarker = L.marker(x.p.ll, { icon: icon, title: name });
+    branchZoomMarker.bindPopup(
+      '<div class="pop" style="--c:' + cat.color + '">' +
+        '<div class="pop-top">' +
+          '<span class="pop-emoji">' + cat.emoji + '</span>' +
+          '<div><b>' + name + '</b><small>' + branchZoomOffer.brand + '</small></div>' +
+        '</div>' +
+        '<p class="pop-addr">📍 ' + (x.p.addr || '地址待補，點導航在 Google 地圖確認') + '</p>' +
+        '<div class="pop-actions">' +
+          '<a class="go" href="' + gmapsDir(x.p) + '" target="_blank" rel="noopener">導航過去</a>' +
+        '</div>' +
+      '</div>', { maxWidth: 270 });
+    branchZoomMarker.addTo(map);
+    centerOnPoint(x.p.ll[0], x.p.ll[1], 16);
+    branchZoomMarker.openPopup();
+    setTimeout(ensurePopupVisible, 400);
   }
 
   function openBranches(offer) {
     var pts = offer.points.slice().map(function (p) {
       return { p: p, d: hav(state.ref, { lat: p.ll[0], lng: p.ll[1] }) };
     }).sort(function (a, b) { return a.d - b.d; });
+    branchZoomOffer = offer;
+    branchZoomPts = pts;
     branchTitle.textContent = offer.brand + ' 全台 ' + pts.length + ' 間分店';
-    branchSub.textContent = '依「' + state.refName + '」由近到遠排序，點導航直接出發';
+    branchSub.textContent = '依「' + state.refName + '」由近到遠排序，點分店可跳到地圖位置，點導航直接出發';
     branchList.innerHTML = pts.map(function (x, i) {
       var name = x.p.n && x.p.n !== offer.brand ? x.p.n : offer.brand + ' 第 ' + (i + 1) + ' 間';
-      return '<div class="branch">' +
+      return '<div class="branch" data-i="' + i + '" role="button" tabindex="0">' +
         '<div class="branch-main"><b>' + name + '</b>' +
         '<span>' + (x.p.addr || '地址待補（Google 地圖可查）') + '</span></div>' +
         '<div class="branch-side"><em>' + fmtDist(x.d) + '</em>' +
@@ -412,6 +458,8 @@
   function selectOffer(id) {
     var offer = DATA.offers.filter(function (o) { return o.id === id; })[0];
     if (!offer) return;
+    // 開別的優惠時，清掉分店清單暫時標上的釘子
+    clearBranchZoom();
     // 若正在只看分店，先回到全部優惠，否則地圖上沒有該優惠的釘子可定位
     if (branchOnly) exitBranchMode();
     state.sel = id;
@@ -586,6 +634,20 @@
     document.getElementById('branchClose').addEventListener('click', closeBranches);
     branchPanel.addEventListener('click', function (ev) {
       if (ev.target === branchPanel) closeBranches();
+    });
+    // 點分店清單某一列：跳到該分店的地圖位置；點「導航」則照常開 Google 地圖，不觸發跳轉
+    branchList.addEventListener('click', function (ev) {
+      if (ev.target.closest('a')) return;
+      var row = ev.target.closest('.branch');
+      if (!row) return;
+      zoomToBranch(branchZoomPts[parseInt(row.getAttribute('data-i'), 10)]);
+    });
+    branchList.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      var row = ev.target.closest('.branch');
+      if (!row) return;
+      ev.preventDefault();
+      zoomToBranch(branchZoomPts[parseInt(row.getAttribute('data-i'), 10)]);
     });
     var contactPanel = document.getElementById('contactPanel');
     var contactBtn = document.getElementById('contactBtn');

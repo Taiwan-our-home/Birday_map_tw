@@ -650,7 +650,12 @@ button.card-count {
   gap: 10px;
   padding: 10px 8px;
   border-bottom: 1px dashed var(--line);
+  cursor: pointer;
+  border-radius: 10px;
 }
+
+.branch:hover, .branch:focus-visible { background: var(--paper-2); outline: none; }
+.branch:active { background: #FFE4D1; }
 
 .branch-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .branch-main b { font-size: 13px; }
