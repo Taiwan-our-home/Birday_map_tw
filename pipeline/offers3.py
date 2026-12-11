@@ -271,7 +271,6 @@ JOIN = {
     'duoyiniupai': ('https://apps.apple.com/tw/app/ieat-%E9%A5%97%E6%84%9B%E5%90%83/id1468048530', '下載 iEAT App 加入會員'),
     'e7play': ('https://apps.apple.com/tw/app/e7play%E4%B8%80%E7%A5%A8%E7%8E%A9%E5%88%B0%E5%BA%95/id1469505078', '下載 E7PLAY App 加入會員'),
     'eslitehotel': ('https://meet.eslite.com/tw/tc/member/register/201802200001', '加入誠品會員（誠品行旅共用誠品金卡體系）'),
-    'family': ('https://apps.apple.com/tw/app/familymart/id431477571', '下載全家 App 加入會員'),
     'feijihefen': ('https://apps.apple.com/tw/app/%E8%B1%86%E5%BA%9C%E9%90%B5%E7%B2%89%E5%8D%A1/id6444352218', '下載豆府鐵粉卡 App 加入會員'),
     'fenghe': ('https://apps.apple.com/tw/app/%E7%8E%8B%E5%93%81%E7%98%8B%E7%BE%8E%E9%A3%9F/id1492438163', '下載王品瘋美食 App 加入會員'),
     'fulong_food': ('https://apps.apple.com/tw/app/%E7%A6%8F%E5%AE%B9%E5%A4%A7%E9%A3%AF%E5%BA%97-%E6%9C%83%E5%93%A1%E7%89%B9%E6%83%A0%E5%8F%8A%E7%A6%8F%E6%98%9F%E7%8D%8E%E5%8B%B5/id1392936822', '下載福容家 App 加入會員'),

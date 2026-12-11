@@ -441,10 +441,18 @@
   function render() {
     var items = visibleOffers();
     drawPins(items);
+    var withStores = items.filter(function (it) { return it.near; });
+    var noStores = items.filter(function (it) { return !it.near; });
     var html = '';
     html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。</div>';
-    items.forEach(function (item, i) { html += cardHTML(item, i + 1); });
+    withStores.forEach(function (item, i) { html += cardHTML(item, i + 1); });
     if (!items.length) html += '<p class="empty">這個組合沒有符合的優惠，換個條件試試。</p>';
+    if (noStores.length) {
+      html += '<div class="nostore-section"><h3 class="nostore-title">無門市專區 · 共 ' + noStores.length + ' 個優惠</h3>' +
+        '<p class="nostore-note">這些優惠目前沒有門市點位，不會出現在地圖上；有些是線上限定，有些是門市資料還在補。點卡片看內容，「查看出處」有原始來源。</p>';
+      noStores.forEach(function (item, i) { html += cardHTML(item, withStores.length + i + 1); });
+      html += '</div>';
+    }
     html += '<div class="note-card" style="border-color:#EADCCB;background:#FFFDFA;color:#6B5B52;margin-top:6px">主要出處：' +
       '<a href="https://www.threads.com/@mzx_9052/post/DgpyQqCmB-B" target="_blank" rel="noopener" style="color:#FF5A5F">mzx_9052 討論串</a>、' +
       '<a href="https://www.threads.com/@couplelovemoney/post/DgU6nCck5wl" target="_blank" rel="noopener" style="color:#FF5A5F">couplelovemoney 優惠圖文</a>、' +
@@ -455,7 +463,7 @@
     listEl.innerHTML = html;
 
     listTitle.textContent = state.located ? '離你最近' : '離' + state.refName + '最近';
-    listSub.textContent = '共 ' + items.length + ' 個優惠 · 點卡片看地圖';
+    listSub.textContent = '共 ' + withStores.length + ' 個優惠 · 點卡片看地圖' + (noStores.length ? ' · 另有 ' + noStores.length + ' 個無門市優惠在下方' : '');
   }
 
   function selectOffer(id) {

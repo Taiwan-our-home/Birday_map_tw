@@ -447,6 +447,26 @@ a.icon-btn { text-decoration: none; color: inherit; }
 
 .note-card b { color: var(--coral); }
 
+.nostore-section {
+  border-top: 2px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.nostore-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.nostore-note {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+
 .card {
   display: block;
   width: 100%;
