@@ -193,7 +193,6 @@ NEW = [
 
     # ---------- 購物／會員 ----------
     ('ikea', 'IKEA 宜家', 'shopping', '當月壽星會員主餐第二件半價，贈 100 元優惠券一張', '需會員，當月壽星', ['month', 'member'], C, 'IKEA', 'IKEA'),
-    ('family', '全家便利商店', 'shopping', '免費大特濃美式（App 生日券）', '需全家會員，當月壽星', ['month', 'member', 'free'], RF, '全家便利商店', '全家'),
     ('urliving', 'UR LIVING', 'shopping', '生日 200 元折價券', '需會員，當月壽星', ['month', 'member'], RF, 'UR LIVING', 'UR'),
     ('laojing', '老井極上燒肉', 'bbq', '當日壽星全桌 9 折、招待甜點一份、似顏繪', '當日壽星', ['birthday'], JIQ, '老井極上燒肉', '老井'),
     ('wusa2', '屋莎鬆餅屋', 'dessert', '招待松露細薯條一份', '需會員，當月壽星', ['member'], JIQ, '屋莎鬆餅屋', '屋莎'),
