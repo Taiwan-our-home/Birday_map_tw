@@ -234,4 +234,16 @@ for (_id,_b,_c,_o,_cd,_tg,_sl,_su,_q,_tk,_rg) in NEW3:
         continue
     OFFERS3.append(dict(id=_id, brand=_b, cat=_c, offer=_o, cond=_cd, tags=_tg,
                        srcLabel=_sl, srcUrl=_su, search=_q, token=_tk, region=_rg))
+# 加入會員連結（試行，2026-12-11）：點「需先加會員」標籤可直接前往品牌入會頁。
+# 連結皆已實際開啟驗證：丸龜 LINE OA（LINE Biz 官方案例確認 ID @marugametw）、
+# 茶湯會 Ocard 邀請頁、麥當勞官網 App 下載頁。沒有 joinUrl 的優惠，標籤維持純文字。
+JOIN = {
+    'marugame': ('https://line.me/R/ti/p/@marugametw', '加入 LINE 會員'),
+    'chayatohui': ('https://ocard.co/w/xv5vVm?m=invite_page&s=ZAw19x', '加入 Ocard 會員'),
+    'mcd': ('https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html', '下載麥當勞 App 加入會員'),
+}
+for _o in OFFERS3:
+    if _o['id'] in JOIN:
+        _o['joinUrl'], _o['joinLabel'] = JOIN[_o['id']]
+
 print("offers3", len(OFFERS3))
