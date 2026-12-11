@@ -44,12 +44,16 @@ def merge(oid):
 data = {'cats': [{'id': c[0], 'label': c[1], 'emoji': c[2], 'color': c[3]} for c in CATS],
         'offers': []}
 for o in OFFERS3:
-    data['offers'].append({
+    _d = {
         'id': o['id'], 'brand': o['brand'], 'cat': o['cat'], 'offer': o['offer'],
         'cond': o['cond'], 'tags': o['tags'], 'region': o.get('region', '全台'),
         'srcLabel': o['srcLabel'], 'srcUrl': o['srcUrl'], 'search': o['search'],
         'points': merge(o['id']),
-    })
+    }
+    if o.get('joinUrl'):
+        _d['joinUrl'] = o['joinUrl']
+        _d['joinLabel'] = o.get('joinLabel')
+    data['offers'].append(_d)
 
 out = '/home/ubuntu/bdaymap/data.js'
 with open(out, 'w') as f:

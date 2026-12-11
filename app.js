@@ -183,6 +183,9 @@
 
   function tagsHTML(offer) {
     return offer.tags.map(function (t) {
+      if (t === 'member' && offer.joinUrl) {
+        return '<a class="tag member tag-join" href="' + offer.joinUrl + '" target="_blank" rel="noopener" title="' + (offer.joinLabel || '加入會員') + '">' + TAG_LABEL[t] + ' \u2197</a>';
+      }
       return '<span class="tag ' + t + '">' + TAG_LABEL[t] + '</span>';
     }).join('');
   }
@@ -585,6 +588,7 @@
     }
     listEl.addEventListener('click', function (ev) {
       if (ev.target.closest('.card-link')) return;
+      if (ev.target.closest('a.tag-join')) return;
       var b = ev.target.closest('.card-count[data-branches]');
       if (b) {
         ev.stopPropagation();
@@ -597,6 +601,7 @@
     });
     listEl.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      if (ev.target.closest('a')) return;
       var card = ev.target.closest('.card');
       if (card) { ev.preventDefault(); selectOffer(card.getAttribute('data-id')); }
     });

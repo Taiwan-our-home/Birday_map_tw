@@ -544,6 +544,9 @@ a.icon-btn { text-decoration: none; color: inherit; }
 .tag.month { background: #F0E7FF; color: #6141B5; }
 .tag.review, .tag.id, .tag.coupon { background: #F1E7DA; color: #6B5B52; }
 
+a.tag-join { text-decoration: none; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(52, 87, 178, .45); }
+a.tag-join:hover { text-decoration: underline; }
+
 .card-foot {
   display: flex;
   align-items: center;
