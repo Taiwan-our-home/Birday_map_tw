@@ -120,8 +120,6 @@ a.icon-btn { text-decoration: none; color: inherit; }
 
 .github-btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
 
-.sponsor-btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
-
 .icon-btn .dot {
   width: 8px; height: 8px; border-radius: 50%;
   background: var(--mint);
@@ -738,7 +736,6 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
 @media (max-width: 480px) {
   #contactBtn .btn-label { display: none; }
   .github-btn .btn-label { display: none; }
-  .sponsor-btn .btn-label { display: none; }
 }
 
 @media (min-width: 900px) {
