@@ -265,6 +265,42 @@ NEW3 = [
     ('kafeinong', '咖啡弄', 'tea', '生日當月內用消費送 $160 內蛋糕甜點', '需掃描 QR code 綁定咖啡弄會員領取生日蛋糕券，內用消費；Dcard 實測以檸檬磅蛋糕 $0 兌換', ['member', 'month', 'free'], 'Dcard｜咖啡弄生日蛋糕實測', 'https://www.dcard.tw/@luckyrabbit/post/262525998', '咖啡弄 台灣', '咖啡弄', '台北市'),
     ('qiaofuplus', '巧福PLUS', 'noodle', '三商 i 美食卡生日券：買「紅燒牛肉麵＋肉燥佐時蔬＋古早味紅茶」套餐送紅燒牛肉麵', '需為三商 i 美食卡會員，生日當月登入 APP 領取生日禮', ['member', 'month', 'free'], '好康情報誌｜2026 生日優惠懶人包（巧福 PLUS）', 'https://info.talk.tw/2026birthday/', '巧福PLUS 台灣', '巧福', '北部'),
     ('shilinchufang', '士林廚房', 'buffet', '當月壽星 4 位成人同行，平日一人免費、假日一人半價', '需提前 3 天預訂；據彙整來源需按讚飯店官方 FB；優惠至 2026-12-31', ['free', 'month'], 'Apple Almond｜士林廚房壽星優惠', 'https://life.applealmond.com/posts/3539/', '士林廚房 台北士林萬麗酒店', '士林廚房', '台北市'),
+    ('yixishiguang', '一席食光', 'world', '12 月壽星憑證件，全桌 9 折＋壽星免費生日特調一杯', '12 月限定，需出示證件', ['month', 'id'], 'Instagram｜一席食光', 'https://www.instagram.com/p/Df7VhgfpyaD/', '一席食光 台灣', '一席', '高雄市'),
+    ('tianjingshaorou', '天町燒肉屋', 'bbq', '生日前後三天憑證件，消費套餐送和牛或手臂蝦二選一＋生啤買一送一', '生日前後三天，出示證件，消費套餐（午間餐限定除外），打卡按讚或評論；活動至 2027/1/31；僅限大湖店', ['birthday', 'id'], 'Instagram Reel｜@jeff_1123（店主宣傳）', 'https://www.instagram.com/reel/DfoW41iCBgA/', '天町燒肉屋 台灣', '天町', '台北市'),
+    ('bengehewu', '本格和牛燒肉放題', 'bbq', '當月壽星加入築間集團 LINE 會員，領取壽星專屬好禮組內含之本格和牛整桌 88 折優惠券', '當月壽星，築間集團 LINE 會員領取，券效期僅限生日當月', ['member', 'month'], '築間餐飲集團官網｜生日禮異動公告', 'https://www.jhujian.com.tw/tw/news/20250601%E6%9C%83%E5%93%A1%E7%94%9F%E6%97%A5%E7%A6%AE%E6%9B%B4%E6%96%B0%E5%85%AC%E5%91%8A', '本格和牛 台灣', '本格', '全台'),
+    ('shaoroushan', '燒肉中山', 'bbq', '當月壽星加入官方 LINE 會員領取中山壽星禮兌換券，招待驚喜餐點一份', '當月壽星，加入 LINE @zonzen 註冊領券，訂位註記慶生，出示券面及證件；驚喜餐點品項不定期更換，依現場安排，無法指定；一券限一位壽星', ['member', 'month'], '燒肉中山官網｜當月壽星限定招待禮', 'https://www.zonzen.com.tw/', '燒肉中山 台灣', '中山', '台北市、台中市'),
+    ('hongruizhen', '洪瑞珍', 'fast', 'Ocard 會員生日當月免費兌換 $45 內三明治一份，免消費', 'Ocard 會員，生日當月兌換，免消費；僅限微風南京、南港車站、南港 LaLaport、桃園台茂門市；各地分店優惠可能不同，兌換前請先向門市確認', ['member', 'month', 'free'], '食尚玩家｜2026 生日優惠懶人包', 'https://supertaste.tvbs.com.tw/esg/361502', '洪瑞珍 台灣', '洪瑞', '台北市、桃園市'),
+    ('kenangan', 'Kenangan Coffee', 'tea', 'Kenangan Coffee App 會員生日月免費飲品一杯', 'App 會員生日禮；品項／尺寸與兌換條件以 App 券面為準', ['member', 'month', 'free'], 'Threads｜@xu101812 台灣實測', 'https://www.threads.com/@xu101812/post/DghLIqUkiZy', 'Kenangan Coffee 台灣', 'Kenan', '全台'),
+    ('tandao', '檀島', 'world', '當月壽星贈生日壽桃（祝壽點心）一份', '當月壽星；詳細條件未載明，請見來源連結；信義店改裝中，預計 2027 年 1 月底重新開幕', ['month', 'free'], '部落格｜傻蛋夫妻生活札記', 'https://sillycoupleblog.tw/taichung-xitun-food-honolulucafetgsk-2611/', '檀島香港餐廳 台灣', '檀島', '全台'),
+    ('yipinhuadiaoji', '一品花雕雞', 'hotpot', 'Ocard 會員滿 $1000 抵 $500；生日蛋糕券／禮金 $500 二選一', '需 Ocard 會員；生日蛋糕券／禮金二選一', ['member', 'month'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/Dd6a5ZgiY0g', '一品花雕雞 台灣', '一品', '台北市'),
+    ('eightpercentice', '8%ice CAFÉ', 'dessert', '當月壽星滿低消送 $180 蛋糕', '當月壽星，滿低消；詳細條件未載明，請見來源連結', ['month', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DetP56zics9', '8%ice 台灣', '8%ice', '台北市'),
+    ('haoluosuo', '好螺唆螺絲粉', 'noodle', '當月壽星無肉螺絲粉買一送一', '當月壽星；詳細條件未載明，請見來源連結', ['month'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfE3DAYibB0', '好螺唆螺絲粉 台灣', '好螺', '台北市、桃園市'),
+    ('bencunhanshi', '本村韓食炸雞', 'noodle', '當月壽星比大小贏送彩虹雲朵 6 杯 SHOT，輸了打卡也送', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfMd1MciU-2', '本村韓食炸雞 台灣', '本村', '全台'),
+    ('zimujin', '紫木槿韓餐酒館', 'world', '當月壽星贈人氣燒啤兌換券', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfMd1MciU-2', '紫木槿 台灣', '紫木', '台北市'),
+    ('lishang', '李上', 'world', '當日壽星贈指定酒一杯', '限生日當日；詳細條件未載明，請見來源連結', ['birthday', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfMd1MciU-2', '李上 台灣', '李上', '台北市'),
+    ('gelatopique', 'gelato pique cafe', 'dessert', '生日禮可麗餅 7 折券', '生日當月領券；以較新版本為準', ['month'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfYn2zDCTvP', 'gelato pique 台灣', 'gelato', '台北市、新北市、台中市'),
+    ('zilibingguo', '滋粒冰菓室', 'dessert', '生日禮 3 選 1 買一送一（小燕窩豆花／燕窩玫瑰飲／草本飲）', '當月壽星；詳細條件未載明，請見來源連結', ['month'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfgvwI_CZ2F', '滋粒冰菓室 台灣', '滋粒', '台北市'),
+    ('glofroyo', 'GLÖ FROYO', 'dessert', '生日禮 $150 抵用券（第二次消費可用）', '當月壽星；抵用券限第二次消費使用', ['month'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/Dfj1LD0CQK5', 'GLÖ FROYO 台灣', 'GLÖ', '台北市'),
+    ('maccanti', 'Maccanti 馬卡諦義大利冰淇淋', 'dessert', '生日禮消費贈特定飲料券 ×2', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfmHsohiU6J', 'Maccanti 台灣', 'Maccanti', '台北市、桃園市'),
+    ('doufucun', '豆腐村', 'world', '當月壽星消費贈海帶蛤蠣年糕湯 1 份', '當月壽星，消費贈送；詳細條件未載明，請見來源連結', ['month', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfoopGQkxUh', '豆腐村 台灣', '豆腐', '全台'),
+    ('xinniuwo', '新牛屋厚切牛排', 'steak', '當月壽星點餐免費送肉 4 選 1（5oz 牛／雞腿排／豬排／比目魚），當月不限次數', '當月壽星，點餐免費送肉 4 選 1，當月不限次數', ['month', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfrXeBLiQmt', '新牛屋 台灣', '新牛', '台北市、新北市'),
+    ('hanlaishanghai', '漢來上海湯包', 'world', '漢來美食 LINE 會員生日禮：精選甜點招待券＋$100 抵用券', '需漢來美食 LINE 會員；詳細條件未載明，請見來源連結', ['member', 'month'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/Dfd028yiT26', '漢來上海湯包 台灣', '漢來', '全台'),
+    ('dianshuilou', '點水樓', 'world', '生日禮福祿壽喜桃 2 顆（Ocard）', '需 Ocard 會員；詳細條件未載明，請見來源連結', ['member', 'month', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/Dfd028yiT26', '點水樓 台灣', '點水', '台北市、新北市'),
+    ('wangguo', '旺鍋', 'hotpot', '當月壽星豬梅花／鮮蛤蜊二選一', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], '旺鍋官網｜生日優惠', 'https://www.wanghotpot.com.tw/', '旺鍋 台灣', '旺鍋', '新北市'),
+    ('fore', 'FORE 直火料理', 'world', '當月壽星生日甜點畫盤 1 份', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfHNfUZicKm', 'FORE 直火料理 台灣', 'FORE', '台中市、台南市'),
+    ('shuguoyi', '蔬鍋藝', 'hotpot', '當週壽星每歲送白蝦／蛤蠣／肉片；當月壽星贈小蛋糕', '當週壽星每歲送；當月壽星贈小蛋糕；詳細條件未載明，請見來源連結', ['month', 'free'], '壽星日｜蔬鍋藝', 'https://birthdaydeals.celine-fu-work.workers.dev/', '蔬鍋藝 台灣', '蔬鍋', '新北市、彰化縣'),
+    ('yantaizhu', '顏太煮', 'tea', 'LINE 會員生日禮：買任一飲品送太煮厚奶茶', '需 LINE 會員；詳細條件未載明，請見來源連結', ['member', 'month', 'free'], '壽星日｜顏太煮', 'https://birthdaydeals.celine-fu-work.workers.dev/', '顏太煮 台灣', '顏太', '台中市、桃園市、彰化縣、南投縣、雲林縣'),
+    ('xiangmutong', '橡木桶洋酒', 'shopping', '當月壽星贈小紅酒一瓶；生日月滿 2000 折 200＋買一送一組合', '當月壽星；滿 2000 折 200＋買一送一組合詳見官網會員條款', ['member', 'month', 'free'], '壽星日｜橡木桶洋酒', 'https://birthdaydeals.celine-fu-work.workers.dev/', '橡木桶洋酒 台灣', '橡木', '全台'),
+    ('yetang', '椰糖', 'dessert', '當月壽星贈泰奶冰酥乙份', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], '壽星日｜椰糖', 'https://birthdaydeals.celine-fu-work.workers.dev/', '椰糖 台灣', '椰糖', '台北市'),
+    ('bolopan', 'Bolo Pan 菠蘿包專門店', 'dessert', '當月壽星贈冰火菠蘿油 1 個', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], '壽星日｜Bolo Pan', 'https://birthdaydeals.celine-fu-work.workers.dev/', 'Bolo Pan 台灣', 'Bolo', '台北市'),
+    ('laoziguo', '荖子鍋', 'hotpot', '當月壽星指定套餐 88 折', '當月壽星，指定套餐 88 折；詳細條件未載明，請見來源連結', ['month'], '壽星日｜荖子鍋', 'https://birthdaydeals.celine-fu-work.workers.dev/', '荖子鍋 台灣', '荖子', '全台'),
+    ('dahewu', '大河屋', 'japanese', '當月壽星點套餐送唐揚雞', '當月壽星，點套餐送唐揚雞；詳細條件未載明，請見來源連結', ['month', 'free'], '壽星日｜大河屋', 'https://birthdaydeals.celine-fu-work.workers.dev/', '大河屋 台灣', '大河', '台北市、新竹市、台中市、高雄市'),
+    ('jsfoodies', 'J.S. Foodies Tokyo', 'dessert', '當月壽星贈鬆餅乙份', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], '壽星日｜J.S. Foodies Tokyo', 'https://birthdaydeals.celine-fu-work.workers.dev/', 'J.S. Foodies 台灣', 'JS', '新北市、台中市'),
+    ('magictouch', 'MAGIC TOUCH', 'japanese', '當月壽星贈海洋茶碗蒸', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], '壽星日｜MAGIC TOUCH', 'https://birthdaydeals.celine-fu-work.workers.dev/', 'MAGIC TOUCH 台灣', 'MAGIC', '全台'),
+    ('pizzarock', 'Pizza Rock', 'fast', '當日壽星消費 $100 贈 8 吋披薩', '限生日當日，消費滿 $100；詳細條件未載明，請見來源連結', ['birthday', 'free'], '壽星日｜Pizza Rock', 'https://birthdaydeals.celine-fu-work.workers.dev/', 'Pizza Rock 台灣', 'Pizza', '全台'),
+    ('guobinyingcheng', '國賓影城', 'entertainment', '當月壽星免費電影票乙張＋壽星爆米花可樂組免費兌換', '僅限付費 SVIP 訂閱會員（年費 $600）；VIP／VVIP 僅贈餐飲兌換券；詳細條件以官網會員規章為準', ['member', 'month', 'free'], 'LuckyGo｜國賓影城', 'https://luckygo-b74.pages.dev/birthday-monthly.html', '國賓影城 台灣', '國賓', '全台'),
+    ('yanike', '亞尼克', 'dessert', '官網會員每月 25 日發送次月壽星全館 9 折生日優惠券', '需官網會員；每月 25 日發送次月壽星券；詳細條件未載明，請見來源連結', ['member', 'month'], 'LuckyGo｜亞尼克', 'https://luckygo-b74.pages.dev/birthday-monthly.html', '亞尼克 台灣', '亞尼克', '全台'),
+    ('kuangyiguo', '狂一鍋', 'hotpot', '樂多多 APP 壽星送生日肉蛋糕', '需樂多多 APP 會員；詳細條件未載明，請見來源連結', ['member', 'month', 'free'], 'LuckyGo｜狂一鍋', 'https://luckygo-b74.pages.dev/birthday-monthly.html', '狂一鍋 台灣', '狂一', '全台'),
 ]
 _seen = {o["id"] for o in OFFERS2}
 OFFERS3 = list(OFFERS2)
@@ -274,9 +310,12 @@ for (_id,_b,_c,_o,_cd,_tg,_sl,_su,_q,_tk,_rg) in NEW3:
     OFFERS3.append(dict(id=_id, brand=_b, cat=_c, offer=_o, cond=_cd, tags=_tg,
                        srcLabel=_sl, srcUrl=_su, search=_q, token=_tk, region=_rg))
 # 加入會員連結（2026-12-11 批次補齊）：點「需先加會員」標籤可直接前往品牌入會頁。
-# 共 142 筆（試行 3 筆＋批次 139 筆），連結皆已實際開啟驗證（官方 LINE OA／品牌 Ocard 邀請頁／官方 App Store／官網會員頁）。
+# 共 148 筆（試行 3 筆＋批次 139 筆＋掃描新增 5 筆＋確認回合新增 3 筆），連結皆已實際開啟驗證（官方 LINE OA／品牌 Ocard 邀請頁／官方 App Store／官網會員頁）。
 # 找不到可驗證公開入會連結的優惠不列入，標籤維持純文字。
 JOIN = {
+    'shaoroushan': ('https://page.line.me/584kqwtk', '加入 LINE 會員'),
+    'kenangan': ('https://apps.apple.com/tw/app/kenangan-coffee/id1643468374', '下載 Kenangan Coffee App 加入會員'),
+    'anzu': ('https://apps.apple.com/us/app/%E7%BE%8E%E9%A3%9F%E9%80%9A/id1287039595', '下載美食通 App 加入會員'),
     'abolang': ('https://line.me/R/ti/p/@abolang', '加入 LINE 會員'),
     'aguanhuoguo': ('https://line.me/R/ti/p/@akuan', '加入 LINE 會員'),
     'ailidangaoellyfami': ('https://ocard.co/W/lNePbx?m=invite_page&t=ocard_blog', '加入 Ocard 會員'),
