@@ -7,7 +7,6 @@ from offers2 import OFFERS2
 NEW3 = [
     ('momoparadise', 'MO MO PARADISE', 'hotpot', '生日當月壽星本人消費，會員點數2倍送，可折抵餐費', '需加入三澧餐飲集團行動會員，壽星本人生日當月消費', ['member', 'month'], 'Facebook｜MO MO PARADISE', 'https://www.facebook.com/MoMoParadiseTW/posts/-%E6%96%B0%E6%9C%83%E5%93%A1%E5%88%B6%E5%BA%A6-2026%E5%B9%B41%E6%9C%88%E5%8D%B3%E5%B0%87%E4%B8%8A%E7%B7%9A-%E6%89%8B%E6%A9%9F%E5%B0%B1%E6%98%AF%E6%9C%83%E5%93%A1%E5%8D%A1%E5%84%AA%E6%83%A0%E6%9B%B4%E5%8D%87%E7%B4%9A%E5%85%A5%E6%9C%83%E7%A6%AE600%E5%85%83200%E5%85%83%E9%A4%90%E9%A3%B2%E6%8A%B5%E7%94%A8%E5%88%B83%E5%BC%B5%E7%94%9F%E6%97%A5%E7%A6%AE%E9%BB%9E%E6%95%B82%E5%80%8D%E9%80%81%E5%A3%BD%E6%98%9F%E6%9C%AC%E4%BA%BA%E7%94%9F%E6%97%A5%E7%95%B6%E6%9C%88%E6%B6%88%E8%B2%BB%E6%B6%88%E8%B2%BB%E7%A6%AE%E6%AF%8F%E6%B6%88%E8%B2%BB100%E5%85%83%E5%9B%9E%E9%A5%88%E7%82%B91/1262631292560263/', 'MO MO PARADISE 台灣', 'MO', '全台'),
     ('wendinghuangshangj', '問鼎皇上吉祥宮廷火鍋', 'hotpot', '含壽星3成人同行、每人均消滿1000元，打卡送680元手工生日肉蛋糕', '當月壽星，提前至少一日訂位並告知參加生日優惠，出示證件並公開打卡', ['free', 'month', 'id'], '馬辣餐飲集團官網｜問鼎麻辣鍋', 'https://www.mala.com.tw/Home/DiscountActivity/563?categoryType=0&verificationCode=0A4416D374C671128F7EF0D324670606', '問鼎皇上吉祥宮廷火鍋 台灣', '問鼎皇', '北部、南部'),
-    ('xianglaheniumalagu', '嚮辣和牛麻辣鍋', 'hotpot', '憑王品瘋美食生日券，內用單客套餐享9折優惠', '需下載王品瘋美食APP領券，當月壽星，出示身分證件', ['member', 'month', 'id'], 'COOL潮流生活網｜2026生日優惠100+間餐廳整理', 'https://coolsis.cool-style.com.tw/life-style/food/32021', '嚮辣和牛麻辣鍋 台灣', '嚮辣和', '全台'),
     ('sichuanlongfu', '四川龍府', 'hotpot', '當月壽星幾歲就送幾隻蝦或幾歲送幾顆干貝，可選全蝦或蝦貝各半', '當月壽星，提前一天訂位並告知歲數，整桌消費滿1300元，出示身分證', ['free', 'month', 'id'], '生日壽星優惠情報站｜四川龍府', 'https://happybirthday.com.tw/events/412', '四川龍府 台灣', '四川龍', '台北市'),
     ('haoshiduoshuanshua', '好食多涮涮屋', 'hotpot', '當日壽星幾歲送幾隻蝦或蛤蜊，加碼免費升級湯底並贈甜點', '壽星出示有照片證件，需2天前預訂並告知歲數，至少2人同行、每人點一份套餐', ['free', 'birthday', 'id'], '生日壽星優惠情報站｜好食多涮涮屋', 'https://happybirthday.com.tw/events/458', '好食多涮涮屋 台灣', '好食多', '台北市'),
     ('xiaofulimalaguo', '小福利麻辣鍋', 'hotpot', 'iEAT會員生日當月可領生日券，內用單筆單桌餐費享96折', '需加入iEAT饗愛吃APP會員，當月壽星，出示身分證件，同行以8人為上限', ['member', 'month', 'id'], 'COOL潮流生活網｜2026生日優惠100+間餐廳整理', 'https://coolsis.cool-style.com.tw/life-style/food/32021', '小福利麻辣鍋 台灣', '小福利', '全台'),
@@ -358,7 +357,6 @@ JOIN = {
     'wujiahongchabing': ('https://ocard.co/w/l7YG8m?m=invite_page&s=lQgzQm', '加入 Ocard 會員'),
     'xiamunixinxiangxie': ('https://apps.apple.com/tw/app/%E7%8E%8B%E5%93%81%E7%98%8B%E7%BE%8E%E9%A3%9F/id1492438163', '下載王品瘋美食 App 加入會員'),
     'xiangduck': ('https://apps.apple.com/tw/app/%E7%8E%8B%E5%93%81%E7%98%8B%E7%BE%8E%E9%A3%9F/id1492438163', '下載王品瘋美食 App 加入會員'),
-    'xianglaheniumalagu': ('https://apps.apple.com/tw/app/%E7%8E%8B%E5%93%81%E7%98%8B%E7%BE%8E%E9%A3%9F/id1492438163', '下載王品瘋美食 App 加入會員'),
     'xiangshi': ('https://apps.apple.com/tw/app/ieat-%E9%A5%97%E6%84%9B%E5%90%83/id1468048530', '下載 iEAT App 加入會員'),
     'xiangtaiduo': ('https://apps.apple.com/tw/app/ieat-%E9%A5%97%E6%84%9B%E5%90%83/id1468048530', '下載 iEAT App 加入會員'),
     'xiangxiang': ('https://apps.apple.com/tw/app/ieat-%E9%A5%97%E6%84%9B%E5%90%83/id1468048530', '下載 iEAT App 加入會員'),
