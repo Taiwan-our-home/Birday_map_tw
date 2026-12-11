@@ -301,6 +301,9 @@ NEW3 = [
     ('guobinyingcheng', '國賓影城', 'entertainment', '當月壽星免費電影票乙張＋壽星爆米花可樂組免費兌換', '僅限付費 SVIP 訂閱會員（年費 $600）；VIP／VVIP 僅贈餐飲兌換券；詳細條件以官網會員規章為準', ['member', 'month', 'free'], 'LuckyGo｜國賓影城', 'https://luckygo-b74.pages.dev/birthday-monthly.html', '國賓影城 台灣', '國賓', '全台'),
     ('yanike', '亞尼克', 'dessert', '官網會員每月 25 日發送次月壽星全館 9 折生日優惠券', '需官網會員；每月 25 日發送次月壽星券；詳細條件未載明，請見來源連結', ['member', 'month'], 'LuckyGo｜亞尼克', 'https://luckygo-b74.pages.dev/birthday-monthly.html', '亞尼克 台灣', '亞尼克', '全台'),
     ('kuangyiguo', '狂一鍋', 'hotpot', '樂多多 APP 壽星送生日肉蛋糕', '需樂多多 APP 會員；詳細條件未載明，請見來源連結', ['member', 'month', 'free'], 'LuckyGo｜狂一鍋', 'https://luckygo-b74.pages.dev/birthday-monthly.html', '狂一鍋 台灣', '狂一', '全台'),
+    ('zheyiguo', '這一鍋', 'hotpot', '當月壽星享會員專屬生日禮', '需加入這一鍋餐飲集團APP會員並註冊；每月15日派發次月壽星專屬優惠至APP票匣，生日月份享有專屬驚喜；具體贈品未載明', ['member', 'month'], '這一鍋餐飲集團官網｜會員生日禮', 'https://www.toponepotgroup.com/news-detail/55/', '這一鍋 台灣', '這一鍋', '全台'),
+    ('cairibenliaoli', '彩日本料理', 'japanese', '生日當月預訂午餐、晚餐或下午茶時段，4人同行壽星本人免費', '憑身分證件；每桌至少4位成人用餐，至多1位免費；不適用特殊節日及客座主廚活動', ['free', 'month', 'id'], 'Grand Hyatt Taipei 官網｜2027餐飲優惠', 'https://www.hyatt.com/content/dam/hotel/propertysites/assets/grand/taigh/documents/zh_hk/dining/2027-Dining-Privileges-Offers.pdf', '彩日本料理 台灣', '彩日本', '台北市'),
+    ('lego', 'LEGO 樂高授權專賣店', 'shopping', '當月壽星於每月20號至樂高授權專賣店，購買任意盒組消費滿$1,600送#30565生日小丑', '需加入LEGO會員；單筆限領一份，數量有限送完為止，僅實體門市適用；另會員生日回饋金於生日當月1號發放，須於前一個月底前完成生日設定', ['member', 'month'], 'Instagram｜袋鼠金融 roo.cash_taiwan', 'https://www.instagram.com/p/Dgr-0C6EqKR/', 'LEGO 樂高授權專賣店 台灣', 'LEGO', '全台'),
 ]
 _seen = {o["id"] for o in OFFERS2}
 OFFERS3 = list(OFFERS2)
