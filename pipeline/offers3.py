@@ -397,6 +397,7 @@ JOIN = {
     'huanqiuyingcheng': ('https://apps.apple.com/app/6739169859', '下載環球ｉ電影 App 加入會員'),
     'ikea': ('https://www.ikea.com.tw/zh/family/welcomeoffer', '加入宜家卡會員'),
     'in89haohuayingchen': ('https://www.in89cinemax.com/member_register.aspx?TheaterId=1&type=SINCARD', '加入 in89 映卡會員'),
+    'jenjudan': ('https://ocard.co/W/xv0zVZ?m=invite_page&t=%E7%B8%BD%E9%83%A8%E8%A1%8C%E9%8A%B7%E5%85%A5%E6%9C%83', '加入 Ocard 會員'),
     'jiangmantang': ('https://apps.apple.com/tw/app/%E8%B1%86%E5%BA%9C%E9%90%B5%E7%B2%89%E5%8D%A1/id6444352218', '下載豆府鐵粉卡 App 加入會員'),
     'jiguangxiangxiangj': ('https://line.me/R/ti/p/@051ueanp', '加入 LINE 會員'),
     'jinchunxihanchu': ('https://ocard.co/w/KmVGDx?m=invite_page&s=mDROgl', '加入 Ocard 會員'),
