@@ -29,7 +29,7 @@ for (oid, brand, cat, offer, cond, tags, sl, su, q, tok) in OLD:
 # (id, brand, cat, offer, cond, tags, src, query, token, region)
 NEW = [
     # ---------- 火鍋（couplelovemoney 圖文） ----------
-    ('chianye', '千葉火鍋', 'hotpot', '憑味來黑卡不限人數 9 折；當月壽星本人 5 折', '當月壽星出示證件；黑卡會員不限人數', ['month', 'id'], C, '千葉火鍋', '千葉'),
+    ('chianye', '千葉火鍋', 'hotpot', '憑味來黑卡不限人數 9 折；當月壽星本人 5 折', '當月壽星出示證件；黑卡會員不限人數', ['member', 'month', 'id'], C, '千葉火鍋', '千葉'),
     ('wuxianji', '五鮮級鍋物專賣', 'hotpot', '當月壽星送小海拼或小蔬拼一份', '需會員，當月壽星', ['month', 'member'], C, '五鮮級鍋物', '五鮮級'),
     ('laosichuan', '老四川巴蜀麻辣燙', 'hotpot', '當月壽星可享遊戲轉盤一次機會', '當月壽星，出示會員', ['month', 'member'], C, '老四川', '老四川'),
     ('dingwang', '鼎王麻辣鍋', 'hotpot', '當月壽星會員消費點數 2 倍，並贈枸杞菊花露一壺或梅花豬一份', '需會員，當月壽星', ['month', 'member'], C, '鼎王麻辣鍋', '鼎王'),
@@ -166,8 +166,8 @@ NEW = [
     ('lady_m', 'LADY M', 'dessert', '當月壽星任選蛋糕一片及飲料一杯享 85 折，點數雙倍送', '需會員，當月壽星', ['month', 'member'], C, 'LADY M', 'LADY'),
     ('beardpapa', 'beard papa’s', 'dessert', '會員生日禮，消費兩顆泡芙送一顆', '需會員，當月壽星', ['month', 'member'], T5, 'beard papa', 'papa'),
     ('wusa', '屋莎洋食鬆餅屋', 'dessert', '會員生日禮帕瑪松露細薯電子券', '需會員，當月壽星', ['month', 'member'], T5, '屋莎', '屋莎'),
-    ('shuncheng', '順成蛋糕', 'dessert', '免費整條提拉米蘇（生日當月）', '需會員，當月壽星', ['month', 'free'], RF, '順成蛋糕', '順成'),
-    ('tosilia', '吐司利亞', 'dessert', '免費生日蛋糕', '需會員，當月壽星', ['month', 'free'], RF, '吐司利亞', '吐司利亞'),
+    ('shuncheng', '順成蛋糕', 'dessert', '免費整條提拉米蘇（生日當月）', '需會員，當月壽星', ['member', 'month', 'free'], RF, '順成蛋糕', '順成'),
+    ('tosilia', '吐司利亞', 'dessert', '免費生日蛋糕', '需會員，當月壽星', ['member', 'month', 'free'], RF, '吐司利亞', '吐司利亞'),
     ('mateas', 'Mateas 茶飲', 'tea', '生日飲料買一送一', '需會員，當月壽星', ['bogo', 'member'], RF, 'Mateas', 'Mateas'),
     ('chayatohui', '茶湯會', 'tea', '生日優惠券：飲品單杯85折、單杯折10元、免費加料（依券面）', '需 Ocard 會員，當月壽星，憑券兌換', ['member', 'coupon'], RACH, '茶湯會', '茶湯會'),
     ('gui_ji', '龜記茗品', 'tea', '會員生日禮飲品折價券', '需會員，當月壽星', ['month', 'member'], T5, '龜記茗品', '龜記'),
