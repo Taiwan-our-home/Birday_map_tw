@@ -1,0 +1,109 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: 資料健檢
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pipeline/package-lock.json
+
+      - name: 安裝測試依賴
+        working-directory: pipeline
+        run: npm ci
+
+      - name: 資料健檢（重複 id、重複品牌、境外座標）
+        working-directory: pipeline
+        run: node audit.js
+
+      - name: 煙霧測試（卡片數、篩選、選卡、分店面板）
+        working-directory: pipeline
+        run: node smoke.js
+
+      - name: 打包 dist/
+        run: node pipeline/build_dist.js
+
+      - name: 確認 dist/ 內容
+        run: |
+          set -e
+          for f in index.html styles.css app.js data.js _headers; do
+            test -f "dist/$f" || { echo "dist/$f 不存在"; exit 1; }
+          done
+          echo "dist/ 檔案數：$(find dist -type f | wc -l)"
+
+  deploy:
+    name: 部署到 Cloudflare Workers
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 打包 dist/
+        run: node pipeline/build_dist.js
+
+      # 憑證還沒設定時不讓流程變紅，只留一個 warning，之後補上 secret 就會自動開始部署。
+      - name: 檢查 Cloudflare 憑證
+        id: creds
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::尚未設定 CLOUDFLARE_API_TOKEN 或 CLOUDFLARE_ACCOUNT_ID，本次跳過部署"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 部署
+        if: steps.creds.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: deploy
+
+      - name: 線上確認
+        if: steps.creds.outputs.ready == 'true'
+        run: |
+          set -e
+          URL=https://birthday-tw.joker-23c.workers.dev
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/")
+            [ "$code" = "200" ] && break
+            echo "第 $i 次：HTTP $code，5 秒後重試"; sleep 5
+          done
+          ver=$(curl -s "$URL/" | grep -o 'data.js?v=[0-9a-z]*' | head -1)
+          echo "線上版本：$ver"
+          # 改成只部署 dist/ 之後，pipeline 等內部檔案應該變成 404
+          leak=$(curl -s -o /dev/null -w '%{http_code}' "$URL/pipeline/places.json")
+          echo "pipeline/places.json → HTTP $leak"
+          {
+            echo "### 已部署"
+            echo "- 網址：$URL"
+            echo "- 版本：\`$ver\`"
+            echo "- commit：\`${{ github.sha }}\`"
+            echo "- 內部檔案檢查：pipeline/places.json → HTTP $leak"
+          } >> "$GITHUB_STEP_SUMMARY"
+          test "$code" = "200"

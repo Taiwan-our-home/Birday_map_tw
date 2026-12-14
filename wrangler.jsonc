@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers 靜態資產：只上傳 dist/（由 pipeline/build_dist.js 產生）
+  "name": "birthday-tw",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "none"
+  }
+}
