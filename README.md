@@ -140,7 +140,10 @@ node smoke.js                # 煙霧測試（卡片數、篩選、選卡、分�
 ├── app.js              # 地圖互動：定位、排序、彈窗、分店面板、篩選
 ├── data.js             # 網站資料（由 pipeline 產生，勿手改）
 ├── routes.json         # 路由／頁面標題設定（舊平台遺留，目前網站未使用）
+├── wrangler.jsonc      # Cloudflare Workers 設定（部署 dist/）
+├── .github/workflows/  # GitHub Actions：健檢 + 自動部署
 └── pipeline/           # 資料蒐集與產生程式（Python / Node）
+    └── build_dist.js   # 打包網站本體到 dist/（白名單，只有它會被公開）
 ```
 
 ### 技術
@@ -156,7 +159,36 @@ python3 -m http.server 3000
 
 ## 部署
 
-純靜態檔案，任何靜態託管都能放（Cloudflare Workers 靜態資產、Netlify、GitHub Pages 皆可），不需要建置流程，整個資料夾原樣上傳即可。
+純靜態檔案，部署在 Cloudflare Workers 靜態資產。push 到 `main` 會由 GitHub Actions 自動部署，不需要手動上傳。
+
+部署只會公開網站本體，**不會**把 `pipeline/`、`README.md`、`.gitignore` 一起傳上去（wrangler 的 `.assetsignore` 實測在 4.173 版沒生效，所以改用白名單打包）：
+
+```bash
+node pipeline/build_dist.js   # 把 index.html / styles.css / app.js / data.js / _headers 複製到 dist/
+npx wrangler deploy           # 上傳 dist/
+```
+
+`dist/_headers` 是快取設定：HTML 每次回源，帶 `?v=` 版本號的 `app.js`／`styles.css`／`data.js` 可以快取一小時。
+
+### 自動部署（GitHub Actions）
+
+`.github/workflows/deploy.yml` 有兩個 job：
+
+| job | 何時跑 | 做什麼 |
+| --- | --- | --- |
+| `check` | 每次 push 與 PR | `npm ci`、`node audit.js`（重複 id／重複品牌／境外座標）、`node smoke.js`（卡片數、篩選、選卡）、打包 `dist/` 並確認檔案齊全 |
+| `deploy` | 只有 push 到 `main` 或手動觸發 | 打包 `dist/` → `wrangler deploy` → curl 線上版確認 200 並檢查 `/pipeline/places.json` 已是 404 |
+
+健檢沒過就不會部署；PR 只跑健檢、不碰正式站。
+
+第一次啟用要在 repo 設定兩個 secret（Settings → Secrets and variables → Actions → New repository secret）：
+
+| secret | 怎麼拿 |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare Dashboard → My Profile → API Tokens → Create Token，用「Edit Cloudflare Workers」範本，權限至少 `Account › Workers Scripts › Edit`，範圍限定這個帳號 |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Dashboard 任一網域的 Overview 右下角，或 Workers & Pages 頁面右側的 Account ID |
+
+還沒設好 secret 時，`deploy` job 只會在摘要留一個 warning 然後跳過，不會讓流程變紅；secret 補上後，下一次 push 就會自動部署。
 
 目前線上版：<https://birthday-tw.joker-23c.workers.dev/>
 
