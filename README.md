@@ -159,16 +159,26 @@ python3 -m http.server 3000
 
 ## 部署
 
-純靜態檔案，部署在 Cloudflare Workers 靜態資產。push 到 `main` 會由 GitHub Actions 自動部署，不需要手動上傳。
+純靜態檔案，部署在 Cloudflare Workers 靜態資產（worker `birthday-tw`）。push 到 `main` 會自動部署，不需要手動上傳。
 
 部署只會公開網站本體，**不會**把 `pipeline/`、`README.md`、`.gitignore` 一起傳上去（wrangler 的 `.assetsignore` 實測在 4.173 版沒生效，所以改用白名單打包）：
 
 ```bash
-node pipeline/build_dist.js   # 把 index.html / styles.css / app.js / data.js / _headers 複製到 dist/
-npx wrangler deploy           # 上傳 dist/
+npx wrangler deploy   # 先跑 build.command 產生 dist/，再上傳 dist/
 ```
 
-`dist/_headers` 是快取設定：HTML 每次回源，帶 `?v=` 版本號的 `app.js`／`styles.css`／`data.js` 可以快取一小時。
+`wrangler.jsonc` 的 `build.command`（`node pipeline/build_dist.js`）會把 `index.html`、`styles.css`、`app.js`、`data.js` 複製到 `dist/`，並產生 `dist/_headers`（HTML 每次回源，帶 `?v=` 版本號的 `app.js`／`styles.css`／`data.js` 可以快取一小時）。
+
+### 兩條自動部署的路
+
+這個 repo 同時接了兩種自動部署，**內容一樣**（都走 `dist/`），所以不會互相覆蓋出問題，但同一筆 push 會部署兩次：
+
+| 方式 | 憑證 | 行為 |
+| --- | --- | --- |
+| **Cloudflare Workers Builds**（dashboard → Worker → Settings → Build） | Cloudflare 自動產生，不用設定 | 連著這個 repo，push 就建置＋部署，GitHub 上會出現 `Workers Builds: birthday-tw` 檢查 |
+| **GitHub Actions**（`.github/workflows/deploy.yml`） | 要自己加兩個 secret | 先跑資料健檢，過了才部署 |
+
+只想留一種的話：在 Cloudflare 那邊關掉 Git 整合，或把 Actions 的 `deploy` job 停用，健檢照樣保留。
 
 ### 自動部署（GitHub Actions）
 
@@ -177,7 +187,7 @@ npx wrangler deploy           # 上傳 dist/
 | job | 何時跑 | 做什麼 |
 | --- | --- | --- |
 | `check` | 每次 push 與 PR | `npm ci`、`node audit.js`（重複 id／重複品牌／境外座標）、`node smoke.js`（卡片數、篩選、選卡）、打包 `dist/` 並確認檔案齊全 |
-| `deploy` | 只有 push 到 `main` 或手動觸發 | 打包 `dist/` → `wrangler deploy` → curl 線上版確認 200 並檢查 `/pipeline/places.json` 已是 404 |
+| `deploy` | 只有 push 到 `main` 或手動觸發 | `wrangler deploy`（含打包）→ curl 線上版確認 200 並檢查 `/pipeline/places.json` 已是 404 |
 
 健檢沒過就不會部署；PR 只跑健檢、不碰正式站。
 
