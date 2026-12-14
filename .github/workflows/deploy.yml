@@ -58,9 +58,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: 打包 dist/
-        run: node pipeline/build_dist.js
-
+      # dist/ 由 wrangler.jsonc 的 build.command 在 deploy 時自動產生
       # 憑證還沒設定時不讓流程變紅，只留一個 warning，之後補上 secret 就會自動開始部署。
       - name: 檢查 Cloudflare 憑證
         id: creds
