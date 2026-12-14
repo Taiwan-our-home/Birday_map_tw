@@ -1,9 +1,31 @@
 # -*- coding: utf-8 -*-
 """第四版：OFFERS3（含 Wide research 新抓的優惠）→ 網站 data.js。
 門市座標來源：places.json（既有）＋ places_new.json（新品牌），全部是 Google Places。
+
+路徑：預設讀同目錄的 places.json / places_new.json，輸出到 ../data.js；
+在其他機器或舊的 /home/ubuntu/bday 佈局上跑時，可用環境變數覆寫：
+    BDAY_DATA_DIR=/path/to/pipeline BDAY_OUT=/path/to/data.js python3 gen_data4.py
 """
-import json, math
+import json, math, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
 from offers3 import OFFERS3
+
+
+def _resolve_paths():
+    data_dir = os.environ.get('BDAY_DATA_DIR')
+    if not data_dir:
+        data_dir = HERE if os.path.exists(os.path.join(HERE, 'places.json')) else '/home/ubuntu/bday'
+    out = os.environ.get('BDAY_OUT')
+    if not out:
+        candidate = os.path.join(HERE, '..', 'data.js')
+        out = candidate if os.path.exists(os.path.join(HERE, '..', 'index.html')) else '/home/ubuntu/bdaymap/data.js'
+    return data_dir, out
+
+
+DATA_DIR, OUT = _resolve_paths()
 
 CATS = [
     ('hotpot', '火鍋', '🍲', '#F2740B'),
@@ -21,24 +43,46 @@ CATS = [
     ('hotel', '飯店體驗', '🏨', '#3D7DD8'),
 ]
 
-places = json.load(open('/home/ubuntu/bday/places.json'))
+places = json.load(open(os.path.join(DATA_DIR, 'places.json'), encoding='utf-8'))
 try:
-    new_places = json.load(open('/home/ubuntu/bday/places_new.json'))
+    new_places = json.load(open(os.path.join(DATA_DIR, 'places_new.json'), encoding='utf-8'))
 except FileNotFoundError:
     new_places = {}
+
+# 座標精度：5 位小數約 1 公尺，定位夠用；多餘位數只是讓檔案變大，也讓 120–150 公尺去重不穩。
+PRECISION = 5
+DEDUPE_DEG = 0.0012  # 約 130 公尺：同品牌兩點在此範圍內視為同一間
+
+# 離島例外：主島框外的點，地址要對得上離島才放行（金門、馬祖、澎湖）
+ISLANDS = ('金門', '連江', '馬祖', '澎湖')
 
 
 def dist(a, b):
     return math.hypot(a[0] - b[0], a[1] - b[1])
 
 
+def norm_point(p):
+    q = dict(p)
+    q['ll'] = [round(float(p['ll'][0]), PRECISION), round(float(p['ll'][1]), PRECISION)]
+    return q
+
+
 def merge(oid):
-    pts = [dict(p) for p in places.get(oid, [])]
-    for p in new_places.get(oid, []):
-        if any(dist(p['ll'], q['ll']) < 0.0012 for q in pts):
-            continue
-        pts.append(dict(p))
+    pts = []
+    for src in (places.get(oid, []), new_places.get(oid, [])):
+        for p in src:
+            q = norm_point(p)
+            if any(dist(q['ll'], r['ll']) < DEDUPE_DEG for r in pts):
+                continue
+            pts.append(q)
     return pts
+
+
+def outside_tw(ll, addr):
+    lat, lng = ll
+    if 21.8 <= lat <= 25.4 and 119.4 <= lng <= 122.1:
+        return False
+    return not any(k in (addr or '') for k in ISLANDS)
 
 
 data = {'cats': [{'id': c[0], 'label': c[1], 'emoji': c[2], 'color': c[3]} for c in CATS],
@@ -55,9 +99,20 @@ for o in OFFERS3:
         _d['joinLabel'] = o.get('joinLabel')
     data['offers'].append(_d)
 
-out = '/home/ubuntu/bdaymap/data.js'
-with open(out, 'w') as f:
+# ---- 輸出前檢查：重複 id、境外座標 ----
+ids = [o['id'] for o in data['offers']]
+dups = sorted({i for i in ids if ids.count(i) > 1})
+assert not dups, 'duplicate id: %s' % dups
+
+bad = [(o['brand'], p['n'], p['ll'], p.get('addr', ''))
+       for o in data['offers'] for p in o['points'] if outside_tw(p['ll'], p.get('addr'))]
+assert not bad, 'coordinates outside Taiwan: %s' % bad
+
+with open(OUT, 'w', encoding='utf-8') as f:
     f.write('window.BDAY_DATA = ' + json.dumps(data, ensure_ascii=False) + ';\n')
-print('offers', len(data['offers']), 'points', sum(len(o['points']) for o in data['offers']))
+
+points = sum(len(o['points']) for o in data['offers'])
+print('offers', len(data['offers']), 'points', points)
 missing = [o['brand'] for o in data['offers'] if not o['points']]
 print('no points:', len(missing), missing)
+print('written to', OUT)

@@ -1,25 +1,74 @@
+// 資料健檢：座標範圍、重複 id、重複品牌、名稱與品牌不符
+// 用法：cd pipeline && node audit.js
 const fs = require('fs');
+const path = require('path');
+
 global.window = {};
-eval(fs.readFileSync('/home/ubuntu/bdaymap/data.js', 'utf8'));
+eval(fs.readFileSync(path.join(__dirname, '..', 'data.js'), 'utf8'));
 const D = window.BDAY_DATA;
 const REF = [25.0478, 121.517];
+
+// 主島範圍；金門（118.4°E）、馬祖（119.9°E）不在框內，改由地址判斷放行
+const BOX = { lat: [21.8, 25.4], lng: [119.4, 122.1] };
+const ISLANDS = ['金門', '連江', '馬祖', '澎湖'];
+
 const hav = (a, b) => {
   const R = 6371, dLa = (b[0] - a[0]) * Math.PI / 180, dLo = (b[1] - a[1]) * Math.PI / 180;
   const la1 = a[0] * Math.PI / 180, la2 = b[0] * Math.PI / 180;
   const h = Math.sin(dLa / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dLo / 2) ** 2;
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 };
-const rows = [];
+
+const brandKey = s => (s || '')
+  .replace(/[\s'\u2019\u2018"\u201c\u201d()\uff08\uff09\-\u30fb\u00b7\uff0e.,\u3001/|+&]/g, '')
+  .toLowerCase();
+
+let errors = 0;
+
+// ---- 1. 重複 id ----
+const idCount = {};
+for (const o of D.offers) idCount[o.id] = (idCount[o.id] || 0) + 1;
+const dupIds = Object.keys(idCount).filter(k => idCount[k] > 1);
+console.log('== 重複 id ==');
+if (dupIds.length) {
+  errors += dupIds.length;
+  for (const id of dupIds) {
+    const names = D.offers.filter(o => o.id === id).map(o => o.brand).join(' / ');
+    console.log(`  ${id} × ${idCount[id]} → ${names}`);
+  }
+} else console.log('  無');
+
+// ---- 2. 重複品牌（直引號／彎引號、全半形括號視為同一個品牌）----
+const brandMap = {};
 for (const o of D.offers) {
-  if (!o.points.length) continue;
-  const near = o.points.map(p => ({ p, d: hav(REF, p.ll) })).sort((a, b) => a.d - b.d)[0];
-  const spread = Math.max(...o.points.map(p => hav(o.points[0].ll, p.ll)));
-  rows.push({ brand: o.brand, n: o.points.length, d: near.d, name: near.p.n, addr: near.p.addr || '', spread });
+  const k = brandKey(o.brand);
+  (brandMap[k] = brandMap[k] || []).push(o);
 }
-rows.sort((a, b) => a.d - b.d);
-console.log('== 離台北車站最近的 45 筆 ==');
-for (const r of rows.slice(0, 45)) console.log(`${r.d.toFixed(2)}km | ${r.brand} (${r.n}) | ${r.name} | ${r.addr.slice(0, 30)}`);
-console.log('\n== 名稱與品牌不符的門市（可能誤抓）==');
+const dupBrands = Object.values(brandMap).filter(a => a.length > 1);
+console.log('== 重複品牌（同品牌多筆，需確認是否為不同方案）==');
+if (dupBrands.length) {
+  for (const a of dupBrands) console.log('  ' + a.map(o => `${o.brand}(${o.id})`).join(' / '));
+} else console.log('  無');
+
+// ---- 3. 座標範圍 ----
+console.log('== 座標落在台灣範圍外 ==');
+const outside = [];
+for (const o of D.offers) {
+  for (const p of o.points) {
+    const [lat, lng] = p.ll;
+    const inBox = lat >= BOX.lat[0] && lat <= BOX.lat[1] && lng >= BOX.lng[0] && lng <= BOX.lng[1];
+    if (inBox) continue;
+    if (ISLANDS.some(k => (p.addr || '').includes(k))) continue; // 金門／馬祖／澎湖
+    outside.push(`${o.brand} → ${p.n} | ${p.ll.join(',')} | ${p.addr || ''}`);
+  }
+}
+if (outside.length) {
+  errors += outside.length;
+  outside.forEach(x => console.log('  ' + x));
+} else console.log('  無');
+
+// ---- 4. 名稱與品牌不符（單店或少量門市時，可能是誤抓）----
+console.log('== 名稱與品牌不符的門市（可能誤抓）==');
 const norm = s => (s || '').replace(/\s/g, '');
 let bad = 0;
 for (const o of D.offers) {
@@ -32,3 +81,19 @@ for (const o of D.offers) {
   }
 }
 console.log('suspicious', bad);
+
+// ---- 5. 概況 ----
+const rows = [];
+for (const o of D.offers) {
+  if (!o.points.length) continue;
+  const near = o.points.map(p => ({ p, d: hav(REF, p.ll) })).sort((a, b) => a.d - b.d)[0];
+  const spread = Math.max(...o.points.map(p => hav(o.points[0].ll, p.ll)));
+  rows.push({ brand: o.brand, n: o.points.length, d: near.d, name: near.p.n, addr: near.p.addr || '', spread });
+}
+rows.sort((a, b) => a.d - b.d);
+console.log('\n== 離台北車站最近的 45 筆 ==');
+for (const r of rows.slice(0, 45)) console.log(`${r.d.toFixed(2)}km | ${r.brand} (${r.n}) | ${r.name} | ${r.addr.slice(0, 30)}`);
+
+const points = D.offers.reduce((s, o) => s + o.points.length, 0);
+console.log(`\nsummary: offers ${D.offers.length} | points ${points} | no points ${D.offers.filter(o => !o.points.length).length} | errors ${errors}`);
+process.exitCode = errors ? 1 : 0;
