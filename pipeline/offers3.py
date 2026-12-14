@@ -510,4 +510,7 @@ for _o in OFFERS3:
     if _o['id'] in JOIN:
         _o['joinUrl'], _o['joinLabel'] = JOIN[_o['id']]
 
+_ids = [o['id'] for o in OFFERS3]
+_dup3 = sorted({i for i in _ids if _ids.count(i) > 1})
+assert not _dup3, 'duplicate id in OFFERS3: %s' % _dup3
 print("offers3", len(OFFERS3))

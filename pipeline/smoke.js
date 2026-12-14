@@ -1,7 +1,9 @@
 const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
 const { JSDOM } = require('jsdom');
 
-const html = fs.readFileSync('/home/ubuntu/bdaymap/index.html', 'utf8');
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const dom = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true, url: 'http://localhost/' });
 const { window } = dom;
 
@@ -32,8 +34,8 @@ window.L = {
   control: { zoom: () => ({ addTo() {} }) }
 };
 
-window.eval(fs.readFileSync('/home/ubuntu/bdaymap/data.js', 'utf8'));
-window.eval(fs.readFileSync('/home/ubuntu/bdaymap/app.js', 'utf8'));
+window.eval(fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8'));
+window.eval(fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8'));
 
 const cards = window.document.querySelectorAll('.card');
 console.log('cards', cards.length);

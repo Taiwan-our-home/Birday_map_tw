@@ -26,15 +26,23 @@
     { id: 'ntpc', name: '新北市', lat: 25.0115, lng: 121.4618, zoom: 12 },
     { id: 'tyn', name: '桃園市', lat: 24.9936, lng: 121.301, zoom: 12 },
     { id: 'hsinchu', name: '新竹市', lat: 24.8138, lng: 120.9675, zoom: 13 },
+    { id: 'hsinchuc', name: '新竹縣', lat: 24.8387, lng: 121.0177, zoom: 12 },
+    { id: 'miaoli', name: '苗栗縣', lat: 24.5602, lng: 120.8214, zoom: 12 },
     { id: 'tcg', name: '台中市', lat: 24.1477, lng: 120.6736, zoom: 12 },
     { id: 'changhua', name: '彰化縣', lat: 24.0756, lng: 120.544, zoom: 12 },
+    { id: 'nantou', name: '南投縣', lat: 23.9609, lng: 120.9719, zoom: 12 },
+    { id: 'yunlin', name: '雲林縣', lat: 23.7092, lng: 120.4313, zoom: 12 },
     { id: 'chiayi', name: '嘉義市', lat: 23.4801, lng: 120.4491, zoom: 13 },
+    { id: 'chiayic', name: '嘉義縣', lat: 23.4518, lng: 120.2554, zoom: 12 },
     { id: 'tnn', name: '台南市', lat: 22.9999, lng: 120.2269, zoom: 12 },
     { id: 'khh', name: '高雄市', lat: 22.6273, lng: 120.3014, zoom: 12 },
     { id: 'pingtung', name: '屏東縣', lat: 22.6761, lng: 120.4942, zoom: 12 },
     { id: 'yilan', name: '宜蘭縣', lat: 24.7021, lng: 121.7378, zoom: 12 },
     { id: 'hualien', name: '花蓮縣', lat: 23.9911, lng: 121.6112, zoom: 12 },
     { id: 'taitung', name: '台東縣', lat: 22.7583, lng: 121.1444, zoom: 12 },
+    { id: 'penghu', name: '澎湖縣', lat: 23.5711, lng: 119.5793, zoom: 12 },
+    { id: 'kinmen', name: '金門縣', lat: 24.4321, lng: 118.3171, zoom: 12 },
+    { id: 'lienchiang', name: '連江縣', lat: 26.1605, lng: 119.9499, zoom: 12 },
     { id: 'keelung', name: '基隆市', lat: 25.1276, lng: 121.7392, zoom: 13 }
   ];
 
@@ -116,7 +124,40 @@
     return Math.round(km) + ' km';
   }
 
+  // 門市地址是 Google Places 回傳的完整地址，先從地址判斷縣市；
+  // 抓不到（例如只寫「台灣五股區…」）才退回「最近的縣市首府」。
+  var ADDR_CITY = [
+    ['臺北市', '台北市'], ['台北市', '台北市'], ['臺北縣', '新北市'], ['新北市', '新北市'],
+    ['桃園市', '桃園市'], ['桃園縣', '桃園市'],
+    ['新竹市', '新竹市'], ['新竹縣', '新竹縣'], ['苗栗縣', '苗栗縣'],
+    ['臺中市', '台中市'], ['台中市', '台中市'], ['臺中縣', '台中市'], ['台中縣', '台中市'],
+    ['彰化縣', '彰化縣'], ['南投縣', '南投縣'], ['雲林縣', '雲林縣'],
+    ['嘉義市', '嘉義市'], ['嘉義縣', '嘉義縣'],
+    ['臺南市', '台南市'], ['台南市', '台南市'], ['臺南縣', '台南市'], ['台南縣', '台南市'],
+    ['高雄市', '高雄市'], ['高雄縣', '高雄市'],
+    ['屏東縣', '屏東縣'], ['宜蘭縣', '宜蘭縣'], ['花蓮縣', '花蓮縣'],
+    ['臺東縣', '台東縣'], ['台東縣', '台東縣'],
+    ['澎湖縣', '澎湖縣'], ['金門縣', '金門縣'], ['連江縣', '連江縣'], ['基隆市', '基隆市']
+  ];
+
+  function cityFromAddr(addr) {
+    if (!addr) return null;
+    var s = String(addr).replace(/\s/g, '');
+    var i, k;
+    for (i = 0; i < ADDR_CITY.length; i++) {
+      k = ADDR_CITY[i][0];
+      if (s.indexOf(k) === 0) return ADDR_CITY[i][1];
+    }
+    for (i = 0; i < ADDR_CITY.length; i++) {
+      k = ADDR_CITY[i][0];
+      if (s.indexOf(k) > -1) return ADDR_CITY[i][1];
+    }
+    return null;
+  }
+
   function cityOf(pt) {
+    var fromAddr = cityFromAddr(pt.addr);
+    if (fromAddr) return fromAddr;
     var best = null;
     CITIES.forEach(function (c) {
       if (c.id === 'all') return;

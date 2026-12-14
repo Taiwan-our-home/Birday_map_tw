@@ -99,7 +99,7 @@ NEW = [
     ('niushi', '牛室炙燒牛排', 'steak', '當月壽星送熊熊奶茶；生日前後三天消費再送小蛋糕', '當月壽星', ['month'], T1, '牛室炙燒牛排', '牛室'),
     ('godfather', '教父牛排', 'steak', '當月壽星招待小蛋糕', '當月壽星', ['month'], T1, '教父牛排', '教父'),
     ('ponderosa', '龐德羅莎', 'steak', '會員生日禮，生日獨享 6 折優惠', '需會員，當日壽星', ['member', 'birthday'], T1, '龐德羅莎', '龐德'),
-    ('douniushi', '鬥牛士經典牛排', 'steak', '生日前後三天，兩人同行最低半價', '生日前後三天，兩人同行', ['birthday'], T1, '鬥牛士經典牛排', '鬥牛士'),
+    ('douniushi-classic', '鬥牛士經典牛排', 'steak', '生日前後三天，兩人同行最低半價', '生日前後三天，兩人同行', ['birthday'], T1, '鬥牛士經典牛排', '鬥牛士'),
     ('chigui', '赤鬼牛排', 'steak', '當月壽星享 8 折＋冰火千層派', '當月壽星', ['month'], T1, '赤鬼牛排', '赤鬼'),
     ('sundongbao', '孫東寶台式牛排', 'steak', '會員生日禮，炸物四選一', '需會員，當月壽星', ['member', 'month'], T1, '孫東寶', '孫東寶'),
 
@@ -164,7 +164,6 @@ NEW = [
     ('dicos', '德克士炸雞', 'fast', '當月壽星 APP 會員贈炸雞桶 5 折券兩張', '需 APP 會員，當月壽星', ['month', 'member'], C, '德克士', '德克士'),
     ('dindon', '頂呱呱', 'fast', '會員生日禮 85 折優惠券一張', '需會員，當月壽星', ['month', 'member'], T5, '頂呱呱', '頂呱呱'),
     ('lady_m', 'LADY M', 'dessert', '當月壽星任選蛋糕一片及飲料一杯享 85 折，點數雙倍送', '需會員，當月壽星', ['month', 'member'], C, 'LADY M', 'LADY'),
-    ('beardpapa', 'beard papa’s', 'dessert', '會員生日禮，消費兩顆泡芙送一顆', '需會員，當月壽星', ['month', 'member'], T5, 'beard papa', 'papa'),
     ('wusa', '屋莎洋食鬆餅屋', 'dessert', '會員生日禮帕瑪松露細薯電子券', '需會員，當月壽星', ['month', 'member'], T5, '屋莎', '屋莎'),
     ('shuncheng', '順成蛋糕', 'dessert', '免費整條提拉米蘇（生日當月）', '需會員，當月壽星', ['member', 'month', 'free'], RF, '順成蛋糕', '順成'),
     ('tosilia', '吐司利亞', 'dessert', '免費生日蛋糕', '需會員，當月壽星', ['member', 'month', 'free'], RF, '吐司利亞', '吐司利亞'),
@@ -246,13 +245,20 @@ for i, row in enumerate(NEW):
     seen[key] = o
     added += 1
 
+def brand_key(b):
+    # 品牌正規化：空白、直引號／彎引號、括號、連接符一律忽略，避免同一品牌被當成兩個
+    return re.sub(r'[\s\'\u2019\u2018"\u201c\u201d()\uff08\uff09\-\u30fb\u00b7\uff0e.,\u3001/|+&]', '', b or '').lower()
+
 FINAL = []
 _keys = set()
 for o in seen.values():
-    k = re.sub(r'\s+', '', o['brand']).lower()
+    k = brand_key(o['brand'])
     if k in _keys:
         continue
     _keys.add(k)
     FINAL.append(o)
 OFFERS2 = FINAL
+
+_dup = [o['id'] for o in OFFERS2 if [x['id'] for x in OFFERS2].count(o['id']) > 1]
+assert not _dup, 'duplicate id in OFFERS2: %s' % sorted(set(_dup))
 print('total', len(OFFERS2), 'added', added)

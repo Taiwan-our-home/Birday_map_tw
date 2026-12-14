@@ -60,7 +60,7 @@ OFFERS = [
     # ---------- 甜點麵包 ----------
     ('ice31', '31 冰淇淋', 'dessert', '生日單球免費兌換', '當月壽星，需會員', ['free', 'member'], TH, THU, '31冰淇淋', '31冰淇淋'),
     ('puffy', '泡芙爺爺', 'dessert', '買兩顆泡芙送一顆日式泡芙', '當月壽星，需會員（品牌資訊來自網友分享，請先查門市）', ['member', 'coupon'], TH, THU, '泡芙爺爺', '泡芙爺爺'),
-    ('beardpapa', 'beard papa\'s', 'dessert', '會員生日：買 2 送 1，資深會員可直接免費一顆', '依會員等級，口味依門市供應', ['member', 'coupon'], BT, BTU, 'beard papa', 'papa'),
+    ('beardpapa', 'beard papa\'s', 'dessert', '會員生日：買 2 送 1，資深會員可直接免費一顆', '需會員，當月壽星；依會員等級贈送，口味依門市供應（另有網友整理同為買二送一）', ['member', 'coupon', 'month'], BT, BTU, 'beard papa', 'papa'),
     ('eggold', '蛋金固古早味蛋糕', 'dessert', 'Ocard 會員生日優惠', '網友推薦，券種依 Ocard 公告', ['member'], TH, THU, '蛋金固', '蛋金固'),
     ('haochiu', '好丘 Good Cho\'s', 'dessert', '任意消費送一顆貝果', '當月壽星，需會員', ['free', 'member'], TH, THU, '好丘', '好丘'),
     ('yuzhenxin', '裕珍馨', 'dessert', '生日 100 元現折＋入會 30 元現折', '當月壽星，需會員', ['coupon', 'member'], TH, THU, '裕珍馨', '裕珍馨'),
