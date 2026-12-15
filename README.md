@@ -159,7 +159,7 @@ python3 -m http.server 3000
 
 ## 部署
 
-純靜態檔案，部署在 Cloudflare Workers 靜態資產（worker `birthday-tw`）。push 到 `main` 會自動部署，不需要手動上傳。
+純靜態檔案，部署在 Cloudflare Workers 靜態資產（worker `birthday-tw`）。merge 到 `main` 後由 **Cloudflare Workers Builds** 自動部署，不需要手動上傳。
 
 部署只會公開網站本體，**不會**把 `pipeline/`、`README.md`、`.gitignore` 一起傳上去（wrangler 的 `.assetsignore` 實測在 4.173 版沒生效，所以改用白名單打包）：
 
@@ -167,38 +167,28 @@ python3 -m http.server 3000
 npx wrangler deploy   # 先跑 build.command 產生 dist/，再上傳 dist/
 ```
 
-`wrangler.jsonc` 的 `build.command`（`node pipeline/build_dist.js`）會把 `index.html`、`styles.css`、`app.js`、`data.js` 複製到 `dist/`，並產生 `dist/_headers`（HTML 每次回源，帶 `?v=` 版本號的 `app.js`／`styles.css`／`data.js` 可以快取一小時）。
+`wrangler.jsonc` 的 `build.command`（`node pipeline/build_dist.js`）會把 `index.html`、`styles.css`、`app.js`、`data.js` 複製到 `dist/`，並產生 `dist/_headers`（HTML 每次回源，帶 `?v=` 版本號的 `app.js`／`styles.css`／`data.js` 可以快取一小時）。Workers Builds 提供的 commit SHA 會自動寫入三個 `?v=` 參數，所以不必手動改版號，也不會出現新 HTML 搭舊 JS 的情況。
 
-### 兩條自動部署的路
+### 品質閘門與部署監測
 
-這個 repo 同時接了兩種自動部署，**內容一樣**（都走 `dist/`），所以不會互相覆蓋出問題，但同一筆 push 會部署兩次：
+部署採用單一路徑：**GitHub Actions 負責品質閘門，Cloudflare Workers Builds 負責正式部署**。Actions 不再部署，因此不需要在 GitHub 保存 Cloudflare API token，也不會重複上傳同一版。
 
-| 方式 | 憑證 | 行為 |
+| 階段 | 執行者 | 行為 |
 | --- | --- | --- |
-| **Cloudflare Workers Builds**（dashboard → Worker → Settings → Build） | Cloudflare 自動產生，不用設定 | 連著這個 repo，push 就建置＋部署，GitHub 上會出現 `Workers Builds: birthday-tw` 檢查 |
-| **GitHub Actions**（`.github/workflows/deploy.yml`） | 要自己加兩個 secret | 先跑資料健檢，過了才部署 |
+| 合併前 | GitHub Actions `資料健檢` | `npm ci`、資料完整性檢查、UI 煙霧測試、白名單打包、確認 commit SHA 已寫入資源版號。這個 check 是 `main` 的必要條件，紅燈不能合併。 |
+| 合併後 | Cloudflare Workers Builds | 跑 `wrangler deploy`，其內建 `build.command` 會產生 `dist/` 再發布。 |
+| 合併後 | GitHub Actions `正式站部署驗證` | 等待 Workers Builds，確認線上正式站是本次 commit、網站檔案為 200、內部檔案為 404、`data.js` 快取標頭正確。 |
+| 失敗時 | GitHub Actions | 自動建立或更新「正式站部署或驗證失敗」Issue，成功的後續部署會自動關閉它。 |
 
-只想留一種的話：在 Cloudflare 那邊關掉 Git 整合，或把 Actions 的 `deploy` job 停用，健檢照樣保留。
+> 請保留 Cloudflare Worker → Settings → Build 的 GitHub 連線；這是唯一正式部署者。
 
-### 自動部署（GitHub Actions）
+### 發生問題怎麼還原
 
-`.github/workflows/deploy.yml` 有兩個 job：
+1. 到 Cloudflare Dashboard → **Workers & Pages** → **birthday-tw** → **Deployments**。
+2. 找上一個正常版本，右側選單點 **Rollback**。
+3. 回滾後修正問題，另開 PR；不要 force-push 或直接改 `main`。
 
-| job | 何時跑 | 做什麼 |
-| --- | --- | --- |
-| `check` | 每次 push 與 PR | `npm ci`、`node audit.js`（重複 id／重複品牌／境外座標）、`node smoke.js`（卡片數、篩選、選卡）、打包 `dist/` 並確認檔案齊全 |
-| `deploy` | 只有 push 到 `main` 或手動觸發 | `wrangler deploy`（含打包）→ curl 線上版確認 200 並檢查 `/pipeline/places.json` 已是 404 |
-
-健檢沒過就不會部署；PR 只跑健檢、不碰正式站。
-
-第一次啟用要在 repo 設定兩個 secret（Settings → Secrets and variables → Actions → New repository secret）：
-
-| secret | 怎麼拿 |
-| --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare Dashboard → My Profile → API Tokens → Create Token，用「Edit Cloudflare Workers」範本，權限至少 `Account › Workers Scripts › Edit`，範圍限定這個帳號 |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Dashboard 任一網域的 Overview 右下角，或 Workers & Pages 頁面右側的 Account ID |
-
-還沒設好 secret 時，`deploy` job 只會在摘要留一個 warning 然後跳過，不會讓流程變紅；secret 補上後，下一次 push 就會自動部署。
+Workers 保留最近的版本，Rollback 會產生新的 deployment，將 100% 流量導回選擇的版本。這個網站沒有資料庫或其他 binding，回滾只影響網站程式與靜態資產。
 
 目前線上版：<https://birthday-tw.joker-23c.workers.dev/>
 

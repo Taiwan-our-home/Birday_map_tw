@@ -16,6 +16,18 @@ const DIST = path.join(ROOT, "dist");
 // 白名單：只有這些檔案會上線
 const FILES = ["index.html", "styles.css", "app.js", "data.js"];
 
+// 每次部署用 commit 短 SHA 當資源版號。Cloudflare Workers Builds 會提供
+// WORKERS_CI_COMMIT_SHA；GitHub Actions 提供 GITHUB_SHA；本機則保留原本的版號。
+// 這樣 index.html、app.js、styles.css、data.js 永遠是同一個部署版本，
+// 不再需要手動改三個 ?v= 字串。
+const DEPLOY_SHA = (
+  process.env.WORKERS_CI_COMMIT_SHA ||
+  process.env.GITHUB_SHA ||
+  ""
+)
+  .replace(/[^a-f0-9]/gi, "")
+  .slice(0, 12);
+
 // 快取策略：HTML 每次都回源（Workers 預設就是 max-age=0，不用寫），
 // 帶 ?v= 版本號的資源可以快取一小時。
 // 一定要先 `! Cache-Control` 拆掉預設值，不然兩個 max-age 會串成
@@ -24,7 +36,7 @@ const CACHEABLE = ["/app.js", "/styles.css", "/data.js"];
 
 const HEADERS =
   CACHEABLE.map(
-    (p) => `${p}\n  ! Cache-Control\n  Cache-Control: public, max-age=3600`
+    (p) => `${p}\n  ! Cache-Control\n  Cache-Control: public, max-age=3600`,
   ).join("\n\n") + "\n";
 
 function main() {
@@ -38,7 +50,18 @@ function main() {
       console.error(`缺少檔案：${name}`);
       process.exit(1);
     }
-    fs.copyFileSync(src, path.join(DIST, name));
+    const target = path.join(DIST, name);
+    if (name === "index.html" && DEPLOY_SHA) {
+      const html = fs.readFileSync(src, "utf8");
+      // 只取網站本體三個版本化資源，不碰第三方 CDN URL。
+      const versioned = html.replace(
+        /((?:styles\.css|data\.js|app\.js))(\?v=)[0-9a-z]+/gi,
+        `$1$2${DEPLOY_SHA}`,
+      );
+      fs.writeFileSync(target, versioned);
+    } else {
+      fs.copyFileSync(src, target);
+    }
     const kb = (fs.statSync(src).size / 1024).toFixed(0);
     console.log(`  ${name.padEnd(12)} ${kb} KB`);
     total += fs.statSync(src).size;
@@ -47,7 +70,10 @@ function main() {
   fs.writeFileSync(path.join(DIST, "_headers"), HEADERS);
   console.log(`  _headers`);
 
-  console.log(`dist/ 完成：${FILES.length + 1} 個檔案，共 ${(total / 1024 / 1024).toFixed(2)} MB`);
+  console.log(
+    `dist/ 完成：${FILES.length + 1} 個檔案，共 ${(total / 1024 / 1024).toFixed(2)} MB`,
+  );
+  console.log(`資源版號：${DEPLOY_SHA || "本機保留 index.html 的既有 ?v="}`);
 }
 
 main();
