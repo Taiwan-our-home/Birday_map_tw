@@ -1,17 +1,18 @@
-name: Deploy to Cloudflare Workers
+name: 品質閘門與部署監測
 
 on:
-  push:
-    branches: [main]
   pull_request:
+    branches: [main]
+  push:
     branches: [main]
   workflow_dispatch:
 
+# 預設只讀；只有通知 job 能建立或更新 issue。
 permissions:
   contents: read
 
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: quality-gate-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -39,69 +40,148 @@ jobs:
         working-directory: pipeline
         run: node smoke.js
 
-      - name: 打包 dist/
+      - name: 打包 dist/（含資源版號）
         run: node pipeline/build_dist.js
 
-      - name: 確認 dist/ 內容
+      - name: 確認 dist/ 內容與資源版號
         run: |
           set -e
           for f in index.html styles.css app.js data.js _headers; do
             test -f "dist/$f" || { echo "dist/$f 不存在"; exit 1; }
           done
+          sha="${GITHUB_SHA:0:12}"
+          for f in styles.css data.js app.js; do
+            grep -q "$f?v=$sha" dist/index.html || {
+              echo "dist/index.html 沒有 $f?v=$sha"; exit 1;
+            }
+          done
           echo "dist/ 檔案數：$(find dist -type f | wc -l)"
+          echo "資源版號：$sha"
 
-  deploy:
-    name: 部署到 Cloudflare Workers
+  # Cloudflare Workers Builds 是唯一正式部署者；它在 main push 後自行跑
+  # `wrangler deploy`。此 job 只等候、驗證和回報，不會重複部署。
+  verify-production:
+    name: 正式站部署驗證
     needs: check
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: 等待 Cloudflare Workers Builds 傳播
+        run: sleep 20
 
-      # dist/ 由 wrangler.jsonc 的 build.command 在 deploy 時自動產生
-      # 憑證還沒設定時不讓流程變紅，只留一個 warning，之後補上 secret 就會自動開始部署。
-      - name: 檢查 Cloudflare 憑證
-        id: creds
+      - name: 驗證正式站
         env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          URL: https://birthday-tw.joker-23c.workers.dev
+          EXPECTED_SHA: ${{ github.sha }}
         run: |
-          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::尚未設定 CLOUDFLARE_API_TOKEN 或 CLOUDFLARE_ACCOUNT_ID，本次跳過部署"
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: 部署
-        if: steps.creds.outputs.ready == 'true'
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: "4"
-          command: deploy
-
-      - name: 線上確認
-        if: steps.creds.outputs.ready == 'true'
-        run: |
-          set -e
-          URL=https://birthday-tw.joker-23c.workers.dev
-          for i in 1 2 3 4 5; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/")
-            [ "$code" = "200" ] && break
-            echo "第 $i 次：HTTP $code，5 秒後重試"; sleep 5
+          set -euo pipefail
+          expected="${EXPECTED_SHA:0:12}"
+          for i in 1 2 3 4 5 6; do
+            html=$(curl --fail --retry 2 --retry-all-errors --connect-timeout 10 -sS "$URL/" || true)
+            version=$(printf '%s' "$html" | grep -oE 'data\.js\?v=[0-9a-f]{12}' | head -1 | cut -d= -f2 || true)
+            if [ "$version" = "$expected" ]; then
+              break
+            fi
+            echo "第 $i 次：目前資源版號 ${version:-無}，等待 $expected"; sleep 10
           done
-          ver=$(curl -s "$URL/" | grep -o 'data.js?v=[0-9a-z]*' | head -1)
-          echo "線上版本：$ver"
-          # 改成只部署 dist/ 之後，pipeline 等內部檔案應該變成 404
-          leak=$(curl -s -o /dev/null -w '%{http_code}' "$URL/pipeline/places.json")
-          echo "pipeline/places.json → HTTP $leak"
+
+          test "$version" = "$expected" || {
+            echo "正式站未更新到本 commit：預期 $expected，實際 ${version:-無}"; exit 1;
+          }
+
+          # 網站資產必須可用；內部檔案不應公開。
+          for path in / /app.js /data.js /styles.css; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "$URL$path")
+            test "$code" = "200" || { echo "$path → HTTP $code（預期 200）"; exit 1; }
+          done
+          for path in /pipeline/places.json /README.md /routes.json /.gitignore /wrangler.jsonc; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "$URL$path")
+            test "$code" = "404" || { echo "$path → HTTP $code（預期 404）"; exit 1; }
+          done
+
+          data_cache=$(curl -sSI "$URL/data.js" | tr -d '\r' | awk -F': ' 'tolower($1)=="cache-control" {print $2}')
+          test "$data_cache" = "public, max-age=3600" || {
+            echo "data.js Cache-Control 不正確：$data_cache"; exit 1;
+          }
           {
-            echo "### 已部署"
+            echo "### 正式站已驗證"
             echo "- 網址：$URL"
-            echo "- 版本：\`$ver\`"
-            echo "- commit：\`${{ github.sha }}\`"
-            echo "- 內部檔案檢查：pipeline/places.json → HTTP $leak"
+            echo "- commit：\`${EXPECTED_SHA}\`"
+            echo "- 資源版號：\`${version}\`"
+            echo "- 內部檔案：均為 404"
+            echo "- data.js 快取：\`${data_cache}\`"
           } >> "$GITHUB_STEP_SUMMARY"
-          test "$code" = "200"
+
+  report-failure:
+    name: 回報部署或驗證失敗
+    needs: [check, verify-production]
+    if: always() && github.event_name != 'pull_request' && (needs.check.result == 'failure' || needs.verify-production.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: 建立或更新事故 Issue
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const marker = '<!-- production-verification-alert -->';
+            const title = '正式站部署或驗證失敗';
+            const body = `${marker}
+            ## 發生什麼事
+
+            - commit: \`${context.sha}\`
+            - workflow: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}
+            - 資料健檢：**${{ needs.check.result }}**
+            - 正式站驗證：**${{ needs.verify-production.result }}**
+
+            ## 立即處置
+
+            1. 開啟上方 workflow log，確認是資料健檢、Cloudflare 部署傳播或網站驗證失敗。
+            2. 若正式站已壞：Cloudflare Dashboard → Workers & Pages → **birthday-tw** → **Deployments** → 選上個正常版本 → **Rollback**。
+            3. 修正後以新 PR 合併；不要 force-push 到 \`main\`。
+
+            > 此 Issue 由 workflow 自動建立／更新；成功的後續部署會自動關閉它。`;
+
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100
+            });
+            const existing = issues.find(issue => issue.title === title && issue.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title, body
+              });
+            }
+
+  close-resolved-alert:
+    name: 關閉已排除的事故 Issue
+    needs: verify-production
+    if: success() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: 關閉既有事故 Issue
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const marker = '<!-- production-verification-alert -->';
+            const title = '正式站部署或驗證失敗';
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100
+            });
+            const issue = issues.find(issue => issue.title === title && issue.body?.includes(marker));
+            if (issue) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number,
+                body: `已由成功驗證的部署排除。commit：\`${context.sha}\`\n\n${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, state: 'closed'
+              });
+            }
