@@ -153,7 +153,7 @@ NEW = [
     ('thechips', 'The Chips 美式餐廳', 'world', '當月壽星招待雞翅薯條＋超濃起司醬', '當月壽星', ['month'], T4b, 'The Chips', 'chips'),
     ('lezi', '樂子 the Diner', 'world', '會員生日禮甜點券＋現金折抵券', '需會員，當月壽星', ['month', 'member'], T4b, '樂子 the Diner', '樂子'),
     ('moer', '默爾義大利餐廳', 'world', '當月壽星義大利麵買一送一', '當月壽星', ['month', 'bogo'], T4b, '默爾', '默爾'),
-    ('meatup', 'Meat Up 覓的', 'world', '當月壽星招待生日限定甜點一份', '當月壽星', ['month'], T4b, 'Meat Up', 'Meat'),
+    ('meatup', 'Meat Up 覓晌', 'world', '當月壽星招待生日限定甜點一份', '當月壽星', ['month'], T4b, 'Meat Up', 'Meat'),
     ('movempick', '莫凡彼', 'dessert', '會員生日禮送甜點一份', '需會員，當月壽星', ['month', 'member'], T4b, '莫凡彼', '莫凡彼'),
     ('gulage', '古拉爵', 'world', '當月壽星送甜點；當日壽星加送飲品', '當月／當日壽星', ['month', 'birthday'], T4b, '古拉爵', '古拉爵'),
     ('yayoi', '彌生軒', 'world', '當月壽星會員 85 折券', '需會員，當月壽星', ['month', 'member'], T2, '彌生軒', '彌生'),
