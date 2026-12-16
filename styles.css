@@ -28,7 +28,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-button, select { font-family: inherit; }
+button, select, input { font-family: inherit; }
 
 .app {
   display: flex;
@@ -424,6 +424,54 @@ a.icon-btn { text-decoration: none; color: inherit; }
   font-weight: 700;
   color: var(--ink);
   max-width: 130px;
+}
+
+.search-row { padding: 0 16px 10px; }
+
+.search-box { position: relative; }
+
+.search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+#searchInput {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 9px 38px 9px 36px;
+  font-size: 16px; /* 16px 以上，iPhone 聚焦時不會自動放大頁面 */
+  color: var(--ink);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#searchInput::placeholder { color: var(--ink-soft); }
+
+#searchInput:focus { border-color: var(--coral); }
+
+#searchInput::-webkit-search-cancel-button { display: none; }
+
+.search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .list {

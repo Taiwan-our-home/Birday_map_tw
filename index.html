@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>生日優惠地圖｜全台壽星優惠，就近找、附出處</title>
 <meta name="description" content="把 Threads、IG、部落格整理的台灣壽星生日優惠，變成可以定位、由近到遠排序、一鍵導航的互動地圖；每筆附原始出處，連鎖品牌列出全台分店地址。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="生日優惠地圖｜全台壽星優惠，就近找、附出處" />
+<meta property="og:description" content="把 Threads、IG、部落格整理的台灣壽星生日優惠，變成可以定位、由近到遠排序、一鍵導航的互動地圖；每筆附原始出處，連鎖品牌列出全台分店地址。" />
+<meta property="og:url" content="https://birthday-tw.joker-23c.workers.dev/" />
+<meta property="og:image" content="https://birthday-tw.joker-23c.workers.dev/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="生日優惠地圖｜全台壽星優惠，就近找、附出處" />
+<meta name="twitter:description" content="把 Threads、IG、部落格整理的台灣壽星生日優惠，變成可以定位、由近到遠排序、一鍵導航的互動地圖；每筆附原始出處，連鎖品牌列出全台分店地址。" />
+<meta name="twitter:image" content="https://birthday-tw.joker-23c.workers.dev/og-image.png" />
 <meta name="theme-color" content="#FFF7EF" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,7 +24,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-<link rel="stylesheet" href="styles.css?v=20261214a" />
+<link rel="stylesheet" href="styles.css?v=20261215a" />
 </head>
 <body>
 <div class="app">
@@ -55,6 +66,13 @@
           <p id="listSub">共 31 個優惠</p>
         </div>
         <select id="citySel" aria-label="選擇縣市"></select>
+      </div>
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="searchInput" type="search" placeholder="搜尋品牌或優惠，例如：丸龜" aria-label="搜尋品牌或優惠" autocomplete="off" enterkeyhint="search" />
+          <button id="searchClear" class="search-clear" type="button" aria-label="清除搜尋" hidden>✕</button>
+        </div>
       </div>
       <div class="list" id="list"></div>
     </section>
@@ -139,7 +157,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="data.js?v=20261214a"></script>
-<script src="app.js?v=20261214a"></script>
+<script src="data.js?v=20261215a"></script>
+<script src="app.js?v=20261215a"></script>
 </body>
 </html>
