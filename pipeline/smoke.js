@@ -8,6 +8,7 @@ const dom = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: tru
 const { window } = dom;
 
 let markerCount = 0;
+const mv = {}; // 記錄 app 最後一次 map.setView 的參數
 const layer = () => ({
   addTo() { return this; }, clearLayers() { this.cleared = true; },
   eachLayer() {}, addLayer() {}, zoomToShowLayer(m, cb) { if (cb) cb(); }, cleared: false
@@ -15,10 +16,13 @@ const layer = () => ({
 
 window.L = {
   map: () => ({
-    setView() { return this; }, on() {}, flyTo() {}, getZoom() { return 12; },
+    _view: { center: [25, 121], zoom: 12 },
+    setView(c, z) { const la = Array.isArray(c) ? c[0] : c.lat; const ln = Array.isArray(c) ? c[1] : c.lng; mv.setView = { center: { lat: la, lng: ln }, zoom: z }; this._view = { center: [la, ln], zoom: z }; return this; },
+    getCenter() { return { lat: this._view.center[0], lng: this._view.center[1] }; },
+    on() {}, flyTo() {}, closePopup() {}, panBy() {}, getZoom() { return this._view.zoom; },
     eachLayer() {}, addLayer() {}, invalidateSize() {}, getContainer() { return window.document.getElementById('map'); },
     project() { return { x: 0, y: 0, add(o) { return { x: this.x + o[0], y: this.y + o[1] }; } }; },
-    unproject() { return [25, 121]; },
+    unproject() { return [25.0478, 121.517]; },
     getSize() { return { x: 390, y: 400 }; }
   }),
   tileLayer: () => ({ addTo() { return this; } }),
@@ -70,3 +74,49 @@ if (bc) {
   console.log('branch rows', rows.length, '| title', window.document.getElementById('branchTitle').textContent);
   console.log('first addr', rows[0] && rows[0].querySelector('.branch-main span').textContent);
 }
+
+// ---------- 複選類型（OR 聯集） ----------
+const D = window.BDAY_DATA.offers;
+const countCat = (ids) => D.filter((o) => ids.indexOf(o.cat) !== -1 && o.points.length > 0).length;
+const click = (sel) => window.document.querySelector(sel).dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+click('[data-cat="all"]');
+click('[data-cat="hotpot"]');
+const hotpotOnly = window.document.querySelectorAll('.card').length;
+click('[data-cat="dessert"]');
+const union = window.document.querySelectorAll('.card').length;
+console.log('hotpot only', hotpotOnly, 'expected', countCat(['hotpot']));
+console.log('hotpot + dessert union', union, 'expected', countCat(['hotpot', 'dessert']));
+console.log('all chip pressed while multi', window.document.querySelector('[data-cat="all"]').getAttribute('aria-pressed'));
+console.log('sub has 已選類型', /已選類型/.test(window.document.getElementById('listSub').textContent));
+click('[data-cat="dessert"]'); // 再點一次取消
+console.log('after un-toggle dessert', window.document.querySelectorAll('.card').length, 'expected', countCat(['hotpot']));
+click('[data-cat="all"]');
+console.log('after 全部', window.document.querySelectorAll('.card').length, 'expected', D.length,
+  '| all pressed', window.document.querySelector('[data-cat="all"]').getAttribute('aria-pressed'));
+
+// ---------- 會員入口 ----------
+const withJoin = D.filter((o) => o.tags.indexOf('member') !== -1 && o.joinUrl)[0];
+const noJoin = D.filter((o) => o.tags.indexOf('member') !== -1 && !o.joinUrl)[0];
+const cardOf = (o) => window.document.querySelector('.card[data-id="' + o.id + '"]');
+const a1 = cardOf(withJoin) && cardOf(withJoin).querySelector('.member-cta a.join-go');
+const p1 = cardOf(noJoin) && cardOf(noJoin).querySelector('.member-cta.pending');
+console.log('join CTA', !!a1, a1 && a1.getAttribute('href') === withJoin.joinUrl, a1 && a1.textContent.slice(0, 12));
+console.log('pending CTA', !!p1, p1 && p1.textContent.indexOf('入會入口待補') !== -1);
+const nonMember = D.filter((o) => o.tags.indexOf('member') === -1 && o.points.length)[0];
+console.log('non-member has no CTA', !(cardOf(nonMember) && cardOf(nonMember).querySelector('.member-cta')));
+
+// ---------- 回到剛剛瀏覽的位置 ----------
+const backBtn = window.document.getElementById('backBtn');
+
+const c1 = window.document.querySelector('.card');
+const id1 = c1.getAttribute('data-id');
+c1.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('back shown after open store', backBtn.hidden === false, '| sel', id1);
+const savedView = '{"center":{"lat":25.0478,"lng":121.517},"zoom":14}'; console.log('before back view', JSON.stringify(mv.setView));
+// 再點另一家：回到的仍是同一處
+const c2 = window.document.querySelectorAll('.card')[5];
+c2.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('at store', JSON.stringify(mv.setView));
+backBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('restored same view after 2nd store', JSON.stringify(mv.setView) === savedView, JSON.stringify(mv.setView), savedView);
+console.log('back hidden after restore', backBtn.hidden, '| no card selected', !window.document.querySelector('.card.is-sel'));
