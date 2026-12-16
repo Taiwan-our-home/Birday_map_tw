@@ -51,7 +51,7 @@
     refName: '台北車站',
     located: false,
     city: 'tpe',
-    cat: 'all',
+    cats: {}, // 已選類型（id → true），空物件＝全部；類型之間是 OR
     tags: {},
     q: '',
     sel: null,
@@ -65,6 +65,7 @@
   }).setView([25.0478, 121.517], 14);
 
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
+  window.__bdayMap = map; // 給自動化測試與除錯讀地圖狀態用
 
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19,
@@ -170,7 +171,11 @@
 
   function goTo(lat, lng, zoom) {
     map.invalidateSize();
+    clearBack();
+    markProg(900);
     map.setView([lat, lng], zoom, { animate: false, reset: true });
+    browseView = { center: map.getCenter(), zoom: map.getZoom() };
+    lastBrowseAt = 0;
   }
 
   // 點選優惠時，把店家移到地圖「可見區域」中央（避開下方清單面板）
@@ -183,6 +188,7 @@
     var targetY = size.y < 520 ? size.y - 34 : size.y * 0.58;
     var pinPx = map.project([lat, lng], z);
     var centerPx = pinPx.add([0, size.y / 2 - targetY]);
+    markProg(2000);
     map.setView(map.unproject(centerPx, z), z, { animate: false });
   }
 
@@ -192,12 +198,77 @@
     if (!pop) return;
     var pr = pop.getBoundingClientRect();
     var mr = map.getContainer().getBoundingClientRect();
-    var top = mr.top + 8;
+    // 左上角有「回到剛剛瀏覽的位置」按鈕時，資訊窗從按鈕下方開始，避免蓋住品牌名稱
+    var top = mr.top + (backBtn && !backBtn.hidden ? 48 : 8);
     var bottom = mr.bottom - 8;
     var dy = 0;
-    if (pr.top < top) dy = pr.top - top;
+    if (pr.height >= bottom - top) {
+      // 資訊窗比地圖還高（手機常見）：只對齊頂端，讓品牌、優惠和會員按鈕先看得到，
+      // 其餘內容讓使用者自己拖地圖；不能上下都對齊，否則會來回拉、把店家推出畫面
+      dy = pr.top - top;
+      if (Math.abs(dy) < 2) return;
+    } else if (pr.top < top) dy = pr.top - top;
     else if (pr.bottom > bottom) dy = pr.bottom - bottom;
-    if (dy) map.panBy([0, dy], { animate: false });
+    if (dy) {
+      markProg(900);
+      map.panBy([0, dy], { animate: false });
+    }
+  }
+
+  // ---------- 回到剛剛瀏覽的位置 ----------
+  // browseView：使用者自己拖曳/縮放後停下的位置；backView：導去店家前記下的位置
+  // 只有在「使用者換過瀏覽位置」時才會重新記一次，所以連續點好幾家店，回到的永遠是同一處
+  var backBtn = document.getElementById('backBtn');
+  var browseView = null;
+  var lastBrowseAt = 0;
+  var backView = null;
+  var backShownAt = 0;
+  var progUntil = 0; // 程式移動地圖的寬限期，期間的 moveend 不算使用者瀏覽
+  var backScrollTop = null;
+
+  function markProg(ms) { progUntil = Math.max(progUntil, Date.now() + (ms || 700)); }
+
+  function showBack(on) { if (backBtn) backBtn.hidden = !on; }
+
+  function updateBack() { showBack(!!backView && !branchOnly); }
+
+  function clearBack() {
+    backView = null;
+    backScrollTop = null;
+    showBack(false);
+  }
+
+  // 選店家前呼叫：使用者移動過地圖（或還沒記過）就重新記下瀏覽位置與清單捲動位置
+  function captureBack() {
+    if (branchOnly) return;
+    if (!browseView) browseView = { center: map.getCenter(), zoom: map.getZoom() };
+    if (!backView || lastBrowseAt > backShownAt) {
+      backView = { center: browseView.center, zoom: browseView.zoom };
+      backScrollTop = listEl ? listEl.scrollTop : 0;
+      backShownAt = Date.now();
+    }
+    updateBack();
+  }
+
+  function restoreBack() {
+    if (!backView) return;
+    var v = backView;
+    if (map.closePopup) map.closePopup();
+    clearBranchZoom();
+    state.sel = null;
+    markCard();
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    markProg(1500);
+    map.setView(v.center, v.zoom, { animate: false });
+    browseView = { center: map.getCenter(), zoom: map.getZoom() };
+    lastBrowseAt = Date.now();
+    var top = backScrollTop;
+    clearBack();
+    if (top != null && listEl) {
+      if (listEl.scrollTo) listEl.scrollTo({ top: top, behavior: 'instant' });
+      else listEl.scrollTop = top;
+    }
+    toast('已回到剛剛瀏覽的位置');
   }
 
   function nearestFor(offer) {
@@ -225,9 +296,6 @@
 
   function tagsHTML(offer) {
     return offer.tags.map(function (t) {
-      if (t === 'member' && offer.joinUrl) {
-        return '<a class="tag member tag-join" href="' + offer.joinUrl + '" target="_blank" rel="noopener" title="' + (offer.joinLabel || '加入會員') + '">' + TAG_LABEL[t] + ' \u2197</a>';
-      }
       return '<span class="tag ' + t + '">' + TAG_LABEL[t] + '</span>';
     }).join('');
   }
@@ -237,10 +305,26 @@
     return String(s || '').toLowerCase().replace(/臺/g, '台').replace(/溫/g, '温').trim();
   }
 
+  // 需加會員的優惠：有官方入會連結就給明顯的「加入會員」按鈕，沒有就顯示待補狀態
+  function memberHTML(offer, compact) {
+    if (offer.tags.indexOf('member') === -1) return '';
+    if (offer.joinUrl) {
+      return '<div class="member-cta"><a class="join-go" href="' + offer.joinUrl + '" target="_blank" rel="noopener">' +
+        '<b>加入會員</b><span>' + (offer.joinLabel || '前往官方入會頁') + ' \u2197</span></a>' +
+        (compact ? '' : '<small>生日優惠多半要提前加入會員，建議生日前就先加入</small>') + '</div>';
+    }
+    return '<div class="member-cta pending"><b>需先加會員</b><span>入會入口待補，先點「查看出處」確認入會方式</span></div>';
+  }
+
+  function activeCatsList() {
+    return CATS.map(function (c) { return c.id; }).filter(function (id) { return !!state.cats[id]; });
+  }
+
   function visibleOffers() {
     var activeTags = Object.keys(state.tags).filter(function (k) { return state.tags[k]; });
+    var activeCats = activeCatsList();
     return DATA.offers.filter(function (o) {
-      if (state.cat !== 'all' && o.cat !== state.cat) return false;
+      if (activeCats.length && activeCats.indexOf(o.cat) === -1) return false;
       if (activeTags.length && !activeTags.some(function (t) { return o.tags.indexOf(t) > -1; })) return false;
       if (state.q && normSearch(o.brand + ' ' + o.offer).indexOf(state.q) === -1) return false;
       return true;
@@ -269,6 +353,7 @@
         '<p class="pop-offer">' + offer.offer + '</p>' +
         '<div class="pop-tags">' + tagsHTML(offer) + '</div>' +
         '<p class="pop-cond">' + offer.cond + '</p>' +
+        memberHTML(offer, true) +
         (near ? '<p class="pop-addr">📍 <a href="' + gmapsPlace(near.pt) + '" target="_blank" rel="noopener">' + (near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
         '<p class="pop-src">出處：<a href="' + offer.srcUrl + '" target="_blank" rel="noopener">' + offer.srcLabel + '</a>' +
           (offer.points.length ? ' · <a href="#" data-branches="' + offer.id + '">共 ' + offer.points.length + ' 間分店</a>' : '') + '</p>' +
@@ -303,7 +388,9 @@
       });
       map.closePopup();
       enterBranchMode();
+      markProg(1200);
       map.fitBounds(L.latLngBounds(offer.points.map(function (p) { return p.ll; })), { padding: [30, 30] });
+      browseView = { center: map.getCenter(), zoom: map.getZoom() };
       toast('已在地圖上標出 ' + offer.brand + ' 的 ' + offer.points.length + ' 間分店');
     });
   }
@@ -329,7 +416,7 @@
       m.__offerId = item.o.id;
       m.bindPopup(popupHTML(item.o, item.near), {
         maxWidth: 270,
-        autoPan: true,
+        autoPan: false,
         autoPanPaddingTopLeft: [14, 14],
         autoPanPaddingBottomRight: [14, 14]
       });
@@ -375,6 +462,7 @@
     branchSavedView = { center: map.getCenter(), zoom: map.getZoom() };
     map.removeLayer(pinLayer);
     showAllBtn.hidden = false;
+    updateBack();
   }
 
   // 回到顯示全部優惠：清掉分店圓點、把釘子加回地圖、藏起回復按鈕
@@ -386,6 +474,7 @@
     brandLayer.clearLayers();
     map.addLayer(pinLayer);
     showAllBtn.hidden = true;
+    updateBack();
   }
 
   // 清掉點分店清單時暫時標上的釘子（換篩選／縣市／定位、開別的優惠、再點另一間分店時呼叫）
@@ -481,6 +570,7 @@
         '<p class="card-offer">' + o.offer + '</p>' +
         '<p class="card-cond">' + o.cond + '</p>' +
         '<div class="card-tags">' + tagsHTML(o) + '</div>' +
+        memberHTML(o) +
         '<div class="card-foot"><a class="card-src" href="' + o.srcUrl + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + o.srcLabel + '</span>' + count + '</div>' +
         extra +
       '</div>';
@@ -511,12 +601,16 @@
     listEl.innerHTML = html;
 
     listTitle.textContent = state.located ? '離你最近' : '離' + state.refName + '最近';
-    listSub.textContent = '共 ' + withStores.length + ' 個優惠 · 點卡片看地圖' + (noStores.length ? ' · 另有 ' + noStores.length + ' 個無門市優惠在下方' : '');
+    var catTxt = activeCatsList().map(function (id) { return CATMAP[id].label; }).join('、');
+    listSub.textContent = '共 ' + withStores.length + ' 個優惠' +
+      (catTxt ? ' · 已選類型：' + catTxt : '') +
+      ' · 點卡片看地圖' + (noStores.length ? ' · 另有 ' + noStores.length + ' 個無門市優惠在下方' : '');
   }
 
   function selectOffer(id) {
     var offer = DATA.offers.filter(function (o) { return o.id === id; })[0];
     if (!offer) return;
+    captureBack();
     // 開別的優惠時，清掉分店清單暫時標上的釘子
     clearBranchZoom();
     // 若正在只看分店，先回到全部優惠，否則地圖上沒有該優惠的釘子可定位
@@ -531,11 +625,7 @@
     }
     var marker = markersById[id];
     if (marker) {
-      pinLayer.zoomToShowLayer(marker, function () {
-        centerOnPoint(near.pt.ll[0], near.pt.ll[1], Math.max(map.getZoom(), 16));
-        marker.openPopup();
-        setTimeout(ensurePopupVisible, 400);
-      });
+      showMarkerPopup(marker, near);
     }
     if (window.innerWidth < 900 && sheet.classList.contains('expanded')) {
       sheet.classList.remove('expanded');
@@ -547,19 +637,41 @@
     }
   }
 
+  // 把店家移到街道層級並開資訊窗。
+  // 16 級以上不叢集，所以直接 setView 跳到 16，不走 markercluster 的縮放動畫
+  //（動畫收尾時會把剛開好的資訊窗連同 marker 移除，手機上會看到資訊窗一閃就消失）。
+  function showMarkerPopup(marker, near) {
+    var z = Math.max(map.getZoom(), 16);
+    if (map.getZoom() < 16 || !marker._icon) {
+      markProg(2500);
+      map.invalidateSize();
+      map.setView(near.pt.ll, z, { animate: false, reset: true });
+    }
+    centerOnPoint(near.pt.ll[0], near.pt.ll[1], z);
+    if (marker._icon) marker.openPopup();
+    setTimeout(ensurePopupVisible, 400);
+  }
+
   function buildChips() {
     var catBox = document.getElementById('catChips');
     var all = '<button class="chip" data-cat="all" aria-pressed="true">全部</button>';
     catBox.innerHTML = all + CATS.map(function (c) {
       return '<button class="chip" data-cat="' + c.id + '" aria-pressed="false"><span class="em">' + c.emoji + '</span>' + c.label + '</button>';
     }).join('');
+    function syncCatChips() {
+      Array.prototype.forEach.call(catBox.children, function (b) {
+        var id = b.getAttribute('data-cat');
+        b.setAttribute('aria-pressed', String(id === 'all' ? !activeCatsList().length : !!state.cats[id]));
+      });
+    }
     catBox.addEventListener('click', function (ev) {
       var btn = ev.target.closest('.chip');
       if (!btn) return;
-      state.cat = btn.getAttribute('data-cat');
-      Array.prototype.forEach.call(catBox.children, function (b) {
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
+      var id = btn.getAttribute('data-cat');
+      if (id === 'all') state.cats = {};
+      else if (state.cats[id]) delete state.cats[id];
+      else state.cats[id] = true;
+      syncCatChips();
       render();
     });
 
@@ -667,7 +779,7 @@
     }
     listEl.addEventListener('click', function (ev) {
       if (ev.target.closest('.card-link')) return;
-      if (ev.target.closest('a.tag-join')) return;
+      if (ev.target.closest('.member-cta a')) return;
       var b = ev.target.closest('.card-count[data-branches]');
       if (b) {
         ev.stopPropagation();
@@ -712,8 +824,15 @@
     showAllBtn.addEventListener('click', function () {
       var saved = branchSavedView;
       exitBranchMode();
-      if (saved) map.setView(saved.center, saved.zoom, { animate: false });
+      if (saved) {
+        markProg(1200);
+        map.setView(saved.center, saved.zoom, { animate: false });
+        browseView = { center: map.getCenter(), zoom: map.getZoom() };
+        lastBrowseAt = Date.now();
+      }
     });
+
+    if (backBtn) backBtn.addEventListener('click', restoreBack);
 
     document.getElementById('branchClose').addEventListener('click', closeBranches);
     branchPanel.addEventListener('click', function (ev) {
@@ -807,7 +926,15 @@
       toast('已用你選的地點重新排序');
     });
 
+    map.on('moveend', function () {
+      if (Date.now() < progUntil) return;
+      browseView = { center: map.getCenter(), zoom: map.getZoom() };
+      lastBrowseAt = Date.now();
+    });
+
     map.on('popupopen', function (e) {
+      captureBack();
+      markProg(1500);
       var src = e.popup._source;
       setTimeout(ensurePopupVisible, 30);
       var id = src && src.__offerId;
