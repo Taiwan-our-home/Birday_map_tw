@@ -53,6 +53,7 @@
     city: 'tpe',
     cat: 'all',
     tags: {},
+    q: '',
     sel: null,
     picking: false
   };
@@ -231,11 +232,17 @@
     }).join('');
   }
 
+  // 搜尋字串正規化：英文不分大小寫，臺／台、溫／温 視為同字（品牌官方寫法不一）
+  function normSearch(s) {
+    return String(s || '').toLowerCase().replace(/臺/g, '台').replace(/溫/g, '温').trim();
+  }
+
   function visibleOffers() {
     var activeTags = Object.keys(state.tags).filter(function (k) { return state.tags[k]; });
     return DATA.offers.filter(function (o) {
       if (state.cat !== 'all' && o.cat !== state.cat) return false;
       if (activeTags.length && !activeTags.some(function (t) { return o.tags.indexOf(t) > -1; })) return false;
+      if (state.q && normSearch(o.brand + ' ' + o.offer).indexOf(state.q) === -1) return false;
       return true;
     }).map(function (o) {
       return { o: o, near: nearestFor(o) };
@@ -487,7 +494,7 @@
     var html = '';
     html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。</div>';
     withStores.forEach(function (item, i) { html += cardHTML(item, i + 1); });
-    if (!items.length) html += '<p class="empty">這個組合沒有符合的優惠，換個條件試試。</p>';
+    if (!items.length) html += '<p class="empty">' + (state.q ? '找不到符合的優惠，換個關鍵字試試。' : '這個組合沒有符合的優惠，換個條件試試。') + '</p>';
     if (noStores.length) {
       html += '<div class="nostore-section"><h3 class="nostore-title">無門市專區 · 共 ' + noStores.length + ' 個優惠</h3>' +
         '<p class="nostore-note">這些優惠目前沒有門市點位，不會出現在地圖上；有些是線上限定，有些是門市資料還在補。點卡片看內容，「查看出處」有原始來源。</p>';
@@ -591,6 +598,29 @@
       if (meMarker) { meMarker.remove(); meMarker = null; }
       if (pickMarker) { pickMarker.remove(); pickMarker = null; }
       render();
+    });
+  }
+
+  function buildSearch() {
+    var input = document.getElementById('searchInput');
+    var clearBtn = document.getElementById('searchClear');
+    if (!input) return;
+    var timer = null;
+    function apply() {
+      state.q = normSearch(input.value);
+      clearBtn.hidden = !input.value;
+      render();
+    }
+    input.addEventListener('input', function () {
+      clearBtn.hidden = !input.value;
+      clearTimeout(timer);
+      timer = setTimeout(apply, 120);
+    });
+    clearBtn.addEventListener('click', function () {
+      input.value = '';
+      clearTimeout(timer);
+      apply();
+      input.focus();
     });
   }
 
@@ -806,6 +836,7 @@
 
   buildChips();
   buildCitySelect();
+  buildSearch();
   bindUI();
   render();
   locate(false);

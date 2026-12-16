@@ -16,6 +16,10 @@ const DIST = path.join(ROOT, "dist");
 // 白名單：只有這些檔案會上線
 const FILES = ["index.html", "styles.css", "app.js", "data.js"];
 
+// 分享預覽圖 og-image.png 是二進位檔，推送工具只支援 UTF-8 文字檔，
+// 所以 repo 裡以 base64 文字（og-image.png.b64）存放，build 時還原成 PNG。
+const OG_IMAGE_B64 = "og-image.png.b64";
+
 // 每次部署用 commit 短 SHA 當資源版號。Cloudflare Workers Builds 會提供
 // WORKERS_CI_COMMIT_SHA；GitHub Actions 提供 GITHUB_SHA；本機則保留原本的版號。
 // 這樣 index.html、app.js、styles.css、data.js 永遠是同一個部署版本，
@@ -32,7 +36,7 @@ const DEPLOY_SHA = (
 // 帶 ?v= 版本號的資源可以快取一小時。
 // 一定要先 `! Cache-Control` 拆掉預設值，不然兩個 max-age 會串成
 // `max-age=0, must-revalidate, max-age=3600`，瀏覽器會當成 max-age=0。
-const CACHEABLE = ["/app.js", "/styles.css", "/data.js"];
+const CACHEABLE = ["/app.js", "/styles.css", "/data.js", "/og-image.png"];
 
 const HEADERS =
   CACHEABLE.map(
@@ -67,11 +71,21 @@ function main() {
     total += fs.statSync(src).size;
   }
 
+  const ogSrc = path.join(ROOT, OG_IMAGE_B64);
+  if (!fs.existsSync(ogSrc)) {
+    console.error(`缺少檔案：${OG_IMAGE_B64}`);
+    process.exit(1);
+  }
+  const ogPng = Buffer.from(fs.readFileSync(ogSrc, "utf8").trim(), "base64");
+  fs.writeFileSync(path.join(DIST, "og-image.png"), ogPng);
+  console.log(`  ${"og-image.png".padEnd(12)} ${(ogPng.length / 1024).toFixed(0)} KB`);
+  total += ogPng.length;
+
   fs.writeFileSync(path.join(DIST, "_headers"), HEADERS);
   console.log(`  _headers`);
 
   console.log(
-    `dist/ 完成：${FILES.length + 1} 個檔案，共 ${(total / 1024 / 1024).toFixed(2)} MB`,
+    `dist/ 完成：${FILES.length + 2} 個檔案，共 ${(total / 1024 / 1024).toFixed(2)} MB`,
   );
   console.log(`資源版號：${DEPLOY_SHA || "本機保留 index.html 的既有 ?v="}`);
 }
