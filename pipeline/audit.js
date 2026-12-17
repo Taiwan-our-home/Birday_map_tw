@@ -82,6 +82,24 @@ for (const o of D.offers) {
 }
 console.log('suspicious', bad);
 
+// ---- 4b. 會員入會連結（需 https、要有按鈕文字；不需會員的優惠不該有）----
+console.log('== 會員入會連結 ==');
+const badJoin = [];
+for (const o of D.offers) {
+  if (o.joinUrl) {
+    if (!/^https:\/\//.test(o.joinUrl)) badJoin.push(`${o.brand}(${o.id}) joinUrl 非 https`);
+    if (!o.joinLabel) badJoin.push(`${o.brand}(${o.id}) 缺 joinLabel`);
+    if (o.tags.indexOf('member') === -1) badJoin.push(`${o.brand}(${o.id}) 有 joinUrl 但沒有 member 標籤`);
+  } else if (o.tags.indexOf('member') !== -1) {
+    // 待補屬正常狀態，只列出筆數
+  }
+}
+errors += badJoin.length;
+badJoin.forEach(x => console.log('  ' + x));
+const nJoin = D.offers.filter(o => o.joinUrl).length;
+const nPending = D.offers.filter(o => o.tags.indexOf('member') !== -1 && !o.joinUrl).length;
+console.log(`  有入會連結 ${nJoin} 筆｜待補 ${nPending} 筆`);
+
 // ---- 5. 概況 ----
 const rows = [];
 for (const o of D.offers) {

@@ -87,6 +87,13 @@ def outside_tw(ll, addr):
 
 data = {'cats': [{'id': c[0], 'label': c[1], 'emoji': c[2], 'color': c[3]} for c in CATS],
         'offers': []}
+
+# 官方入會入口補充：pipeline/joins.json（id → joinUrl / joinLabel / evidence）
+# 條目內已有 joinUrl 的以條目為準，其餘用 joins.json 補；資料來源與說明見該檔。
+_joins_path = os.path.join(HERE, 'joins.json')
+JOINS = json.load(open(_joins_path, encoding='utf-8')) if os.path.exists(_joins_path) else {}
+_used = set()
+
 for o in OFFERS3:
     _d = {
         'id': o['id'], 'brand': o['brand'], 'cat': o['cat'], 'offer': o['offer'],
@@ -97,7 +104,18 @@ for o in OFFERS3:
     if o.get('joinUrl'):
         _d['joinUrl'] = o['joinUrl']
         _d['joinLabel'] = o.get('joinLabel')
+    elif JOINS.get(o['id'], {}).get('joinUrl'):
+        j = JOINS[o['id']]
+        assert j['joinUrl'].startswith('https://'), 'joinUrl not https: %s' % o['id']
+        assert j.get('joinLabel'), 'joinLabel missing: %s' % o['id']
+        assert 'member' in o['tags'], 'joins.json id without member tag: %s' % o['id']
+        _used.add(o['id'])
+        _d['joinUrl'] = j['joinUrl']
+        _d['joinLabel'] = j['joinLabel']
     data['offers'].append(_d)
+
+_orphan = sorted(set(JOINS) - _used - {o['id'] for o in OFFERS3 if o.get('joinUrl')})
+assert not _orphan, 'joins.json ids not used: %s' % _orphan
 
 # ---- 輸出前檢查：重複 id、境外座標 ----
 ids = [o['id'] for o in data['offers']]
