@@ -2450,26 +2450,6 @@
   "altcat": null
  },
  {
-  "id": "chitchatcafe",
-  "brand": "CHIT CHAT Cafe",
-  "cat": "tea",
-  "offer": "生日當月贈飲品買一送一券1張，兩杯以價低者折抵",
-  "cond": "需加入Ocard會員，憑券至南京店、寶清店兌換",
-  "tags": [
-   "member",
-   "month"
-  ],
-  "srcLabel": "Dcard｜美食板",
-  "srcUrl": "https://www.dcard.tw/f/food/p/261175639",
-  "search": "CHIT CHAT Cafe 台灣",
-  "token": "CHIT",
-  "region": "台北市",
-  "official": "https://www.facebook.com/CHITCHATCafe2020/",
-  "note": "目前僅南京店、寶清店可兌換",
-  "evidence": "他們家的生日禮是「飲料買一送一」，是以價低者折抵優先。",
-  "altcat": null
- },
- {
   "id": "teatopdiyiwei",
   "brand": "TEA TOP 第一味",
   "cat": "tea",
