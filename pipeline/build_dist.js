@@ -32,16 +32,23 @@ const DEPLOY_SHA = (
   .replace(/[^a-f0-9]/gi, "")
   .slice(0, 12);
 
-// 快取策略：HTML 每次都回源（Workers 預設就是 max-age=0，不用寫），
-// 帶 ?v= 版本號的資源可以快取一小時。
+// 快取策略：HTML 每次都回源（Workers 預設就是 max-age=0，不用寫），所以瀏覽器
+// 每次都會拿到最新 index.html，裡面帶著新的 ?v= commit 版號。網站本體三個資源的
+// 網址因此「一改版就變」，可以放心快取一年並標成 immutable，舊版網址不會再被請求。
+// og-image.png 的網址不帶版號，仍只快取一小時。
 // 一定要先 `! Cache-Control` 拆掉預設值，不然兩個 max-age 會串成
 // `max-age=0, must-revalidate, max-age=3600`，瀏覽器會當成 max-age=0。
-const CACHEABLE = ["/app.js", "/styles.css", "/data.js", "/og-image.png"];
+const VERSIONED = ["/app.js", "/styles.css", "/data.js"];
+const ONE_HOUR = ["/og-image.png"];
 
 const HEADERS =
-  CACHEABLE.map(
-    (p) => `${p}\n  ! Cache-Control\n  Cache-Control: public, max-age=3600`,
-  ).join("\n\n") + "\n";
+  VERSIONED.map(
+    (p) => `${p}\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable`,
+  )
+    .concat(
+      ONE_HOUR.map((p) => `${p}\n  ! Cache-Control\n  Cache-Control: public, max-age=3600`),
+    )
+    .join("\n\n") + "\n";
 
 function main() {
   fs.rmSync(DIST, { recursive: true, force: true });

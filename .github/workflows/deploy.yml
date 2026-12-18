@@ -99,8 +99,9 @@ jobs:
             test "$code" = "404" || { echo "$path → HTTP $code（預期 404）"; exit 1; }
           done
 
-          data_cache=$(curl -sSI "$URL/data.js" | tr -d '\r' | awk -F': ' 'tolower($1)=="cache-control" {print $2}')
-          test "$data_cache" = "public, max-age=3600" || {
+          # 帶 ?v= 版號的資源：快取一年 immutable；og-image.png 不帶版號：一小時。
+          data_cache=$(curl -sSI "$URL/data.js?v=$version" | tr -d '\r' | awk -F': ' 'tolower($1)=="cache-control" {print $2}')
+          test "$data_cache" = "public, max-age=31536000, immutable" || {
             echo "data.js Cache-Control 不正確：$data_cache"; exit 1;
           }
           {

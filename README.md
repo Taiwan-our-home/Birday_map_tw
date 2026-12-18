@@ -14,16 +14,16 @@
 - **全台門市**：連鎖品牌會列出所有分店（Google Places 座標＋地址），點「共 N 間分店」可看全台清單，也能就近導航。
 - **篩選（可複選）**：13 個類別（火鍋、燒肉、牛排、吃到飽、日式料理、異國中式、麵食炸雞、速食、手搖飲咖啡、甜點麵包、娛樂樂園、購物會員、飯店體驗）可同時勾選多個，結果取聯集（例如「火鍋＋甜點」）；再點一次取消，「全部」清空。條件標籤（免費、買一送一、需先加入會員、生日當日、整個月）之間也是聯集。
 - **回到剛剛瀏覽的位置**：自己拖曳、縮放地圖瀏覽某一區後，點店家看資訊，左上角會出現「↩ 回到剛剛瀏覽的位置」，按一下就回到原本的地圖中心與縮放，清單捲動位置也會還原；連續看幾家店，回到的仍是同一處。關閉資訊窗不會自動跳回，由使用者自己決定。
-- **會員入口**：需加入會員的優惠（共 272 筆），卡片與資訊窗直接顯示「加入會員」按鈕，連到品牌官方入會頁（官網註冊、官方 LINE、品牌或集團 App Store 頁、Ocard 會員頁）；只有 8 筆暫時找不到可靠的官方線上入口，顯示「入會入口待補」，先看「查看出處」確認。
+- **會員入口**：需加入會員的優惠（共 271 筆），卡片與資訊窗直接顯示「加入會員」按鈕，連到品牌官方入會頁（官網註冊、官方 LINE、品牌或集團 App Store 頁、Ocard 會員頁）；資訊窗會標示入會連結最後確認日期。只有 7 筆沒有可靠的官方線上入口，會直接寫出原因（例如「需到門市辦卡」「會員 App 已停用」），先看「查看出處」確認。
 - **與我聯絡／回報**：右上角「與我聯絡」按鈕連到 Notion 表單，可回報新的生日優惠、已失效的優惠（店家歇業、活動結束），或其他意見。表單網址設定在 `app.js` 最上方的 `CONTACT_FORM_URL`。
 
-目前收錄 **540 筆優惠、5,685 個門市點**，另有 4 筆無門市點位，收在清單下方的「無門市專區」。
+目前收錄 **540 筆優惠、5,685 個門市點**，另有 4 筆無門市點位，收在清單下方的「無門市專區」。清單最下方顯示「資料更新：YYYY-MM-DD」，日期是優惠或入會資料最後一次變動的日期（取自 `pipeline/offers*.py`、`joins.json`、`pending_join_notes.json` 最後一個 commit）。
 
 ## 資料說明
 
 - 優惠內容來自公開網路資訊，**實際以店家公告為準**；多數需要出示證件，部分要提前訂位、告知壽星、加入會員或打卡。
 - 不限定 12 月，任何月份生日的人都適用同樣的整理方式。
-- 需加會員的優惠有官方入會連結時（`joinUrl`／`joinLabel`）會顯示「加入會員」按鈕。目前 264 筆有連結、7 筆待補：Lady nara、東京純豆腐、龐德羅莎、初泰 Pikul（LINE 連結已失效）、大韓名鍋、湯姆熊（App 停用，需門市辦卡）、拾煎鐵板燒（需門市入會）。
+- 需加會員的優惠有官方入會連結時（`joinUrl`／`joinLabel`）會顯示「加入會員」按鈕。目前 264 筆有連結、7 筆待補；待補原因寫在 `pipeline/pending_join_notes.json`（id → 一句話原因），`gen_data4.py` 會要求每筆「需會員但沒有連結」的優惠都要有原因，沒寫就中止。
 - 補充的入會連結集中在 `pipeline/joins.json`（每筆有 joinUrl、joinLabel、kind、evidence 證據頁、confidence、note），`gen_data4.py` 會把沒有寫在 `offers*.py` 裡的 id 用它補上；只接受官方來源，找不到不猜。
 - 門市座標與地址全部來自 Google Places Text Search，並以約 120–150 公尺做去重。
 - 失效的出處連結已改指品牌官網。
@@ -145,9 +145,11 @@ node smoke.js                # 煙霧測試（卡片數、複選篩選、選卡�
 ├── data.js             # 網站資料（由 pipeline 產生，勿手改）
 ├── routes.json         # 路由／頁面標題設定（舊平台遺留，目前網站未使用）
 ├── wrangler.jsonc      # Cloudflare Workers 設定（部署 dist/）
-├── .github/workflows/  # GitHub Actions：健檢 + 自動部署
+├── .github/workflows/  # GitHub Actions：品質閘門、部署驗證、每週連結檢查
 └── pipeline/           # 資料蒐集與產生程式（Python / Node）
-    ├── joins.json      # 官方入會入口補充（id → joinUrl／joinLabel／證據）
+    ├── joins.json      # 官方入會入口補充（id → joinUrl／joinLabel／證據／確認日期）
+    ├── pending_join_notes.json # 入會入口待補的原因（給使用者看的一句話）
+    ├── check_links.js  # 連結健康檢查：出處與入會連結是否還打得開
     └── build_dist.js   # 打包網站本體到 dist/（白名單，只有它會被公開）
 ```
 
@@ -184,6 +186,7 @@ npx wrangler deploy   # 先跑 build.command 產生 dist/，再上傳 dist/
 | 合併後 | Cloudflare Workers Builds | 跑 `wrangler deploy`，其內建 `build.command` 會產生 `dist/` 再發布。 |
 | 合併後 | GitHub Actions `正式站部署驗證` | 等待 Workers Builds，確認線上正式站是本次 commit、網站檔案為 200、內部檔案為 404、`data.js` 快取標頭正確。 |
 | 失敗時 | GitHub Actions | 自動建立或更新「正式站部署或驗證失敗」Issue，成功的後續部署會自動關閉它。 |
+| 每週一 09:00 | GitHub Actions `連結健康檢查` | 檢查所有「出處」與「入會連結」，有 404／連不上就建立或更新「生日優惠連結失效」Issue，沒有壞連結時自動關閉。401／403／429 這類擋機器人的網站不算壞。也可以在本機跑 `node pipeline/check_links.js`。 |
 
 > 請保留 Cloudflare Worker → Settings → Build 的 GitHub 連線；這是唯一正式部署者。
 

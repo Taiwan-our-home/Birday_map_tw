@@ -305,6 +305,8 @@
     return String(s || '').toLowerCase().replace(/臺/g, '台').replace(/溫/g, '温').trim();
   }
 
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
   // 需加會員的優惠：有官方入會連結就給明顯的「加入會員」按鈕，沒有就顯示待補狀態
   function memberHTML(offer, compact) {
     if (offer.tags.indexOf('member') === -1) return '';
@@ -313,7 +315,7 @@
         '<b>加入會員</b><span>' + (offer.joinLabel || '前往官方入會頁') + ' \u2197</span></a>' +
         (compact ? '' : '<small>生日優惠多半要提前加入會員，建議生日前就先加入</small>') + '</div>';
     }
-    return '<div class="member-cta pending"><b>需先加會員</b><span>入會入口待補，先點「查看出處」確認入會方式</span></div>';
+    return '<div class="member-cta pending"><b>需先加會員</b><span>' + esc(offer.joinNote || '入會入口待補，先點「查看出處」確認入會方式') + '</span></div>';
   }
 
   function activeCatsList() {
@@ -356,7 +358,8 @@
         memberHTML(offer, true) +
         (near ? '<p class="pop-addr">📍 <a href="' + gmapsPlace(near.pt) + '" target="_blank" rel="noopener">' + (near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
         '<p class="pop-src">出處：<a href="' + offer.srcUrl + '" target="_blank" rel="noopener">' + offer.srcLabel + '</a>' +
-          (offer.points.length ? ' · <a href="#" data-branches="' + offer.id + '">共 ' + offer.points.length + ' 間分店</a>' : '') + '</p>' +
+          (offer.points.length ? ' · <a href="#" data-branches="' + offer.id + '">共 ' + offer.points.length + ' 間分店</a>' : '') +
+          (offer.verified ? '<span class="pop-verified" title="入會連結最後一次確認的日期">・入會連結 ' + esc(offer.verified) + ' 確認</span>' : '') + '</p>' +
         '<div class="pop-actions">' +
           '<a class="go" href="' + dir + '" target="_blank" rel="noopener">導航過去</a>' +
           extra +
@@ -582,7 +585,7 @@
     var withStores = items.filter(function (it) { return it.near; });
     var noStores = items.filter(function (it) { return !it.near; });
     var html = '';
-    html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。</div>';
+    html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。' + (DATA.updated ? '<br><small>資料更新：' + esc(DATA.updated) + '</small>' : '') + '</div>';
     withStores.forEach(function (item, i) { html += cardHTML(item, i + 1); });
     if (!items.length) html += '<p class="empty">' + (state.q ? '找不到符合的優惠，換個關鍵字試試。' : '這個組合沒有符合的優惠，換個條件試試。') + '</p>';
     if (noStores.length) {

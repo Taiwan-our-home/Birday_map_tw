@@ -6,7 +6,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://page.line.me/acw6149b",
   "kind": "line",
-  "note": "官方 LINE 頁面明確標示「19to1鮮選牛排專賣店」且為 Verified，可由此加入品牌官方帳號；品牌另有 Ocard 生日券頁面供會員領取。"
+  "note": "官方 LINE 頁面明確標示「19to1鮮選牛排專賣店」且為 Verified，可由此加入品牌官方帳號；品牌另有 Ocard 生日券頁面供會員領取。",
+  "verifiedAt": "2026-12-17"
  },
  "arenniugabing": {
   "brand": "阿仁牛軋餅",
@@ -15,7 +16,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://www.rren.tw/zh-TW/account/signup",
   "kind": "web",
-  "note": "阿仁牛軋餅官方註冊頁明列姓名、手機、生日等欄位並提供「加入會員」，頁面頁尾亦標示阿仁牛軋餅及官方 LINE 連結。"
+  "note": "阿仁牛軋餅官方註冊頁明列姓名、手機、生日等欄位並提供「加入會員」，頁面頁尾亦標示阿仁牛軋餅及官方 LINE 連結。",
+  "verifiedAt": "2026-12-17"
  },
  "basekaorou": {
   "brand": "八色烤肉",
@@ -24,7 +26,8 @@
   "joinLabel": "官網加入八色烤肉會員",
   "joinUrl": "https://ocard.co/W/amDrMl",
   "kind": "web",
-  "note": "Ocard 官方邀請頁明確顯示可輸入手機加入「八色烤肉」會員，並提示下載 Ocard 會員 App。"
+  "note": "Ocard 官方邀請頁明確顯示可輸入手機加入「八色烤肉」會員，並提示下載 Ocard 會員 App。",
+  "verifiedAt": "2026-12-17"
  },
  "beardpapa": {
   "brand": "beard papa's",
@@ -33,7 +36,8 @@
   "joinLabel": "Ocard加入會員",
   "joinUrl": "https://ocard.co/W/myKjQl",
   "kind": "web",
-  "note": "beard papa's 官方會員頁確認使用 Ocard 會員系統，品牌專屬 Ocard 邀請頁可輸入手機號碼直接加入會員。"
+  "note": "beard papa's 官方會員頁確認使用 Ocard 會員系統，品牌專屬 Ocard 邀請頁可輸入手機號碼直接加入會員。",
+  "verifiedAt": "2026-12-17"
  },
  "bengehewu": {
   "brand": "本格和牛燒肉放題",
@@ -42,7 +46,8 @@
   "joinLabel": "加入築間官方 LINE 會員",
   "joinUrl": "https://lin.ee/1IDUIxG",
   "kind": "line",
-  "note": "築間官方會員中心明確說明加入「築間餐飲」LINE官方帳號即可成為會員，並列出本格和牛為集團品牌；頁面提供官方加入連結。"
+  "note": "築間官方會員中心明確說明加入「築間餐飲」LINE官方帳號即可成為會員，並列出本格和牛為集團品牌；頁面提供官方加入連結。",
+  "verifiedAt": "2026-12-17"
  },
  "boduotianfuluoshan": {
   "brand": "博多天麩羅 山海",
@@ -51,7 +56,8 @@
   "joinLabel": "下載 Ocard App 加入會員",
   "joinUrl": "https://play.google.com/store/apps/details?id=com.ocard",
   "kind": "android_app",
-  "note": "博多天麩羅山海官方網站確認品牌身分；輸入資料指定需 Ocard 會員，而 Google Play 官方 Ocard 頁由 Olis Innovation Co. 開發並明載可加入品牌會員、管理會員卡與優惠。"
+  "note": "博多天麩羅山海官方網站確認品牌身分；輸入資料指定需 Ocard 會員，而 Google Play 官方 Ocard 頁由 Olis Innovation Co. 開發並明載可加入品牌會員、管理會員卡與優惠。",
+  "verifiedAt": "2026-12-17"
  },
  "changtian": {
   "brand": "長田本庄軒",
@@ -60,7 +66,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://lin.ee/waFUlqV",
   "kind": "line",
-  "note": "台灣東利多官方 FAQ 明確說明可加入「台灣長田本庄軒」官方 LINE（@nagatatw）完成綁定並領取生日禮，且提供此加入連結。"
+  "note": "台灣東利多官方 FAQ 明確說明可加入「台灣長田本庄軒」官方 LINE（@nagatatw）完成綁定並領取生日禮，且提供此加入連結。",
+  "verifiedAt": "2026-12-17"
  },
  "chuangyimian": {
   "brand": "創義麵",
@@ -69,7 +76,8 @@
   "joinLabel": "下載 Ocard 加入會員",
   "joinUrl": "https://ocard.co/W/WlbDkm",
   "kind": "web",
-  "note": "創義麵官網會員區明確提供 Ocard 集點入會連結，Ocard 頁面並顯示創義麵會員加入流程。"
+  "note": "創義麵官網會員區明確提供 Ocard 集點入會連結，Ocard 頁面並顯示創義麵會員加入流程。",
+  "verifiedAt": "2026-12-17"
  },
  "chun": {
   "brand": "鮮茶道",
@@ -78,7 +86,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://presotea.doteat.tw/inviteFriendsRegister?data=eyJpZCI6IlJUTk0xaWVtLTAwMDB0bzFIbWIiLCJuYW1lIjoiSEoifQ==",
   "kind": "web",
-  "note": "鮮茶道官方會員頁確認註冊即可成為鮮友，官方會員註冊頁顯示可用 LINE 登入註冊。"
+  "note": "鮮茶道官方會員頁確認註冊即可成為鮮友，官方會員註冊頁顯示可用 LINE 登入註冊。",
+  "verifiedAt": "2026-12-17"
  },
  "chutai2": {
   "brand": "初泰泰無限",
@@ -87,7 +96,8 @@
   "joinLabel": "加入初泰官方 LINE 會員",
   "joinUrl": "https://lin.ee/HW0ql6D",
   "kind": "line",
-  "note": "初泰官方帳號公開的會員入口為此 LINE 短網址，已驗證可正常開啟並導向 LINE 帳號 @000iybjv；路易莎官方資料亦確認初泰為其集團品牌。"
+  "note": "初泰官方帳號公開的會員入口為此 LINE 短網址，已驗證可正常開啟並導向 LINE 帳號 @000iybjv；路易莎官方資料亦確認初泰為其集團品牌。",
+  "verifiedAt": "2026-12-17"
  },
  "dashixiong": {
   "brand": "大師兄牛肉麵",
@@ -96,7 +106,8 @@
   "joinLabel": "加入大師兄會員",
   "joinUrl": "https://link.ocard.co/mhMUR",
   "kind": "web",
-  "note": "Ocard 官方會員頁明確顯示大師兄銷魂麵鋪與大師兄餐飲集團，可輸入手機加入會員並下載 Ocard App 領取電子會員卡及生日好禮。"
+  "note": "Ocard 官方會員頁明確顯示大師兄銷魂麵鋪與大師兄餐飲集團，可輸入手機加入會員並下載 Ocard App 領取電子會員卡及生日好禮。",
+  "verifiedAt": "2026-12-17"
  },
  "dezhoumeimozhaji": {
   "brand": "德州美墨炸雞",
@@ -105,7 +116,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://page.line.me/377kcoru",
   "kind": "line",
-  "note": "LINE 官方頁面顯示「德州美墨炸雞」、Verified 與官方帳號 @rangerschicken，可由此加入品牌會員／好友。"
+  "note": "LINE 官方頁面顯示「德州美墨炸雞」、Verified 與官方帳號 @rangerschicken，可由此加入品牌會員／好友。",
+  "verifiedAt": "2026-12-17"
  },
  "dianshuilou": {
   "brand": "點水樓",
@@ -114,7 +126,8 @@
   "joinLabel": "官網註冊點水樓會員",
   "joinUrl": "https://ocard.co/W/mX7LXZ",
   "kind": "web",
-  "note": "點水樓專屬 Ocard 招募頁明確顯示「點水樓會員招募中」，可輸入手機號碼加入會員，並提示下載 Ocard App 領取會員卡與生日好禮。"
+  "note": "點水樓專屬 Ocard 招募頁明確顯示「點水樓會員招募中」，可輸入手機號碼加入會員，並提示下載 Ocard App 領取會員卡與生日好禮。",
+  "verifiedAt": "2026-12-17"
  },
  "dicos": {
   "brand": "德克士炸雞",
@@ -123,7 +136,8 @@
   "joinLabel": "加入德克士會員",
   "joinUrl": "https://liff.line.me/1656527736-MX2mkAp7/lafresh/index",
   "kind": "line",
-  "note": "德克士官方會員註冊頁明確提供「立刻加入會員」連結，導向其 LINE LIFF 會員註冊入口；官方 LINE 頁面亦列出會員活動。"
+  "note": "德克士官方會員註冊頁明確提供「立刻加入會員」連結，導向其 LINE LIFF 會員註冊入口；官方 LINE 頁面亦列出會員活動。",
+  "verifiedAt": "2026-12-17"
  },
  "dindon": {
   "brand": "頂呱呱",
@@ -132,7 +146,8 @@
   "joinLabel": "加入頂呱呱會員",
   "joinUrl": "https://ocard.co/W/x0a2jl",
   "kind": "web",
-  "note": "官方會員邀請頁明確標示「KWA KWA CLUB 頂呱呱集團會員」，可輸入手機號碼加入並前往領取 Ocard 會員 App；頂呱呱官方 LINE 頁亦標示 KWA KWA CLUB 免費入會。"
+  "note": "官方會員邀請頁明確標示「KWA KWA CLUB 頂呱呱集團會員」，可輸入手機號碼加入並前往領取 Ocard 會員 App；頂呱呱官方 LINE 頁亦標示 KWA KWA CLUB 免費入會。",
+  "verifiedAt": "2026-12-17"
  },
  "dingwang": {
   "brand": "鼎王麻辣鍋",
@@ -141,7 +156,8 @@
   "joinLabel": "加入鼎王官方 LINE 會員",
   "joinUrl": "https://lin.ee/Gg9213H",
   "kind": "line",
-  "note": "鼎王官網會員說明明載積點卡須先於鼎王、無老鍋或麻一點門市申辦卡號，再加入鼎王餐飲集團官方 LINE 完成會員註冊並享有生日等會員權益。"
+  "note": "鼎王官網會員說明明載積點卡須先於鼎王、無老鍋或麻一點門市申辦卡號，再加入鼎王餐飲集團官方 LINE 完成會員註冊並享有生日等會員權益。",
+  "verifiedAt": "2026-12-17"
  },
  "eggold": {
   "brand": "蛋金固古早味蛋糕",
@@ -150,7 +166,8 @@
   "joinLabel": "加入蛋金固官方LINE",
   "joinUrl": "https://page.line.me/umc2828l",
   "kind": "line",
-  "note": "LINE 官方已驗證頁面顯示帳號名稱「蛋金固現烤蛋糕」及官方帳號 @egg-gold-good，可由此加入；生日優惠背景所述 Ocard 為另一個跨品牌會員 App。"
+  "note": "LINE 官方已驗證頁面顯示帳號名稱「蛋金固現烤蛋糕」及官方帳號 @egg-gold-good，可由此加入；生日優惠背景所述 Ocard 為另一個跨品牌會員 App。",
+  "verifiedAt": "2026-12-17"
  },
  "eryu": {
   "brand": "貳樓 Second Floor",
@@ -159,7 +176,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://page.line.me/982uwzpv",
   "kind": "line",
-  "note": "貳樓官方 LINE 頁面明確標示品牌名稱，並公告募集『貳樓里勞厝』新會員，可由此加入官方 LINE 會員。"
+  "note": "貳樓官方 LINE 頁面明確標示品牌名稱，並公告募集『貳樓里勞厝』新會員，可由此加入官方 LINE 會員。",
+  "verifiedAt": "2026-12-17"
  },
  "fadazhaji": {
   "brand": "法大炸雞",
@@ -168,7 +186,8 @@
   "joinLabel": "Ocard 加入法大會員",
   "joinUrl": "https://link.ocard.co/sDEt0",
   "kind": "line",
-  "note": "Ocard 官方品牌連結會導向法大炸雞的 Ocard 會員邀請頁；Ocard 官方品牌頁可確認法大炸雞名稱，但瀏覽器開啟邀請頁時回傳 403。"
+  "note": "Ocard 官方品牌連結會導向法大炸雞的 Ocard 會員邀請頁；Ocard 官方品牌頁可確認法大炸雞名稱，但瀏覽器開啟邀請頁時回傳 403。",
+  "verifiedAt": "2026-12-17"
  },
  "farrow": {
   "brand": "發肉燒肉",
@@ -177,7 +196,8 @@
   "joinLabel": "加入發肉官方LINE會員",
   "joinUrl": "https://mpea.me/%E5%8A%A0%E5%85%A5%E7%99%BC%E8%82%89Line%E5%A5%BD%E5%8F%8B%E9%A0%98%E9%A3%B2%E5%93%81%E6%8B%9B%E5%BE%85%E5%88%B8",
   "kind": "line",
-  "note": "發肉燒肉官方 Linktree 明確列出加入發肉 LINE 好友入口，該連結開啟為 LINE 官方加好友 QR 頁。"
+  "note": "發肉燒肉官方 Linktree 明確列出加入發肉 LINE 好友入口，該連結開啟為 LINE 官方加好友 QR 頁。",
+  "verifiedAt": "2026-12-17"
  },
  "fengfood": {
   "brand": "豐 FOOD 海陸百匯",
@@ -186,7 +206,8 @@
   "joinLabel": "加入典華官方LINE會員",
   "joinUrl": "https://lin.ee/It4yTVv",
   "kind": "line",
-  "note": "豐 FOOD 官網會員頁明確提供「典華餐飲品牌官方LINE」綁定入口，且頁面列出豐FOOD為適用品牌。"
+  "note": "豐 FOOD 官網會員頁明確提供「典華餐飲品牌官方LINE」綁定入口，且頁面列出豐FOOD為適用品牌。",
+  "verifiedAt": "2026-12-17"
  },
  "fridays": {
   "brand": "TGI FRIDAYS",
@@ -195,7 +216,8 @@
   "joinLabel": "加入開展集團會員",
   "joinUrl": "https://ocard.co/A?sid=mRqjXZ",
   "kind": "web",
-  "note": "開展餐飲集團官方會員頁明列會員適用台灣地區 TGI FRIDAYS，並提供「加入一般會員」註冊連結；TGI FRIDAYS 官方 FAQ 亦確認會員需綁定開展餐飲集團 LINE 官方帳號。"
+  "note": "開展餐飲集團官方會員頁明列會員適用台灣地區 TGI FRIDAYS，並提供「加入一般會員」註冊連結；TGI FRIDAYS 官方 FAQ 亦確認會員需綁定開展餐飲集團 LINE 官方帳號。",
+  "verifiedAt": "2026-12-17"
  },
  "gui_ji": {
   "brand": "龜記茗品",
@@ -204,7 +226,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://guiji.doteat.tw/",
   "kind": "web",
-  "note": "龜記官方會員制度頁的 Join Us 連結至龜記專用線上點餐／會員系統，入口頁明確顯示龜記茗品。"
+  "note": "龜記官方會員制度頁的 Join Us 連結至龜記專用線上點餐／會員系統，入口頁明確顯示龜記茗品。",
+  "verifiedAt": "2026-12-17"
  },
  "guizushijia": {
   "brand": "貴族世家",
@@ -213,7 +236,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://link.ocard.co/FbCNR",
   "kind": "web",
-  "note": "Ocard 官方會員招募頁明確顯示「貴族世家會員招募中」，可輸入手機號碼加入會員並下載 Ocard APP 領取電子會員卡。"
+  "note": "Ocard 官方會員招募頁明確顯示「貴族世家會員招募中」，可輸入手機號碼加入會員並下載 Ocard APP 領取電子會員卡。",
+  "verifiedAt": "2026-12-17"
  },
  "guobinyingcheng": {
   "brand": "國賓影城",
@@ -222,7 +246,8 @@
   "joinLabel": "官網加入國賓會員",
   "joinUrl": "https://www.ambassador.com.tw/home/memberapply",
   "kind": "web",
-  "note": "國賓影城官方會員頁明確說明可下載國賓看電影App並註冊一般會員或以年費600元申辦訂閱會員。"
+  "note": "國賓影城官方會員頁明確說明可下載國賓看電影App並註冊一般會員或以年費600元申辦訂閱會員。",
+  "verifiedAt": "2026-12-17"
  },
  "hakenpu": {
   "brand": "哈肯舖",
@@ -231,7 +256,8 @@
   "joinLabel": "下載 Ocard App 加入會員",
   "joinUrl": "https://play.google.com/store/apps/details?id=com.ocard&hl=zh_TW",
   "kind": "android_app",
-  "note": "哈肯舖官方網站資料要求加入哈肯舖 Ocard 會員；Google Play 官方頁確認 Ocard 由 Olis Innovation Co. 開發，並支援加入品牌會員及查看優惠券，但未找到哈肯舖專屬 Ocard 邀請頁。"
+  "note": "哈肯舖官方網站資料要求加入哈肯舖 Ocard 會員；Google Play 官方頁確認 Ocard 由 Olis Innovation Co. 開發，並支援加入品牌會員及查看優惠券，但未找到哈肯舖專屬 Ocard 邀請頁。",
+  "verifiedAt": "2026-12-17"
  },
  "hanlaishanghai": {
   "brand": "漢來上海湯包",
@@ -240,7 +266,8 @@
   "joinLabel": "加入漢來美食 LINE 會員",
   "joinUrl": "https://page.line.me/952uqiuh",
   "kind": "line",
-  "note": "漢來美食官方 LINE 已驗證，且漢來美食官網品牌頁列明漢來上海湯包為旗下品牌，符合以集團共用 LINE 會員加入的條件。"
+  "note": "漢來美食官方 LINE 已驗證，且漢來美食官網品牌頁列明漢來上海湯包為旗下品牌，符合以集團共用 LINE 會員加入的條件。",
+  "verifiedAt": "2026-12-17"
  },
  "hansheaimer": {
   "brand": "寒舍艾美酒店",
@@ -249,7 +276,8 @@
   "joinLabel": "下載寒舍生活App",
   "joinUrl": "https://apps.apple.com/tw/app/%E5%AF%92%E8%88%8D%E7%94%9F%E6%B4%BB/id1568249358",
   "kind": "ios_app",
-  "note": "寒舍艾美官方網站提供寒舍生活App下載入口；App Store頁顯示該App由寒舍餐旅管理顧問股份有限公司開發，並服務台北寒舍艾美酒店。"
+  "note": "寒舍艾美官方網站提供寒舍生活App下載入口；App Store頁顯示該App由寒舍餐旅管理顧問股份有限公司開發，並服務台北寒舍艾美酒店。",
+  "verifiedAt": "2026-12-17"
  },
  "haochiu": {
   "brand": "好丘 Good Cho's",
@@ -258,7 +286,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://www.goodchos.com.tw/api/GC_Login/login",
   "kind": "web",
-  "note": "好丘官方會員制度頁明載可由官方網站進入「登入會員」並選擇「註冊／綁定會員」，官方註冊頁提供手機號碼、生日等欄位完成加入。"
+  "note": "好丘官方會員制度頁明載可由官方網站進入「登入會員」並選擇「註冊／綁定會員」，官方註冊頁提供手機號碼、生日等欄位完成加入。",
+  "verifiedAt": "2026-12-17"
  },
  "hongruizhen": {
   "brand": "洪瑞珍",
@@ -267,7 +296,8 @@
   "joinLabel": "官網註冊洪瑞珍會員",
   "joinUrl": "https://www.hrc1947.com/signup.php",
   "kind": "web",
-  "note": "洪瑞珍官方註冊頁可直接建立會員；輸入資料的生日優惠來源標示為 Ocard，未確認兩者會員制度相同。"
+  "note": "洪瑞珍官方註冊頁可直接建立會員；輸入資料的生日優惠來源標示為 Ocard，未確認兩者會員制度相同。",
+  "verifiedAt": "2026-12-17"
  },
  "honmei": {
   "brand": "築間燒肉本命",
@@ -276,7 +306,8 @@
   "joinLabel": "加入築間官方 LINE 會員",
   "joinUrl": "https://lin.ee/1IDUIxG",
   "kind": "line",
-  "note": "築間官方會員中心列出築間燒肉本命為適用品牌並提供立即加入會員連結，該 LINE 頁面顯示官方帳號名稱為「築間餐飲」。"
+  "note": "築間官方會員中心列出築間燒肉本命為適用品牌並提供立即加入會員連結，該 LINE 頁面顯示官方帳號名稱為「築間餐飲」。",
+  "verifiedAt": "2026-12-17"
  },
  "hutong": {
   "brand": "胡同燒肉",
@@ -285,7 +316,8 @@
   "joinLabel": "官網註冊橘焱會員",
   "joinUrl": "https://ocard.co/W/pm1PBZ",
   "kind": "web",
-  "note": "胡同官方會員中心明確連結至橘焱胡同 Ocard 入會頁，頁面可輸入手機號碼加入會員並註明可享生日好禮。"
+  "note": "胡同官方會員中心明確連結至橘焱胡同 Ocard 入會頁，頁面可輸入手機號碼加入會員並註明可享生日好禮。",
+  "verifiedAt": "2026-12-17"
  },
  "ice31": {
   "brand": "31 冰淇淋",
@@ -294,7 +326,8 @@
   "joinLabel": "下載31俱樂部App加入會員",
   "joinUrl": "https://apps.apple.com/tw/app/31%E4%BF%B1%E6%A8%82%E9%83%A8/id6755289789",
   "kind": "ios_app",
-  "note": "31冰淇淋台灣官方會員頁明確提供31俱樂部 iOS／Android 下載入口，且 App Store 開發者為 B-R 31 ICE CREAM CO., LTD.。"
+  "note": "31冰淇淋台灣官方會員頁明確提供31俱樂部 iOS／Android 下載入口，且 App Store 開發者為 B-R 31 ICE CREAM CO., LTD.。",
+  "verifiedAt": "2026-12-17"
  },
  "jiaziyuan": {
   "brand": "夾子園（中壢航母店）",
@@ -303,7 +336,8 @@
   "joinLabel": "官網註冊夾子園會員",
   "joinUrl": "https://cm-client-frontend.vercel.app/auth/register",
   "kind": "web",
-  "note": "夾子園會員中心註冊頁明確顯示夾子園會員條款與註冊表單，且夾子園官方店家公告說明全台統一會員系統可由此註冊。"
+  "note": "夾子園會員中心註冊頁明確顯示夾子園會員條款與註冊表單，且夾子園官方店家公告說明全台統一會員系統可由此註冊。",
+  "verifiedAt": "2026-12-17"
  },
  "jingxinggangshiyin": {
   "brand": "京星港式飲茶",
@@ -312,7 +346,8 @@
   "joinLabel": "官網註冊京星會員",
   "joinUrl": "https://ocard.co/W/lzKpKZ",
   "kind": "web",
-  "note": "京星官方會員頁說明電子會員制度，官方 Ocard 專屬頁明確標示『京星餐飲事業群』並可輸入手機號碼立即加入會員。"
+  "note": "京星官方會員頁說明電子會員制度，官方 Ocard 專屬頁明確標示『京星餐飲事業群』並可輸入手機號碼立即加入會員。",
+  "verifiedAt": "2026-12-17"
  },
  "jiyeyanshaorouzhua": {
   "brand": "極野宴燒肉專賣店",
@@ -321,7 +356,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://page.line.me/yjk0226q",
   "kind": "line",
-  "note": "LINE 官方帳號頁明確顯示「極野宴燒肉專門店」及「VIP貴賓卡」Reward cards，可由此加入品牌官方 LINE 會員。"
+  "note": "LINE 官方帳號頁明確顯示「極野宴燒肉專門店」及「VIP貴賓卡」Reward cards，可由此加入品牌官方 LINE 會員。",
+  "verifiedAt": "2026-12-17"
  },
  "kafeinong": {
   "brand": "咖啡弄",
@@ -330,7 +366,8 @@
   "joinLabel": "官網註冊咖啡弄會員",
   "joinUrl": "https://ocard.co/w/ZnVOoZ",
   "kind": "web",
-  "note": "咖啡弄官方網站列出 Ocard 會員系統歡迎頁，該頁明確顯示可輸入手機號碼加入「咖啡弄」會員並下載 Ocard APP。"
+  "note": "咖啡弄官方網站列出 Ocard 會員系統歡迎頁，該頁明確顯示可輸入手機號碼加入「咖啡弄」會員並下載 Ocard APP。",
+  "verifiedAt": "2026-12-17"
  },
  "kaijing": {
   "brand": "開丼",
@@ -339,7 +376,8 @@
   "joinLabel": "加入開丼官方 LINE 會員",
   "joinUrl": "https://page.line.me/qea6567u",
   "kind": "line",
-  "note": "LINE 官方帳號頁顯示已驗證的「開丼 燒肉VS丼飯」，且官方 LINE Biz 案例確認該帳號串接 Ocard 會員系統。"
+  "note": "LINE 官方帳號頁顯示已驗證的「開丼 燒肉VS丼飯」，且官方 LINE Biz 案例確認該帳號串接 Ocard 會員系統。",
+  "verifiedAt": "2026-12-17"
  },
  "kaneko": {
   "brand": "金子半之助",
@@ -348,7 +386,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://lin.ee/9omjQg0",
   "kind": "line",
-  "note": "金子半之助官方網站會員日頁面提供此 LINE 加入連結，且連結開啟後為已驗證並列出金子半之助的香繼光集團官方 LINE 帳號。"
+  "note": "金子半之助官方網站會員日頁面提供此 LINE 加入連結，且連結開啟後為已驗證並列出金子半之助的香繼光集團官方 LINE 帳號。",
+  "verifiedAt": "2026-12-17"
  },
  "kebukeshuchenghong": {
   "brand": "可不可熟成紅茶",
@@ -357,7 +396,8 @@
   "joinLabel": "加入可不可會員",
   "joinUrl": "https://link.ocard.co/y9T91",
   "kind": "web",
-  "note": "可不可官方網站說明可透過官方LINE會員中心入會；其官方KEBUKE Ocard頁面明示輸入手機號碼即可加入「KEBUKE 可不可熟成茶行」會員。"
+  "note": "可不可官方網站說明可透過官方LINE會員中心入會；其官方KEBUKE Ocard頁面明示輸入手機號碼即可加入「KEBUKE 可不可熟成茶行」會員。",
+  "verifiedAt": "2026-12-17"
  },
  "kuangyiguo": {
   "brand": "狂一鍋",
@@ -366,7 +406,8 @@
   "joinLabel": "下載樂多多 App 加入會員",
   "joinUrl": "https://play.google.com/store/apps/details?id=com.weecreation.shop.rododohotpot&hl=zh_TW",
   "kind": "android_app",
-  "note": "樂多多集團官方條款明列狂一鍋為旗下品牌，Google Play 官方頁顯示開發者為 Ledodo World Co., LTD. 且可下載 App 註冊成為會員。"
+  "note": "樂多多集團官方條款明列狂一鍋為旗下品牌，Google Play 官方頁顯示開發者為 Ledodo World Co., LTD. 且可下載 App 註冊成為會員。",
+  "verifiedAt": "2026-12-17"
  },
  "lanxiangting": {
   "brand": "藍象廷",
@@ -375,7 +416,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://page.line.me/tha8860p",
   "kind": "line",
-  "note": "藍象廷官方網站公告會員系統需由門市 QR code 加入，且官方 LINE 驗證帳號「藍象廷泰鍋」可直接加入。"
+  "note": "藍象廷官方網站公告會員系統需由門市 QR code 加入，且官方 LINE 驗證帳號「藍象廷泰鍋」可直接加入。",
+  "verifiedAt": "2026-12-17"
  },
  "laosichuan": {
   "brand": "老四川巴蜀麻辣燙",
@@ -384,7 +426,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://lin.ee/XXMMvYk",
   "kind": "line",
-  "note": "老四川官網 FAQ 明確說明於 LINE 搜尋官方帳號即可免費加入會員，且官網頁尾提供此官方 LINE 入口。"
+  "note": "老四川官網 FAQ 明確說明於 LINE 搜尋官方帳號即可免費加入會員，且官網頁尾提供此官方 LINE 入口。",
+  "verifiedAt": "2026-12-17"
  },
  "lazypastayonglanyi": {
   "brand": "Lazy Pasta 慵懶義式廚房",
@@ -393,7 +436,8 @@
   "joinLabel": "Ocard 加入 Lazy Pasta 會員",
   "joinUrl": "https://ocard.co/trial-coupon/RMGdD2",
   "kind": "web",
-  "note": "Ocard 官方品牌頁標示「慵懶國際餐飲集團－Lazy Pasta」，頁面提供 Ocard 的 Collect 會員入口；App Store 官方頁亦確認 Ocard 為會員回饋平台。"
+  "note": "Ocard 官方品牌頁標示「慵懶國際餐飲集團－Lazy Pasta」，頁面提供 Ocard 的 Collect 會員入口；App Store 官方頁亦確認 Ocard 為會員回饋平台。",
+  "verifiedAt": "2026-12-17"
  },
  "lego": {
   "brand": "LEGO 樂高授權專賣店",
@@ -402,7 +446,8 @@
   "joinLabel": "官網註冊門市會員",
   "joinUrl": "https://www.lcstw-sunkids.com.tw/login.ftl",
   "kind": "web",
-  "note": "台灣樂高授權專賣店官方會員制度頁明確提供「成為門市會員」註冊連結，註冊頁並顯示店櫃會員首次註冊及生日欄位。"
+  "note": "台灣樂高授權專賣店官方會員制度頁明確提供「成為門市會員」註冊連結，註冊頁並顯示店櫃會員首次註冊及生日欄位。",
+  "verifiedAt": "2026-12-17"
  },
  "letian": {
   "brand": "樂天皇朝",
@@ -411,7 +456,8 @@
   "joinLabel": "加入官方LINE會員",
   "joinUrl": "https://page.line.me/098wuxfp",
   "kind": "line",
-  "note": "樂天皇朝官方 LINE 頁面明確顯示品牌名稱，並提及加入官方 LINE 會員可獲得會員優惠。"
+  "note": "樂天皇朝官方 LINE 頁面明確顯示品牌名稱，並提及加入官方 LINE 會員可獲得會員優惠。",
+  "verifiedAt": "2026-12-17"
  },
  "lexialamian": {
   "brand": "樂蝦拉麵",
@@ -420,7 +466,8 @@
   "joinLabel": "下載 Ocard App 加入會員",
   "joinUrl": "https://apps.apple.com/tw/app/ocard-%E7%94%9F%E6%B4%BB%E4%BA%AB%E6%A8%82%E5%9B%9E%E9%A5%8B%E5%B9%B3%E5%8F%B0/id978302973",
   "kind": "ios_app",
-  "note": "樂蝦拉麵官方 Facebook 貼文說明加入樂天 Ocard 會員，官方 App Store 頁顯示 Ocard 可整合品牌會員卡與優惠；未找到明確列出樂蝦拉麵名稱的獨立註冊頁。"
+  "note": "樂蝦拉麵官方 Facebook 貼文說明加入樂天 Ocard 會員，官方 App Store 頁顯示 Ocard 可整合品牌會員卡與優惠；未找到明確列出樂蝦拉麵名稱的獨立註冊頁。",
+  "verifiedAt": "2026-12-17"
  },
  "liangshitie": {
   "brand": "涼食帖",
@@ -429,7 +476,8 @@
   "joinLabel": "加入涼食帖官方 LINE 會員",
   "joinUrl": "https://page.line.me/btm5085y",
   "kind": "line",
-  "note": "LINE 官方帳號頁面明確顯示品牌名稱「涼食帖」、官方帳號 ID @btm5085y 與品牌門市資訊，可作為官方加入入口。"
+  "note": "LINE 官方帳號頁面明確顯示品牌名稱「涼食帖」、官方帳號 ID @btm5085y 與品牌門市資訊，可作為官方加入入口。",
+  "verifiedAt": "2026-12-17"
  },
  "lindedianbeef": {
   "brand": "麟德殿・牛肉麵",
@@ -438,7 +486,8 @@
   "joinLabel": "加入築間官方 LINE 會員",
   "joinUrl": "https://lin.ee/1IDUIxG",
   "kind": "line",
-  "note": "築間餐飲集團官方會員中心明確列出麟德殿並說明加入「築間餐飲」LINE 官方帳號即可綁定成為會員，頁面提供官方加入連結。"
+  "note": "築間餐飲集團官方會員中心明確列出麟德殿並說明加入「築間餐飲」LINE 官方帳號即可綁定成為會員，頁面提供官方加入連結。",
+  "verifiedAt": "2026-12-17"
  },
  "lindediantea": {
   "brand": "麟德殿・四時茶館",
@@ -447,7 +496,8 @@
   "joinLabel": "加入築間餐飲LINE會員",
   "joinUrl": "https://page.line.me/ezk6506f",
   "kind": "line",
-  "note": "築間餐飲官方會員中心列明麟德殿・四時茶館為旗下品牌，會員須加入並綁定築間餐飲官方 LINE 帳號；該 LINE 頁面為官方帳號。"
+  "note": "築間餐飲官方會員中心列明麟德殿・四時茶館為旗下品牌，會員須加入並綁定築間餐飲官方 LINE 帳號；該 LINE 頁面為官方帳號。",
+  "verifiedAt": "2026-12-17"
  },
  "lixiaolushouzuohon": {
   "brand": "狸小路手作烘焙",
@@ -456,7 +506,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://page.line.me/tcv9360d",
   "kind": "line",
-  "note": "LINE 官方帳號頁面顯示已驗證的「狸小路手作烘焙」及帳號 @tanukikoji，可直接加入好友。"
+  "note": "LINE 官方帳號頁面顯示已驗證的「狸小路手作烘焙」及帳號 @tanukikoji，可直接加入好友。",
+  "verifiedAt": "2026-12-17"
  },
  "lohas": {
   "brand": "樂活眼鏡 LOHAS",
@@ -465,7 +516,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://www.lohaseyewear.com/signup",
   "kind": "web",
-  "note": "官方樂活眼鏡商城提供會員註冊頁，頁面標示「會員註冊｜樂活眼鏡商城」並列出樂活眼鏡有限公司；該商城帳號與品牌會員 App 互相連動。"
+  "note": "官方樂活眼鏡商城提供會員註冊頁，頁面標示「會員註冊｜樂活眼鏡商城」並列出樂活眼鏡有限公司；該商城帳號與品牌會員 App 互相連動。",
+  "verifiedAt": "2026-12-17"
  },
  "longhou": {
   "brand": "瀧厚炙燒熟成牛排",
@@ -474,7 +526,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://ocard.co/W/mD7opZ",
   "kind": "web",
-  "note": "官方 Ocard 入會頁明確標示「瀧厚餐飲集團」會員，輸入手機即可加入，並提示下載 Ocard 會員 App 領取會員卡與生日好禮。"
+  "note": "官方 Ocard 入會頁明確標示「瀧厚餐飲集團」會員，輸入手機即可加入，並提示下載 Ocard 會員 App 領取會員卡與生日好禮。",
+  "verifiedAt": "2026-12-17"
  },
  "longjiao": {
   "brand": "龍角手作茶",
@@ -483,7 +536,8 @@
   "joinLabel": "加入龍角官方LINE會員",
   "joinUrl": "https://page.line.me/895dyoqo",
   "kind": "line",
-  "note": "龍角官方網站公告明確指示加入龍角官方LINE並完成Ocard會員註冊，官方LINE頁面亦顯示龍角品牌及會員優惠內容。"
+  "note": "龍角官方網站公告明確指示加入龍角官方LINE並完成Ocard會員註冊，官方LINE頁面亦顯示龍角品牌及會員優惠內容。",
+  "verifiedAt": "2026-12-17"
  },
  "luerdaoshaorouzhua": {
   "brand": "鹿兒島燒肉專賣店",
@@ -492,7 +546,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://www.yuanchuang.com.tw/zh-TW/account/signup",
   "kind": "web",
-  "note": "元創國際餐飲官方註冊頁可填寫姓名、Email、手機與生日加入會員，頁面同時列出鹿兒島官方LINE；官方優惠頁也確認鹿兒島VIP貴賓卡會員制度。"
+  "note": "元創國際餐飲官方註冊頁可填寫姓名、Email、手機與生日加入會員，頁面同時列出鹿兒島官方LINE；官方優惠頁也確認鹿兒島VIP貴賓卡會員制度。",
+  "verifiedAt": "2026-12-17"
  },
  "mateas": {
   "brand": "Mateas 茶飲",
@@ -501,7 +556,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://lin.ee/ZsJAr35",
   "kind": "line",
-  "note": "Mateas 官方網站的好友推薦頁明列「官方LINE傳送門」並說明加入 MATEAS 會員流程；該連結可正常開啟 LINE 加好友頁。"
+  "note": "Mateas 官方網站的好友推薦頁明列「官方LINE傳送門」並說明加入 MATEAS 會員流程；該連結可正常開啟 LINE 加好友頁。",
+  "verifiedAt": "2026-12-17"
  },
  "meifu_room": {
   "brand": "台北美福大飯店",
@@ -510,7 +566,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://page.line.me/nbq1380i",
   "kind": "line",
-  "note": "美福官方會員頁明確說明可立即加入台北美福大飯店 LINE 官方帳號綁定美福集點卡，官方 LINE 頁亦標示美福集點卡加入會員入口。"
+  "note": "美福官方會員頁明確說明可立即加入台北美福大飯店 LINE 官方帳號綁定美福集點卡，官方 LINE 頁亦標示美福集點卡加入會員入口。",
+  "verifiedAt": "2026-12-17"
  },
  "mianwuwucang": {
   "brand": "麵屋武藏",
@@ -519,7 +576,8 @@
   "joinLabel": "加入大品會員",
   "joinUrl": "https://ocard.co/A?sid=mR7APx",
   "kind": "web",
-  "note": "Ocard 官方會員招募頁顯示可加入大品餐飲集團會員並下載 Ocard App，麵屋武藏官方 LINE 頁面確認其為大品餐飲集團品牌。"
+  "note": "Ocard 官方會員招募頁顯示可加入大品餐飲集團會員並下載 Ocard App，麵屋武藏官方 LINE 頁面確認其為大品餐飲集團品牌。",
+  "verifiedAt": "2026-12-17"
  },
  "mingxingxidiankafe": {
   "brand": "明星西點咖啡",
@@ -528,7 +586,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://www.astoria.com.tw/astoria/user/user/add/from,/",
   "kind": "web",
-  "note": "明星西點咖啡官方網站的註冊頁標示「註冊新帳號」並列出品牌名稱、地址與聯絡資訊。"
+  "note": "明星西點咖啡官方網站的註冊頁標示「註冊新帳號」並列出品牌名稱、地址與聯絡資訊。",
+  "verifiedAt": "2026-12-17"
  },
  "mofakali": {
   "brand": "魔法咖哩",
@@ -537,7 +596,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://www.magiccurry.com.tw/member.php?_path=register",
   "kind": "web",
-  "note": "魔法咖哩官網的會員登入頁明確提供「註冊會員／加入會員」連結，並載有『魔法咖哩 Magic curry』會員條款。"
+  "note": "魔法咖哩官網的會員登入頁明確提供「註冊會員／加入會員」連結，並載有『魔法咖哩 Magic curry』會員條款。",
+  "verifiedAt": "2026-12-17"
  },
  "niujiao": {
   "brand": "牛角日本燒肉專門店",
@@ -546,7 +606,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://lin.ee/nfTGy5I",
   "kind": "line",
-  "note": "牛角台灣官方網站明列此 LINE 短網址為牛角燒肉官方帳號加入方式，且連結頁面顯示帳號名稱為牛角日本燒肉專門店。"
+  "note": "牛角台灣官方網站明列此 LINE 短網址為牛角燒肉官方帳號加入方式，且連結頁面顯示帳號名稱為牛角日本燒肉專門店。",
+  "verifiedAt": "2026-12-17"
  },
  "pigfriend": {
   "brand": "豬對有韓式烤肉吃到飽",
@@ -555,7 +616,8 @@
   "joinLabel": "下載 Ocard App 加入會員",
   "joinUrl": "https://play.google.com/store/apps/details?id=com.ocard&hl=zh_TW",
   "kind": "android_app",
-  "note": "Ocard 官方 Google Play 頁面由 Olis Innovation Co., Ltd. 發布，明載可整合品牌會員卡並加入品牌會員；豬對有的會員入口為 Ocard App。"
+  "note": "Ocard 官方 Google Play 頁面由 Olis Innovation Co., Ltd. 發布，明載可整合品牌會員卡並加入品牌會員；豬對有的會員入口為 Ocard App。",
+  "verifiedAt": "2026-12-17"
  },
  "pokepoke": {
   "brand": "PokéPoké",
@@ -564,7 +626,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://line.me/R/ti/p/@820mecxj",
   "kind": "line",
-  "note": "PokéPoké 官方會員活動頁明確標示會員禮遇並連至官方 LINE @820mecxj；LINE 官方頁顯示品牌名稱「PokéPoké 波奇波奇」。"
+  "note": "PokéPoké 官方會員活動頁明確標示會員禮遇並連至官方 LINE @820mecxj；LINE 官方頁顯示品牌名稱「PokéPoké 波奇波奇」。",
+  "verifiedAt": "2026-12-17"
  },
  "puffy": {
   "brand": "泡芙爺爺",
@@ -573,7 +636,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://beardpapas.com.tw/members_join",
   "kind": "web",
-  "note": "beard papa's 官方會員制度頁載明與資料相符的生日禮，並提供官方入會步驟連結；官方 LINE 亦指向同一會員制度。"
+  "note": "beard papa's 官方會員制度頁載明與資料相符的生日禮，並提供官方入會步驟連結；官方 LINE 亦指向同一會員制度。",
+  "verifiedAt": "2026-12-17"
  },
  "pushu": {
   "brand": "朴庶韓國美食公社",
@@ -582,7 +646,8 @@
   "joinLabel": "加入築間官方LINE會員",
   "joinUrl": "https://page.line.me/ezk6506f",
   "kind": "line",
-  "note": "築間官方會員中心明確列出朴庶為旗下品牌並說明加入築間餐飲LINE官方帳號綁定即可成為會員，該LINE官方頁亦提供加入會員資訊。"
+  "note": "築間官方會員中心明確列出朴庶為旗下品牌並說明加入築間餐飲LINE官方帳號綁定即可成為會員，該LINE官方頁亦提供加入會員資訊。",
+  "verifiedAt": "2026-12-17"
  },
  "qianfang": {
   "brand": "芡芳石頭火鍋",
@@ -591,7 +656,8 @@
   "joinLabel": "加入築間官方LINE會員",
   "joinUrl": "https://page.line.me/ezk6506f",
   "kind": "line",
-  "note": "築間餐飲官方會員中心明確列出芡芳石頭火鍋生日禮，並提供加入築間餐飲LINE官方帳號綁定會員的入口；該LINE頁面名稱為築間餐飲。"
+  "note": "築間餐飲官方會員中心明確列出芡芳石頭火鍋生日禮，並提供加入築間餐飲LINE官方帳號綁定會員的入口；該LINE頁面名稱為築間餐飲。",
+  "verifiedAt": "2026-12-17"
  },
  "qingmu": {
   "brand": "晴木千層豬排",
@@ -600,7 +666,8 @@
   "joinLabel": "加入晴木會員",
   "joinUrl": "https://ocard.co/A?sid=1x06YZ",
   "kind": "web",
-  "note": "晴木官方門市頁明確標示「加入會員」並連至 Ocard 會員加入頁，頁面同時顯示晴木千層豬排品牌與官方公司資訊。"
+  "note": "晴木官方門市頁明確標示「加入會員」並連至 Ocard 會員加入頁，頁面同時顯示晴木千層豬排品牌與官方公司資訊。",
+  "verifiedAt": "2026-12-17"
  },
  "qingxinfuquan": {
   "brand": "清心福全",
@@ -609,7 +676,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://chingshin.doteat.tw/welcome",
   "kind": "web",
-  "note": "清心福全官網公告提供此線上點餐會員系統入口，入口頁面亦明確顯示清心福全品牌，可直接註冊會員。"
+  "note": "清心福全官網公告提供此線上點餐會員系統入口，入口頁面亦明確顯示清心福全品牌，可直接註冊會員。",
+  "verifiedAt": "2026-12-17"
  },
  "qiusenchashi": {
   "brand": "丘森茶室",
@@ -618,7 +686,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://line.me/R/ti/p/@chosen.tea",
   "kind": "line",
-  "note": "丘森茶室官方網站明確標示「掃碼加入丘森」並連至 @chosen.tea，該 LINE 官方帳號頁亦顯示品牌名稱與會員集點功能。"
+  "note": "丘森茶室官方網站明確標示「掃碼加入丘森」並連至 @chosen.tea，該 LINE 官方帳號頁亦顯示品牌名稱與會員集點功能。",
+  "verifiedAt": "2026-12-17"
  },
  "saboten": {
   "brand": "勝博殿",
@@ -627,7 +696,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://member.saboten.com.tw/login.php",
   "kind": "web",
-  "note": "勝博殿官方會員專區提供「註冊」入口，官方加入會員說明列出填寫資料、手機驗證並完成註冊的流程。"
+  "note": "勝博殿官方會員專區提供「註冊」入口，官方加入會員說明列出填寫資料、手機驗證並完成註冊的流程。",
+  "verifiedAt": "2026-12-17"
  },
  "santong": {
   "brand": "三統漢菓子",
@@ -636,7 +706,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://www.suntone1979.com/regis",
   "kind": "web",
-  "note": "三統漢菓子官方註冊頁提供姓名、Email、密碼與生日欄位，並可直接註冊會員。"
+  "note": "三統漢菓子官方註冊頁提供姓名、Email、密碼與生日欄位，並可直接註冊會員。",
+  "verifiedAt": "2026-12-17"
  },
  "semeurshengna": {
   "brand": "Semeur 聖娜",
@@ -645,7 +716,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://page.line.me/klw7556c",
   "kind": "line",
-  "note": "LINE 官方帳號頁明確顯示品牌名稱「Semeur聖娜」；聖娜官方公告亦說明 LINE 官方帳號持續營運，生日優惠資料所述的 Ocard 會員入口則未採用，因 Ocard 並非聖娜品牌或母公司開發者。"
+  "note": "LINE 官方帳號頁明確顯示品牌名稱「Semeur聖娜」；聖娜官方公告亦說明 LINE 官方帳號持續營運，生日優惠資料所述的 Ocard 會員入口則未採用，因 Ocard 並非聖娜品牌或母公司開發者。",
+  "verifiedAt": "2026-12-17"
  },
  "sensei": {
   "brand": "先生手作千層",
@@ -654,7 +726,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://senseicake.shoplineapp.com/users/sign_up",
   "kind": "web",
-  "note": "先生手作千層官方 SHOPLINE 官網可開啟會員註冊頁，官網頁尾並列出品牌故事、門市與官方社群連結；此為品牌官網會員入口。"
+  "note": "先生手作千層官方 SHOPLINE 官網可開啟會員註冊頁，官網頁尾並列出品牌故事、門市與官方社群連結；此為品牌官網會員入口。",
+  "verifiedAt": "2026-12-17"
  },
  "shanjing": {
   "brand": "山鯨燒肉",
@@ -663,7 +736,8 @@
   "joinLabel": "加入山鯨 Ocard 會員",
   "joinUrl": "https://ocard.co/A?sid=lbb16l",
   "kind": "web",
-  "note": "山鯨燒肉官方會員禮遇頁明確提供此 Ocard 連結，註冊即可加入鯨牌粉絲會員。"
+  "note": "山鯨燒肉官方會員禮遇頁明確提供此 Ocard 連結，註冊即可加入鯨牌粉絲會員。",
+  "verifiedAt": "2026-12-17"
  },
  "shengmalisunmerry": {
   "brand": "聖瑪莉 SUNMERRY",
@@ -672,7 +746,8 @@
   "joinLabel": "加入聖瑪莉官方LINE會員",
   "joinUrl": "https://link.ocard.co/xsXpb",
   "kind": "line",
-  "note": "Ocard 官方頁面明示「聖瑪莉 Line會員招募中」，可輸入手機號碼加入會員並綁定官方 LINE，且頁面標示可下載 Ocard 會員 App。"
+  "note": "Ocard 官方頁面明示「聖瑪莉 Line會員招募中」，可輸入手機號碼加入會員並綁定官方 LINE，且頁面標示可下載 Ocard 會員 App。",
+  "verifiedAt": "2026-12-17"
  },
  "shier": {
   "brand": "十二段鍋物堂",
@@ -681,7 +756,8 @@
   "joinLabel": "加入十二段會員",
   "joinUrl": "https://ocard.co/W/lQqekl",
   "kind": "web",
-  "note": "十二段鍋物堂官方網站的「加入會員」連結指向 Ocard，Ocard 招募頁明確顯示可輸入手機號碼加入十二段鍋物堂會員並下載 Ocard App。"
+  "note": "十二段鍋物堂官方網站的「加入會員」連結指向 Ocard，Ocard 招募頁明確顯示可輸入手機號碼加入十二段鍋物堂會員並下載 Ocard App。",
+  "verifiedAt": "2026-12-17"
  },
  "shijiedoujiang": {
   "brand": "世界豆漿大王",
@@ -690,7 +766,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://lin.ee/4ym8CV6",
   "kind": "line",
-  "note": "世界豆漿大王官方網站的「新會員開跑」頁面直接連至此 LINE 帳號，LINE 頁面顯示帳號為「世界豆漿大王永和創始店」且地址與官網一致。"
+  "note": "世界豆漿大王官方網站的「新會員開跑」頁面直接連至此 LINE 帳號，LINE 頁面顯示帳號為「世界豆漿大王永和創始店」且地址與官網一致。",
+  "verifiedAt": "2026-12-17"
  },
  "singgojuchangpaidu": {
   "brand": "Sing Go 聚唱派對",
@@ -699,7 +776,8 @@
   "joinLabel": "加入 Sing Go 會員",
   "joinUrl": "https://ocard.co/w/Z9joNm",
   "kind": "web",
-  "note": "Sing Go 官方網站會員專區的「加入會員」連至 Ocard 招募頁，頁面明確寫有 Sing Go 聚唱派對會員註冊。"
+  "note": "Sing Go 官方網站會員專區的「加入會員」連至 Ocard 招募頁，頁面明確寫有 Sing Go 聚唱派對會員註冊。",
+  "verifiedAt": "2026-12-17"
  },
  "sleep5": {
   "brand": "再睡5分鐘",
@@ -708,7 +786,8 @@
   "joinLabel": "官網註冊再睡5分鐘會員",
   "joinUrl": "https://link.ocard.co/UGWDD",
   "kind": "web",
-  "note": "再睡5分鐘官方會員頁連至 Ocard 入會頁，頁面明確顯示可輸入手機號碼加入「再睡5分鐘」會員。"
+  "note": "再睡5分鐘官方會員頁連至 Ocard 入會頁，頁面明確顯示可輸入手機號碼加入「再睡5分鐘」會員。",
+  "verifiedAt": "2026-12-17"
  },
  "sundongbao": {
   "brand": "孫東寶台式牛排",
@@ -717,7 +796,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://lin.ee/WrDLsPm",
   "kind": "line",
-  "note": "孫東寶官方網站的「會員註冊流程與細則」明確提供加入會員連結，該連結開啟孫東寶官方 LINE 帳號（@123fxnje）。"
+  "note": "孫東寶官方網站的「會員註冊流程與細則」明確提供加入會員連結，該連結開啟孫東寶官方 LINE 帳號（@123fxnje）。",
+  "verifiedAt": "2026-12-17"
  },
  "texasroad": {
   "brand": "德州鮮切牛排",
@@ -726,7 +806,8 @@
   "joinLabel": "官網加入開展會員",
   "joinUrl": "https://www.casualrestaurants.com/member",
   "kind": "web",
-  "note": "德州鮮切牛排台灣官網的「加入會員」連結導向開展餐飲集團會員頁，該官方頁明確列出 Texas Roadhouse 台灣餐廳及一般會員禮遇。"
+  "note": "德州鮮切牛排台灣官網的「加入會員」連結導向開展餐飲集團會員頁，該官方頁明確列出 Texas Roadhouse 台灣餐廳及一般會員禮遇。",
+  "verifiedAt": "2026-12-17"
  },
  "tianhaoyun": {
   "brand": "添好運",
@@ -735,7 +816,8 @@
   "joinLabel": "官網註冊添好運會員",
   "joinUrl": "https://link.ocard.co/mQCyC",
   "kind": "web",
-  "note": "Ocard 官方頁面明確提供加入和億生活集團會員，並在綁定連結中標示添好運（timhowan），可註冊並下載 Ocard 會員 App。"
+  "note": "Ocard 官方頁面明確提供加入和億生活集團會員，並在綁定連結中標示添好運（timhowan），可註冊並下載 Ocard 會員 App。",
+  "verifiedAt": "2026-12-17"
  },
  "tianjifaye": {
   "brand": "田季發爺燒肉",
@@ -744,7 +826,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://lin.ee/XEEtWkJ",
   "kind": "line",
-  "note": "田季發爺官網會員優惠頁明確提供加入田季發爺 LINE 好友並綁定會員的官方入口，且該 LINE 頁面顯示已驗證的田季發爺燒肉帳號。"
+  "note": "田季發爺官網會員優惠頁明確提供加入田季發爺 LINE 好友並綁定會員的官方入口，且該 LINE 頁面顯示已驗證的田季發爺燒肉帳號。",
+  "verifiedAt": "2026-12-17"
  },
  "tianle": {
   "brand": "田樂 for Farm Burger",
@@ -753,7 +836,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://lin.ee/dvUjZ1X",
   "kind": "line",
-  "note": "LINE 官方帳號頁顯示已驗證的「田樂 for Farm Burger」且帳號為 @forfarmburger，短網址可直接加入好友。"
+  "note": "LINE 官方帳號頁顯示已驗證的「田樂 for Farm Burger」且帳號為 @forfarmburger，短網址可直接加入好友。",
+  "verifiedAt": "2026-12-17"
  },
  "tsujiri": {
   "brand": "辻利茶舖",
@@ -762,7 +846,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://tsujiri.com.tw/register",
   "kind": "web",
-  "note": "辻利茶舖官方網站註冊頁可直接填寫信箱、密碼、姓名與手機註冊會員，頁面並列出辻利茶舗品牌與官方公司資訊。"
+  "note": "辻利茶舖官方網站註冊頁可直接填寫信箱、密碼、姓名與手機註冊會員，頁面並列出辻利茶舗品牌與官方公司資訊。",
+  "verifiedAt": "2026-12-17"
  },
  "wulaoguo": {
   "brand": "無老鍋",
@@ -771,7 +856,8 @@
   "joinLabel": "加入鼎王餐飲LINE會員",
   "joinUrl": "https://lin.ee/Gg9213H",
   "kind": "line",
-  "note": "無老鍋官網 FAQ 指出生日優惠適用鼎王餐飲集團積點卡會員，需先於無老鍋等旗下門市申辦卡號，再加入鼎王餐飲集團官方 LINE 完成註冊。"
+  "note": "無老鍋官網 FAQ 指出生日優惠適用鼎王餐飲集團積點卡會員，需先於無老鍋等旗下門市申辦卡號，再加入鼎王餐飲集團官方 LINE 完成註冊。",
+  "verifiedAt": "2026-12-17"
  },
  "wusa": {
   "brand": "屋莎洋食鬆餅屋",
@@ -780,7 +866,8 @@
   "joinLabel": "官網註冊屋莎會員",
   "joinUrl": "https://link.ocard.co/EsZhk",
   "kind": "web",
-  "note": "Ocard 官方會員招募頁明確顯示屋莎品牌，提供輸入手機號碼立即加入屋莎會員，並引導下載 Ocard 會員 App。"
+  "note": "Ocard 官方會員招募頁明確顯示屋莎品牌，提供輸入手機號碼立即加入屋莎會員，並引導下載 Ocard 會員 App。",
+  "verifiedAt": "2026-12-17"
  },
  "wuxianji": {
   "brand": "五鮮級鍋物專賣",
@@ -789,7 +876,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://line.me/R/ti/p/@945ojnmb",
   "kind": "line",
-  "note": "五鮮級官網連結至官方 LINE，LINE 官方頁顯示「五鮮級好康+」與帳號 @5stars，可加入會員。"
+  "note": "五鮮級官網連結至官方 LINE，LINE 官方頁顯示「五鮮級好康+」與帳號 @5stars，可加入會員。",
+  "verifiedAt": "2026-12-17"
  },
  "xiangmutong": {
   "brand": "橡木桶洋酒",
@@ -798,7 +886,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://www.drinks.com.tw/register.html",
   "kind": "web",
-  "note": "橡木桶洋酒官方註冊頁可直接填寫會員帳號、電子信箱、密碼、姓名與生日等資料完成註冊。"
+  "note": "橡木桶洋酒官方註冊頁可直接填寫會員帳號、電子信箱、密碼、姓名與生日等資料完成註冊。",
+  "verifiedAt": "2026-12-17"
  },
  "xiaoshihou": {
   "brand": "小時厚牛排",
@@ -807,7 +896,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://lin.ee/OeFrkAs",
   "kind": "line",
-  "note": "小時厚牛排官方 LINE 頁面明確顯示品牌名稱，並說明加入 LINE 會員及點餐系統會員可累積會員點數。"
+  "note": "小時厚牛排官方 LINE 頁面明確顯示品牌名稱，並說明加入 LINE 會員及點餐系統會員可累積會員點數。",
+  "verifiedAt": "2026-12-17"
  },
  "xichen": {
   "brand": "喜辰港式點心茶餐廳",
@@ -816,7 +906,8 @@
   "joinLabel": "加入築間官方LINE",
   "joinUrl": "https://page.line.me/ezk6506f",
   "kind": "line",
-  "note": "築間官方會員中心明列喜辰為旗下品牌並說明加入「築間餐飲」LINE官方帳號即可成為會員，該LINE頁面為官方帳號。"
+  "note": "築間官方會員中心明列喜辰為旗下品牌並說明加入「築間餐飲」LINE官方帳號即可成為會員，該LINE頁面為官方帳號。",
+  "verifiedAt": "2026-12-17"
  },
  "xienxiang": {
   "brand": "享享鍋物",
@@ -825,7 +916,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://line.me/R/ti/p/%40409eqhqx",
   "kind": "line",
-  "note": "享享鍋物官方網站的加入好友入口連至已驗證、名稱為「享享鍋物」的 LINE 官方帳號，可直接加入會員。"
+  "note": "享享鍋物官方網站的加入好友入口連至已驗證、名稱為「享享鍋物」的 LINE 官方帳號，可直接加入會員。",
+  "verifiedAt": "2026-12-17"
  },
  "yakiniku": {
   "brand": "焼肉 LIKE",
@@ -834,7 +926,8 @@
   "joinLabel": "加入燒肉LIKE會員",
   "joinUrl": "https://link.ocard.co/9dSJa",
   "kind": "web",
-  "note": "Ocard官方會員加入頁明確顯示「燒肉LIKE」並提供輸入手機號碼立即加入會員，且品牌官方社群搜尋結果指向此會員系統。"
+  "note": "Ocard官方會員加入頁明確顯示「燒肉LIKE」並提供輸入手機號碼立即加入會員，且品牌官方社群搜尋結果指向此會員系統。",
+  "verifiedAt": "2026-12-17"
  },
  "yakinikusmile": {
   "brand": "燒肉Smile",
@@ -843,7 +936,8 @@
   "joinLabel": "加入築間官方LINE會員",
   "joinUrl": "https://page.line.me/ezk6506f",
   "kind": "line",
-  "note": "築間餐飲官方會員中心明確說明加入「築間餐飲」LINE官方帳號並綁定成為會員，且會員點數適用燒肉Smile；該LINE頁為官方「築間餐飲」帳號。"
+  "note": "築間餐飲官方會員中心明確說明加入「築間餐飲」LINE官方帳號並綁定成為會員，且會員點數適用燒肉Smile；該LINE頁為官方「築間餐飲」帳號。",
+  "verifiedAt": "2026-12-17"
  },
  "yanike": {
   "brand": "亞尼克",
@@ -852,7 +946,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://www.yannick.com.tw/login",
   "kind": "web",
-  "note": "亞尼克官方登入註冊頁提供姓名、手機號碼與簡訊驗證碼註冊會員功能。"
+  "note": "亞尼克官方登入註冊頁提供姓名、手機號碼與簡訊驗證碼註冊會員功能。",
+  "verifiedAt": "2026-12-17"
  },
  "yantaizhu": {
   "brand": "顏太煮",
@@ -861,7 +956,8 @@
   "joinLabel": "加入顏太煮官方LINE",
   "joinUrl": "https://page.line.me/826hnqvy",
   "kind": "line",
-  "note": "LINE 官方帳號頁面顯示已認證的「顏太煮SÜPERYÁN」，可直接加入好友成為會員。"
+  "note": "LINE 官方帳號頁面顯示已認證的「顏太煮SÜPERYÁN」，可直接加入好友成為會員。",
+  "verifiedAt": "2026-12-17"
  },
  "yayoiken": {
   "brand": "YAYOI 彌生軒",
@@ -870,7 +966,8 @@
   "joinLabel": "官網註冊彌生軒會員",
   "joinUrl": "https://reurl.cc/ZA2AaQ",
   "kind": "web",
-  "note": "彌生軒官方網站會員公告提供此入會連結，頁面可輸入手機號碼加入「YAYOI 彌生軒」會員；官方 LINE 頁面亦確認品牌與會員招募資訊。"
+  "note": "彌生軒官方網站會員公告提供此入會連結，頁面可輸入手機號碼加入「YAYOI 彌生軒」會員；官方 LINE 頁面亦確認品牌與會員招募資訊。",
+  "verifiedAt": "2026-12-17"
  },
  "yipinhuadiaoji": {
   "brand": "一品花雕雞",
@@ -879,7 +976,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://www.1ping.com.tw/login3.php",
   "kind": "web",
-  "note": "一品花雕雞官方網站頁面明確顯示「加入會員」及填寫資料、閱讀條款、確認送出的註冊流程。"
+  "note": "一品花雕雞官方網站頁面明確顯示「加入會員」及填寫資料、閱讀條款、確認送出的註冊流程。",
+  "verifiedAt": "2026-12-17"
  },
  "yitouniu": {
   "brand": "一頭牛日式燒肉",
@@ -888,7 +986,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://page.line.me/rfo0940w",
   "kind": "line",
-  "note": "LINE 官方帳號頁面已驗證並明確顯示「一頭牛日式燒肉‧清酒-公益店」，可直接加入品牌官方帳號；品牌訂位頁亦提供加入會員的官方 LINE 連結。"
+  "note": "LINE 官方帳號頁面已驗證並明確顯示「一頭牛日式燒肉‧清酒-公益店」，可直接加入品牌官方帳號；品牌訂位頁亦提供加入會員的官方 LINE 連結。",
+  "verifiedAt": "2026-12-17"
  },
  "yuzhenxin": {
   "brand": "裕珍馨",
@@ -897,7 +996,8 @@
   "joinLabel": "官網註冊會員",
   "joinUrl": "https://www.yjs.com.tw/Member/Signup",
   "kind": "web",
-  "note": "裕珍馨官方網站提供「會員註冊」頁，頁面明載裕珍馨網路會員條款與會員權益，可直接註冊；官方登入頁亦連結至此一般註冊入口。"
+  "note": "裕珍馨官方網站提供「會員註冊」頁，頁面明載裕珍馨網路會員條款與會員權益，可直接註冊；官方登入頁亦連結至此一般註冊入口。",
+  "verifiedAt": "2026-12-17"
  },
  "zheweitaiai": {
   "brand": "這味泰泰",
@@ -906,7 +1006,8 @@
   "joinLabel": "加入官方 LINE 會員",
   "joinUrl": "https://lin.ee/sp4VjNz",
   "kind": "line",
-  "note": "這味泰泰官方網站列有「加入會員」並連至此 LINE 入口，LINE 頁面顯示品牌官方帳號「這味泰泰Mrs. Thai」及官方認證。"
+  "note": "這味泰泰官方網站列有「加入會員」並連至此 LINE 入口，LINE 頁面顯示品牌官方帳號「這味泰泰Mrs. Thai」及官方認證。",
+  "verifiedAt": "2026-12-17"
  },
  "zheyiguo": {
   "brand": "這一鍋",
@@ -915,7 +1016,8 @@
   "joinLabel": "下載這一鍋App入會",
   "joinUrl": "https://apps.apple.com/tw/app/%E9%80%99%E4%B8%80%E9%8D%8B%E9%A4%90%E9%A3%B2%E9%9B%86%E5%9C%98/id1642684722",
   "kind": "ios_app",
-  "note": "Apple App Store 顯示「這一鍋餐飲集團」App，開發者為這一鍋餐飲股份有限公司；品牌官網亦要求下載該 App 並完成會員註冊。"
+  "note": "Apple App Store 顯示「這一鍋餐飲集團」App，開發者為這一鍋餐飲股份有限公司；品牌官網亦要求下載該 App 並完成會員註冊。",
+  "verifiedAt": "2026-12-17"
  },
  "zhujian": {
   "brand": "築間幸福鍋物",
@@ -924,6 +1026,7 @@
   "joinLabel": "加入築間官方LINE會員",
   "joinUrl": "https://lin.ee/1IDUIxG",
   "kind": "line",
-  "note": "築間幸福鍋物官方會員頁明確提供「JOIN 加入會員」連結至築間餐飲集團官方 LINE，並說明可成為集團會員。"
+  "note": "築間幸福鍋物官方會員頁明確提供「JOIN 加入會員」連結至築間餐飲集團官方 LINE，並說明可成為集團會員。",
+  "verifiedAt": "2026-12-17"
  }
 }
