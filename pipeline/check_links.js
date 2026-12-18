@@ -9,6 +9,10 @@
 //   dead     404／410 等 4xx，或重試後仍連不上（DNS、逾時、5xx）
 //   ignored  在 pipeline/link_check_ignore.json 裡：確定會擋雲端 IP、但瀏覽器打得開。
 //            不檢查，也不算壞（清單裡每筆要寫原因，每半年人工確認一次）
+//   交叉確認：連不上或 5xx 的，先用 check-host.net 的 3 個海外節點再打一次。
+//            至少 2 個節點拿到 2xx／3xx 就改判 blocked（例：GitHub runner 的 IP 被擋，
+//            但一般使用者打得開）。4xx 不用交叉確認，那是網址真的沒了。
+//            設 CROSSCHECK=0 可關掉。
 //
 // 用法：
 //   node pipeline/check_links.js            人類看的摘要
@@ -111,6 +115,42 @@ async function checkOne(url) {
   return check(url);
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// 用 check-host.net（免費、免金鑰）從海外節點再打一次，判斷「只是擋這台主機的 IP」還是「真的壞」
+async function crossCheck(url) {
+  const H = { accept: "application/json" };
+  try {
+    const r = await fetch("https://check-host.net/check-http?host=" + encodeURIComponent(url) + "&max_nodes=3", {
+      headers: H,
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!r.ok) return null;
+    const j = await r.json();
+    const nodes = Object.keys(j.nodes || {});
+    if (!j.request_id || !nodes.length) return null;
+    for (let i = 0; i < 10; i++) {
+      await sleep(3000);
+      const rr = await fetch("https://check-host.net/check-result/" + j.request_id, {
+        headers: H,
+        signal: AbortSignal.timeout(15000),
+      });
+      const res = await rr.json();
+      if (!nodes.every((n) => res[n] != null)) continue;
+      const parsed = nodes.map((n) => {
+        const x = (res[n] || [])[0];
+        return x ? { node: n, ok: x[1] === 1, status: x[3], msg: x[2] } : { node: n, ok: false, status: null, msg: "no result" };
+      });
+      // 以狀態碼為準：check-host 把 301 也算 x[1]=0，但重導向的網址使用者打得開
+      const alive = parsed.filter((p) => { const n = Number(p.status); return n >= 200 && n < 400; }).length;
+      return { alive: alive >= 2, nodes: parsed };
+    }
+  } catch (_) {
+    return null;
+  }
+  return null;
+}
+
 async function pool(items, n, fn) {
   const out = new Array(items.length);
   let i = 0;
@@ -134,6 +174,21 @@ async function main() {
     if (!JSON_OUT && (++done % 50 === 0)) console.log(`  已檢查 ${done}/${urls.length}`);
     return r;
   });
+
+  // 連不上／5xx 的再從海外節點確認（只給沒被清單跳過、也不是 4xx 的）
+  if (process.env.CROSSCHECK !== "0") {
+    for (const r of results) {
+      if (r.verdict !== "dead" || (r.status >= 400 && r.status < 500)) continue;
+      const cc = await crossCheck(r.url);
+      if (!cc) continue;
+      r.crossCheck = cc.nodes.map((p) => `${p.node.split(".")[0]}:${p.status || p.msg}`);
+      if (cc.alive) {
+        r.verdict = "blocked";
+        r.note = "本機連不上，但海外節點打得開（擋雲端 IP）";
+      }
+      if (!JSON_OUT) console.log(`  交叉確認 ${cc.alive ? "可開" : "仍失敗"} ${r.url}（${r.crossCheck.join("、")}）`);
+    }
+  }
 
   const by = { ok: 0, blocked: 0, ignored: 0, dead: 0 };
   for (const r of results) by[r.verdict]++;
@@ -164,4 +219,5 @@ async function main() {
   process.exitCode = by.dead ? 2 : 0;
 }
 
-main();
+if (require.main === module) main();
+else module.exports = { crossCheck };
