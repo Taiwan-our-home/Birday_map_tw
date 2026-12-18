@@ -840,6 +840,7 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
 }
 
 .pop-src a { color: var(--coral); font-weight: 700; text-decoration: none; }
+.pop-verified { color: #8A7B70; }
 
 .empty {
   text-align: center;

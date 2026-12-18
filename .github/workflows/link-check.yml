@@ -1,0 +1,108 @@
+name: 連結健康檢查
+
+# 每週一早上 9:00（台灣時間）自動檢查所有優惠的「出處」與「入會連結」是否還打得開。
+# 有壞連結就建立／更新一個 Issue；下一週沒有壞連結時自動關閉。
+on:
+  schedule:
+    - cron: "0 1 * * 1" # UTC 01:00 = 台北 09:00，每週一
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: 檢查連結
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # 腳本沒有 npm 依賴；exit code 2 代表有壞連結，資料會照常輸出
+      - name: 檢查 data.js 裡的所有連結
+        # 腳本 exit 2 = 有壞連結（屬正常回報，不算步驟失敗）
+        run: |
+          set +e
+          node pipeline/check_links.js --json > links.json
+          code=$?
+          echo "exit=$code"
+          test $code -eq 0 -o $code -eq 2
+
+      - name: 整理結果
+        run: |
+          node -e '
+            const d = require("./links.json");
+            const dead = d.bad.filter(r => r.verdict === "dead");
+            const who = r => [...new Map(r.offers.map(o => [o.id, o])).values()]
+              .map(o => `${o.brand}（${o.kind === "join" ? "入會連結" : "出處"}）`).join("、");
+            const row = r => `| ${r.status || r.error} | ${who(r)} | <${r.url}> |`;
+            let md = "";
+            md += `## 結果\n\n- 檢查時間：${d.checkedAt}\n- 資料更新：${d.updated}\n`;
+            md += `- 網址 ${d.urls} 個：正常 **${d.by.ok}**、擋機器人（不算壞）${d.by.blocked}、壞連結 **${d.by.dead}**\n\n`;
+            if (dead.length) {
+              md += "## 壞連結\n\n| 狀態 | 優惠 | 網址 |\n|---|---|---|\n" + dead.map(row).join("\n") + "\n\n";
+              md += "### 怎麼處理\n\n1. 到品牌官網／官方 LINE 找正確的新網址。\n";
+              md += "2. 出處連結失效：在 `pipeline/offers*.py` 更新該筆的 `srcUrl`；入會連結：更新 `pipeline/joins.json`。\n";
+              md += "3. 重跑 `python3 pipeline/gen_data4.py`、`node pipeline/audit.js`，開 PR 合併。\n";
+              md += "4. 品牌已歇業：依 README 的移除流程刪除。\n\n";
+              md += "擋機器人的網址（Ocard、Shopline、Cloudflare 驗證頁等）不算壞，不列在表格裡。\n";
+            } else {
+              md += "沒有壞連結。\n";
+            }
+            require("fs").writeFileSync("report.md", md);
+          '
+
+      - name: 有壞連結就建立或更新 Issue
+        if: hashFiles('links.json') != ''
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync("links.json", "utf8"));
+            if (data.by.dead === 0) return;
+            const marker = '<!-- link-check-alert -->';
+            const title = '生日優惠連結失效';
+            const body = `${marker}\n${fs.readFileSync("report.md", "utf8")}\n\n> 由 workflow「連結健康檢查」自動建立／更新；下一週沒有壞連結時會自動關閉。\n\nworkflow：${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100
+            });
+            const existing = issues.find(i => i.title === title && i.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body
+              });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body });
+            }
+
+      - name: 沒有壞連結就關閉舊 Issue
+        if: hashFiles('links.json') != ''
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const data = JSON.parse(require("fs").readFileSync("links.json", "utf8"));
+            if (data.by.dead > 0) return;
+            const marker = '<!-- link-check-alert -->';
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100
+            });
+            const issue = issues.find(i => i.body?.includes(marker));
+            if (issue) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number,
+                body: `本週檢查沒有壞連結，自動關閉。\n\nworkflow：${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, state: 'closed'
+              });
+            }

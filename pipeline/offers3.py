@@ -285,7 +285,7 @@ NEW3 = [
     ('xinniuwo', '新牛屋厚切牛排', 'steak', '當月壽星點餐免費送肉 4 選 1（5oz 牛／雞腿排／豬排／比目魚），當月不限次數', '當月壽星，點餐免費送肉 4 選 1，當月不限次數', ['month', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfrXeBLiQmt', '新牛屋 台灣', '新牛', '台北市、新北市'),
     ('hanlaishanghai', '漢來上海湯包', 'world', '漢來美食 LINE 會員生日禮：精選甜點招待券＋$100 抵用券', '需漢來美食 LINE 會員；詳細條件未載明，請見來源連結', ['member', 'month'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/Dfd028yiT26', '漢來上海湯包 台灣', '漢來', '全台'),
     ('dianshuilou', '點水樓', 'world', '生日禮福祿壽喜桃 2 顆（Ocard）', '需 Ocard 會員；詳細條件未載明，請見來源連結', ['member', 'month', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/Dfd028yiT26', '點水樓 台灣', '點水', '台北市、新北市'),
-    ('wangguo', '旺鍋', 'hotpot', '當月壽星豬梅花／鮮蛤蜊二選一', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], '旺鍋官網｜生日優惠', 'https://www.wanghotpot.com.tw/', '旺鍋 台灣', '旺鍋', '新北市'),
+    ('wangguo', '旺鍋', 'hotpot', '當月壽星豬梅花／鮮蛤蜊二選一', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], '旺鍋官網｜生日優惠', 'https://wanghotpot.com.tw/', '旺鍋 台灣', '旺鍋', '新北市'),
     ('fore', 'FORE 直火料理', 'world', '當月壽星生日甜點畫盤 1 份', '當月壽星；詳細條件未載明，請見來源連結', ['month', 'free'], 'Threads｜@syt10_15', 'https://www.threads.com/@syt10_15/post/DfHNfUZicKm', 'FORE 直火料理 台灣', 'FORE', '台中市、台南市'),
     ('shuguoyi', '蔬鍋藝', 'hotpot', '當週壽星每歲送白蝦／蛤蠣／肉片；當月壽星贈小蛋糕', '當週壽星每歲送；當月壽星贈小蛋糕；詳細條件未載明，請見來源連結', ['month', 'free'], '壽星日｜蔬鍋藝', 'https://birthdaydeals.celine-fu-work.workers.dev/', '蔬鍋藝 台灣', '蔬鍋', '新北市、彰化縣'),
     ('yantaizhu', '顏太煮', 'tea', 'LINE 會員生日禮：買任一飲品送太煮厚奶茶', '需 LINE 會員；詳細條件未載明，請見來源連結', ['member', 'month', 'free'], '壽星日｜顏太煮', 'https://birthdaydeals.celine-fu-work.workers.dev/', '顏太煮 台灣', '顏太', '台中市、桃園市、彰化縣、南投縣、雲林縣'),

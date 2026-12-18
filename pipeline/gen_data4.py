@@ -94,6 +94,31 @@ _joins_path = os.path.join(HERE, 'joins.json')
 JOINS = json.load(open(_joins_path, encoding='utf-8')) if os.path.exists(_joins_path) else {}
 _used = set()
 
+# 入會入口待補的原因（給使用者看的一句話）；沒有列在裡面、又是待補狀態，就直接中止，
+# 避免新增「需會員但沒連結也沒說明」的優惠。
+_notes_path = os.path.join(HERE, 'pending_join_notes.json')
+PENDING_NOTES = json.load(open(_notes_path, encoding='utf-8')) if os.path.exists(_notes_path) else {}
+
+
+def _data_updated():
+    """資料最後變動日：offers*.py／joins.json／pending_join_notes.json 最後一次 commit 的日期；
+    這些檔有未提交的修改時用今天（台灣時間）。也可用環境變數 BDAY_UPDATED 指定。"""
+    env = os.environ.get('BDAY_UPDATED')
+    if env:
+        return env
+    tracked = ['offers.py', 'offers2.py', 'offers3.py', 'joins.json', 'pending_join_notes.json']
+    import subprocess, datetime
+    try:
+        dirty = subprocess.run(['git', 'status', '--porcelain', '--'] + tracked, cwd=HERE,
+                               capture_output=True, text=True).stdout.strip()
+        last = subprocess.run(['git', 'log', '-1', '--format=%cs', '--'] + tracked, cwd=HERE,
+                              capture_output=True, text=True).stdout.strip()
+    except Exception:
+        dirty, last = '', ''
+    if dirty or not last:
+        return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime('%Y-%m-%d')
+    return last
+
 for o in OFFERS3:
     _d = {
         'id': o['id'], 'brand': o['brand'], 'cat': o['cat'], 'offer': o['offer'],
@@ -112,10 +137,19 @@ for o in OFFERS3:
         _used.add(o['id'])
         _d['joinUrl'] = j['joinUrl']
         _d['joinLabel'] = j['joinLabel']
+        if j.get('verifiedAt'):
+            _d['verified'] = j['verifiedAt']
+    if 'member' in o['tags'] and not _d.get('joinUrl'):
+        assert o['id'] in PENDING_NOTES, 'member offer without joinUrl and pending note: %s' % o['id']
+        _d['joinNote'] = PENDING_NOTES[o['id']]
     data['offers'].append(_d)
 
 _orphan = sorted(set(JOINS) - _used - {o['id'] for o in OFFERS3 if o.get('joinUrl')})
 assert not _orphan, 'joins.json ids not used: %s' % _orphan
+_pending_ids = {o['id'] for o in data['offers'] if 'joinNote' in o}
+_stale_notes = sorted(set(PENDING_NOTES) - _pending_ids)
+assert not _stale_notes, 'pending_join_notes.json ids no longer pending: %s' % _stale_notes
+data['updated'] = _data_updated()
 
 # ---- 輸出前檢查：重複 id、境外座標 ----
 ids = [o['id'] for o in data['offers']]
