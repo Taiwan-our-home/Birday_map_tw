@@ -1,0 +1,9 @@
+{
+  "_doc": "這些網址會擋雲端主機（GitHub runner、沙盒）的 IP：連線逾時或回 520，但一般瀏覽器打得開。每筆要寫原因；每半年手動用瀏覽器確認一次。host 為完整網域，子網域也算。",
+  "ignore": [
+    { "host": "jiaosi.evergreen-hotels.com", "reason": "長榮鳳凰酒店（礁溪）：對雲端 IP TCP 連線逾時（沙盒實測），屬防火牆擋非住宅 IP", "added": "2026-12-18" },
+    { "host": "vietviet.com.tw", "reason": "越越．新越南料理：Cloudflare 對雲端 IP 回 520（沙盒實測網頁正常）", "added": "2026-12-18" },
+    { "host": "opentable.com", "reason": "OpenTable：對雲端 IP 連上後不回應（卡住逾時）", "added": "2026-12-18" },
+    { "host": "opentable.com.tw", "reason": "OpenTable 台灣：同上", "added": "2026-12-18" }
+  ]
+}

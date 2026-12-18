@@ -7,6 +7,8 @@
 //            Cloudflare 驗證頁）；Facebook／Instagram／Threads 對沒登入的機器人一律回 400，
 //            也歸在這裡。用瀏覽器打得開，不算壞連結，只列出筆數
 //   dead     404／410 等 4xx，或重試後仍連不上（DNS、逾時、5xx）
+//   ignored  在 pipeline/link_check_ignore.json 裡：確定會擋雲端 IP、但瀏覽器打得開。
+//            不檢查，也不算壞（清單裡每筆要寫原因，每半年人工確認一次）
 //
 // 用法：
 //   node pipeline/check_links.js            人類看的摘要
@@ -33,6 +35,18 @@ const ONLY = (() => {
 global.window = {};
 eval(fs.readFileSync(path.join(ROOT, "data.js"), "utf8"));
 const D = window.BDAY_DATA;
+
+const IGNORE = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, "link_check_ignore.json"), "utf8")).ignore || [];
+  } catch (_) {
+    return [];
+  }
+})();
+function ignoredHost(host) {
+  const h = host.toLowerCase();
+  return IGNORE.find((e) => h === e.host || h.endsWith("." + e.host)) || null;
+}
 
 // 同一個網址只檢查一次，但記下哪些優惠用到它
 const targets = new Map();
@@ -83,8 +97,18 @@ async function check(url) {
   let host = "";
   try { host = new URL(url).hostname; } catch (_) {}
   const socialBot = SOCIAL.test(host) && s === 400;
-  const verdict = s >= 200 && s < 400 ? "ok" : BLOCKED.has(s) || socialBot ? "blocked" : "dead";
+  const ign = ignoredHost(host);
+  const verdict =
+    s >= 200 && s < 400 ? "ok" : ign ? "ignored" : BLOCKED.has(s) || socialBot ? "blocked" : "dead";
   return { url, status: s, final: last.final || "", error: last.error || "", verdict };
+}
+
+async function checkOne(url) {
+  let host = "";
+  try { host = new URL(url).hostname; } catch (_) {}
+  const ign = ignoredHost(host);
+  if (ign) return { url, status: 0, final: "", error: "", verdict: "ignored", reason: ign.reason };
+  return check(url);
 }
 
 async function pool(items, n, fn) {
@@ -106,12 +130,12 @@ async function main() {
   if (!JSON_OUT) console.log(`檢查 ${urls.length} 個網址（${D.offers.length} 筆優惠）…`);
   let done = 0;
   const results = await pool(urls, CONCURRENCY, async (u) => {
-    const r = await check(u);
+    const r = await checkOne(u);
     if (!JSON_OUT && (++done % 50 === 0)) console.log(`  已檢查 ${done}/${urls.length}`);
     return r;
   });
 
-  const by = { ok: 0, blocked: 0, dead: 0 };
+  const by = { ok: 0, blocked: 0, ignored: 0, dead: 0 };
   for (const r of results) by[r.verdict]++;
   const bad = results
     .filter((r) => r.verdict !== "ok")
@@ -121,7 +145,7 @@ async function main() {
   if (JSON_OUT) {
     console.log(JSON.stringify({ checkedAt: new Date().toISOString(), updated: D.updated, urls: urls.length, by, bad }, null, 1));
   } else {
-    console.log(`\n結果：正常 ${by.ok}｜擋機器人（不算壞）${by.blocked}｜壞連結 ${by.dead}`);
+    console.log(`\n結果：正常 ${by.ok}｜擋機器人（不算壞）${by.blocked}｜已知擋雲端 IP（跳過）${by.ignored}｜壞連結 ${by.dead}`);
     for (const r of bad.filter((x) => x.verdict === "dead")) {
       const who = [...new Map(r.offers.map((o) => [o.id, o])).values()].map((o) => `${o.brand}(${o.kind})`).join("、");
       console.log(`  ✗ ${r.status || r.error} ${r.url}\n    → ${who}`);
@@ -130,6 +154,11 @@ async function main() {
     if (blocked.length) {
       console.log("\n擋機器人（瀏覽器打得開，不用處理）：");
       for (const r of blocked) console.log(`  · ${r.status} ${r.url}`);
+    }
+    const ignored = bad.filter((x) => x.verdict === "ignored");
+    if (ignored.length) {
+      console.log("\n已知擋雲端 IP（清單在 pipeline/link_check_ignore.json）：");
+      for (const r of ignored) console.log(`  · ${new URL(r.url).hostname}｜${r.reason}`);
     }
   }
   process.exitCode = by.dead ? 2 : 0;
