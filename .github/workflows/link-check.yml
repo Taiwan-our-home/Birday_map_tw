@@ -48,7 +48,7 @@ jobs:
             const row = r => `| ${r.status || r.error} | ${who(r)} | <${r.url}> |`;
             let md = "";
             md += `## 結果\n\n- 檢查時間：${d.checkedAt}\n- 資料更新：${d.updated}\n`;
-            md += `- 網址 ${d.urls} 個：正常 **${d.by.ok}**、擋機器人（不算壞）${d.by.blocked}、壞連結 **${d.by.dead}**\n\n`;
+            md += `- 網址 ${d.urls} 個：正常 **${d.by.ok}**、擋機器人（不算壞）${d.by.blocked}、已知擋雲端 IP（跳過）${d.by.ignored || 0}、壞連結 **${d.by.dead}**\n\n`;
             if (dead.length) {
               md += "## 壞連結\n\n| 狀態 | 優惠 | 網址 |\n|---|---|---|\n" + dead.map(row).join("\n") + "\n\n";
               md += "### 怎麼處理\n\n1. 到品牌官網／官方 LINE 找正確的新網址。\n";
@@ -56,6 +56,7 @@ jobs:
               md += "3. 重跑 `python3 pipeline/gen_data4.py`、`node pipeline/audit.js`，開 PR 合併。\n";
               md += "4. 品牌已歇業：依 README 的移除流程刪除。\n\n";
               md += "擋機器人的網址（Ocard、Shopline、Cloudflare 驗證頁等）不算壞，不列在表格裡。\n";
+              md += "會擋雲端 IP 的網址列在 `pipeline/link_check_ignore.json`（每筆有原因），已跳過。\n";
             } else {
               md += "沒有壞連結。\n";
             }

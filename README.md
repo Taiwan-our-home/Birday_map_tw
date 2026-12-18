@@ -186,7 +186,7 @@ npx wrangler deploy   # 先跑 build.command 產生 dist/，再上傳 dist/
 | 合併後 | Cloudflare Workers Builds | 跑 `wrangler deploy`，其內建 `build.command` 會產生 `dist/` 再發布。 |
 | 合併後 | GitHub Actions `正式站部署驗證` | 等待 Workers Builds，確認線上正式站是本次 commit、網站檔案為 200、內部檔案為 404、`data.js` 快取標頭正確。 |
 | 失敗時 | GitHub Actions | 自動建立或更新「正式站部署或驗證失敗」Issue，成功的後續部署會自動關閉它。 |
-| 每週一 09:00 | GitHub Actions `連結健康檢查` | 檢查所有「出處」與「入會連結」，有 404／連不上就建立或更新「生日優惠連結失效」Issue，沒有壞連結時自動關閉。401／403／429 這類擋機器人的網站不算壞。也可以在本機跑 `node pipeline/check_links.js`。 |
+| 每週一 09:00 | GitHub Actions `連結健康檢查` | 檢查所有「出處」與「入會連結」，有 404／連不上就建立或更新「生日優惠連結失效」Issue，沒有壞連結時自動關閉。401／403／429 這類擋機器人的網站不算壞；確定會擋雲端主機 IP 的網址列在 `pipeline/link_check_ignore.json`（每筆寫原因，每半年人工用瀏覽器確認一次）。也可以在本機跑 `node pipeline/check_links.js`。 |
 
 > 請保留 Cloudflare Worker → Settings → Build 的 GitHub 連線；這是唯一正式部署者。
 
