@@ -46,7 +46,7 @@ jobs:
       - name: 確認 dist/ 內容與資源版號
         run: |
           set -e
-          for f in index.html styles.css app.js data.js _headers; do
+          for f in index.html styles.css app.js data.js _headers robots.txt; do
             test -f "dist/$f" || { echo "dist/$f 不存在"; exit 1; }
           done
           sha="${GITHUB_SHA:0:12}"
@@ -104,6 +104,20 @@ jobs:
           test "$data_cache" = "public, max-age=31536000, immutable" || {
             echo "data.js Cache-Control 不正確：$data_cache"; exit 1;
           }
+
+          # 安全標頭與指紋：CSP 不能擋到網站本身的腳本，否則地圖不會出現
+          home_headers=$(curl -sSI "$URL/" | tr -d '\r' | tr 'A-Z' 'a-z')
+          for h in "content-security-policy: default-src 'self'" "x-content-type-options: nosniff" \
+                   "x-frame-options: deny" "content-signal: search=yes, ai-input=yes, ai-train=no"; do
+            printf '%s' "$home_headers" | grep -qF "$h" || { echo "首頁缺少標頭：$h"; exit 1; }
+          done
+          data_cache_raw=$(printf '%s' "$home_headers" | grep '^content-security-policy:' | head -1)
+          printf '%s' "$home_headers" | grep -qF "script-src 'self' https://unpkg.com" || { echo "CSP 沒有放行 unpkg：$data_cache_raw"; exit 1; }
+          curl -sS "$URL/robots.txt" | grep -q "User-agent: \*" || { echo "robots.txt 不正確"; exit 1; }
+          canary=$(grep -o '"value": *"[^"]*"' <(curl -sS "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${EXPECTED_SHA}/pipeline/canary.json") | head -1 | cut -d'"' -f4)
+          test -n "$canary" || { echo "讀不到 canary.json"; exit 1; }
+          printf '%s' "$html" | grep -q "x-fingerprint\" content=\"$canary\"" || { echo "index.html 缺少指紋 meta"; exit 1; }
+          curl -sS "$URL/data.js" | grep -q "\"canary\": \"$canary\"" || { echo "data.js 缺少指紋"; exit 1; }
           {
             echo "### 正式站已驗證"
             echo "- 網址：$URL"
@@ -111,6 +125,8 @@ jobs:
             echo "- 資源版號：\`${version}\`"
             echo "- 內部檔案：均為 404"
             echo "- data.js 快取：\`${data_cache}\`"
+            echo "- 安全標頭：CSP、nosniff、DENY、Content-Signal 皆在"
+            echo "- 指紋：\`$canary\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
   report-failure:

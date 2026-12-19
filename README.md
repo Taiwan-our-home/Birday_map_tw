@@ -150,7 +150,11 @@ node smoke.js                # 煙霧測試（卡片數、複選篩選、選卡�
     ├── joins.json      # 官方入會入口補充（id → joinUrl／joinLabel／證據／確認日期）
     ├── pending_join_notes.json # 入會入口待補的原因（給使用者看的一句話）
     ├── check_links.js  # 連結健康檢查：出處與入會連結是否還打得開
+    ├── canary.json     # 本站指紋（防搬站存證用）
+    ├── canary_search.js # 指紋巡邏：用指紋搜尋外站副本並存證
     └── build_dist.js   # 打包網站本體到 dist/（白名單，只有它會被公開）
+worker/
+└── index.js          # data.js 限流（同一 IP 每分鐘 30 次），其他路徑不經過它
 ```
 
 ### 技術
@@ -174,7 +178,7 @@ python3 -m http.server 3000
 npx wrangler deploy   # 先跑 build.command 產生 dist/，再上傳 dist/
 ```
 
-`wrangler.jsonc` 的 `build.command`（`node pipeline/build_dist.js`）會把 `index.html`、`styles.css`、`app.js`、`data.js` 複製到 `dist/`，並產生 `dist/_headers`（HTML 每次回源，帶 `?v=` 版本號的 `app.js`／`styles.css`／`data.js` 可以快取一小時）。Workers Builds 提供的 commit SHA 會自動寫入三個 `?v=` 參數，所以不必手動改版號，也不會出現新 HTML 搭舊 JS 的情況。
+`wrangler.jsonc` 的 `build.command`（`node pipeline/build_dist.js`）會把 `index.html`、`styles.css`、`app.js`、`data.js` 複製到 `dist/`，並產生 `dist/_headers`（HTML 每次回源，帶 `?v=` 版本號的 `app.js`／`styles.css`／`data.js` 可以快取一年並標成 immutable，`og-image.png` 快取一小時）。Workers Builds 提供的 commit SHA 會自動寫入三個 `?v=` 參數，所以不必手動改版號，也不會出現新 HTML 搭舊 JS 的情況。
 
 ### 品質閘門與部署監測
 
@@ -186,6 +190,7 @@ npx wrangler deploy   # 先跑 build.command 產生 dist/，再上傳 dist/
 | 合併後 | Cloudflare Workers Builds | 跑 `wrangler deploy`，其內建 `build.command` 會產生 `dist/` 再發布。 |
 | 合併後 | GitHub Actions `正式站部署驗證` | 等待 Workers Builds，確認線上正式站是本次 commit、網站檔案為 200、內部檔案為 404、`data.js` 快取標頭正確。 |
 | 失敗時 | GitHub Actions | 自動建立或更新「正式站部署或驗證失敗」Issue，成功的後續部署會自動關閉它。 |
+| 每週三 10:00 | GitHub Actions `指紋巡邏` | 用本站指紋搜尋外站，找到含指紋的頁面就存證（SHA-256、擷取時間、Wayback Machine 快照）並建立或更新「疑似搬站」Issue，沒有命中時自動關閉。搜尋引擎擋 runner 時會註明「搜尋被擋」。 |
 | 每週一 09:00 | GitHub Actions `連結健康檢查` | 檢查所有「出處」與「入會連結」，有 404／連不上就建立或更新「生日優惠連結失效」Issue，沒有壞連結時自動關閉。401／403／429 這類擋機器人的網站不算壞；確定會擋雲端主機 IP 的網址列在 `pipeline/link_check_ignore.json`（每筆寫原因，每半年人工用瀏覽器確認一次）。連不上或 5xx 的網址，會再用 check-host.net 的 3 個海外節點確認一次，至少 2 個節點打得開就當作「擋雲端 IP」，不算壞連結。也可以在本機跑 `node pipeline/check_links.js`。 |
 
 > 請保留 Cloudflare Worker → Settings → Build 的 GitHub 連線；這是唯一正式部署者。
@@ -196,7 +201,7 @@ npx wrangler deploy   # 先跑 build.command 產生 dist/，再上傳 dist/
 2. 找上一個正常版本，右側選單點 **Rollback**。
 3. 回滾後修正問題，另開 PR；不要 force-push 或直接改 `main`。
 
-Workers 保留最近的版本，Rollback 會產生新的 deployment，將 100% 流量導回選擇的版本。這個網站沒有資料庫或其他 binding，回滾只影響網站程式與靜態資產。
+Workers 保留最近的版本，Rollback 會產生新的 deployment，將 100% 流量導回選擇的版本。這個網站沒有資料庫；唯一的 binding 是 `data.js` 限流器（`DATA_LIMITER`，設定寫在 `wrangler.jsonc`），回滾時會跟著版本一起換，不需要額外處理。
 
 目前線上版：<https://birthday-tw.joker-23c.workers.dev/>
 
@@ -242,6 +247,26 @@ node smoke.js                # 煙霧測試
 
 > `fetch_new.py` 需要環境變數 `PLACES_PROXY_URL`、`PLACES_PROXY_KEY`（Google Places 代理）；金鑰不在版控內。pipeline 內的腳本使用絕對路徑 `/home/ubuntu/bday/…`，搬到其他機器時請自行改成相對路徑。
 
+## 防護與存證
+
+這個網站本來就是公開的：資料整理自公開來源，任何人 `curl` 一次就能拿到 `data.js`。所以這裡不做「防盜」，只做三件事，讓搬站變慢、留下證據、講清楚規則。
+
+| 措施 | 位置 | 作用 |
+| --- | --- | --- |
+| `data.js` 限流 | `worker/` ＋ `wrangler.jsonc` | 同一 IP 每分鐘 30 次，超過回 429（一般瀏覽一次只用 1 次）。只有 `/data.js` 會經過 Worker（`assets.run_worker_first`），其他頁面不受影響。限流是每個 Cloudflare 機房各自計算的近似值；Worker 出錯時一律放行。 |
+| 本站指紋 | `pipeline/canary.json` | `gen_data4.py` 寫進 `data.js` 的 `canary` 欄位，`build_dist.js` 寫進 `index.html` 的 `<meta name="x-fingerprint">`。整站或整份資料被複製時通常會一起帶走。 |
+| 指紋巡邏 | `canary_search.js`、`canary-watch.yml` | 每週用 Bing、DuckDuckGo、Mojeek 搜尋指紋，外站頁面實際含指紋才列入，並存 SHA-256、擷取時間與 Wayback 快照。`node pipeline/canary_search.js` 可本機跑（`NO_ARCHIVE=1` 不存檔）。 |
+| 安全標頭 | `build_dist.js` 產生的 `_headers` | CSP（只放行 Google Fonts、unpkg、ArcGIS 圖磚）、`nosniff`、`Referrer-Policy`、`frame-ancestors 'none'` 等。改外部資源時要同步改 CSP，否則畫面會被擋；`正式站部署驗證`會檢查標頭存在。 |
+| 內容訊號 | `_headers`、`robots.txt` | `Content-Signal: search=yes, ai-input=yes, ai-train=no`：歡迎搜尋引擎與 AI 助理引用並註明出處，不允許拿去訓練模型。 |
+
+注意事項：
+
+- 換掉 `canary.json` 的值，之前的證據就對不上，一般不要改。
+- 指紋只能抓「整份照抄」的人，刻意改寫的人抓不到；它的價值是留下證據，不是阻止複製。
+- 想要更嚴格的防護（例如登入才看得到資料、Cloudflare WAF 限流規則、Bot 管理），需要改資料架構或升級 Cloudflare 方案，屬另一個層級的決定。
+
 ## 授權
 
 程式碼可自由參考使用；優惠資訊版權屬各店家與原始出處所有。
+
+本站的整理成果（優惠彙整、入會入口、分類與地圖整理）保留權利。轉載或整份資料引用請註明「資料來源：生日優惠地圖 Taiwan」並附上 https://birthday-tw.joker-23c.workers.dev/；商業用途請先到 Issues 告知。未註明出處的整站或整份資料轉載，本站保留依著作權法請求移除的權利。
