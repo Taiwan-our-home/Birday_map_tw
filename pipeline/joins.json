@@ -309,6 +309,16 @@
   "note": "築間官方會員中心列出築間燒肉本命為適用品牌並提供立即加入會員連結，該 LINE 頁面顯示官方帳號名稱為「築間餐飲」。",
   "verifiedAt": "2026-12-17"
  },
+ "hsuanrifen": {
+  "brand": "炫日芬",
+  "confidence": "high",
+  "evidence": "https://hsuanrifen.com/login/",
+  "joinLabel": "官網註冊會員",
+  "joinUrl": "https://hsuanrifen.com/login/",
+  "kind": "web",
+  "note": "炫日芬官網登入／註冊頁，生日禮須於生日當月前完成註冊。",
+  "verifiedAt": "2026-12-19"
+ },
  "hutong": {
   "brand": "胡同燒肉",
   "confidence": "high",
@@ -338,6 +348,16 @@
   "kind": "web",
   "note": "夾子園會員中心註冊頁明確顯示夾子園會員條款與註冊表單，且夾子園官方店家公告說明全台統一會員系統可由此註冊。",
   "verifiedAt": "2026-12-17"
+ },
+ "jingchebtp": {
+  "brand": "晶澈 BTP",
+  "confidence": "high",
+  "evidence": "https://www.beautytech-platform.com/",
+  "joinLabel": "加入官方 LINE 會員",
+  "joinUrl": "https://line.me/R/ti/p/@btp_tw",
+  "kind": "line",
+  "note": "官網聯絡頁明示官方 LINE @btp_tw，page.line.me/727qcyes 確認為晶澈BTP；會員卡於官方 LINE 會員專區查看，晶卡需年消費 NT$3,000。",
+  "verifiedAt": "2026-12-19"
  },
  "jingxinggangshiyin": {
   "brand": "京星港式飲茶",
