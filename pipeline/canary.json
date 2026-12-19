@@ -1,0 +1,4 @@
+{
+  "_doc": "本站指紋（canary）。gen_data4.py 會寫進 data.js 的 canary 欄位，build_dist.js 會寫進 index.html 的 meta 標籤。整站或整份資料被複製時，這個字串通常會跟著被帶走，canary_search.js 每週用它搜尋外站，並存證。換值會讓之前的證據失效，一般不要改。",
+  "value": "bday-fp-693686b852f9ab71"
+}

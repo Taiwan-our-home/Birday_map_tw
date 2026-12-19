@@ -1,6 +1,7 @@
 {
   // Cloudflare Workers 靜態資產：只上傳 dist/（由 pipeline/build_dist.js 產生）
   "name": "birthday-tw",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   // wrangler deploy 會先跑這個指令。Cloudflare 的 Workers Builds 跑的也是
   // wrangler deploy，所以寫在這裡，GitHub Actions 和 Cloudflare 兩邊都能產生 dist/。
@@ -9,6 +10,20 @@
   },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // 只有 /data.js 先經過 Worker 限流；其他路徑仍是純靜態，不增加延遲。
+    "run_worker_first": ["/data.js"],
     "not_found_handling": "none"
-  }
+  },
+  // data.js 限流：同一 IP 每 60 秒 30 次（見 worker/index.js）
+  "ratelimits": [
+    {
+      "name": "DATA_LIMITER",
+      "namespace_id": "2301",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ]
 }

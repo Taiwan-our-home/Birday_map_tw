@@ -1,0 +1,108 @@
+name: 指紋巡邏
+
+# 每週三早上 10:00（台灣時間）用本站指紋搜尋外站，找出整站／整份資料被複製的頁面，
+# 並存證（SHA-256、擷取時間、Wayback Machine 快照）。
+# 有命中就建立／更新 Issue；下一週沒有命中時自動關閉。
+# 搜尋引擎擋雲端主機時，Issue 會註明「搜尋被擋」，這不算失敗。
+on:
+  schedule:
+    - cron: "0 2 * * 3" # UTC 02:00 = 台北 10:00，每週三
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canary-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: 搜尋外站副本
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # exit 2 = 找到含指紋的外站頁面（屬正常回報，不算步驟失敗）
+      - name: 搜尋指紋
+        run: |
+          set +e
+          node pipeline/canary_search.js --json > canary.json
+          code=$?
+          echo "exit=$code"
+          test $code -le 2
+
+      - name: 整理結果
+        run: |
+          node -e '
+            const fs = require("fs");
+            const d = JSON.parse(fs.readFileSync("canary.json", "utf8"));
+            const blocked = d.engines.filter(e => e.status === "blocked");
+            let md = "## 結果\n\n";
+            md += `- 檢查時間：${d.checkedAt}\n- 指紋：\`${d.canary}\`\n`;
+            md += `- 搜尋引擎：${d.engines.map(e => `${e.engine} ${e.status}`).join("、")}\n\n`;
+            if (blocked.length) {
+              md += "> 有搜尋引擎擋了 GitHub runner，本週結果可能不完整，可隔天手動重跑。\n\n";
+            }
+            const hit = d.hits.filter(h => h.containsCanary);
+            if (hit.length) {
+              md += "## 含本站指紋的外站頁面\n\n| 擷取時間 | 狀態 | SHA-256（前 12 碼） | 頁面 | 快照 |\n|---|---|---|---|---|\n";
+              for (const h of hit) {
+                md += `| ${h.checkedAt} | ${h.status} | \`${(h.sha256 || "").slice(0, 12)}\` | <${h.url}> | ${h.snapshot ? `<${h.snapshot}>` : (h.error || "未存檔")} |\n`;
+              }
+              md += "\n### 怎麼處理\n\n";
+              md += "1. 先確認對方有沒有註明出處；有註明就留著當參考，沒有再處理。\n";
+              md += "2. 證據在 Issue 和 Wayback 快照，不要刪除 Issue。\n";
+              md += "3. 依 README「授權」段落決定是否聯絡對方，或向平台檢舉。\n\n";
+            } else {
+              md += "沒有在外站發現本站指紋。\n";
+            }
+            fs.writeFileSync("report.md", md);
+          '
+
+      - name: 有命中就建立或更新 Issue
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require("fs");
+            const d = JSON.parse(fs.readFileSync("canary.json", "utf8"));
+            const hit = d.hits.filter(h => h.containsCanary);
+            if (!hit.length) return;
+            const marker = '<!-- canary-alert -->';
+            const title = '疑似搬站：外站出現本站指紋';
+            const body = `${marker}\n${fs.readFileSync("report.md", "utf8")}\n\n> 由 workflow「指紋巡邏」自動建立／更新；下一週沒有命中時會自動關閉。\n\nworkflow：${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100
+            });
+            const existing = issues.find(i => i.title === title && i.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body });
+            }
+
+      - name: 沒有命中就關閉舊 Issue
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const d = JSON.parse(require("fs").readFileSync("canary.json", "utf8"));
+            if (d.hits.some(h => h.containsCanary)) return;
+            const marker = '<!-- canary-alert -->';
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100
+            });
+            const issue = issues.find(i => i.body?.includes(marker));
+            if (issue) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number,
+                body: `本週沒有在外站發現本站指紋，自動關閉。\n\nworkflow：${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
+              });
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, state: 'closed' });
+            }

@@ -41,10 +41,34 @@ const DEPLOY_SHA = (
 const VERSIONED = ["/app.js", "/styles.css", "/data.js"];
 const ONE_HOUR = ["/og-image.png"];
 
+// 所有路徑共用的安全標頭。外部資源只有 Google Fonts、unpkg（Leaflet）和 ArcGIS 圖磚，
+// 所以 CSP 只放行這三個來源；頁面沒有 inline script，script-src 不需要 unsafe-inline。
+// Content-Signal（Cloudflare 的內容訊號政策）：歡迎搜尋引擎與 AI 助理引用並註明出處，
+// 不允許拿去訓練模型。
+const COMMON = `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=()
+  X-Frame-Options: DENY
+  Content-Signal: search=yes, ai-input=yes, ai-train=no
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://server.arcgisonline.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`;
+
+// 本站指紋：寫進 index.html 的 meta 和 data.js（gen_data4.py）。
+// 整站被複製時會跟著帶走，canary_search.js 每週用它在搜尋引擎找外站副本。
+const CANARY = JSON.parse(fs.readFileSync(path.join(__dirname, "canary.json"), "utf8")).value;
+
+const ROBOTS = `# 生日優惠地圖 Taiwan
+# 歡迎搜尋引擎與 AI 助理引用本站內容並註明出處（Content-Signal: search=yes, ai-input=yes）。
+# 整份資料或整站轉載請先告知：https://github.com/Taiwan-our-home/Birday_map_tw/issues
+User-agent: *
+Allow: /
+`;
+
 const HEADERS =
-  VERSIONED.map(
+  [COMMON]
+    .concat(VERSIONED.map(
     (p) => `${p}\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable`,
-  )
+  ))
     .concat(
       ONE_HOUR.map((p) => `${p}\n  ! Cache-Control\n  Cache-Control: public, max-age=3600`),
     )
@@ -62,14 +86,23 @@ function main() {
       process.exit(1);
     }
     const target = path.join(DIST, name);
-    if (name === "index.html" && DEPLOY_SHA) {
-      const html = fs.readFileSync(src, "utf8");
+    if (name === "index.html") {
+      let html = fs.readFileSync(src, "utf8");
       // 只取網站本體三個版本化資源，不碰第三方 CDN URL。
-      const versioned = html.replace(
-        /((?:styles\.css|data\.js|app\.js))(\?v=)[0-9a-z]+/gi,
-        `$1$2${DEPLOY_SHA}`,
-      );
-      fs.writeFileSync(target, versioned);
+      if (DEPLOY_SHA) {
+        html = html.replace(
+          /((?:styles\.css|data\.js|app\.js))(\?v=)[0-9a-z]+/gi,
+          `$1$2${DEPLOY_SHA}`,
+        );
+      }
+      // 指紋 meta：放在 og:url 之後，整站被複製時會一起帶走
+      const marker = '<meta property="og:url"';
+      const at = html.indexOf(marker);
+      if (at < 0 || !html.includes('name="x-fingerprint"')) {
+        const meta = `<meta name="x-fingerprint" content="${CANARY}" />\n    `;
+        html = at < 0 ? html.replace("</head>", `  ${meta}</head>`) : html.slice(0, at) + meta + html.slice(at);
+      }
+      fs.writeFileSync(target, html);
     } else {
       fs.copyFileSync(src, target);
     }
@@ -90,6 +123,9 @@ function main() {
 
   fs.writeFileSync(path.join(DIST, "_headers"), HEADERS);
   console.log(`  _headers`);
+
+  fs.writeFileSync(path.join(DIST, "robots.txt"), ROBOTS);
+  console.log(`  robots.txt`);
 
   console.log(
     `dist/ 完成：${FILES.length + 2} 個檔案，共 ${(total / 1024 / 1024).toFixed(2)} MB`,

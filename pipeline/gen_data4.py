@@ -150,6 +150,9 @@ _pending_ids = {o['id'] for o in data['offers'] if 'joinNote' in o}
 _stale_notes = sorted(set(PENDING_NOTES) - _pending_ids)
 assert not _stale_notes, 'pending_join_notes.json ids no longer pending: %s' % _stale_notes
 data['updated'] = _data_updated()
+# 本站指紋：整份資料被複製時會跟著帶走，canary_search.js 每週用它搜尋外站
+with open(os.path.join(HERE, 'canary.json'), encoding='utf-8') as _f:
+    data['canary'] = json.load(_f)['value']
 
 # ---- 輸出前檢查：重複 id、境外座標 ----
 ids = [o['id'] for o in data['offers']]
