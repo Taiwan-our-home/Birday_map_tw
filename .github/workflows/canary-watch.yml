@@ -67,6 +67,18 @@ jobs:
             fs.writeFileSync("report.md", md);
           '
 
+      # 存證：完整結果（含 SHA-256、擷取時間）保留 90 天
+      - name: 保存檢查結果
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: canary-watch-${{ github.run_id }}
+          path: |
+            canary.json
+            report.md
+          retention-days: 90
+          if-no-files-found: warn
+
       - name: 有命中就建立或更新 Issue
         uses: actions/github-script@v8
         with:
