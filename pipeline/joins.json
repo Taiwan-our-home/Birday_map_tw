@@ -409,6 +409,16 @@
   "note": "樂多多集團官方條款明列狂一鍋為旗下品牌，Google Play 官方頁顯示開發者為 Ledodo World Co., LTD. 且可下載 App 註冊成為會員。",
   "verifiedAt": "2026-12-17"
  },
+ "ladynara": {
+  "brand": "Lady nara",
+  "confidence": "high",
+  "evidence": "https://ocard.co/w/blBb7l",
+  "joinLabel": "透過 Ocard App 線上入會",
+  "joinUrl": "https://ocard.co/w/blBb7l",
+  "kind": "web",
+  "note": "Ocard 品牌邀請頁「Lady nara曼谷新泰式料理」顯示「兩步驟成為 Lady nara 會員」，下載 Ocard 會員 APP 領取電子會員卡即可享有入會及生日等多項好禮（2026-12-19 開啟驗證）。",
+  "verifiedAt": "2026-12-19"
+ },
  "lanxiangting": {
   "brand": "藍象廷",
   "confidence": "high",
@@ -838,6 +848,16 @@
   "kind": "line",
   "note": "LINE 官方帳號頁顯示已驗證的「田樂 for Farm Burger」且帳號為 @forfarmburger，短網址可直接加入好友。",
   "verifiedAt": "2026-12-17"
+ },
+ "tokyo": {
+  "brand": "東京純豆腐",
+  "confidence": "high",
+  "evidence": "https://ocard.co/w/LmyOXl",
+  "joinLabel": "透過 Ocard App 線上入會",
+  "joinUrl": "https://ocard.co/w/LmyOXl",
+  "kind": "web",
+  "note": "Ocard 品牌邀請頁顯示「東京純豆腐 會員募集中」「加入成為東京純豆腐會員」，可線上事先入會（2026-12-19 開啟驗證）。",
+  "verifiedAt": "2026-12-19"
  },
  "tsujiri": {
   "brand": "辻利茶舖",
