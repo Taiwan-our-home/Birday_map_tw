@@ -331,6 +331,9 @@ NEW3 = [
     ('yangcheng', '洋城義大利餐廳', 'world', '當月壽星幾歲送幾隻白灼鮮蝦佐義式香料（保底30隻）', '4人同行每人低消500元或單桌消費滿2,000元；壽星本人到場並出示證件；每桌限兌換乙次，不得與其他優惠併用；需提前一週電話訂位／門市預約並告知壽星生日及歲數；活動期間2026/07/01－12/31', ['free', 'month', 'id'], '洋城義大利餐廳 官方Facebook｜生日最蝦趴', 'https://www.facebook.com/YunChenRestaurant/posts/pfbid0UsX3RiFh1AW3RZXQyrxmkqdU7dUwBpDs8BVdhph1mECxKPqYAXLzQAESufWgGPbLl', '洋城義大利餐廳 台灣', '洋城', '全台'),
     ('kayili', '咖意哩', 'world', '憑券買黃金豬排咖哩套餐，送原味雞丁咖哩', '需加入三商 i 美食卡APP會員，生日當月憑券兌換；套餐為黃金豬排咖哩+蒜味青菜+飲料（$270/套），贈原味雞丁咖哩（$160/個）', ['free', 'member', 'month'], '平心而論｜2026會員限定壽星生日優惠攻略（三商餐飲）', 'https://whitneyblog.com/birthday-coupons-2026/', '咖意哩 台灣', '咖意', '新北市、桃園市'),
     ('banco', 'BANCO', 'world', '憑券到店消費滿$190，巴斯克乳酪蛋糕特價$90（原價$190）', '需加入三商 i 美食卡APP會員，生日當月憑券兌換', ['member', 'month'], '平心而論｜2026會員限定壽星生日優惠攻略（三商餐飲）', 'https://whitneyblog.com/birthday-coupons-2026/', 'BANCO 台灣', 'BA', '台北市'),
+    ('chtvip', '中華電信 VIP', 'shopping', '生日當月領 Hami Point 生日禮（貴賓卡 40 點，黃金卡以上 100～400 點＋生活票券）', '需為中華電信個人客戶並完成實名驗證、填妥生日；生日當月主動上網領取；貴賓卡 40 點每月限量 8,000 份，領完為止；等級依近 6 個月平均帳單金額', ['member', 'month'], '中華電信 VIP 官網｜貴賓卡生日禮', 'https://vip.cht.com.tw/your-gift-note/gm-birthday', '中華電信 VIP', '中華電', '全台'),
+    ('jingchebtp', '晶澈 BTP', 'shopping', '晶卡會員生日禮隱形眼鏡買一送一＋100 元券（黑卡送一盒＋150 元券）', '需達晶卡等級（年消費 NT$3,000；黑卡 NT$10,000），非免費入會即得；會員卡於官方 LINE 會員專區查看', ['member', 'month'], 'Instagram｜晶澈 BTP 官方帳號', 'https://www.instagram.com/p/DgrHQ8dE31N/', '晶澈 BTP', '晶澈', '全台'),
+    ('hsuanrifen', '炫日芬', 'shopping', '官網會員生日禮（內容依當年度公告，E-mail 通知寄送）', '須於生日當月前完成官網會員註冊（每月 29 日 23:59 前列入次月名單）；生日當月才註冊不符合當年度資格；須於通知信期限內回覆配送資料，逾期無法補寄', ['member', 'month'], '炫日芬官網｜會員生日禮活動說明', 'https://hsuanrifen.com/2026/07/24/%E7%82%AB%E6%97%A5%E8%8A%AC%E5%AE%98%E7%B6%B2%E6%9C%83%E5%93%A1%E7%94%9F%E6%97%A5%E7%A6%AE%EF%BD%9C%E6%B4%BB%E5%8B%95%E8%AA%AA%E6%98%8E/', '炫日芬', '炫日', '全台'),
 ]
 _seen = {o["id"] for o in OFFERS2}
 OFFERS3 = list(OFFERS2)
