@@ -19,6 +19,26 @@
   "note": "阿仁牛軋餅官方註冊頁明列姓名、手機、生日等欄位並提供「加入會員」，頁面頁尾亦標示阿仁牛軋餅及官方 LINE 連結。",
   "verifiedAt": "2026-12-17"
  },
+ "att4fun": {
+  "brand": "ATT 4 FUN",
+  "confidence": "high",
+  "evidence": "https://apps.apple.com/tw/app/att-group/id1281951078",
+  "joinLabel": "下載 ATT Group APP 加入會員",
+  "joinUrl": "https://apps.apple.com/tw/app/att-group/id1281951078",
+  "kind": "web",
+  "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
+  "verifiedAt": "2026-12-20"
+ },
+ "auntstella": {
+  "brand": "Aunt Stella 詩特莉手工餅乾",
+  "confidence": "high",
+  "evidence": "https://line.me/R/ti/p/@auntstellaofficial",
+  "joinLabel": "加入官方LINE會員",
+  "joinUrl": "https://line.me/R/ti/p/@auntstellaofficial",
+  "kind": "web",
+  "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
+  "verifiedAt": "2026-12-20"
+ },
  "basekaorou": {
   "brand": "八色烤肉",
   "confidence": "high",
@@ -219,6 +239,16 @@
   "note": "開展餐飲集團官方會員頁明列會員適用台灣地區 TGI FRIDAYS，並提供「加入一般會員」註冊連結；TGI FRIDAYS 官方 FAQ 亦確認會員需綁定開展餐飲集團 LINE 官方帳號。",
   "verifiedAt": "2026-12-17"
  },
+ "gonnaeat": {
+  "brand": "gonna EAT",
+  "confidence": "high",
+  "evidence": "https://ocard.co/W/mwLnMx?m=invite_page&t=ocard_blog",
+  "joinLabel": "Ocard 加入 gonna｜光一會員",
+  "joinUrl": "https://ocard.co/W/mwLnMx?m=invite_page&t=ocard_blog",
+  "kind": "web",
+  "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
+  "verifiedAt": "2026-12-20"
+ },
  "gui_ji": {
   "brand": "龜記茗品",
   "confidence": "high",
@@ -269,6 +299,16 @@
   "note": "漢來美食官方 LINE 已驗證，且漢來美食官網品牌頁列明漢來上海湯包為旗下品牌，符合以集團共用 LINE 會員加入的條件。",
   "verifiedAt": "2026-12-17"
  },
+ "hanlaisushi": {
+  "brand": "漢來蔬食",
+  "confidence": "high",
+  "evidence": "https://line.me/R/ti/p/@952uqiuh",
+  "joinLabel": "加入漢來美食 LINE 官方帳號",
+  "joinUrl": "https://line.me/R/ti/p/@952uqiuh",
+  "kind": "web",
+  "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
+  "verifiedAt": "2026-12-20"
+ },
  "hansheaimer": {
   "brand": "寒舍艾美酒店",
   "confidence": "high",
@@ -318,6 +358,16 @@
   "kind": "web",
   "note": "炫日芬官網登入／註冊頁，生日禮須於生日當月前完成註冊。",
   "verifiedAt": "2026-12-19"
+ },
+ "huahuohecha": {
+  "brand": "花火禾茶 はなび製茶所",
+  "confidence": "high",
+  "evidence": "https://lin.ee/wvJyolz",
+  "joinLabel": "加入花火禾茶官方LINE會員",
+  "joinUrl": "https://lin.ee/wvJyolz",
+  "kind": "web",
+  "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
+  "verifiedAt": "2026-12-20"
  },
  "hutong": {
   "brand": "胡同燒肉",
@@ -589,6 +639,16 @@
   "note": "Mateas 官方網站的好友推薦頁明列「官方LINE傳送門」並說明加入 MATEAS 會員流程；該連結可正常開啟 LINE 加好友頁。",
   "verifiedAt": "2026-12-17"
  },
+ "meicun": {
+  "brand": "梅村日本料理",
+  "confidence": "high",
+  "evidence": "https://ocard.co/W/lNDJVm?m=invite_page&t=orcard_fb",
+  "joinLabel": "加入梅村日本料理Ocard會員",
+  "joinUrl": "https://ocard.co/W/lNDJVm?m=invite_page&t=orcard_fb",
+  "kind": "web",
+  "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
+  "verifiedAt": "2026-12-20"
+ },
  "meifu_room": {
   "brand": "台北美福大飯店",
   "confidence": "high",
@@ -638,6 +698,26 @@
   "kind": "line",
   "note": "牛角台灣官方網站明列此 LINE 短網址為牛角燒肉官方帳號加入方式，且連結頁面顯示帳號名稱為牛角日本燒肉專門店。",
   "verifiedAt": "2026-12-17"
+ },
+ "noke": {
+  "brand": "NOKE 忠泰樂生活",
+  "confidence": "high",
+  "evidence": "https://play.google.com/store/apps/details?id=com.jut.nokemall&hl=en&gl=us",
+  "joinLabel": "下載忠泰生活圈 JUT Life APP 加入會員",
+  "joinUrl": "https://play.google.com/store/apps/details?id=com.jut.nokemall&hl=en&gl=us",
+  "kind": "web",
+  "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
+  "verifiedAt": "2026-12-20"
+ },
+ "pastaapepe": {
+  "brand": "Pasta à Pepe 佩佩奶奶大份量義大利麵",
+  "confidence": "high",
+  "evidence": "https://go.wahsay.com/line-fb",
+  "joinLabel": "加入佩佩奶奶 LINE 官方帳號金孫會員",
+  "joinUrl": "https://go.wahsay.com/line-fb",
+  "kind": "web",
+  "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
+  "verifiedAt": "2026-12-20"
  },
  "pigfriend": {
   "brand": "豬對有韓式烤肉吃到飽",
@@ -819,6 +899,16 @@
   "note": "再睡5分鐘官方會員頁連至 Ocard 入會頁，頁面明確顯示可輸入手機號碼加入「再睡5分鐘」會員。",
   "verifiedAt": "2026-12-17"
  },
+ "starbrands": {
+  "brand": "Starbrands",
+  "confidence": "high",
+  "evidence": "https://www.starbrands.com.tw/site/newmember",
+  "joinLabel": "加入星會員",
+  "joinUrl": "https://www.starbrands.com.tw/site/newmember",
+  "kind": "web",
+  "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
+  "verifiedAt": "2026-12-20"
+ },
  "sundongbao": {
   "brand": "孫東寶台式牛排",
   "confidence": "high",
@@ -828,6 +918,16 @@
   "kind": "line",
   "note": "孫東寶官方網站的「會員註冊流程與細則」明確提供加入會員連結，該連結開啟孫東寶官方 LINE 帳號（@123fxnje）。",
   "verifiedAt": "2026-12-17"
+ },
+ "taihu": {
+  "brand": "臺虎精釀",
+  "confidence": "high",
+  "evidence": "https://apps.apple.com/tw/app/%E8%87%BA%E8%99%8E%E7%B2%BE%E9%87%80/id6740967376",
+  "joinLabel": "下載臺虎精釀 APP 加入會員",
+  "joinUrl": "https://apps.apple.com/tw/app/%E8%87%BA%E8%99%8E%E7%B2%BE%E9%87%80/id6740967376",
+  "kind": "web",
+  "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
+  "verifiedAt": "2026-12-20"
  },
  "texasroad": {
   "brand": "德州鮮切牛排",
