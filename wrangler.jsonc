@@ -25,5 +25,11 @@
         "period": 60
       }
     }
-  ]
+  ],
+  // PR 預覽（Workers Builds 對非 main 分支跑 wrangler preview）：
+  // 沒有 previews 區塊時預覽部署會直接失敗，main 正式部署不受影響。
+  // 預覽不繼承頂層 bindings，所以預覽站的 /data.js 沒有限流
+  // （worker/index.js 在限流不可用時一律放行）；正式站限流不變。
+  "preview_urls": true,
+  "previews": {}
 }
