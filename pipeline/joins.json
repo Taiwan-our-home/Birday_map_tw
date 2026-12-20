@@ -219,6 +219,16 @@
   "note": "鼎王官網會員說明明載積點卡須先於鼎王、無老鍋或麻一點門市申辦卡號，再加入鼎王餐飲集團官方 LINE 完成會員註冊並享有生日等會員權益。",
   "verifiedAt": "2026-12-17"
  },
+ "donq": {
+  "brand": "東客麵包 DONQ",
+  "joinUrl": "https://play.google.com/store/apps/details?id=com.weecreation.shop.donq&hl=en_GB",
+  "joinLabel": "下載DONQ TW APP加入會員",
+  "evidence": "https://play.google.com/store/apps/details?id=com.weecreation.shop.donq&hl=en_GB",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
+ },
  "eggold": {
   "brand": "蛋金固古早味蛋糕",
   "confidence": "high",
@@ -469,6 +479,16 @@
   "note": "官網聯絡頁明示官方 LINE @btp_tw，page.line.me/727qcyes 確認為晶澈BTP；會員卡於官方 LINE 會員專區查看，晶卡需年消費 NT$3,000。",
   "verifiedAt": "2026-12-19"
  },
+ "jingduwangjiang": {
+  "brand": "京都餃子の王將",
+  "joinUrl": "https://page.line.me/tkr5133v",
+  "joinLabel": "LINE官方帳號「餃子的王將」",
+  "evidence": "https://page.line.me/tkr5133v",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
+ },
  "jingxinggangshiyin": {
   "brand": "京星港式飲茶",
   "confidence": "high",
@@ -478,6 +498,16 @@
   "kind": "web",
   "note": "京星官方會員頁說明電子會員制度，官方 Ocard 專屬頁明確標示『京星餐飲事業群』並可輸入手機號碼立即加入會員。",
   "verifiedAt": "2026-12-17"
+ },
+ "jiuzhennan": {
+  "brand": "舊振南",
+  "joinUrl": "https://page.line.me/pwo5895x?openQrModal=true",
+  "joinLabel": "加入舊振南官方LINE",
+  "evidence": "https://page.line.me/pwo5895x?openQrModal=true",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
  },
  "jiyeyanshaorouzhua": {
   "brand": "極野宴燒肉專賣店",
@@ -709,6 +739,36 @@
   "note": "元創國際餐飲官方註冊頁可填寫姓名、Email、手機與生日加入會員，頁面同時列出鹿兒島官方LINE；官方優惠頁也確認鹿兒島VIP貴賓卡會員制度。",
   "verifiedAt": "2026-12-17"
  },
+ "lurenkafei": {
+  "brand": "路人咖啡",
+  "joinUrl": "https://ocard.co/W/lKdMjZ?m=invite_page&t=ocard_blog",
+  "joinLabel": "Ocard｜路人咖啡 RuhCafe會員招募",
+  "evidence": "https://ocard.co/W/lKdMjZ?m=invite_page&t=ocard_blog",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
+ },
+ "maiweideng": {
+  "brand": "麥味登 MWD",
+  "joinUrl": "https://apps.apple.com/tw/app/%E9%BA%A5%E5%91%B3%E7%99%BB/id1644639472",
+  "joinLabel": "下載《麥味登+》APP加入會員",
+  "evidence": "https://apps.apple.com/tw/app/%E9%BA%A5%E5%91%B3%E7%99%BB/id1644639472",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
+ },
+ "mamijidanzai": {
+  "brand": "媽咪雞蛋仔",
+  "joinUrl": "https://ocard.co/W/9lQpzx?m=invite_page&t=ocard_fb",
+  "joinLabel": "Ocard｜媽咪雞蛋仔會員招募",
+  "evidence": "https://ocard.co/W/9lQpzx?m=invite_page&t=ocard_fb",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
+ },
  "mateas": {
   "brand": "Mateas 茶飲",
   "confidence": "high",
@@ -778,6 +838,16 @@
   "kind": "web",
   "note": "魔法咖哩官網的會員登入頁明確提供「註冊會員／加入會員」連結，並載有『魔法咖哩 Magic curry』會員條款。",
   "verifiedAt": "2026-12-17"
+ },
+ "mofanbeiguo": {
+  "brand": "模範貝果 MOFAN BAGELS",
+  "joinUrl": "https://page.line.me/enb1000i",
+  "joinLabel": "LINE官方帳號｜模範貝果MOFAN BAGELS",
+  "evidence": "https://page.line.me/enb1000i",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
  },
  "niujiao": {
   "brand": "牛角日本燒肉專門店",
@@ -878,6 +948,16 @@
   "kind": "web",
   "note": "晴木官方門市頁明確標示「加入會員」並連至 Ocard 會員加入頁，頁面同時顯示晴木千層豬排品牌與官方公司資訊。",
   "verifiedAt": "2026-12-17"
+ },
+ "qingniaolvxing": {
+  "brand": "青鳥旅行",
+  "joinUrl": "https://twbbt.co/LINE",
+  "joinLabel": "加入青鳥旅行LINE官方帳號",
+  "evidence": "https://twbbt.co/LINE",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
  },
  "qingqingyidali": {
   "brand": "請請義大利餐廳",
@@ -1009,6 +1089,16 @@
   "note": "十二段鍋物堂官方網站的「加入會員」連結指向 Ocard，Ocard 招募頁明確顯示可輸入手機號碼加入十二段鍋物堂會員並下載 Ocard App。",
   "verifiedAt": "2026-12-17"
  },
+ "shieryue": {
+  "brand": "十二月粥品·茶飲·私房菜",
+  "joinUrl": "https://apps.apple.com/tw/app/%E5%8D%81%E4%BA%8C%E6%9C%88%E7%B2%A5%E5%93%81-%E8%8C%B6%E9%A3%B2-%E7%A7%81%E6%88%BF%E8%8F%9C/id6752240241",
+  "joinLabel": "下載十二月APP加入會員",
+  "evidence": "https://apps.apple.com/tw/app/%E5%8D%81%E4%BA%8C%E6%9C%88%E7%B2%A5%E5%93%81-%E8%8C%B6%E9%A3%B2-%E7%A7%81%E6%88%BF%E8%8F%9C/id6752240241",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
+ },
  "shijiedoujiang": {
   "brand": "世界豆漿大王",
   "confidence": "high",
@@ -1018,6 +1108,16 @@
   "kind": "line",
   "note": "世界豆漿大王官方網站的「新會員開跑」頁面直接連至此 LINE 帳號，LINE 頁面顯示帳號為「世界豆漿大王永和創始店」且地址與官網一致。",
   "verifiedAt": "2026-12-17"
+ },
+ "shishixiang": {
+  "brand": "時時香",
+  "joinUrl": "https://play.google.com/store/apps/details?id=com.wa10.member",
+  "joinLabel": "wa10瓦城APP（Google Play）",
+  "evidence": "https://play.google.com/store/apps/details?id=com.wa10.member",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
  },
  "sidaimujuchuan": {
   "brand": "うなぎ四代目菊かわ",
@@ -1168,6 +1268,26 @@
   "kind": "line",
   "note": "五鮮級官網連結至官方 LINE，LINE 官方頁顯示「五鮮級好康+」與帳號 @5stars，可加入會員。",
   "verifiedAt": "2026-12-17"
+ },
+ "xiang1010": {
+  "brand": "1010湘",
+  "joinUrl": "https://play.google.com/store/apps/details?id=com.wa10.member",
+  "joinLabel": "wa10瓦城APP（Google Play）",
+  "evidence": "https://play.google.com/store/apps/details?id=com.wa10.member",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
+ },
+ "xiang1010shitang": {
+  "brand": "1010湘食堂",
+  "joinUrl": "https://play.google.com/store/apps/details?id=com.wa10.member",
+  "joinLabel": "wa10瓦城APP（Google Play）",
+  "evidence": "https://play.google.com/store/apps/details?id=com.wa10.member",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
  },
  "xiangmutong": {
   "brand": "橡木桶洋酒",
@@ -1358,6 +1478,16 @@
   "kind": "ios_app",
   "note": "Apple App Store 顯示「這一鍋餐飲集團」App，開發者為這一鍋餐飲股份有限公司；品牌官網亦要求下載該 App 並完成會員註冊。",
   "verifiedAt": "2026-12-17"
+ },
+ "zhongqing": {
+  "brand": "忠青商行",
+  "joinUrl": "https://lin.ee/BQ529yI",
+  "joinLabel": "加入忠青商行LINE官方帳號",
+  "evidence": "https://lin.ee/BQ529yI",
+  "verifiedAt": "2026-12-20",
+  "confidence": "high",
+  "kind": "link",
+  "note": "2星批次查證，入會連結已開啟確認品牌"
  },
  "zhujian": {
   "brand": "築間幸福鍋物",
