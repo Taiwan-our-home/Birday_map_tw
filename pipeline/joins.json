@@ -189,6 +189,16 @@
   "note": "LINE 官方已驗證頁面顯示帳號名稱「蛋金固現烤蛋糕」及官方帳號 @egg-gold-good，可由此加入；生日優惠背景所述 Ocard 為另一個跨品牌會員 App。",
   "verifiedAt": "2026-12-17"
  },
+ "ershixiong": {
+  "brand": "二師兄肉羹",
+  "confidence": "high",
+  "evidence": "https://play.google.com/store/apps/details?id=com.weecreation.shop.secondmastertw&hl=en&gl=tw",
+  "joinLabel": "下載二師兄餐飲App加入會員",
+  "joinUrl": "https://play.google.com/store/apps/details?id=com.weecreation.shop.secondmastertw&hl=en&gl=tw",
+  "kind": "web",
+  "note": "查證批 2026-12-20：入會連結已開啟確認為品牌官方頁面。",
+  "verifiedAt": "2026-12-20"
+ },
  "eryu": {
   "brand": "貳樓 Second Floor",
   "confidence": "high",
@@ -469,6 +479,16 @@
   "note": "可不可官方網站說明可透過官方LINE會員中心入會；其官方KEBUKE Ocard頁面明示輸入手機號碼即可加入「KEBUKE 可不可熟成茶行」會員。",
   "verifiedAt": "2026-12-17"
  },
+ "kitchencreafe": {
+  "brand": "Kitchen CreAfe' 客意直火比薩.烤雞",
+  "confidence": "high",
+  "evidence": "https://page.line.me/rxy4536j",
+  "joinLabel": "Pizza CreAfe'客意直火比薩 LINE官方帳號",
+  "joinUrl": "https://page.line.me/rxy4536j",
+  "kind": "web",
+  "note": "查證批 2026-12-20：入會連結已開啟確認為品牌官方頁面。",
+  "verifiedAt": "2026-12-20"
+ },
  "kuangyiguo": {
   "brand": "狂一鍋",
   "confidence": "high",
@@ -619,6 +639,16 @@
   "note": "龍角官方網站公告明確指示加入龍角官方LINE並完成Ocard會員註冊，官方LINE頁面亦顯示龍角品牌及會員優惠內容。",
   "verifiedAt": "2026-12-17"
  },
+ "longoo": {
+  "brand": "巃蕪 Longoo",
+  "confidence": "high",
+  "evidence": "https://line.me/R/ti/p/@longoo",
+  "joinLabel": "巃蕪 LONGOO LINE官方帳號",
+  "joinUrl": "https://line.me/R/ti/p/@longoo",
+  "kind": "web",
+  "note": "查證批 2026-12-20：入會連結已開啟確認為品牌官方頁面。",
+  "verifiedAt": "2026-12-20"
+ },
  "luerdaoshaorouzhua": {
   "brand": "鹿兒島燒肉專賣店",
   "confidence": "high",
@@ -668,6 +698,16 @@
   "kind": "web",
   "note": "Ocard 官方會員招募頁顯示可加入大品餐飲集團會員並下載 Ocard App，麵屋武藏官方 LINE 頁面確認其為大品餐飲集團品牌。",
   "verifiedAt": "2026-12-17"
+ },
+ "mikeba": {
+  "brand": "咪可吧",
+  "confidence": "high",
+  "evidence": "https://ocard.co/w/ZnpB8x",
+  "joinLabel": "加入LINE／Ocard會員",
+  "joinUrl": "https://ocard.co/w/ZnpB8x",
+  "kind": "web",
+  "note": "查證批 2026-12-20：入會連結已開啟確認為品牌官方頁面。",
+  "verifiedAt": "2026-12-20"
  },
  "mingxingxidiankafe": {
   "brand": "明星西點咖啡",
@@ -829,6 +869,16 @@
   "note": "LINE 官方帳號頁明確顯示品牌名稱「Semeur聖娜」；聖娜官方公告亦說明 LINE 官方帳號持續營運，生日優惠資料所述的 Ocard 會員入口則未採用，因 Ocard 並非聖娜品牌或母公司開發者。",
   "verifiedAt": "2026-12-17"
  },
+ "senlinxiaojing": {
+  "brand": "森林小徑",
+  "confidence": "high",
+  "evidence": "https://order.nidin.shop/ubrand/forestpath",
+  "joinLabel": "森林小徑數位會員註冊",
+  "joinUrl": "https://order.nidin.shop/ubrand/forestpath",
+  "kind": "web",
+  "note": "查證批 2026-12-20：入會連結已開啟確認為品牌官方頁面。",
+  "verifiedAt": "2026-12-20"
+ },
  "sensei": {
   "brand": "先生手作千層",
   "confidence": "high",
@@ -878,6 +928,16 @@
   "kind": "line",
   "note": "世界豆漿大王官方網站的「新會員開跑」頁面直接連至此 LINE 帳號，LINE 頁面顯示帳號為「世界豆漿大王永和創始店」且地址與官網一致。",
   "verifiedAt": "2026-12-17"
+ },
+ "sidaimujuchuan": {
+  "brand": "うなぎ四代目菊かわ",
+  "confidence": "high",
+  "evidence": "https://ocard.co/W/pm1PBZ?m=invite_page",
+  "joinLabel": "橘焱胡同 Ocard會員邀請",
+  "joinUrl": "https://ocard.co/W/pm1PBZ?m=invite_page",
+  "kind": "web",
+  "note": "查證批 2026-12-20：入會連結已開啟確認為品牌官方頁面。",
+  "verifiedAt": "2026-12-20"
  },
  "singgojuchangpaidu": {
   "brand": "Sing Go 聚唱派對",
@@ -1029,6 +1089,16 @@
   "note": "橡木桶洋酒官方註冊頁可直接填寫會員帳號、電子信箱、密碼、姓名與生日等資料完成註冊。",
   "verifiedAt": "2026-12-17"
  },
+ "xiaoquexing": {
+  "brand": "小鵲幸車輪餅",
+  "confidence": "high",
+  "evidence": "https://line.me/R/ti/p/@little.happiness",
+  "joinLabel": "加入小鵲幸官方 LINE",
+  "joinUrl": "https://line.me/R/ti/p/@little.happiness",
+  "kind": "web",
+  "note": "查證批 2026-12-20：入會連結已開啟確認為品牌官方頁面。",
+  "verifiedAt": "2026-12-20"
+ },
  "xiaoshihou": {
   "brand": "小時厚牛排",
   "confidence": "high",
@@ -1128,6 +1198,16 @@
   "kind": "line",
   "note": "LINE 官方帳號頁面已驗證並明確顯示「一頭牛日式燒肉‧清酒-公益店」，可直接加入品牌官方帳號；品牌訂位頁亦提供加入會員的官方 LINE 連結。",
   "verifiedAt": "2026-12-17"
+ },
+ "yuxinzhen": {
+  "brand": "玉欣珍美食坊",
+  "confidence": "high",
+  "evidence": "https://page.line.me/160nwqhk",
+  "joinLabel": "加入LINE官方帳號註冊會員",
+  "joinUrl": "https://page.line.me/160nwqhk",
+  "kind": "web",
+  "note": "查證批 2026-12-20：入會連結已開啟確認為品牌官方頁面。",
+  "verifiedAt": "2026-12-20"
  },
  "yuzhenxin": {
   "brand": "裕珍馨",
