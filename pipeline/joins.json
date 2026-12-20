@@ -1498,5 +1498,65 @@
   "kind": "line",
   "note": "築間幸福鍋物官方會員頁明確提供「JOIN 加入會員」連結至築間餐飲集團官方 LINE，並說明可成為集團會員。",
   "verifiedAt": "2026-12-17"
+ },
+ "zaoanmeizhicheng": {
+  "brand": "早安美芝城",
+  "confidence": "high",
+  "evidence": "https://page.line.me/kwj2604e?openQrModal=true",
+  "joinLabel": "LINE官方帳號｜早安美芝城（加好友後完成線上會員註冊）",
+  "joinUrl": "https://page.line.me/kwj2604e?openQrModal=true",
+  "kind": "line",
+  "note": "蕭貪日記1星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
+ "zhajidashi": {
+  "brand": "炸雞大獅",
+  "confidence": "high",
+  "evidence": "https://play.google.com/store/apps/details?id=com.mwd.memberapp",
+  "joinLabel": "Google Play｜麥味登+（揚秦集團會員APP，含炸雞大獅）",
+  "joinUrl": "https://play.google.com/store/apps/details?id=com.mwd.memberapp",
+  "kind": "web",
+  "note": "蕭貪日記1星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
+ "laolaichazhan": {
+  "brand": "老賴茶棧",
+  "confidence": "high",
+  "evidence": "https://page.line.me/pco4843o",
+  "joinLabel": "LINE官方帳號｜老賴茶棧 @liketea（內連Ocard會員／線上點餐）",
+  "joinUrl": "https://page.line.me/pco4843o",
+  "kind": "line",
+  "note": "蕭貪日記1星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
+ "jinchawu": {
+  "brand": "金茶伍",
+  "confidence": "high",
+  "evidence": "https://page.line.me/953skgly",
+  "joinLabel": "LINE官方帳號｜金茶伍 WooCha @woocha（內連你訂點餐平台加入會員）",
+  "joinUrl": "https://page.line.me/953skgly",
+  "kind": "line",
+  "note": "蕭貪日記1星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
+ "taojinguowu": {
+  "brand": "桃金鍋物",
+  "confidence": "high",
+  "evidence": "https://page.line.me/139pbvae",
+  "joinLabel": "LINE官方帳號｜桃金鍋物",
+  "joinUrl": "https://page.line.me/139pbvae",
+  "kind": "line",
+  "note": "蕭貪日記1星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
+ "transitmahei": {
+  "brand": "瑪黑餐酒 TRANSIT",
+  "confidence": "high",
+  "evidence": "https://ocard.co/W/Z9RK7m?m=invite_page&t=ocard_blog",
+  "joinLabel": "Ocard會員招募｜瑪黑餐飲",
+  "joinUrl": "https://ocard.co/W/Z9RK7m?m=invite_page&t=ocard_blog",
+  "kind": "web",
+  "note": "蕭貪日記1星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
  }
 }
