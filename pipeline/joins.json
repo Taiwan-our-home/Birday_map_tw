@@ -9,6 +9,16 @@
   "note": "官方 LINE 頁面明確標示「19to1鮮選牛排專賣店」且為 Verified，可由此加入品牌官方帳號；品牌另有 Ocard 生日券頁面供會員領取。",
   "verifiedAt": "2026-12-17"
  },
+ "abvbarkitchen": {
+  "brand": "ABV Bar & Kitchen",
+  "confidence": "high",
+  "evidence": "官網頁面載明可透過現場掃描QR Code或線上註冊加入、完全免費（2026-12-20開啟核實）",
+  "joinLabel": "加入ABV BEER CLUB會員",
+  "joinUrl": "https://abvclub.com.tw/",
+  "kind": "web",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
  "arenniugabing": {
   "brand": "阿仁牛軋餅",
   "confidence": "high",
@@ -119,6 +129,26 @@
   "note": "初泰官方帳號公開的會員入口為此 LINE 短網址，已驗證可正常開啟並導向 LINE 帳號 @000iybjv；路易莎官方資料亦確認初泰為其集團品牌。",
   "verifiedAt": "2026-12-17"
  },
+ "daotingjiashitang": {
+  "brand": "稲町家食堂",
+  "confidence": "high",
+  "evidence": "Ocard邀請頁標題「宜大立餐飲集團」，載明生日等多項好禮（已開啟確認）",
+  "joinLabel": "宜大立餐飲集團Ocard會員",
+  "joinUrl": "https://ocard.co/W/lQqWzl?m=invite_page&t=ocard_blog",
+  "kind": "ocard",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
+ "daotingjiaxiangliao": {
+  "brand": "稲町家香料咖哩",
+  "confidence": "high",
+  "evidence": "Ocard邀請頁標題「宜大立餐飲集團」，載明生日等多項好禮（已開啟確認）",
+  "joinLabel": "宜大立餐飲集團Ocard會員",
+  "joinUrl": "https://ocard.co/W/lQqWzl?m=invite_page&t=ocard_blog",
+  "kind": "ocard",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
  "dashixiong": {
   "brand": "大師兄牛肉麵",
   "confidence": "high",
@@ -128,6 +158,16 @@
   "kind": "web",
   "note": "Ocard 官方會員頁明確顯示大師兄銷魂麵鋪與大師兄餐飲集團，可輸入手機加入會員並下載 Ocard App 領取電子會員卡及生日好禮。",
   "verifiedAt": "2026-12-17"
+ },
+ "decathlon": {
+  "brand": "迪卡儂 Decathlon",
+  "confidence": "high",
+  "evidence": "迪卡儂客服官網防止詐騙宣導頁明載官方Line帳號為此連結（2025-09-05更新）；開啟該頁時遇429，以官網載明連結為證",
+  "joinLabel": "加入迪卡儂LINE官方帳號",
+  "joinUrl": "https://page.line.me/042tcomy",
+  "kind": "line",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
  },
  "dezhoumeimozhaji": {
   "brand": "德州美墨炸雞",
@@ -377,6 +417,16 @@
   "joinUrl": "https://lin.ee/wvJyolz",
   "kind": "web",
   "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
+  "verifiedAt": "2026-12-20"
+ },
+ "huarihe": {
+  "brand": "糀日和",
+  "confidence": "high",
+  "evidence": "Ocard邀請頁標題「宜大立餐飲集團」，載明生日等多項好禮（已開啟確認）",
+  "joinLabel": "宜大立餐飲集團Ocard會員",
+  "joinUrl": "https://ocard.co/W/lQqWzl?m=invite_page&t=ocard_blog",
+  "kind": "ocard",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
   "verifiedAt": "2026-12-20"
  },
  "hutong": {
@@ -749,6 +799,16 @@
   "note": "查證批次 2026-12-20（蕭貪日記 5 星名單）：入會連結已開啟確認為該品牌頁面。",
   "verifiedAt": "2026-12-20"
  },
+ "ohher": {
+  "brand": "OH!HER",
+  "confidence": "high",
+  "evidence": "官方會員頁說明於官網註冊會員並綁定官方LINE電子會員；頁面已開啟確認為OH!HER",
+  "joinLabel": "官網會員註冊與LINE綁定說明",
+  "joinUrl": "https://www.ohher.co/pages/member-privileges",
+  "kind": "web",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
  "pastaapepe": {
   "brand": "Pasta à Pepe 佩佩奶奶大份量義大利麵",
   "confidence": "high",
@@ -819,6 +879,16 @@
   "note": "晴木官方門市頁明確標示「加入會員」並連至 Ocard 會員加入頁，頁面同時顯示晴木千層豬排品牌與官方公司資訊。",
   "verifiedAt": "2026-12-17"
  },
+ "qingqingyidali": {
+  "brand": "請請義大利餐廳",
+  "confidence": "high",
+  "evidence": "Ocard邀請頁標題「宜大立餐飲集團」，載明下載Ocard領電子會員卡享有入會及生日等多項好禮（已開啟確認）",
+  "joinLabel": "宜大立餐飲集團Ocard會員",
+  "joinUrl": "https://ocard.co/W/lQqWzl?m=invite_page&t=ocard_blog",
+  "kind": "ocard",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
  "qingxinfuquan": {
   "brand": "清心福全",
   "confidence": "high",
@@ -838,6 +908,16 @@
   "kind": "line",
   "note": "丘森茶室官方網站明確標示「掃碼加入丘森」並連至 @chosen.tea，該 LINE 官方帳號頁亦顯示品牌名稱與會員集點功能。",
   "verifiedAt": "2026-12-17"
+ },
+ "rouzhishi": {
+  "brand": "肉執事 Meat Butler",
+  "confidence": "high",
+  "evidence": "Ocard邀請頁已開啟，頁面標題「肉執事單人燒肉 MEATBUTLER」、載歡迎加入肉執事及入會與生日好禮；官方FAQ亦載同一邀請連結",
+  "joinLabel": "Ocard加入肉執事會員",
+  "joinUrl": "https://ocard.co/W/mDvK7l?m=invite_page&t=ocard_blog",
+  "kind": "ocard",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
  },
  "saboten": {
   "brand": "勝博殿",
@@ -898,6 +978,16 @@
   "kind": "web",
   "note": "山鯨燒肉官方會員禮遇頁明確提供此 Ocard 連結，註冊即可加入鯨牌粉絲會員。",
   "verifiedAt": "2026-12-17"
+ },
+ "shaopingzi": {
+  "brand": "燒瓶子。大肆の鍋",
+  "confidence": "high",
+  "evidence": "2026-12-20開啟Ocard邀請頁，頁面標示「燒瓶子大肆の鍋」並說明下載Ocard領電子會員卡享入會及生日好禮",
+  "joinLabel": "Ocard加入燒瓶子大肆の鍋會員",
+  "joinUrl": "https://ocard.co/W/lNDBBm?m=invite_page&t=ocard_blog",
+  "kind": "ocard",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
  },
  "shengmalisunmerry": {
   "brand": "聖瑪莉 SUNMERRY",
@@ -1109,6 +1199,16 @@
   "note": "小時厚牛排官方 LINE 頁面明確顯示品牌名稱，並說明加入 LINE 會員及點餐系統會員可累積會員點數。",
   "verifiedAt": "2026-12-17"
  },
+ "xiaoxiaomai": {
+  "brand": "小小麥 Komugis",
+  "confidence": "high",
+  "evidence": "LINE官方帳號頁標題為小小麥 Komugis（搜尋結果核實，開啟遇429）",
+  "joinLabel": "加入小小麥LINE官方帳號",
+  "joinUrl": "https://page.line.me/471rzukc",
+  "kind": "line",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
  "xichen": {
   "brand": "喜辰港式點心茶餐廳",
   "confidence": "high",
@@ -1128,6 +1228,26 @@
   "kind": "line",
   "note": "享享鍋物官方網站的加入好友入口連至已驗證、名稱為「享享鍋物」的 LINE 官方帳號，可直接加入會員。",
   "verifiedAt": "2026-12-17"
+ },
+ "xiequanjiafu": {
+  "brand": "鞋全家福",
+  "confidence": "high",
+  "evidence": "App Store頁標題為鞋全家福App、供應商三商行（搜尋結果核實，開啟遇429）；官網會員頁亦載明下載App註冊享電子折價券、生日當月生日購物金",
+  "joinLabel": "下載鞋全家福App",
+  "joinUrl": "https://apps.apple.com/tw/app/%E9%9E%8B%E5%85%A8%E5%AE%B6%E7%A6%8F/id1176828173?l=en-GB",
+  "kind": "app",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
+ },
+ "xingangchacanting": {
+  "brand": "新港茶餐廳",
+  "confidence": "high",
+  "evidence": "Ocard邀請頁標題「大品餐飲集團會員招募中」，載明集團各品牌門市集點並享有生日禮（已開啟確認）",
+  "joinLabel": "大品餐飲集團Ocard會員",
+  "joinUrl": "https://ocard.co/w/7Zo97x?m=invite_page&s=x0BORZ",
+  "kind": "ocard",
+  "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
+  "verifiedAt": "2026-12-20"
  },
  "yakiniku": {
   "brand": "焼肉 LIKE",
