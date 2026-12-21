@@ -6,8 +6,8 @@ BT = 'BEAUTY 美人圈'
 BTU = 'https://www.beauty321.com/post/73819'
 SS = '食尚玩家'
 SSU = 'https://supertaste.tvbs.com.tw/food/361436'
-JC = 'Janet Chen 部落格｜銷魂麵舖'
-JCU = 'https://janetchen0707.com/xinzhuang-honhui-master-spicy-plus/'
+JC = 'Janet Chen 部落格｜2026壽星生日優惠懶人包'
+JCU = 'https://janetchen0707.com/birthday-deals-taiwan/'
 
 OFFERS = [
     # ---------- 速食 ----------
@@ -53,8 +53,7 @@ OFFERS = [
     ('yuanshao', '原燒 日式燒肉', 'bbq', '生日當天多人套餐 85 折；非當日送松阪豬玫瑰花', '需王品瘋美食 APP 生日券＋證件', ['member', 'birthday'], SS, SSU, '原燒', '原燒'),
     # ---------- 麵食炸雞 ----------
     ('sanchuang', '三商巧福', 'noodle', '原汁牛肉麵＋燙青菜＋飲料買一送一；三商炸雞買雞腿送雞柳條', '需三商 i 美食卡 APP', ['bogo', 'member'], TH, THU, '三商巧福', '三商巧福'),
-    ('xiaohun', '銷魂麵舖', 'noodle', '當月壽星憑會員生日券，NT.318套餐買一送一，再送乾拌麵一包', '當月壽星，需 Ocard 會員，憑券兌換；套餐超出 NT.318 部分補差額', ['member'], JC, JCU, '銷魂麵舖', '銷魂'),
-    ('dashixiong', '大師兄牛肉麵', 'noodle', '牛肉麵買一送一＋拌麵 1 包', '當月壽星，需會員', ['bogo', 'member'], TH, THU, '大師兄牛肉麵', '大師兄'),
+    ('xiaohun', '大師兄銷魂麵舖', 'noodle', '當月壽星 Ocard 生日券：318元套餐買一送一＋拌麵1包免消費兌換', '需加入 Ocard 會員憑券兌換；套餐面額與補差額方式依門市券面為準（PLUS／機場店面額不同）', ['month', 'member', 'bogo', 'free'], JC, JCU, '大師兄銷魂麵舖', '銷魂'),
     ('fushengting', '福勝亭', 'noodle', '牛肉麵買一送一＋註冊禮燙青菜', '當月壽星，需會員', ['bogo', 'member'], TH, THU, '福勝亭', '福勝亭'),
     ('zhoudafu', '粥大福', 'noodle', '買一送一（可不同口味，送低價者）', '當月壽星，需會員', ['bogo', 'member'], TH, THU, '粥大福', '粥大福'),
     # ---------- 甜點麵包 ----------
