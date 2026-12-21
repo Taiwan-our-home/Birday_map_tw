@@ -136,7 +136,7 @@ NEW = [
 
     # ---------- 中式／台式／特色 ----------
     ('yabikitchen', 'YABI KITCHEN', 'world', '會員生日禮甜點券＋美食金', '需會員，當月壽星', ['month', 'member'], T4, 'YABI KITCHEN', 'YABI'),
-    ('tianhaoyun', '添好運', 'world', '會員生日禮 88 折＋甜心紅豆包', '需會員，當月壽星', ['month', 'member'], T4, '添好運', '添好運'),
+    ('tianhaoyun', '添好運', 'world', 'Ocard會員生日禮：內用折抵100元＋添好運流沙包1份', '當月壽星，需加入Ocard會員憑券兌換；100元抵用券限內用，流沙包任一消費可換、內用外帶皆可，依App券面為準', ['month', 'member', 'free'], ('Janet Chen 部落格｜2026壽星生日優惠懶人包', 'https://janetchen0707.com/birthday-deals-taiwan/'), '添好運', '添好運'),
     ('letian', '樂天皇朝', 'world', '會員生日禮送壽星小籠包 6 顆', '需會員，當月壽星', ['month', 'member'], T4, '樂天皇朝', '樂天'),
     ('diandianxin', '點點心', 'world', '會員生日禮，滿 900 元可折抵 300 元', '需會員，滿 900 元', ['month', 'member'], T4, '點點心', '點點心'),
     ('mingshuiran', '明水然・樂', 'world', '當月壽星招待生日蛋糕', '當月壽星', ['month'], T4, '明水然', '明水然'),

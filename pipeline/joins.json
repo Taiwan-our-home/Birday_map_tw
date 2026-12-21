@@ -149,16 +149,6 @@
   "note": "蕭貪日記3星批次查證（2026-12-20），連結已開啟確認品牌名稱。",
   "verifiedAt": "2026-12-20"
  },
- "dashixiong": {
-  "brand": "大師兄牛肉麵",
-  "confidence": "high",
-  "evidence": "https://link.ocard.co/mhMUR",
-  "joinLabel": "加入大師兄會員",
-  "joinUrl": "https://link.ocard.co/mhMUR",
-  "kind": "web",
-  "note": "Ocard 官方會員頁明確顯示大師兄銷魂麵鋪與大師兄餐飲集團，可輸入手機加入會員並下載 Ocard App 領取電子會員卡及生日好禮。",
-  "verifiedAt": "2026-12-17"
- },
  "decathlon": {
   "brand": "迪卡儂 Decathlon",
   "confidence": "high",
