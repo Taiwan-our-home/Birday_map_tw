@@ -4,6 +4,19 @@
   // 「與我聯絡」按鈕連到的 Notion 表單網址（Notion 表單「分享」→ 複製連結後貼在這裡）
   var CONTACT_FORM_URL = 'https://heady-beginner-fc6.notion.site/432fc93384c7816991edc92d3a238ab4';
 
+  // 匿名流量統計：只送事件名稱與品牌 id 等聚合計數欄位，不用 cookie、不收集個人資料。
+  // 失敗一律靜默，絕不影響地圖功能。端點見 worker/index.js 的 /api/event。
+  function track(event, props) {
+    try {
+      var body = JSON.stringify(Object.assign({ event: event }, props || {}));
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/event', new Blob([body], { type: 'application/json' }));
+      } else if (window.fetch) {
+        fetch('/api/event', { method: 'POST', body: body, keepalive: true, headers: { 'content-type': 'application/json' } }).catch(function () {});
+      }
+    } catch (e) { /* 統計失敗不影響使用 */ }
+  }
+
   var DATA = window.BDAY_DATA;
   var CATS = DATA.cats;
   var CATMAP = {};
@@ -311,7 +324,7 @@
   function memberHTML(offer, compact) {
     if (offer.tags.indexOf('member') === -1) return '';
     if (offer.joinUrl) {
-      return '<div class="member-cta"><a class="join-go" href="' + offer.joinUrl + '" target="_blank" rel="noopener">' +
+      return '<div class="member-cta"><a class="join-go" data-track="join_click" data-brand="' + offer.id + '" href="' + offer.joinUrl + '" target="_blank" rel="noopener">' +
         '<b>加入會員</b><span>' + (offer.joinLabel || '前往官方入會頁') + ' \u2197</span></a>' +
         (compact ? '' : '<small>生日優惠多半要提前加入會員，建議生日前就先加入</small>') + '</div>';
     }
@@ -345,7 +358,7 @@
     var dir = near ? gmapsDir(near.pt) : gmapsSearch(offer);
     var extra = near && offer.points.length > 1
       ? '<a href="#" data-more="' + offer.id + '">在地圖看 ' + offer.points.length + ' 間</a>'
-      : '<a href="' + gmapsSearch(offer) + '" target="_blank" rel="noopener">查分店</a>';
+      : '<a data-track="navigate_click" data-brand="' + offer.id + '" href="' + gmapsSearch(offer) + '" target="_blank" rel="noopener">查分店</a>';
     return '' +
       '<div class="pop" style="--c:' + cat.color + '">' +
         '<div class="pop-top">' +
@@ -356,12 +369,12 @@
         '<div class="pop-tags">' + tagsHTML(offer) + '</div>' +
         '<p class="pop-cond">' + offer.cond + '</p>' +
         memberHTML(offer, true) +
-        (near ? '<p class="pop-addr">📍 <a href="' + gmapsPlace(near.pt) + '" target="_blank" rel="noopener">' + (near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
-        '<p class="pop-src">出處：<a href="' + offer.srcUrl + '" target="_blank" rel="noopener">' + offer.srcLabel + '</a>' +
+        (near ? '<p class="pop-addr">📍 <a data-track="navigate_click" data-brand="' + offer.id + '" href="' + gmapsPlace(near.pt) + '" target="_blank" rel="noopener">' + (near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
+        '<p class="pop-src">出處：<a data-track="source_click" data-brand="' + offer.id + '" href="' + offer.srcUrl + '" target="_blank" rel="noopener">' + offer.srcLabel + '</a>' +
           (offer.points.length ? ' · <a href="#" data-branches="' + offer.id + '">共 ' + offer.points.length + ' 間分店</a>' : '') +
           (offer.verified ? '<span class="pop-verified" title="入會連結最後一次確認的日期">・入會連結 ' + esc(offer.verified) + ' 確認</span>' : '') + '</p>' +
         '<div class="pop-actions">' +
-          '<a class="go" href="' + dir + '" target="_blank" rel="noopener">導航過去</a>' +
+          '<a class="go" data-track="navigate_click" data-brand="' + offer.id + '" href="' + dir + '" target="_blank" rel="noopener">導航過去</a>' +
           extra +
         '</div>' +
       '</div>';
@@ -510,7 +523,7 @@
         '</div>' +
         '<p class="pop-addr">📍 ' + (x.p.addr || '地址待補，點導航在 Google 地圖確認') + '</p>' +
         '<div class="pop-actions">' +
-          '<a class="go" href="' + gmapsDir(x.p) + '" target="_blank" rel="noopener">導航過去</a>' +
+          '<a class="go" data-track="navigate_click" data-brand="' + branchZoomOffer.id + '" href="' + gmapsDir(x.p) + '" target="_blank" rel="noopener">導航過去</a>' +
         '</div>' +
       '</div>', { maxWidth: 270 });
     branchZoomMarker.addTo(map);
@@ -533,7 +546,7 @@
         '<div class="branch-main"><b>' + name + '</b>' +
         '<span>' + (x.p.addr || '地址待補（Google 地圖可查）') + '</span></div>' +
         '<div class="branch-side"><em>' + fmtDist(x.d) + '</em>' +
-        '<a href="' + gmapsDir(x.p) + '" target="_blank" rel="noopener">導航</a></div>' +
+        '<a data-track="navigate_click" data-brand="' + offer.id + '" href="' + gmapsDir(x.p) + '" target="_blank" rel="noopener">導航</a></div>' +
       '</div>';
     }).join('');
     branchPanel.classList.add('show');
@@ -558,7 +571,7 @@
       ? fmtDist(item.near.d) + ' · ' + cityOf(item.near.pt)
       : (o.note || '需線上查詢門市');
     var extra = item.near ? '' :
-      '<a class="card-link" href="' + gmapsSearch(o) + '" target="_blank" rel="noopener">在 Google 地圖查附近分店 ↗</a>';
+      '<a class="card-link" data-track="navigate_click" data-brand="' + o.id + '" href="' + gmapsSearch(o) + '" target="_blank" rel="noopener">在 Google 地圖查附近分店 ↗</a>';
     var regionTag = o.region && o.region !== '全台' ? '<span class="region">' + o.region + '專屬</span>' : '';
     var count = o.points.length
       ? '<button class="card-count" data-branches="' + o.id + '" type="button">共 ' + o.points.length + ' 間分店</button>'
@@ -574,7 +587,7 @@
         '<p class="card-cond">' + o.cond + '</p>' +
         '<div class="card-tags">' + tagsHTML(o) + '</div>' +
         memberHTML(o) +
-        '<div class="card-foot"><a class="card-src" href="' + o.srcUrl + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + o.srcLabel + '</span>' + count + '</div>' +
+        '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + o.id + '" href="' + o.srcUrl + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + o.srcLabel + '</span>' + count + '</div>' +
         extra +
       '</div>';
   }
@@ -585,7 +598,7 @@
     var withStores = items.filter(function (it) { return it.near; });
     var noStores = items.filter(function (it) { return !it.near; });
     var html = '';
-    html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。' + (DATA.updated ? '<br><small>資料更新：' + esc(DATA.updated) + '</small>' : '') + '</div>';
+    html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。本站只做匿名流量統計（例如各品牌被查看、入會連結被點擊的次數），不收集個人資料。' + (DATA.updated ? '<br><small>資料更新：' + esc(DATA.updated) + '</small>' : '') + '</div>';
     withStores.forEach(function (item, i) { html += cardHTML(item, i + 1); });
     if (!items.length) html += '<p class="empty">' + (state.q ? '找不到符合的優惠，換個關鍵字試試。' : '這個組合沒有符合的優惠，換個條件試試。') + '</p>';
     if (noStores.length) {
@@ -623,6 +636,7 @@
     if (history.replaceState) history.replaceState(null, '', '#' + id);
     var near = nearestFor(offer);
     if (!near) {
+      track('card_open', { brand: id });
       toast(offer.brand + ' 沒有門市座標，請用卡片上的地圖連結查詢');
       return;
     }
@@ -721,10 +735,20 @@
     var clearBtn = document.getElementById('searchClear');
     if (!input) return;
     var timer = null;
+    var trackTimer = null;
+    var lastTrackedQ = '';
     function apply() {
       state.q = normSearch(input.value);
       clearBtn.hidden = !input.value;
       render();
+      // 搜尋詞統計：停下來 800ms 才送一次，避免逐字灌水；含 0 結果（待補清單來源）
+      clearTimeout(trackTimer);
+      if (state.q && state.q !== lastTrackedQ) {
+        trackTimer = setTimeout(function () {
+          lastTrackedQ = state.q;
+          track('search', { term: state.q.slice(0, 40), results: visibleOffers().length });
+        }, 800);
+      }
     }
     input.addEventListener('input', function () {
       clearBtn.hidden = !input.value;
@@ -775,6 +799,11 @@
   }
 
   function bindUI() {
+    // 入會／導航／出處連結點擊：統一用 data-track 屬性委派計數
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('[data-track]') : null;
+      if (a) track(a.getAttribute('data-track'), { brand: a.getAttribute('data-brand') || '' });
+    });
     window.addEventListener('resize', function () { map.invalidateSize(); });
     setTimeout(function () { map.invalidateSize(); }, 600);
     if (window.ResizeObserver) {
@@ -808,6 +837,7 @@
     });
 
     document.getElementById('shareBtn').addEventListener('click', function () {
+      track('share_click');
       var data = {
         title: '生日優惠地圖',
         text: '台灣壽星生日優惠，地圖上就近找、一鍵導航，每筆都附出處。',
@@ -942,6 +972,7 @@
       setTimeout(ensurePopupVisible, 30);
       var id = src && src.__offerId;
       if (id) {
+        track('card_open', { brand: id });
         state.sel = id;
         markCard();
         var card = listEl.querySelector('.card[data-id="' + id + '"]');
@@ -964,6 +995,10 @@
     if (!state.located && !state.sel) goTo(state.ref.lat, state.ref.lng, 14);
   }, 700);
 
+  track('pageview', {
+    ref: document.referrer ? (function () { try { return new URL(document.referrer).hostname; } catch (e) { return ''; } })() : '',
+    device: window.innerWidth < 900 ? 'mobile' : 'desktop'
+  });
   buildChips();
   buildCitySelect();
   buildSearch();

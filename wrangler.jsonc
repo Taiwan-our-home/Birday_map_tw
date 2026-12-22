@@ -11,11 +11,12 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // 只有 /data.js 先經過 Worker 限流；其他路徑仍是純靜態，不增加延遲。
-    "run_worker_first": ["/data.js"],
+    // /data.js 先經過 Worker 限流、/api/event 是匿名統計端點；其他路徑仍是純靜態。
+    "run_worker_first": ["/data.js", "/api/event"],
     "not_found_handling": "none"
   },
   // data.js 限流：同一 IP 每 60 秒 30 次（見 worker/index.js）
+  // 統計事件限流：同一 IP 每 60 秒 60 次，超過就丟棄，避免計數被灌水
   "ratelimits": [
     {
       "name": "DATA_LIMITER",
@@ -24,6 +25,25 @@
         "limit": 30,
         "period": 60
       }
+    },
+    {
+      "name": "EVENT_LIMITER",
+      "namespace_id": "2302",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    }
+  ],
+  // 匿名流量統計的聚合計數存 D1（只存日期／事件／品牌次數，不存個資）。
+  // database_id 為 Van 的 Cloudflare 帳戶中 birday-analytics 資料庫的 id。
+  // 預覽站不繼承頂層 bindings，統計端點在預覽站靜默回 204。
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "birday-analytics",
+      "database_id": "d3db9f12-d484-49db-b76a-40e820c404a4",
+      "migrations_dir": "worker/migrations"
     }
   ],
   // PR 預覽（Workers Builds 對非 main 分支跑 wrangler preview）：
