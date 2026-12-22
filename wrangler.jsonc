@@ -36,14 +36,13 @@
     }
   ],
   // 匿名流量統計的聚合計數存 D1（只存日期／事件／品牌次數，不存個資）。
-  // ⚠️ database_id 是 placeholder：Van 在 Cloudflare 後台建立 D1 資料庫
-  // （名稱 birday-analytics）後，把真正的 database id 填進來才能 merge，
-  // 否則正式部署會失敗。預覽站不繼承頂層 bindings，不受影響。
+  // database_id 為 Van 的 Cloudflare 帳戶中 birday-analytics 資料庫的 id。
+  // 預覽站不繼承頂層 bindings，統計端點在預覽站靜默回 204。
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "birday-analytics",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "d3db9f12-d484-49db-b76a-40e820c404a4",
       "migrations_dir": "worker/migrations"
     }
   ],
