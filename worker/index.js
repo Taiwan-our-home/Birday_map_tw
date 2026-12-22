@@ -1,18 +1,118 @@
-// 生日優惠地圖 Taiwan：data.js 限流。
+// 生日優惠地圖 Taiwan：data.js 限流 + 匿名流量統計。
 //
 // 靜態網站本來就是公開的，這個 Worker 不是「防盜」，而是讓「整份資料一次抓走」變慢：
 // 同一 IP 每分鐘最多拿 30 次 data.js（一般使用者一次瀏覽只用 1 次，換頁也只會讀快取）。
 // 超過就回 429，並在回應裡註明出處要求。
 //
-// 只有 /data.js 會進來這裡（見 wrangler.jsonc 的 assets.run_worker_first），
+// /api/event 是同源匿名事件計數：前端用 sendBeacon 送 pageview、search、card_open、
+// join_click、navigate_click、source_click、share_click，Worker 驗證白名單後寫入
+// D1 聚合計數（依日期／事件／品牌），不存 IP、不用 cookie、不收集個人資料。
+// 目的是知道有多少人用、哪些品牌被查看與點擊，之後才能向品牌證明價值。
+//
+// 只有 /data.js 與 /api/event 會進來這裡（見 wrangler.jsonc 的 assets.run_worker_first），
 // 其他頁面與資源仍是純靜態，不增加延遲。限流是每個 Cloudflare 機房各自計算，屬近似值。
-// 限流服務本身出錯時一律放行，避免網站因為防護而壞掉。
+// 限流或統計服務本身出錯時一律放行／靜默，避免網站因為防護或統計而壞掉。
 
 const LIMIT_PER_MIN = 30;
+
+const EVENTS = new Set([
+  "pageview",
+  "search",
+  "card_open",
+  "join_click",
+  "navigate_click",
+  "source_click",
+  "share_click",
+]);
+// 需要帶品牌 id 的事件
+const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click"]);
+const BRAND_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+const HOST_RE = /^[a-z0-9.-]{1,80}$/i;
+const MAX_BODY = 1024;
+
+let tableReady = null;
+function ensureTable(db) {
+  if (!tableReady) {
+    tableReady = db
+      .prepare(
+        `CREATE TABLE IF NOT EXISTS event_counts (
+           day TEXT NOT NULL,
+           event TEXT NOT NULL,
+           brand TEXT NOT NULL DEFAULT '',
+           dim TEXT NOT NULL DEFAULT '',
+           dim2 TEXT NOT NULL DEFAULT '',
+           count INTEGER NOT NULL DEFAULT 0,
+           PRIMARY KEY (day, event, brand, dim, dim2)
+         )`,
+      )
+      .run()
+      .catch(() => {
+        tableReady = null; // 下次請求再試
+      });
+  }
+  return tableReady;
+}
+
+function taipeiDay() {
+  // en-CA 格式為 YYYY-MM-DD；以台灣日期切分，方便之後出月報
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" }).format(new Date());
+}
+
+async function handleEvent(request, env) {
+  const noContent = new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+  if (request.method !== "POST") {
+    return new Response(null, { status: 405, headers: { allow: "POST", "cache-control": "no-store" } });
+  }
+  // 預覽站不繼承頂層 bindings（沒有 DB／EVENT_LIMITER）：靜默放行，不擋預覽
+  if (!env.DB) return noContent;
+  try {
+    if (env.EVENT_LIMITER) {
+      const ip = request.headers.get("cf-connecting-ip") || "unknown";
+      const { success } = await env.EVENT_LIMITER.limit({ key: ip });
+      if (!success) return noContent; // 超過頻率就丟棄，不回錯誤避免前端重試
+    }
+    const text = await request.text();
+    if (!text || text.length > MAX_BODY) return noContent;
+    const body = JSON.parse(text);
+    const event = body && body.event;
+    if (!EVENTS.has(event)) return noContent;
+
+    let brand = "";
+    if (BRAND_EVENTS.has(event)) {
+      brand = typeof body.brand === "string" ? body.brand : "";
+      if (!BRAND_RE.test(brand)) return noContent;
+    }
+    let dim = "";
+    let dim2 = "";
+    if (event === "pageview") {
+      dim = typeof body.ref === "string" && HOST_RE.test(body.ref) ? body.ref.toLowerCase() : "direct";
+      dim2 = body.device === "mobile" || body.device === "desktop" ? body.device : "";
+    } else if (event === "search") {
+      dim = typeof body.term === "string" ? body.term.trim().slice(0, 40) : "";
+      if (!dim) return noContent;
+      const n = Number(body.results);
+      dim2 = Number.isFinite(n) && n >= 0 && n <= 10000 ? String(Math.floor(n)) : "";
+    }
+
+    await ensureTable(env.DB);
+    await env.DB.prepare(
+      `INSERT INTO event_counts (day, event, brand, dim, dim2, count) VALUES (?, ?, ?, ?, ?, 1)
+       ON CONFLICT (day, event, brand, dim, dim2) DO UPDATE SET count = count + 1`,
+    )
+      .bind(taipeiDay(), event, brand, dim, dim2)
+      .run();
+  } catch (_) {
+    // 統計失敗靜默，絕不影響使用者
+  }
+  return noContent;
+}
 
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if (pathname === "/api/event") {
+      return handleEvent(request, env);
+    }
     if (pathname === "/data.js") {
       try {
         const ip = request.headers.get("cf-connecting-ip") || "unknown";
@@ -40,4 +140,3 @@ export default {
     return env.ASSETS.fetch(request);
   },
 };
-
