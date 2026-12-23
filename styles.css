@@ -968,3 +968,30 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
 .pop-addr { margin: 5px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink); }
 .pop-addr a { color: #3F6B52; text-decoration: none; border-bottom: 1px dotted #9DBFA9; }
 .pop-addr a:hover { color: var(--coral); }
+
+/* ---------- 卡片瀏覽 ---------- */
+.browse-btn {
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+  white-space: nowrap;
+}
+.browse-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.browse-strip {
+  display: flex; gap: 10px; overflow-x: auto; padding: 10px 14px 12px;
+  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.browse-strip::-webkit-scrollbar { display: none; }
+.browse-strip[hidden] { display: none; }
+.browse-card {
+  flex: 0 0 78%; max-width: 320px; scroll-snap-align: start; cursor: pointer;
+  background: var(--card); border: 1.5px solid var(--line); border-top: 5px solid var(--c, var(--coral));
+  border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.browse-card.is-sel { border-color: var(--ink); outline: 2px solid var(--mango); }
+.browse-top { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.browse-offer { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.45; }
+.browse-dist { margin: 0; font-size: 12px; color: var(--ink-soft); }
+.browse-go { margin-top: auto; font-size: 12px; font-weight: 700; color: var(--coral); }
+.browse-empty, .browse-more { flex: 0 0 auto; align-self: center; font-size: 13px; color: var(--ink-soft); padding: 0 6px; }
