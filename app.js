@@ -426,6 +426,10 @@
   };
 
   // 查證標示：只有每月查證登記過的才顯示；沒登記＝尚未查證，不顯示、不宣稱
+  function advanceHTML(offer) {
+    // 明示需提前加入會員（advanceJoin，15 筆）才標紅；時機不明不標，避免誤報
+    return offer.advanceJoin ? '<span class="advance-badge">⚠️ 需提前加入</span>' : '';
+  }
   function verificationHTML(offer) {
     var v = offer.verification;
     if (!v) return '';
@@ -490,7 +494,7 @@
           '<div><b>' + offer.brand + '</b><small>' + sub + '</small></div>' +
         '</div>' +
         '<p class="pop-offer">' + offer.offer + '</p>' +
-         '<div class="pop-tags">' + tagsHTML(offer) + verificationHTML(offer) + savingsHTML(offer) + '</div>' +
+         '<div class="pop-tags">' + tagsHTML(offer) + advanceHTML(offer) + verificationHTML(offer) + savingsHTML(offer) + '</div>' +
         '<p class="pop-cond">' + offer.cond + '</p>' +
         memberHTML(offer, true) +
         (near ? '<p class="pop-addr">📍 <a data-track="navigate_click" data-brand="' + offer.id + '" href="' + gmapsPlace(near.pt) + '" target="_blank" rel="noopener">' + (near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
@@ -551,7 +555,7 @@
       var cat = CATMAP[item.o.cat];
       var icon = L.divIcon({
         className: '',
-        html: '<div class="pin' + (state.sel === item.o.id ? ' is-sel' : '') + '" style="--c:' + cat.color + '"><span>' + cat.emoji + '</span></div>',
+        html: '<div class="pin' + (state.sel === item.o.id ? ' is-sel' : '') + (item.o.advanceJoin ? ' advance-join' : '') + '" style="--c:' + cat.color + '"><span>' + cat.emoji + '</span></div>',
         iconSize: [38, 38],
         iconAnchor: [19, 34],
         popupAnchor: [0, -30]
@@ -706,7 +710,7 @@
       ? '<button class="card-count" data-branches="' + o.id + '" type="button">共 ' + o.points.length + ' 間分店</button>'
       : '<span class="card-count">待查門市</span>';
     return '' +
-      '<div class="card' + (state.sel === o.id ? ' is-sel' : '') + '" data-id="' + o.id + '" role="button" tabindex="0" style="--c:' + cat.color + '">' +
+      '<div class="card' + (state.sel === o.id ? ' is-sel' : '') + (o.advanceJoin ? ' advance-join' : '') + '" data-id="' + o.id + '" role="button" tabindex="0" style="--c:' + cat.color + '">' +
         '<div class="card-top">' +
           '<span class="card-emoji">' + cat.emoji + '</span>' +
           '<div class="card-title"><h3>' + o.brand + regionTag + '</h3><p class="dist">' + distTxt + '</p></div>' +
@@ -714,7 +718,7 @@
         '</div>' +
         '<p class="card-offer">' + o.offer + '</p>' +
         '<p class="card-cond">' + o.cond + '</p>' +
-         '<div class="card-tags">' + tagsHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
+         '<div class="card-tags">' + tagsHTML(o) + advanceHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
         (o.savings ? '<p class="savings-basis">' + esc(o.savings.basis) + '（估計值，依條件為準）</p>' : '') +
         memberHTML(o) +
         '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + o.id + '" href="' + o.srcUrl + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + o.srcLabel + '</span>' + count + shareBtnHTML(o) + '</div>' +
@@ -757,7 +761,7 @@
     var noStores = items.filter(function (it) { return !it.near; });
     var html = '';
     html += monthPanelHTML(items);
-    html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。本站只做匿名流量統計（例如各品牌被查看、入會連結被點擊的次數），不收集個人資料。' + (DATA.updated ? '<br><small>資料更新：' + esc(DATA.updated) + '</small>' : '') + '</div>';
+    html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。<b>紅框卡片與紅圈釘子＝明示需提前加入會員</b>，生日前先辦好。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。本站只做匿名流量統計（例如各品牌被查看、入會連結被點擊的次數），不收集個人資料。' + (DATA.updated ? '<br><small>資料更新：' + esc(DATA.updated) + '</small>' : '') + '</div>';
     withStores.forEach(function (item, i) { html += cardHTML(item, i + 1); });
     if (!items.length) html += '<p class="empty">' + (state.q ? '找不到符合的優惠，換個關鍵字試試。' : '這個組合沒有符合的優惠，換個條件試試。') + '</p>';
     if (noStores.length) {
@@ -1143,7 +1147,7 @@
     });
 
     document.getElementById('legendBtn').addEventListener('click', function () {
-      toast('釘子顏色代表類別：' + CATS.map(function (c) { return c.emoji + c.label; }).join(' '));
+      toast('釘子顏色代表類別：' + CATS.map(function (c) { return c.emoji + c.label; }).join(' ') + '；紅色外圈＝需提前加入會員');
     });
 
     showAllBtn.addEventListener('click', function () {

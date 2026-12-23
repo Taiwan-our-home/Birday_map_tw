@@ -205,6 +205,11 @@ console.log('worker events', ['pageview', 'join_click', 'month_mode'].every((e) 
 console.log('app tracks month_mode', fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').indexOf("track('month_mode'") !== -1);
 
 // ---------- 卡片瀏覽已移除（2026-12-24，card_browse 僅 1 次點擊）＋圖釘聚合 ----------
+console.log('advance-join red mark',
+  window.document.querySelectorAll('.card.advance-join').length,
+  'expected', D.filter((o) => o.advanceJoin).length,
+  '| badges', window.document.querySelectorAll('.advance-badge').length,
+  '| legend explains', fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').indexOf('紅色外圈＝需提前加入會員') !== -1);
 console.log('card browse removed',
   !window.document.getElementById('browseBtn'),
   !window.document.getElementById('browseStrip'),
