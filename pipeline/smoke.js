@@ -290,3 +290,14 @@ console.log('mobile full sheet', cssSrc.indexOf('.sheet[data-snap="full"] { tran
   '| js full 98%', appSrc.indexOf('mainH * 0.98') !== -1,
   '| mobile compact topbar', /@media \(max-width: 899px\)[\s\S]*?\.title \{ font-size: 19px/.test(cssSrc),
   '| 100dvh', cssSrc.indexOf('height: 100dvh') !== -1);
+
+// ---------- 網域遷移 birthday.sharendou.com ----------
+console.log('canonical', html.indexOf('<link rel="canonical" href="https://birthday.sharendou.com/" />') !== -1,
+  '| og:url new', html.indexOf('og:url" content="https://birthday.sharendou.com/"') !== -1,
+  '| og:image new', html.indexOf('og:image" content="https://birthday.sharendou.com/og-image.png"') !== -1,
+  '| no old host in index', html.indexOf('joker-23c.workers.dev') === -1);
+console.log('worker redirect', workerSrc.indexOf('OLD_HOST = "birthday-tw.joker-23c.workers.dev"') !== -1,
+  '| 301', workerSrc.indexOf('Response.redirect(NEW_ORIGIN + pathname + url.search, 301)') !== -1,
+  '| api exempt', workerSrc.indexOf('pathname !== "/api/event"') !== -1);
+const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+console.log('wrangler run_worker_first all', wranglerSrc.indexOf('"run_worker_first": true') !== -1);

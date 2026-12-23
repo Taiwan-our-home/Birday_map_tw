@@ -8,14 +8,14 @@
 // 用法：
 //   node pipeline/canary_search.js            人類看的摘要
 //   node pipeline/canary_search.js --json     輸出 JSON（給 workflow 用）
-// 環境變數：SITE_HOST（預設 birthday-tw.joker-23c.workers.dev）、NO_ARCHIVE=1 不存 Wayback
+// 環境變數：SITE_HOST（預設 birthday.sharendou.com）、NO_ARCHIVE=1 不存 Wayback
 
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
 const CANARY = JSON.parse(fs.readFileSync(path.join(__dirname, "canary.json"), "utf8")).value;
-const SITE_HOST = process.env.SITE_HOST || "birthday-tw.joker-23c.workers.dev";
+const SITE_HOST = process.env.SITE_HOST || "birthday.sharendou.com";
 const JSON_OUT = process.argv.includes("--json");
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";

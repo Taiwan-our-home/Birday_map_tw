@@ -122,9 +122,19 @@ async function handleEvent(request, env) {
   return noContent;
 }
 
+const OLD_HOST = "birthday-tw.joker-23c.workers.dev";
+const NEW_ORIGIN = "https://birthday.sharendou.com";
+
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname } = url;
+    // 舊網址永久轉址到自有網域（2026-12-24 遷移）：保留路徑與查詢字串；
+    // #hash 不會送到伺服器，由瀏覽器在轉址後自動保留，分享連結 /#id 不受影響。
+    // /api/event 例外不轉：舊頁面快取送出的統計 POST 經 301 會被改成 GET 而遺失。
+    if (url.hostname === OLD_HOST && pathname !== "/api/event") {
+      return Response.redirect(NEW_ORIGIN + pathname + url.search, 301);
+    }
     if (pathname === "/api/event") {
       return handleEvent(request, env);
     }
@@ -135,7 +145,7 @@ export default {
         if (!success) {
           return new Response(
             JSON.stringify({
-              error: "請求太頻繁，請一分鐘後再試。資料整理自公開來源，轉載請註明出處：https://birthday-tw.joker-23c.workers.dev/",
+              error: "請求太頻繁，請一分鐘後再試。資料整理自公開來源，轉載請註明出處：https://birthday.sharendou.com/",
             }),
             {
               status: 429,

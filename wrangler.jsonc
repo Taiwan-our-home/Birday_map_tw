@@ -11,8 +11,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // /data.js 先經過 Worker 限流、/api/event 是匿名統計端點；其他路徑仍是純靜態。
-    "run_worker_first": ["/data.js", "/api/event"],
+    // 所有請求先經過 Worker：舊網址 301 轉址、/data.js 限流、/api/event 匿名統計；
+    // 其餘路徑由 Worker 直接回傳靜態資產（env.ASSETS），行為與純靜態相同。
+    "run_worker_first": true,
     "not_found_handling": "none"
   },
   // data.js 限流：同一 IP 每 60 秒 30 次（見 worker/index.js）
