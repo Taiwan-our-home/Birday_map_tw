@@ -642,7 +642,8 @@
       '<a href="https://www.threads.com/@ttzz.12.80/post/DghlmDQk1_8" target="_blank" rel="noopener" style="color:#FF5A5F">ttzz.12.80 懶人包</a>、' +
       '<a href="https://www.threads.com/@record.food_j/post/DV29V8SkqBz" target="_blank" rel="noopener" style="color:#FF5A5F">record.food_j</a>、' +
       '<a href="https://www.beauty321.com/post/73819" target="_blank" rel="noopener" style="color:#FF5A5F">BEAUTY 美人圈</a>、' +
-      '<a href="https://supertaste.tvbs.com.tw/food/361436" target="_blank" rel="noopener" style="color:#FF5A5F">食尚玩家</a>。</div>';
+      '<a href="https://supertaste.tvbs.com.tw/food/361436" target="_blank" rel="noopener" style="color:#FF5A5F">食尚玩家</a>。<br>' +
+      '地圖免費開放，維護與每月查證靠大家支持：<a href="https://vocus.cc/pay/donate/@jokerandsharen?donateSourceType=exclusiveLink" target="_blank" rel="noopener" style="color:#FF5A5F">支持地圖維護（方格子贊助）</a>，金額用途公開。</div>';
     listEl.innerHTML = html;
 
     listTitle.textContent = state.located ? '離你最近' : '離' + state.refName + '最近';
