@@ -70,6 +70,7 @@
     q: '',
     sel: null,
     picking: false,
+    browse: false, // 卡片瀏覽條開關
     month: 0 // 生日月份 1–12，0＝未設定；只存 localStorage，不離開裝置
   };
   try {
@@ -95,6 +96,8 @@
 
   var pinLayer = L.markerClusterGroup({
     maxClusterRadius: 46,
+    chunkedLoading: true, // 分批載入釘子，避免一次塞入卡住手機
+    removeOutsideVisibleBounds: true,
     spiderfyOnMaxZoom: true,
     showCoverageOnHover: false,
     zoomToBoundsOnClick: true,
@@ -596,6 +599,10 @@
     Array.prototype.forEach.call(listEl.querySelectorAll('.card'), function (el) {
       el.classList.toggle('is-sel', el.getAttribute('data-id') === state.sel);
     });
+    var strip = document.getElementById('browseStrip');
+    if (strip) Array.prototype.forEach.call(strip.querySelectorAll('.browse-card'), function (el) {
+      el.classList.toggle('is-sel', el.getAttribute('data-id') === state.sel);
+    });
   }
 
   function cardHTML(item, rank) {
@@ -654,6 +661,35 @@
       '</div>';
   }
 
+
+  // 卡片瀏覽：橫向滑動的精簡卡片（跟隨目前篩選與排序），點卡片跳地圖定位。
+  // 只取前 60 筆有門市的，避免 DOM 過重；完整清單在下方。
+  var BROWSE_MAX = 60;
+  function renderBrowse(items) {
+    var strip = document.getElementById('browseStrip');
+    if (!strip) return;
+    strip.hidden = !state.browse;
+    if (!state.browse) { strip.innerHTML = ''; return; }
+    var withStores = items.filter(function (it) { return it.near; }).slice(0, BROWSE_MAX);
+    if (!withStores.length) {
+      strip.innerHTML = '<p class="browse-empty">這個篩選下沒有可定位的優惠卡片。</p>';
+      return;
+    }
+    strip.innerHTML = withStores.map(function (item) {
+      var o = item.o;
+      var cat = CATMAP[o.cat];
+      return '<div class="browse-card' + (state.sel === o.id ? ' is-sel' : '') + '" data-id="' + o.id + '" role="button" tabindex="0" style="--c:' + cat.color + '">' +
+        '<div class="browse-top"><span class="card-emoji">' + cat.emoji + '</span><b>' + esc(o.brand) + '</b></div>' +
+        '<p class="browse-offer">' + esc(o.offer) + '</p>' +
+        '<p class="browse-dist">' + fmtDist(item.near.d) + ' · ' + cityOf(item.near.pt) + ' · 共 ' + o.points.length + ' 間</p>' +
+        '<div class="card-tags">' + tagsHTML(o) + verificationHTML(o) + '</div>' +
+        memberHTML(o, true) +
+        '<span class="browse-go">點卡片看地圖定位 ↓</span>' +
+      '</div>';
+    }).join('') + (items.filter(function (it) { return it.near; }).length > BROWSE_MAX
+      ? '<p class="browse-more">先顯示最近 ' + BROWSE_MAX + ' 張，完整清單在下方</p>' : '');
+  }
+
   function render() {
     var items = visibleOffers();
     drawPins(items);
@@ -679,6 +715,7 @@
       '<a href="https://supertaste.tvbs.com.tw/food/361436" target="_blank" rel="noopener" style="color:#FF5A5F">食尚玩家</a>。<br>' +
       '地圖免費開放，維護與每月查證靠大家支持：<a href="https://vocus.cc/pay/donate/@jokerandsharen?donateSourceType=exclusiveLink" target="_blank" rel="noopener" style="color:#FF5A5F">支持地圖維護（方格子贊助）</a>，金額用途公開。</div>';
     listEl.innerHTML = html;
+    renderBrowse(items);
 
     listTitle.textContent = state.located ? '離你最近' : '離' + state.refName + '最近';
     var catTxt = activeCatsList().map(function (id) { return CATMAP[id].label; }).join('、');
@@ -945,6 +982,30 @@
       setTimeout(function () { map.invalidateSize(); }, 360);
     });
 
+    var browseBtn = document.getElementById('browseBtn');
+    var browseStrip = document.getElementById('browseStrip');
+    if (browseBtn) browseBtn.addEventListener('click', function () {
+      state.browse = !state.browse;
+      browseBtn.setAttribute('aria-pressed', String(state.browse));
+      browseBtn.classList.toggle('active', state.browse);
+      if (state.browse) track('card_browse', { brand: '' });
+      render();
+      if (state.browse && browseStrip) browseStrip.scrollLeft = 0;
+    });
+    if (browseStrip) {
+      browseStrip.addEventListener('click', function (ev) {
+        if (ev.target.closest('.member-cta a')) return;
+        var card = ev.target.closest('.browse-card');
+        if (card) { track('card_browse', { brand: card.getAttribute('data-id') }); selectOffer(card.getAttribute('data-id')); }
+      });
+      browseStrip.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        if (ev.target.closest('a')) return;
+        var card = ev.target.closest('.browse-card');
+        if (card) { ev.preventDefault(); selectOffer(card.getAttribute('data-id')); }
+      });
+    }
+
     document.getElementById('shareBtn').addEventListener('click', function () {
       track('share_click');
       var data = {
@@ -1086,6 +1147,8 @@
         markCard();
         var card = listEl.querySelector('.card[data-id="' + id + '"]');
         if (card) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        var bcard = document.querySelector('.browse-card[data-id="' + id + '"]');
+        if (bcard) bcard.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
         var offer = DATA.offers.filter(function (o) { return o.id === id; })[0];
         bindPopupActions(offer);
       }

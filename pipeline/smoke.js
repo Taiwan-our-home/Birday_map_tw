@@ -178,3 +178,31 @@ console.log('panel cleared', !window.document.querySelector('.month-panel'),
 const workerSrc = fs.readFileSync(path.join(ROOT, 'worker', 'index.js'), 'utf8');
 console.log('worker events', ['pageview', 'join_click', 'month_mode'].every((e) => workerSrc.indexOf('"' + e + '"') !== -1));
 console.log('app tracks month_mode', fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').indexOf("track('month_mode'") !== -1);
+
+// ---------- 卡片瀏覽＋圖釘聚合 ----------
+const browseBtn = window.document.getElementById('browseBtn');
+const browseStrip = window.document.getElementById('browseStrip');
+console.log('browse strip hidden initially', browseStrip.hidden === true, '| btn pressed', browseBtn.getAttribute('aria-pressed'));
+browseBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+const withStoresN = D.filter((o) => o.points.length > 0).length;
+console.log('browse cards', window.document.querySelectorAll('.browse-card').length, 'expected', Math.min(60, withStoresN),
+  '| strip shown', browseStrip.hidden === false);
+const bc0 = window.document.querySelector('.browse-card');
+const bcId = bc0.getAttribute('data-id');
+bc0.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('browse tap selects', bc0.classList.contains('is-sel'), bcId,
+  '| list card highlighted', window.document.querySelector('.card[data-id="' + bcId + '"]').classList.contains('is-sel'));
+// 篩選跟隨：甜點類別下瀏覽卡數 = min(60, 該類有門市數)
+click('[data-cat="dessert"]');
+const dessertStores = D.filter((o) => o.cat === 'dessert' && o.points.length > 0).length;
+console.log('browse follows filter', window.document.querySelectorAll('.browse-card').length, 'expected', Math.min(60, dessertStores));
+click('[data-cat="all"]');
+browseBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('browse strip hidden after toggle off', browseStrip.hidden === true);
+// 聚合設定與事件白名單（靜態檢查）
+const appSrc = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+console.log('clustering chunked', appSrc.indexOf('chunkedLoading: true') !== -1,
+  '| markerClusterGroup', appSrc.indexOf('markerClusterGroup') !== -1,
+  '| spiderfy', appSrc.indexOf('spiderfyOnMaxZoom: true') !== -1);
+console.log('worker card_browse', workerSrc.indexOf('"card_browse"') !== -1,
+  '| app tracks card_browse', appSrc.indexOf("track('card_browse'") !== -1);
