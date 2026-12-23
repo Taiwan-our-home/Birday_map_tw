@@ -66,6 +66,7 @@
     city: 'tpe',
     cats: {}, // 已選類型（id → true），空物件＝全部；類型之間是 OR
     tags: {},
+    practical: {}, // 實用篩選（不用提前加入／一人也能用／不用證件／只看已查證）：與其他篩選 AND
     q: '',
     sel: null,
     picking: false
@@ -335,12 +336,40 @@
     return CATS.map(function (c) { return c.id; }).filter(function (id) { return !!state.cats[id]; });
   }
 
+  var PRACTICAL_LABEL = {
+    verifiedOnly: '只看已查證',
+    noAdvanceJoin: '不用提前加入',
+    solo: '一人也能用',
+    noId: '不用證件'
+  };
+
+  // 查證標示：只有每月查證登記過的才顯示；沒登記＝尚未查證，不顯示、不宣稱
+  function verificationHTML(offer) {
+    var v = offer.verification;
+    if (!v) return '';
+    var label = {
+      verified: '已查證 ' + v.checkedAt,
+      uncertain: '查不到・不確定 ' + v.checkedAt,
+      changed: '內容已變更 ' + v.checkedAt,
+      delisted: '已下架 ' + v.checkedAt
+    }[v.status];
+    if (!label) return '';
+    return '<span class="ver-badge ver-' + v.status + '" title="' + esc(v.note || '每月查證結果，實際內容以店家公告為準') + '">' + esc(label) + '</span>';
+  }
+
   function visibleOffers() {
     var activeTags = Object.keys(state.tags).filter(function (k) { return state.tags[k]; });
     var activeCats = activeCatsList();
+    var activePractical = Object.keys(state.practical).filter(function (k) { return state.practical[k]; });
     return DATA.offers.filter(function (o) {
       if (activeCats.length && activeCats.indexOf(o.cat) === -1) return false;
       if (activeTags.length && !activeTags.some(function (t) { return o.tags.indexOf(t) > -1; })) return false;
+      for (var i = 0; i < activePractical.length; i++) {
+        var k = activePractical[i];
+        if (k === 'verifiedOnly') {
+          if (!o.verification || o.verification.status !== 'verified') return false;
+        } else if (!o.practical || o.practical.indexOf(k) === -1) return false;
+      }
       if (state.q && normSearch(o.brand + ' ' + o.offer).indexOf(state.q) === -1) return false;
       return true;
     }).map(function (o) {
@@ -366,7 +395,7 @@
           '<div><b>' + offer.brand + '</b><small>' + sub + '</small></div>' +
         '</div>' +
         '<p class="pop-offer">' + offer.offer + '</p>' +
-        '<div class="pop-tags">' + tagsHTML(offer) + '</div>' +
+        '<div class="pop-tags">' + tagsHTML(offer) + verificationHTML(offer) + '</div>' +
         '<p class="pop-cond">' + offer.cond + '</p>' +
         memberHTML(offer, true) +
         (near ? '<p class="pop-addr">📍 <a data-track="navigate_click" data-brand="' + offer.id + '" href="' + gmapsPlace(near.pt) + '" target="_blank" rel="noopener">' + (near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
@@ -585,7 +614,7 @@
         '</div>' +
         '<p class="card-offer">' + o.offer + '</p>' +
         '<p class="card-cond">' + o.cond + '</p>' +
-        '<div class="card-tags">' + tagsHTML(o) + '</div>' +
+        '<div class="card-tags">' + tagsHTML(o) + verificationHTML(o) + '</div>' +
         memberHTML(o) +
         '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + o.id + '" href="' + o.srcUrl + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + o.srcLabel + '</span>' + count + '</div>' +
         extra +
@@ -694,12 +723,22 @@
 
     var tagBox = document.getElementById('tagChips');
     var tagKeys = ['free', 'bogo', 'member', 'birthday', 'month'];
+    var practicalKeys = ['verifiedOnly', 'noAdvanceJoin', 'solo', 'noId'];
     tagBox.innerHTML = tagKeys.map(function (k) {
       return '<button class="chip" data-tag="' + k + '" aria-pressed="false">' + TAG_LABEL[k] + '</button>';
+    }).join('') + practicalKeys.map(function (k) {
+      return '<button class="chip practical" data-practical="' + k + '" aria-pressed="false">' + PRACTICAL_LABEL[k] + '</button>';
     }).join('');
     tagBox.addEventListener('click', function (ev) {
       var btn = ev.target.closest('.chip');
       if (!btn) return;
+      var pk = btn.getAttribute('data-practical');
+      if (pk) {
+        state.practical[pk] = !state.practical[pk];
+        btn.setAttribute('aria-pressed', String(!!state.practical[pk]));
+        render();
+        return;
+      }
       var k = btn.getAttribute('data-tag');
       state.tags[k] = !state.tags[k];
       btn.setAttribute('aria-pressed', String(!!state.tags[k]));

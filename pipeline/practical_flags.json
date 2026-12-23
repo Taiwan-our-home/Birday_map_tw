@@ -1,0 +1,6920 @@
+{
+ "_meta": {
+  "說明": "實用篩選標記，2026-12-23 依 cond/offer/tags 文字推導＋人工複核模糊案例。true=文字證據支持；false=文字明示相反；未列出該旗標=文字不足以判定（不標記，篩選時不通過）。basis 為判定依據。",
+  "flags": {
+   "noAdvanceJoin": "不用提前加入",
+   "solo": "一人也能用",
+   "noId": "不用證件"
+  }
+ },
+ "mcd": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "kfc": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "pizzahut": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "mos": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "chun": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jenjudan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "daming": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "seven": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "longjiao": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jiyuan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "ug": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "sleep5": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "hotpot2202": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "heye": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yimushi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "shier": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "tgmala": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "xiaomengniu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "ruduoduo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "yeren": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "wanke": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jiuwei": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "taigun": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "zhujian": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "ju": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "douniushi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "mii": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "tanzuomali": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "aniki": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：當月送肉品可一人"
+  }
+ },
+ "shaoroutonghua": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shaorouzhong": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yakiniku": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "sensen": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：當月送肉品可一人"
+  }
+ },
+ "dagu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "niujiao": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "人工複核：抵用券可一人使用，同行折扣為加碼"
+  }
+ },
+ "kimurato": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：當日本人5折"
+  }
+ },
+ "yuanshao": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "sanchuang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "xiaohun": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "fushengting": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "zhoudafu": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "ice31": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "puffy": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "beardpapa": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "eggold": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "haochiu": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yuzhenxin": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "santong": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "ladym": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "ladynara": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "tokyo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "nara": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "qingmu": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "wacheng": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "juandoufu": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "leblanc": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xiangshi": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "xiangxiang": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xuji": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "hanlai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "daoyu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "fengfood": {
+  "flags": {
+   "solo": false,
+   "noId": true
+  },
+  "basis": {
+   "solo": "人工複核：4人同行才有免費/半價",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "caesar": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "brother": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "kaida": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "lianshang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "taisugar": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xingxiangdao": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "meifu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：4人同行壽星免費",
+   "noId": "cond明示需證件"
+  }
+ },
+ "ruxi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "garden": {
+  "flags": {
+   "noAdvanceJoin": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）"
+  }
+ },
+ "cosmos": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "fulong": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "shanghai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "chianye": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "wuxianji": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "laosichuan": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "dingwang": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "wulaoguo": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "shuannaiye": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yangguo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "guotainuan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "heiniuwu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "sukiyaki1": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "qiaoshan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jindachu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "gouwo": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "heniushuan": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "qinghuajiao": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jiushao": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "chunxi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jixian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：當月贈禮可一人"
+  }
+ },
+ "harou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "tianjifaye": {
+  "flags": {
+   "solo": false
+  },
+  "basis": {
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "aikaoaidui": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "kkerou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "farrow": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "waqi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "chifuji": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "laoyebbg": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "chaliu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "haohaochirou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "wuma": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "roucifang": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "beicun": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "fridays": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "rencongzhong": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "tangjikede": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "leiyale": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "人工複核：LINE券88折可一人使用",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "tinos": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "zheweitaiai": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "weiduo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "xienxiang": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "wuzangye": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "tianmu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "pengyuan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xiangduck": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "putien": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "fenghe": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "banqian": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jiuxiang": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "longhou": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xiaoshihou": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "guizushijia": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "texasroad": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "lawrys": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "wangpin": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "cayennes": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "mita": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "lebang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "niushi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "godfather": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "ponderosa": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "douniushi-classic": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "chigui": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "sundongbao": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "ippudo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "lemenya": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "menyaittou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yoshinoya": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jisanwa": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "anzu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "kyotokatsugyu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "saboten": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "maojiang": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "sushiexpress": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yayoiken": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "teishoku8": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "osakaou": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "kaneko": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "takagi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "pataijia": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xintai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jingtangchi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "verythai": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "daxin": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xiangtaiduo": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "papaya": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "chutai": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "chutai2": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "lanxiangting": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yabikitchen": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "tianhaoyun": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "letian": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "diandianxin": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "mingshuiran": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "shangcai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "shizhu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xiangshou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "kaifan": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "zhenzhu": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "pintian": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "eryu": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "pokepoke": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yinggelili": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "thechips": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "lezi": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "moer": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "meatup": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "movempick": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "gulage": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "dongshouwan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "qilingsheng": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "dicos": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "dindon": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "wusa": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "shuncheng": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "tosilia": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "mateas": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "chayatohui": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "gui_ji": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "dayuanzi": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "chatime": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "tenren": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "tsujiri": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "cremia": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "haagendazs": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "starbucks": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "u2": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "cashbox": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "holiday": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "kaiyue": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yingui": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "superstar": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xiaorenguo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jiuzu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "eda": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "hala": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "ikea": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "urliving": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "laojing": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "tianma": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "fanqiecunhanbao": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "momoparadise": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "wendinghuangshangj": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "sichuanlongfu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "haoshiduoshuanshua": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "xiaofulimalaguo": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "人工複核：同行8人為上限非門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "zenmala": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "youzhiheniuguowufa": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "haidilaohuoguo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "wenyecairibenshuan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "liuliusuancaiyuzhu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "chaoroushouxishao": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "laohuiweimalayuany": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "huiyedalaosuancaiy": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "qiandourishishuans": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "aguanhuoguo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "kunkunsuancaiyu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "dingshengshiliguow": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "shangjishaorou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "babakoudingjishaor": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "baheheniushaorouzh": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "moshangxintiebanli": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "xiamunixinxiangxie": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "dabutiebanshao": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "haokeshaorou": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "haoxiangshaorou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "nijiangshaorou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "zhaoritangshaorou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jiyeyanshaorouzhua": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shaorouyakinikusho": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "laoqianbei": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jinhuanyuan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：未滿五人壽星8折"
+  }
+ },
+ "luerdaoshaorouzhua": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "19housezhishaoniup": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "19to1xianxuanniupa": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "acutniupaiguan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jiekexiongdiniupai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "chuangyimian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shidikexianshengni": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yushuyuanshishangn": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "chenggongniupai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "wojianiupai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "duoyiniupai": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yangcongniupai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yanniupaiguan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "rusikuijingdianniu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "baoduoyi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "xidiniupai": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "taobanwu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "50loucaf": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jrdongribendafandi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "nagomiheshixiangya": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "taizhonglinjiudian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "taizhongyuyuanhuay": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "taibeijunyuejiudia": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "taibeixilaidengdaf": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "taibeixinbanxierdu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "tainandayuanhuangg": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "tainanyuandongxian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "naluwandajiudianzh": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yilanliliweisiting": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "xinzhufengyixilaid": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "penghufupengxilaid": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jiaoxihanmujiudian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yidahuangjiajiudia": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jinhufandianhuguan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "zhangrongfenghuang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "gaoxiongwanhaojiud": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "ndoo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jingwushengji": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yihuanlamian": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "wanguizhimian": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "wanfankalizhuanmai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "yishilushengshiris": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "mukali": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "lexialamian": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "shuishirishiliaoli": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "wuershousi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "milunjingfanwu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "zhuangshousi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "kaijing": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jinggangshengzheng": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "mofakali": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "mianwuwucang": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "mrpigzhuxianshengh": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jingxinggangshiyin": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "dazhaimenqianguoya": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "dahanmingguohanshi": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "qingyanyueshiliaol": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "bojichacanting": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "taishetaishiliaoli": {
+  "flags": {
+   "solo": false,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond明示同行/人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "gangsoulgangshilia": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "ganglaodagangyinba": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "gangdouchalou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "chaotaicai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "yudoufuhanshiliaol": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "hejichacanting": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "meimeixingangshiyi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "shuchuanxiangsuanc": {
+  "flags": {
+   "solo": false,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond明示同行/人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "qijiaji": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "yuehaochiyuenanlia": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yueyuexinyuenanlia": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jinchunxihanchu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "feijihefen": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "gaoliyuantongpanka": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "21shijifengweiguan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "popeyes": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "bbqchicken": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "sanshangzhaji": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "xiaoyongshidezhouz": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "dezhoumeimozhaji": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "napolipisa": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "lehanbao": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "qiaocunzhaji": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "fadazhaji": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "malizhenpisa": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jiguangxiangxiangj": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "dameilepisa": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "cafenyingkafei": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "teatopdiyiwei": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "camacaf": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "qiusenchashi": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "liushengchayuan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "kebukeshuchenghong": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "wujiahongchabing": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shanqikafeisuo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "chengzhenkafei": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "qingxinfuquan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "chajuchage": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "wanbodaoyuhongcha": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "heiwokafei": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "habibiptisserie": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "paul": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "semeurshengna": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "yizhixuan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "hakenpu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shanguowu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "duonazhidonutes": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shanhaidouhua": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yuqianshangcha": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "mingxingxidiankafe": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "liangshitie": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shengmalisunmerry": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "zijizuohongbeijule": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "ailidangaoellyfami": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "huabimianbaofang": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "boluomianbaobolopa": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "kushengshicoldston": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "xianyuxian": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "e7play": {
+  "flags": {
+   "solo": false
+  },
+  "basis": {
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "escapeholicsmishit": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "funlockfanglegongz": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "muviecinemas": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "singgojuchangpaidu": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "in89haohuayingchen": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "xiangwenxinktv": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "liufucunzhutiyoule": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：壽星票可一人購買",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jianhushanshijie": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "xingjudianktv": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "tangmuxionghuanles": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "huanqiuyingcheng": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yuanxionghaiyanggo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "wanpishijieyesheng": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：壽星票可一人購買",
+   "noId": "cond明示需證件"
+  }
+ },
+ "libaoleyuan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：壽星票可一人購買",
+   "noId": "cond明示需證件"
+  }
+ },
+ "giordano": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "holatelihele": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "owndays": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "dingdingyaoju": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "quanguodianzi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "dashuyaoju": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yidelijiaju": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "baodaoyanjing": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "baoya": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "xiaobeibaihuo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "quchenshi": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "kangshimei": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "chengpin": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "ashoupixie": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "zhongtianwenquandu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "beitouyataifandian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "beitoudadijiudian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "taizhonggangjiudia": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "taibeilaoyedajiudi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "tainanyuandongxian2": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "xianghainayang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "heyifandian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "kendingzhangtanxiu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "naluwandajiudian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "rishengshengjiahew": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "dubaishishangliang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "dongyoujiwenquandu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "fenghuataiyidujiac": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "penghufupengxilaid2": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jiaoxilaoyejiudian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "saerzibaozhuangyua": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jinhufandian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "zhangyuelvzhan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yangmingshantianla": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "marugame": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "muji": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "uniqlo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "yuanshan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "eslitehotel": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "breeze": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "skm": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "monggarden": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "daybyday": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "mandarin": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "shangrilataipei": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "siadu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yoloniku": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "abolang": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "ganbei": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "soto": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "nmst": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "illusion": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "bambi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "fulong_food": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "dayuan_zhuazhou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "meifu_room": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "lohas": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "qianbingwei": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yitouniu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "rizhi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jiaziyuan": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "chaoxiangchang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "heting": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "oz": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "gu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "henlike": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "shanjing": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "happymode": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "boduotianfuluoshan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "lixiaolushouzuohon": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "maoxiaqu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "qingchunaoharuburg": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "ermuyanwuxerzizaow": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "lostandfound": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jiuyang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "lazypastayonglanyi": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "liufuwanyijiudian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "taizhonglifangaime": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "xianwujing": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "pinchuanlan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "yiqi": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "nuanzhaizhuyi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "zhuanyunzhanmaozho": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "qishiyaoyikoucanti": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "badoushifu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "huigeguo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "senchuandongdong": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xianggangfandian": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jinanhuangmenji": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "tongshanjingdenghai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "arenniugabing": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "shijiedoujiang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "changtian": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "kafeinong": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "qiaofuplus": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shilinchufang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻"
+  }
+ },
+ "yixishiguang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "tianjingshaorou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "bengehewu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shaoroushan": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "hongruizhen": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "kenangan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "tandao": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yipinhuadiaoji": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "eightpercentice": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "haoluosuo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "bencunhanshi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "zimujin": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "lishang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "gelatopique": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "zilibingguo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "glofroyo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "maccanti": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "doufucun": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xinniuwo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "hanlaishanghai": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "dianshuilou": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "wangguo": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "fore": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "shuguoyi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yantaizhu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "xiangmutong": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yetang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "laoziguo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "dahewu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jsfoodies": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "magictouch": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "pizzarock": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "guobinyingcheng": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "yanike": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "kuangyiguo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "zheyiguo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "cairibenliaoli": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "lego": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "hutong": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "kazama": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "kaozhuangyuan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：當月壽星本人9折",
+   "noId": "cond明示需證件"
+  }
+ },
+ "yakinikusmile": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "waku": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "sanqi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：當月壽星85折"
+  }
+ },
+ "mala": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "hansheaimer": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "guoranhui": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jiaojiao": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jiduo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shinyehcaishan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jiangmantang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "basekaorou": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "hanjiangxi": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "pushu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shijian": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "lindedianbeef": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "lindediantea": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "xichen": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "qianfang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "honmei": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "sensei": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "pigfriend": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "tianle": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "yangcheng": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "kayili": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "banco": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "chtvip": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "jingchebtp": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "hsuanrifen": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "shichajiang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "dintaifung": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "auntstella": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "starbrands": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "daheyuan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "baiheniupai": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：排餐5折可一人",
+   "noId": "cond明示需證件"
+  }
+ },
+ "mufang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "fuluoli": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "huahuohecha": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "yusizang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "meicun": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "niaojuting": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "zhanlu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "ailingcha": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "hanlaisushi": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "taihu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "qinghuayuan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "人工複核：當月整桌9折可一人"
+  }
+ },
+ "att4fun": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "bellissimo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "gonnaeat": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "noke": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "paindekai": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "pastaapepe": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "liaofanyouji": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "ershixiong": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "dashouqian": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jibixianniang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "lanew": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "uncleshawn": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "sanshanshaorou": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "damodamanzu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xiaoquexing": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "wuyueshiwu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jinriyushi": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "tailangfantuan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "yuxinzhen": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "tongleshiguo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "fangxiamianzi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "mikeba": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shikenuanguo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "jilongchangrong": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "weilexianjing": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "senlinxiaojing": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "sungsung": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "mumuning": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "longoo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jaizhai": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "kitchencreafe": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "sidaimujuchuan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "decathlon": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "xiequanjiafu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "abvbarkitchen": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xiaoxiaomai": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jingheguowu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "bellinipasta": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "ohher": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "qicaiyunnan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "xiaoshitake": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "sizzlove": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "tsujihan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "niuxiaozi": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "pinglushousi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "heshitieban": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "dupain": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "rouzhishi": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "qingqingyidali": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "daotingjiaxiangliao": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "huarihe": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "daotingjiashitang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "suosuo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "meiledi": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": false,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond明示同行/人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "hutao": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "gaolu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "enjidao": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "xingangchacanting": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "leqihuoguo": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "shaopingzi": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "yanan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "hunhun": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "japoli": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "laonebakery": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "lapasta": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "madxiaocanguan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "puzzlekitchen": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "rico": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "skylark": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "duanchunzhen": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "meilixianggang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "kenxiang": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "chunsunbuding": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "hanlinchaguan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "hanlinchazhan": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "hanlinguowu": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "meilihe": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示當月加入/註冊可領",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "liuduaihuofang": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "gongfucha": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "maiweideng": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jitangsang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shieryue": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "zhongqing": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "everrich": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "donq": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "qingniaolvxing": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shaodong": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "huayuelan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "pingguoshu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "laishanyu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jitangdashu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "globalmall": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "godiva": {
+  "flags": {
+   "solo": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻"
+  }
+ },
+ "xiang1010": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "xiang1010shitang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shishixiang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "pasta235": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jiulongcheng": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "bameipopo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "shanchengfanzhuo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "taibeirichang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "baiwushiguang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jingduwangjiang": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "mucha": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "mamijidanzai": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "lurenkafei": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "taiyiniunai": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "mofanbeiguo": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jiuzhennan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "eisenbistro": {
+  "flags": {
+   "noAdvanceJoin": false,
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "noAdvanceJoin": "cond明示需提前加入/註冊",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "greedybeagle": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "laohana": {
+  "flags": {
+   "noAdvanceJoin": true,
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "noAdvanceJoin": "不需會員（無member標籤）",
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "meltingfinger": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "zaoanmeizhicheng": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "zhajidashi": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "laolaichazhan": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "jinchawu": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "taojinguowu": {
+  "flags": {
+   "solo": true,
+   "noId": false
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "cond明示需證件"
+  }
+ },
+ "matcha108": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ },
+ "transitmahei": {
+  "flags": {
+   "solo": true,
+   "noId": true
+  },
+  "basis": {
+   "solo": "cond未提同行或人數門檻",
+   "noId": "券/APP/LINE兌換且cond未提證件"
+  }
+ }
+}

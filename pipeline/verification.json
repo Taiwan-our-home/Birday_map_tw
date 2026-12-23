@@ -1,0 +1,6 @@
+{
+ "_meta": {
+  "說明": "每月查證狀態，key 為 offer id。status: verified=已查證存在且內容相符；uncertain=查不到，所以不確定；changed=內容已變更（note 寫舊→新）；delisted=官方明示取消/下架。checkedAt 為查證日期 YYYY-MM-DD。未列出=尚未查證，網站不顯示標示。每月 5 號全量查證後更新此檔，經 Van 確認走 PR 上架。",
+  "seeded": "2026-12-23 建立，初始為空：12 月各批查證日期未逐筆登記，不捏造 checkedAt；2027-01-05 首次全量查證後填入。"
+ }
+}

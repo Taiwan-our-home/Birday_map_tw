@@ -120,3 +120,29 @@ console.log('at store', JSON.stringify(mv.setView));
 backBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 console.log('restored same view after 2nd store', JSON.stringify(mv.setView) === savedView, JSON.stringify(mv.setView), savedView);
 console.log('back hidden after restore', backBtn.hidden, '| no card selected', !window.document.querySelector('.card.is-sel'));
+
+// ---------- 實用篩選＋已查證 ----------
+click('[data-cat="all"]');
+const practicalCount = (k) => D.filter((o) => (o.practical || []).indexOf(k) !== -1).length;
+['noAdvanceJoin', 'solo', 'noId'].forEach((k) => {
+  click('[data-practical="' + k + '"]');
+  console.log('practical', k, window.document.querySelectorAll('.card').length, 'expected', practicalCount(k));
+  click('[data-practical="' + k + '"]');
+});
+// AND 組合：一人也能用＋不用證件
+click('[data-practical="solo"]');
+click('[data-practical="noId"]');
+const bothExpected = D.filter((o) => (o.practical || []).indexOf('solo') !== -1 && (o.practical || []).indexOf('noId') !== -1).length;
+console.log('solo AND noId', window.document.querySelectorAll('.card').length, 'expected', bothExpected);
+click('[data-practical="solo"]');
+click('[data-practical="noId"]');
+// 只看已查證：與資料中 verified 筆數一致（初始可能為 0，顯示空狀態）
+click('[data-practical="verifiedOnly"]');
+const verifiedExpected = D.filter((o) => o.verification && o.verification.status === 'verified').length;
+console.log('verifiedOnly', window.document.querySelectorAll('.card').length, 'expected', verifiedExpected,
+  '| empty state', !!window.document.querySelector('.empty'));
+click('[data-practical="verifiedOnly"]');
+console.log('after practical reset', window.document.querySelectorAll('.card').length, 'expected', D.length);
+// 查證標示：有 verification 的卡片才有 badge，數量一致
+const badgeExpected = D.filter((o) => o.verification).length;
+console.log('ver badges', window.document.querySelectorAll('.ver-badge').length, 'expected', badgeExpected);
