@@ -613,6 +613,19 @@ a.icon-btn { text-decoration: none; color: inherit; }
 .tag.month { background: #F0E7FF; color: #6141B5; }
 .tag.review, .tag.id, .tag.coupon { background: #F1E7DA; color: #6B5B52; }
 
+.ver-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #E4F2E4;
+  color: #2E7D32;
+}
+.ver-badge.ver-uncertain { background: #FFF3D6; color: #8A6D00; }
+.ver-badge.ver-changed { background: #FFE9D6; color: #B25B00; }
+.ver-badge.ver-delisted { background: #F3D9D9; color: #A33B3B; }
+.pop-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
 .back-btn {
   background: var(--ink);
   color: #FFF7EF;

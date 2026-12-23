@@ -99,6 +99,18 @@ _used = set()
 _notes_path = os.path.join(HERE, 'pending_join_notes.json')
 PENDING_NOTES = json.load(open(_notes_path, encoding='utf-8')) if os.path.exists(_notes_path) else {}
 
+# 實用篩選標記（不用提前加入／一人也能用／不用證件）：pipeline/practical_flags.json
+# 只有文字證據支持才標 true、明示相反標 false，未列出＝不足以判定（篩選不通過）。
+_flags_path = os.path.join(HERE, 'practical_flags.json')
+PRACTICAL = json.load(open(_flags_path, encoding='utf-8')) if os.path.exists(_flags_path) else {}
+PRACTICAL_KEYS = ('noAdvanceJoin', 'solo', 'noId')
+
+# 每月查證狀態：pipeline/verification.json（verified/uncertain/changed/delisted + checkedAt）
+# 未列出＝尚未查證，網站不顯示標示，不可無證據宣稱已查證。
+_ver_path = os.path.join(HERE, 'verification.json')
+VERIFICATION = json.load(open(_ver_path, encoding='utf-8')) if os.path.exists(_ver_path) else {}
+VER_STATUSES = ('verified', 'uncertain', 'changed', 'delisted')
+
 
 def _data_updated():
     """資料最後變動日：offers*.py／joins.json／pending_join_notes.json 最後一次 commit 的日期；
@@ -106,7 +118,7 @@ def _data_updated():
     env = os.environ.get('BDAY_UPDATED')
     if env:
         return env
-    tracked = ['offers.py', 'offers2.py', 'offers3.py', 'joins.json', 'pending_join_notes.json']
+    tracked = ['offers.py', 'offers2.py', 'offers3.py', 'joins.json', 'pending_join_notes.json', 'practical_flags.json', 'verification.json']
     import subprocess, datetime
     try:
         dirty = subprocess.run(['git', 'status', '--porcelain', '--'] + tracked, cwd=HERE,
@@ -142,6 +154,18 @@ for o in OFFERS3:
     if 'member' in o['tags'] and not _d.get('joinUrl'):
         assert o['id'] in PENDING_NOTES, 'member offer without joinUrl and pending note: %s' % o['id']
         _d['joinNote'] = PENDING_NOTES[o['id']]
+    _pf = PRACTICAL.get(o['id'], {}).get('flags', {})
+    _true_flags = [k for k in PRACTICAL_KEYS if _pf.get(k) is True]
+    assert all(k in PRACTICAL_KEYS for k in _pf), 'unknown practical flag: %s' % o['id']
+    if _true_flags:
+        _d['practical'] = _true_flags
+    _ver = VERIFICATION.get(o['id'])
+    if _ver:
+        assert _ver.get('status') in VER_STATUSES, 'bad verification status: %s' % o['id']
+        assert _ver.get('checkedAt'), 'verification without checkedAt: %s' % o['id']
+        _d['verification'] = {'status': _ver['status'], 'checkedAt': _ver['checkedAt']}
+        if _ver.get('note'):
+            _d['verification']['note'] = _ver['note']
     data['offers'].append(_d)
 
 _orphan = sorted(set(JOINS) - _used - {o['id'] for o in OFFERS3 if o.get('joinUrl')})
@@ -149,6 +173,11 @@ assert not _orphan, 'joins.json ids not used: %s' % _orphan
 _pending_ids = {o['id'] for o in data['offers'] if 'joinNote' in o}
 _stale_notes = sorted(set(PENDING_NOTES) - _pending_ids)
 assert not _stale_notes, 'pending_join_notes.json ids no longer pending: %s' % _stale_notes
+_offer_ids = {o['id'] for o in OFFERS3}
+_orphan_flags = sorted(set(PRACTICAL) - _offer_ids - {'_meta'})
+assert not _orphan_flags, 'practical_flags.json orphan ids: %s' % _orphan_flags
+_orphan_ver = sorted(set(VERIFICATION) - _offer_ids - {'_meta'})
+assert not _orphan_ver, 'verification.json orphan ids: %s' % _orphan_ver
 data['updated'] = _data_updated()
 # 本站指紋：整份資料被複製時會跟著帶走，canary_search.js 每週用它搜尋外站
 with open(os.path.join(HERE, 'canary.json'), encoding='utf-8') as _f:
