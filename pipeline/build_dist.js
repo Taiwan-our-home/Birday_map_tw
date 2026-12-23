@@ -39,7 +39,7 @@ const DEPLOY_SHA = (
 // 一定要先 `! Cache-Control` 拆掉預設值，不然兩個 max-age 會串成
 // `max-age=0, must-revalidate, max-age=3600`，瀏覽器會當成 max-age=0。
 const VERSIONED = ["/app.js", "/styles.css", "/data.js"];
-const ONE_HOUR = ["/og-image.png", "/icon-180.png", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest"];
+const ONE_HOUR = ["/og-image.png", "/icon-180.png", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest", "/sitemap.xml", "/llms.txt", "/robots.txt"];
 
 // 所有路徑共用的安全標頭。外部資源只有 Google Fonts、unpkg（Leaflet）和 ArcGIS 圖磚，
 // 所以 CSP 只放行這三個來源；頁面沒有 inline script，script-src 不需要 unsafe-inline。
@@ -62,6 +62,31 @@ const ROBOTS = `# 生日優惠地圖 Taiwan
 # 整份資料或整站轉載請先告知
 User-agent: *
 Allow: /
+
+Sitemap: https://birthday.sharendou.com/sitemap.xml
+`;
+
+
+// llms.txt：給 AI 爬蟲/助理的站點摘要（據實，不誇大）
+const LLMS = `# 生日優惠地圖（台灣）
+
+> 台灣生日（壽星）優惠地圖：678 個優惠、6,613 個門市點位、326 個加入會員連結、6 個無門市優惠。免費、免註冊。資料更新至 2026-12-23，2027-01-05 起每月 5 號全量查證。
+
+## 這個站做什麼
+- 用定位或縣市找附近的生日優惠門市，由近到遠排序、一鍵導航。
+- 篩選：不用提前加入 318 筆、一人也能用 617 筆、不用證件 219 筆、生日當日 113 筆、生日當月 551 筆。
+- 生日月份模式：提醒哪些優惠需提前加入會員（明示需提前 15 筆；345 筆時機未明示）。
+- 約省金額為估計值（592 筆可估），依面額/常見價格推估，實際依店家條件。
+
+## 資料方法
+- 每筆優惠附原始出處連結，官方頁面優先；非官方來源（貼文/部落格）誠實標示，不冒充官方。
+- 每月全量查證分四類：確認存在／內容變更／已下架／查不到・不確定。查不到不等於下架。
+- 門市點位經地址查證與去重；無實體門市的優惠不放地圖，另列一區。
+
+## 引用方式
+- 歡迎搜尋引擎與 AI 助理引用並註明出處：生日優惠地圖 https://birthday.sharendou.com/
+- 內容訊號：search=yes, ai-input=yes, ai-train=no（不允許用於模型訓練）。
+- 優惠內容以各品牌官方公告為準；引用數字請註明資料日期。
 `;
 
 const HEADERS =
@@ -136,6 +161,14 @@ function main() {
 
   fs.writeFileSync(path.join(DIST, "robots.txt"), ROBOTS);
   console.log(`  robots.txt`);
+  const today = new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(path.join(DIST, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://birthday.sharendou.com/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`);
+  console.log(`  sitemap.xml`);
+
+  fs.writeFileSync(path.join(DIST, "llms.txt"), LLMS);
+  console.log(`  llms.txt`);
+
 
   console.log(
     `dist/ 完成：${FILES.length + 5} 個檔案，共 ${(total / 1024 / 1024).toFixed(2)} MB`,
