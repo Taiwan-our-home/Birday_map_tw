@@ -132,6 +132,52 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
 
+  // ---------- 手機底部抽屜 ----------
+  // 地圖全屏鋪底，清單抽屜覆蓋在上面，三段吸附：peek（只露把手與標題）／
+  // half（半屏）／full（覆蓋地圖瀏覽）。桌機（≥900px）維持左右分欄，不啟用。
+  var sheetScroll = document.getElementById('sheetScroll');
+  var sheetHandle = document.getElementById('sheetHandle');
+  var SNAP_PEEK_PX = 128; // 與 styles.css 的 peek 高度一致（不含 safe-area）
+  function isMobileSheet() { return window.innerWidth < 900; }
+  function sheetSnap() { return sheet.getAttribute('data-snap') || 'half'; }
+  // 目前吸附段在地圖區露出的高度（px）
+  function sheetVisiblePx(snap) {
+    var mainH = sheet.parentElement ? sheet.parentElement.clientHeight : 0;
+    if (!mainH) return 0;
+    if (snap === 'peek') return SNAP_PEEK_PX;
+    if (snap === 'full') return Math.round(mainH * 0.92);
+    return Math.round(mainH * 0.52);
+  }
+  // 抽屜本體與地圖同高、靠 transform 移動，捲動區底部要補上被遮住的高度，
+  // 捲到底時最後一張卡與 FAQ 才進得了可見範圍
+  function syncSheetPadding() {
+    if (!sheetScroll) return;
+    if (!isMobileSheet()) { sheetScroll.style.paddingBottom = ''; return; }
+    var mainH = sheet.parentElement ? sheet.parentElement.clientHeight : 0;
+    var hidden = Math.max(0, mainH - sheetVisiblePx(sheetSnap()));
+    sheetScroll.style.paddingBottom = hidden + 'px';
+  }
+  function setSnap(snap, opts) {
+    if (!isMobileSheet()) return;
+    var changed = sheetSnap() !== snap;
+    sheet.setAttribute('data-snap', snap);
+    sheet.style.transform = '';
+    if (sheetHandle) sheetHandle.setAttribute('aria-expanded', String(snap !== 'peek'));
+    syncSheetPadding();
+    if (changed && !(opts && opts.silent)) track('sheet_snap', { snap: snap });
+  }
+  // 點按把手循環：half → full → half → peek → half …
+  var SNAP_CYCLE = ['half', 'full', 'half', 'peek'];
+  var snapCycleIdx = 0;
+  function cycleSnap() {
+    snapCycleIdx = (snapCycleIdx + 1) % SNAP_CYCLE.length;
+    // 若目前段位與循環位置對不上（例如拖曳或點卡片改過），先對齊再前進
+    if (SNAP_CYCLE[snapCycleIdx] === sheetSnap()) {
+      snapCycleIdx = (snapCycleIdx + 1) % SNAP_CYCLE.length;
+    }
+    setSnap(SNAP_CYCLE[snapCycleIdx]);
+  }
+
   function hav(a, b) {
     var R = 6371;
     var dLat = (b.lat - a.lat) * Math.PI / 180;
@@ -206,9 +252,11 @@
     map.invalidateSize();
     var z = zoom || Math.max(map.getZoom(), 16);
     var size = map.getSize();
-    // 地圖容器本身不含下方清單（面板在 flex 版面下方），
-    // 因此直接把店家放在容器 72% 高度，上方留給資訊窗
-    var targetY = size.y < 520 ? size.y - 34 : size.y * 0.58;
+    // 手機地圖全屏、抽屜覆蓋下方：可見高度 = 容器高 − 抽屜露出高度，
+    // 店家放在可見區下方，上方留給資訊窗
+    var visibleH = isMobileSheet() ? Math.max(160, size.y - sheetVisiblePx(sheetSnap())) : size.y;
+    var targetY = visibleH < 520 ? visibleH - 34 : visibleH * 0.58;
+    if (targetY < 90) targetY = Math.min(visibleH - 20, 90);
     var pinPx = map.project([lat, lng], z);
     var centerPx = pinPx.add([0, size.y / 2 - targetY]);
     markProg(2000);
@@ -223,7 +271,8 @@
     var mr = map.getContainer().getBoundingClientRect();
     // 左上角有「回到剛剛瀏覽的位置」按鈕時，資訊窗從按鈕下方開始，避免蓋住品牌名稱
     var top = mr.top + (backBtn && !backBtn.hidden ? 48 : 8);
-    var bottom = mr.bottom - 8;
+    // 手機抽屜覆蓋地圖下方，資訊窗下緣不能進到抽屜後面
+    var bottom = mr.bottom - 8 - (isMobileSheet() ? sheetVisiblePx(sheetSnap()) : 0);
     var dy = 0;
     if (pr.height >= bottom - top) {
       // 資訊窗比地圖還高（手機常見）：只對齊頂端，讓品牌、優惠和會員按鈕先看得到，
@@ -455,8 +504,12 @@
       });
       map.closePopup();
       enterBranchMode();
+      if (isMobileSheet()) { setSnap('peek'); snapCycleIdx = SNAP_CYCLE.indexOf('peek'); }
       markProg(1200);
-      map.fitBounds(L.latLngBounds(offer.points.map(function (p) { return p.ll; })), { padding: [30, 30] });
+      map.fitBounds(L.latLngBounds(offer.points.map(function (p) { return p.ll; })), {
+        paddingTopLeft: [30, 30],
+        paddingBottomRight: [30, isMobileSheet() ? SNAP_PEEK_PX + 30 : 30]
+      });
       browseView = { center: map.getCenter(), zoom: map.getZoom() };
       toast('已在地圖上標出 ' + offer.brand + ' 的 ' + offer.points.length + ' 間分店');
     });
@@ -578,6 +631,7 @@
         '</div>' +
       '</div>', { maxWidth: 270 });
     branchZoomMarker.addTo(map);
+    if (isMobileSheet()) { setSnap('peek'); snapCycleIdx = SNAP_CYCLE.indexOf('peek'); }
     centerOnPoint(x.p.ll[0], x.p.ll[1], 16);
     branchZoomMarker.openPopup();
     setTimeout(ensurePopupVisible, 400);
@@ -760,13 +814,14 @@
     if (marker) {
       showMarkerPopup(marker, near);
     }
-    if (window.innerWidth < 900 && sheet.classList.contains('expanded')) {
-      sheet.classList.remove('expanded');
+    if (isMobileSheet() && sheetSnap() !== 'peek') {
+      // 點卡片看地圖：抽屜收起到 peek，地圖與資訊窗完整露出來
+      setSnap('peek');
+      snapCycleIdx = SNAP_CYCLE.indexOf('peek');
       setTimeout(function () {
-        map.invalidateSize();
         centerOnPoint(near.pt.ll[0], near.pt.ll[1], Math.max(map.getZoom(), 16));
         setTimeout(ensurePopupVisible, 120);
-      }, 360);
+      }, 340);
     }
   }
 
@@ -972,7 +1027,11 @@
       var a = ev.target.closest ? ev.target.closest('[data-track]') : null;
       if (a) track(a.getAttribute('data-track'), { brand: a.getAttribute('data-brand') || '' });
     });
-    window.addEventListener('resize', function () { map.invalidateSize(); });
+    window.addEventListener('resize', function () {
+      map.invalidateSize();
+      if (!isMobileSheet()) sheet.style.transform = '';
+      syncSheetPadding();
+    });
     setTimeout(function () { map.invalidateSize(); }, 600);
     if (window.ResizeObserver) {
       new ResizeObserver(function () { map.invalidateSize(); }).observe(document.getElementById('map'));
@@ -999,10 +1058,75 @@
 
     document.getElementById('locBtn').addEventListener('click', function () { locate(true); });
 
-    document.getElementById('sheetHandle').addEventListener('click', function () {
-      sheet.classList.toggle('expanded');
-      setTimeout(function () { map.invalidateSize(); }, 360);
+    // 底部抽屜：點按把手循環三段；拖曳把手（或標題列空白處）放開吸附最近一段
+    var suppressHandleClick = false;
+    sheetHandle.addEventListener('click', function () {
+      if (suppressHandleClick) { suppressHandleClick = false; return; }
+      if (isMobileSheet()) cycleSnap();
     });
+    (function bindSheetDrag() {
+      var drag = null;
+      function dragStart(ev) {
+        if (!isMobileSheet()) return;
+        if (ev.target.closest && ev.target.closest('button, select, input, a') && ev.target !== sheetHandle && !sheetHandle.contains(ev.target)) return;
+        var mainH = sheet.parentElement.clientHeight;
+        drag = {
+          startY: ev.clientY,
+          startVisible: sheetVisiblePx(sheetSnap()),
+          mainH: mainH,
+          moved: false,
+          lastY: ev.clientY,
+          lastT: Date.now(),
+          velocity: 0
+        };
+        sheet.classList.add('dragging');
+        if (ev.pointerId !== undefined && sheet.setPointerCapture) {
+          try { sheet.setPointerCapture(ev.pointerId); } catch (e) { /* 忽略 */ }
+        }
+      }
+      function dragMove(ev) {
+        if (!drag) return;
+        var dy = ev.clientY - drag.startY;
+        if (Math.abs(dy) > 4) drag.moved = true;
+        var now = Date.now();
+        if (now > drag.lastT) drag.velocity = (ev.clientY - drag.lastY) / (now - drag.lastT); // px/ms，向下為正
+        drag.lastY = ev.clientY;
+        drag.lastT = now;
+        var visible = Math.max(SNAP_PEEK_PX, Math.min(drag.mainH * 0.92, drag.startVisible - dy));
+        sheet.style.transform = 'translateY(' + (drag.mainH - visible) + 'px)';
+        drag.visible = visible;
+        if (ev.cancelable) ev.preventDefault();
+      }
+      function dragEnd() {
+        if (!drag) return;
+        var d = drag;
+        drag = null;
+        sheet.classList.remove('dragging');
+        if (!d.moved) { sheet.style.transform = ''; return; } // 交給 click 循環
+        suppressHandleClick = true;
+        // 快速甩動直接往該方向跳一段，否則吸附最近一段
+        var snaps = ['peek', 'half', 'full'];
+        var cur = snaps.indexOf(sheetSnap());
+        var target;
+        if (d.velocity < -0.45) target = snaps[Math.min(2, cur + 1)];
+        else if (d.velocity > 0.45) target = snaps[Math.max(0, cur - 1)];
+        else {
+          target = snaps.reduce(function (best, s) {
+            return Math.abs(sheetVisiblePx(s) - d.visible) < Math.abs(sheetVisiblePx(best) - d.visible) ? s : best;
+          }, 'half');
+        }
+        setSnap(target);
+        snapCycleIdx = Math.max(0, SNAP_CYCLE.indexOf(target));
+      }
+      [sheetHandle, sheet.querySelector('.sheet-head')].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('pointerdown', dragStart);
+      });
+      sheet.addEventListener('pointermove', dragMove);
+      sheet.addEventListener('pointerup', dragEnd);
+      sheet.addEventListener('pointercancel', dragEnd);
+    })();
+    syncSheetPadding();
 
     var browseBtn = document.getElementById('browseBtn');
     var browseStrip = document.getElementById('browseStrip');
@@ -1160,6 +1284,8 @@
     map.on('popupopen', function (e) {
       captureBack();
       markProg(1500);
+      // 點地圖釘子時若抽屜全開覆蓋地圖，降到半屏，清單卡片同步高亮（下方 markCard）
+      if (isMobileSheet() && sheetSnap() === 'full') setSnap('half');
       var src = e.popup._source;
       setTimeout(ensurePopupVisible, 30);
       var id = src && src.__offerId;

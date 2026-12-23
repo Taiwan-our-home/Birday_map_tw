@@ -228,11 +228,10 @@ a.icon-btn { text-decoration: none; color: inherit; }
   min-height: 0;
   overflow: hidden;
   border-top: 1.5px solid var(--line);
-  display: flex;
-  flex-direction: column;
 }
 
-#map { position: relative; flex: 1 1 auto; min-height: 0; background: #EFE6DA; z-index: 1; }
+/* 手機：地圖全屏鋪底，清單是覆蓋在上面的底部抽屜 */
+#map { position: absolute; inset: 0; background: #EFE6DA; z-index: 1; }
 
 .leaflet-container { font-family: inherit; }
 
@@ -241,6 +240,11 @@ a.icon-btn { text-decoration: none; color: inherit; }
 .leaflet-control-attribution {
   font-size: 9px !important;
   background: rgba(255, 253, 250, .8) !important;
+}
+
+/* 手機抽屜收起時，地圖版權標示抬到抽屜上方才看得到 */
+@media (max-width: 899px) {
+  .leaflet-bottom { bottom: calc(128px + var(--safe-b)); }
 }
 
 .map-legend {
@@ -415,11 +419,13 @@ a.icon-btn { text-decoration: none; color: inherit; }
 
 .pop-actions a.go { background: var(--ink); color: #FFF7EF; }
 
-/* ---------- sheet ---------- */
+/* ---------- sheet（手機底部抽屜） ----------
+   抽屜本體與地圖同高，靠 transform 三段吸附：peek 只露把手與標題、
+   half 半屏、full 覆蓋地圖瀏覽。transform 不觸發版面重排，拖曳順暢。 */
 .sheet {
-  position: relative;
-  height: 46%;
-  margin-top: -20px;
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 100%;
   z-index: 600;
   display: flex;
   flex-direction: column;
@@ -427,18 +433,38 @@ a.icon-btn { text-decoration: none; color: inherit; }
   border-radius: 24px 24px 0 0;
   border-top: 1.5px solid var(--line);
   box-shadow: 0 -14px 30px rgba(36, 27, 24, .14);
-  transition: height .32s cubic-bezier(.22, .8, .28, 1);
+  transform: translateY(48%);
+  transition: transform .32s cubic-bezier(.22, .8, .28, 1);
+  will-change: transform;
   padding-bottom: var(--safe-b);
 }
 
-.sheet.expanded { height: 88%; }
+.sheet[data-snap="peek"] { transform: translateY(calc(100% - 128px - var(--safe-b))); }
+.sheet[data-snap="half"] { transform: translateY(48%); }
+.sheet[data-snap="full"] { transform: translateY(8%); }
+.sheet.dragging { transition: none; }
 
 .sheet-handle {
   border: 0;
   background: transparent;
-  padding: 8px 0 2px;
+  padding: 10px 0 4px;
   width: 100%;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  flex: 0 0 auto;
+}
+
+.sheet-head { touch-action: pan-y; }
+
+/* 抽屜內捲動區：說明段／卡片瀏覽／清單／FAQ 都在這裡捲，
+   把手、標題、搜尋固定在抽屜頂部。padding-bottom 由 JS 依吸附段補上
+   被遮住的高度，捲到底時最後一張卡才看得到。 */
+.sheet-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 .sheet-handle span {
@@ -521,11 +547,7 @@ a.icon-btn { text-decoration: none; color: inherit; }
 }
 
 .list {
-  flex: 1;
-  overflow-y: auto;
   padding: 0 14px 20px;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
 }
 
 .note-card {
@@ -966,11 +988,20 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
     border-left: 1.5px solid var(--line);
     box-shadow: none;
     padding-bottom: 0;
+    transform: none;
+    transition: none;
   }
 
-  .sheet.expanded { height: 100%; }
+  /* 桌機不做抽屜：捲動容器透明化，回到原本左右分欄的捲動方式 */
+  .sheet-scroll { display: contents; }
 
-  .list { min-height: 0; }
+  .list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
 
   .sheet-handle { display: none; }
 
@@ -1014,5 +1045,6 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
 .seo-intro, .faq { margin: 0 16px 10px; font-size: 13px; color: #6B5B52; }
 .seo-intro summary, .faq summary { cursor: pointer; font-weight: 700; color: var(--ink); padding: 4px 0; }
 .seo-intro p, .faq p { margin: 6px 0; line-height: 1.6; }
-.faq { max-height: 40%; overflow-y: auto; }
+.faq { padding-bottom: 16px; }
+@media (min-width: 900px) { .faq { max-height: 40%; overflow-y: auto; } }
 .faq details { border-top: 1px solid var(--line); padding: 2px 0; }

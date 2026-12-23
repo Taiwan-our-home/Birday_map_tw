@@ -26,6 +26,7 @@ const EVENTS = new Set([
   "month_mode",
   "card_browse",
   "sort_savings",
+  "sheet_snap",
 ]);
 // 需要帶品牌 id 的事件
 const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click", "card_browse"]);
@@ -95,6 +96,10 @@ async function handleEvent(request, env) {
       const m = Number(body.month);
       if (!Number.isInteger(m) || m < 1 || m > 12) return noContent;
       dim = String(m);
+    } else if (event === "sheet_snap") {
+      // 手機底部抽屜吸附段的聚合計數（peek／half／full）
+      if (body.snap !== "peek" && body.snap !== "half" && body.snap !== "full") return noContent;
+      dim = body.snap;
     } else if (event === "search") {
       dim = typeof body.term === "string" ? body.term.trim().slice(0, 40) : "";
       if (!dim) return noContent;
