@@ -71,7 +71,7 @@ jobs:
 
       - name: 驗證正式站
         env:
-          URL: https://birthday-tw.joker-23c.workers.dev
+          URL: https://birthday.sharendou.com
           EXPECTED_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
