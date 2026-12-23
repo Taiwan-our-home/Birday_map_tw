@@ -14,7 +14,7 @@ const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 
 // 白名單：只有這些檔案會上線
-const FILES = ["index.html", "styles.css", "app.js", "data.js"];
+const FILES = ["index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest"];
 
 // 分享預覽圖 og-image.png 是二進位檔，推送工具只支援 UTF-8 文字檔，
 // 所以 repo 裡以 base64 文字（og-image.png.b64）存放，build 時還原成 PNG。
@@ -39,7 +39,7 @@ const DEPLOY_SHA = (
 // 一定要先 `! Cache-Control` 拆掉預設值，不然兩個 max-age 會串成
 // `max-age=0, must-revalidate, max-age=3600`，瀏覽器會當成 max-age=0。
 const VERSIONED = ["/app.js", "/styles.css", "/data.js"];
-const ONE_HOUR = ["/og-image.png"];
+const ONE_HOUR = ["/og-image.png", "/icon-180.png", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest"];
 
 // 所有路徑共用的安全標頭。外部資源只有 Google Fonts、unpkg（Leaflet）和 ArcGIS 圖磚，
 // 所以 CSP 只放行這三個來源；頁面沒有 inline script，script-src 不需要 unsafe-inline。
@@ -121,6 +121,16 @@ function main() {
   console.log(`  ${"og-image.png".padEnd(12)} ${(ogPng.length / 1024).toFixed(0)} KB`);
   total += ogPng.length;
 
+  // PWA 圖示同 og-image：repo 存 base64 文字，build 還原 PNG
+  for (const icon of ["icon-180.png", "icon-192.png", "icon-512.png"]) {
+    const src = path.join(ROOT, icon + ".b64");
+    if (!fs.existsSync(src)) { console.error(`缺少檔案：${icon}.b64`); process.exit(1); }
+    const png = Buffer.from(fs.readFileSync(src, "utf8").trim(), "base64");
+    fs.writeFileSync(path.join(DIST, icon), png);
+    console.log(`  ${icon.padEnd(12)} ${(png.length / 1024).toFixed(0)} KB`);
+    total += png.length;
+  }
+
   fs.writeFileSync(path.join(DIST, "_headers"), HEADERS);
   console.log(`  _headers`);
 
@@ -128,7 +138,7 @@ function main() {
   console.log(`  robots.txt`);
 
   console.log(
-    `dist/ 完成：${FILES.length + 2} 個檔案，共 ${(total / 1024 / 1024).toFixed(2)} MB`,
+    `dist/ 完成：${FILES.length + 5} 個檔案，共 ${(total / 1024 / 1024).toFixed(2)} MB`,
   );
   console.log(`資源版號：${DEPLOY_SHA || "本機保留 index.html 的既有 ?v="}`);
 }

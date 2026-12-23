@@ -264,3 +264,29 @@ console.log('css snap transforms',
   '| desktop transform none', /@media \(min-width: 900px\)[\s\S]*?transform: none/.test(cssSrc));
 console.log('worker sheet_snap', workerSrc.indexOf('"sheet_snap"') !== -1,
   '| app tracks sheet_snap', appSrc.indexOf("track('sheet_snap'") !== -1);
+
+// ---------- PWA + 單卡分享 + 版面修正 ----------
+const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
+console.log('manifest', manifest.name, manifest.display, manifest.start_url,
+  '| icons', manifest.icons.map(i => i.sizes + '/' + i.purpose).join(','));
+console.log('index pwa tags', html.indexOf('rel="manifest"') !== -1,
+  html.indexOf('apple-touch-icon') !== -1, html.indexOf('apple-mobile-web-app-capable') !== -1);
+for (const icon of ['icon-180.png', 'icon-192.png', 'icon-512.png']) {
+  const png = Buffer.from(fs.readFileSync(path.join(ROOT, icon + '.b64'), 'utf8').trim(), 'base64');
+  console.log(icon, 'png magic', png.slice(1, 4).toString() === 'PNG', 'bytes', png.length);
+}
+const shareBtns = window.document.querySelectorAll('.card [data-share-offer]');
+console.log('card share buttons', shareBtns.length, 'expected', window.document.querySelectorAll('.card').length);
+console.log('share link format', appSrc.indexOf("'#' + offer.id") !== -1,
+  '| invalid hash toast', appSrc.indexOf('已下架或不存在') !== -1,
+  '| share text savings', appSrc.indexOf('約省 NT$') !== -1);
+console.log('worker share brand', workerSrc.indexOf('"share_click"') !== -1 && workerSrc.indexOf('BRAND_EVENTS') !== -1);
+console.log('install hint dom', !!window.document.getElementById('installHint'),
+  '| beforeinstallprompt', appSrc.indexOf('beforeinstallprompt') !== -1,
+  '| dismissal stored', appSrc.indexOf('bday-install-dismissed') !== -1);
+// 桌機修正：data-snap 特異性覆寫 + 手機滿版
+console.log('desktop snap override', /\.sheet\[data-snap="half"\][\s\S]{0,120}transform: none/.test(cssSrc));
+console.log('mobile full sheet', cssSrc.indexOf('.sheet[data-snap="full"] { transform: translateY(2%); }') !== -1,
+  '| js full 98%', appSrc.indexOf('mainH * 0.98') !== -1,
+  '| mobile compact topbar', /@media \(max-width: 899px\)[\s\S]*?\.title \{ font-size: 19px/.test(cssSrc),
+  '| 100dvh', cssSrc.indexOf('height: 100dvh') !== -1);
