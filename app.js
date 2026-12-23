@@ -69,8 +69,13 @@
     practical: {}, // 實用篩選（不用提前加入／一人也能用／不用證件／只看已查證）：與其他篩選 AND
     q: '',
     sel: null,
-    picking: false
+    picking: false,
+    month: 0 // 生日月份 1–12，0＝未設定；只存 localStorage，不離開裝置
   };
+  try {
+    var savedMonth = parseInt(window.localStorage.getItem('bday-month'), 10);
+    if (savedMonth >= 1 && savedMonth <= 12) state.month = savedMonth;
+  } catch (e) { /* localStorage 不可用就當未設定 */ }
 
   var map = L.map('map', {
     zoomControl: false,
@@ -621,12 +626,41 @@
       '</div>';
   }
 
+  // 生日月模式面板：多數優惠是「生日當月／當日」制，不分月份，所以這裡不篩掉任何優惠，
+  // 而是把當月可領清單（下方卡片，篩選照常疊加）與提前加入提醒講清楚。
+  // 需提前＝cond 明示（advanceJoin）；時機不明＝需會員但文字沒講，不編造期限。
+  function monthPanelHTML(items) {
+    if (!state.month) return '';
+    var member = items.filter(function (it) { return it.o.tags.indexOf('member') !== -1; });
+    var advance = member.filter(function (it) { return it.o.advanceJoin; });
+    var unknown = member.filter(function (it) {
+      return !it.o.advanceJoin && (!it.o.practical || it.o.practical.indexOf('noAdvanceJoin') === -1);
+    });
+    var noAdvance = member.length - advance.length - unknown.length;
+    var now = new Date();
+    var cur = now.getMonth() + 1;
+    var when = state.month === cur ? '就是這個月' :
+      ((state.month - cur + 12) % 12) + ' 個月後';
+    var names = advance.slice(0, 8).map(function (it) { return esc(it.o.brand); }).join('、');
+    return '<div class="month-panel">' +
+      '<b>🎂 ' + state.month + ' 月壽星模式</b>（' + when + '）' +
+      '<p>下方清單就是 ' + state.month + ' 月可領的優惠，共 ' + items.length + ' 筆（類別／條件／搜尋篩選照常疊加）。' +
+      '多數是生日當月或當日使用，卡片條件會寫明，實際以店家公告為準。</p>' +
+      '<p><b>提前加入提醒：</b>清單裡需會員的共 ' + member.length + ' 筆，其中 ' +
+      '<b>' + advance.length + ' 筆明示要提前加入</b>' + (names ? '（' + names + (advance.length > 8 ? ' 等' : '') + '）' : '') +
+      '，建議生日前一個月就先加入；' + unknown.length + ' 筆入會時機未明示，當月才註冊可能領不到生日券，保險起見也提早加入；' +
+      noAdvance + ' 筆當月加入也來得及。點卡片上的「加入會員」可直接前往官方入會頁。</p>' +
+      '<p class="month-privacy">生日月份只存在這台裝置的瀏覽器，不會上傳。</p>' +
+      '</div>';
+  }
+
   function render() {
     var items = visibleOffers();
     drawPins(items);
     var withStores = items.filter(function (it) { return it.near; });
     var noStores = items.filter(function (it) { return !it.near; });
     var html = '';
+    html += monthPanelHTML(items);
     html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。本站只做匿名流量統計（例如各品牌被查看、入會連結被點擊的次數），不收集個人資料。' + (DATA.updated ? '<br><small>資料更新：' + esc(DATA.updated) + '</small>' : '') + '</div>';
     withStores.forEach(function (item, i) { html += cardHTML(item, i + 1); });
     if (!items.length) html += '<p class="empty">' + (state.q ? '找不到符合的優惠，換個關鍵字試試。' : '這個組合沒有符合的優惠，換個條件試試。') + '</p>';
@@ -745,6 +779,41 @@
       btn.setAttribute('aria-pressed', String(!!state.tags[k]));
       render();
     });
+  }
+
+  function buildMonthSelect() {
+    var sel = document.getElementById('monthSel');
+    if (!sel) return;
+    var clearBtn = document.getElementById('monthClear');
+    var hint = document.getElementById('monthHint');
+    for (var m = 1; m <= 12; m++) {
+      var opt = document.createElement('option');
+      opt.value = String(m);
+      opt.textContent = m + ' 月';
+      sel.appendChild(opt);
+    }
+    function sync() {
+      sel.value = state.month ? String(state.month) : '';
+      if (clearBtn) clearBtn.hidden = !state.month;
+      if (hint) hint.textContent = state.month
+        ? '已設定 ' + state.month + ' 月，清單上方有當月可領與提前加入提醒'
+        : '設定後看當月可領清單與提前加入提醒，只存在這台裝置';
+    }
+    sel.addEventListener('change', function () {
+      state.month = parseInt(sel.value, 10) || 0;
+      try {
+        if (state.month) window.localStorage.setItem('bday-month', String(state.month));
+        else window.localStorage.removeItem('bday-month');
+      } catch (e) { /* 存不了就只影響這次瀏覽 */ }
+      if (state.month) track('month_mode', { month: state.month });
+      sync();
+      render();
+    });
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      sel.value = '';
+      sel.dispatchEvent(new Event('change'));
+    });
+    sync();
   }
 
   function buildCitySelect() {
@@ -1040,6 +1109,7 @@
     device: window.innerWidth < 900 ? 'mobile' : 'desktop'
   });
   buildChips();
+  buildMonthSelect();
   buildCitySelect();
   buildSearch();
   bindUI();

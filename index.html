@@ -45,6 +45,14 @@
   </header>
 
   <div class="toolbar">
+    <div class="month-bar">
+      <label for="monthSel">🎂 我的生日月份</label>
+      <select id="monthSel" aria-label="選擇你的生日月份">
+        <option value="">未設定</option>
+      </select>
+      <button id="monthClear" class="month-clear" type="button" hidden>清除</button>
+      <span class="month-hint" id="monthHint">設定後看當月可領清單與提前加入提醒，只存在這台裝置</span>
+    </div>
     <div class="chips" id="catChips" role="group" aria-label="優惠類別（可複選）"></div>
     <div class="chips tags" id="tagChips" aria-label="條件篩選"></div>
   </div>

@@ -159,6 +159,10 @@ for o in OFFERS3:
     assert all(k in PRACTICAL_KEYS for k in _pf), 'unknown practical flag: %s' % o['id']
     if _true_flags:
         _d['practical'] = _true_flags
+    # 生日月模式的「需提前加入」提醒：cond 明示需提前（noAdvanceJoin=false）才標，
+    # 未判定（345 筆）不標，網站只會說時機不明、建議提早，不編造期限。
+    if _pf.get('noAdvanceJoin') is False:
+        _d['advanceJoin'] = True
     _ver = VERIFICATION.get(o['id'])
     if _ver:
         assert _ver.get('status') in VER_STATUSES, 'bad verification status: %s' % o['id']
