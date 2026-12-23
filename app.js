@@ -70,7 +70,6 @@
     q: '',
     sel: null,
     picking: false,
-    browse: false, // 卡片瀏覽條開關
     sortSavings: false, // 約省金額排序（高→低，無法估的排最後）
     month: 0 // 生日月份 1–12，0＝未設定；只存 localStorage，不離開裝置
   };
@@ -166,19 +165,20 @@
   function sheetSnap() { return sheet.getAttribute('data-snap') || 'half'; }
   // 目前吸附段在地圖區露出的高度（px）
   function sheetVisiblePx(snap) {
-    var mainH = sheet.parentElement ? sheet.parentElement.clientHeight : 0;
-    if (!mainH) return 0;
+    // 抽屜 fixed 全屏（100dvh）：full 蓋滿畫面含標題列，half 露 52%
+    var viewH = window.innerHeight || 0;
+    if (!viewH) return 0;
     if (snap === 'peek') return SNAP_PEEK_PX;
-    if (snap === 'full') return Math.round(mainH * 0.98);
-    return Math.round(mainH * 0.52);
+    if (snap === 'full') return viewH;
+    return Math.round(viewH * 0.52);
   }
   // 抽屜本體與地圖同高、靠 transform 移動，捲動區底部要補上被遮住的高度，
   // 捲到底時最後一張卡與 FAQ 才進得了可見範圍
   function syncSheetPadding() {
     if (!sheetScroll) return;
     if (!isMobileSheet()) { sheetScroll.style.paddingBottom = ''; return; }
-    var mainH = sheet.parentElement ? sheet.parentElement.clientHeight : 0;
-    var hidden = Math.max(0, mainH - sheetVisiblePx(sheetSnap()));
+    var viewH = window.innerHeight || 0;
+    var hidden = Math.max(0, viewH - sheetVisiblePx(sheetSnap()));
     sheetScroll.style.paddingBottom = hidden + 'px';
   }
   function setSnap(snap, opts) {
@@ -296,7 +296,7 @@
     // 左上角有「回到剛剛瀏覽的位置」按鈕時，資訊窗從按鈕下方開始，避免蓋住品牌名稱
     var top = mr.top + (backBtn && !backBtn.hidden ? 48 : 8);
     // 手機抽屜覆蓋地圖下方，資訊窗下緣不能進到抽屜後面
-    var bottom = mr.bottom - 8 - (isMobileSheet() ? sheetVisiblePx(sheetSnap()) : 0);
+    var bottom = mr.bottom - 8 - (isMobileSheet() ? Math.min(sheetVisiblePx(sheetSnap()), mr.height) : 0);
     var dy = 0;
     if (pr.height >= bottom - top) {
       // 資訊窗比地圖還高（手機常見）：只對齊頂端，讓品牌、優惠和會員按鈕先看得到，
@@ -426,6 +426,10 @@
   };
 
   // 查證標示：只有每月查證登記過的才顯示；沒登記＝尚未查證，不顯示、不宣稱
+  function advanceHTML(offer) {
+    // 明示需提前加入會員（advanceJoin，15 筆）才標紅；時機不明不標，避免誤報
+    return offer.advanceJoin ? '<span class="advance-badge">⚠️ 需提前加入</span>' : '';
+  }
   function verificationHTML(offer) {
     var v = offer.verification;
     if (!v) return '';
@@ -490,7 +494,7 @@
           '<div><b>' + offer.brand + '</b><small>' + sub + '</small></div>' +
         '</div>' +
         '<p class="pop-offer">' + offer.offer + '</p>' +
-         '<div class="pop-tags">' + tagsHTML(offer) + verificationHTML(offer) + savingsHTML(offer) + '</div>' +
+         '<div class="pop-tags">' + tagsHTML(offer) + advanceHTML(offer) + verificationHTML(offer) + savingsHTML(offer) + '</div>' +
         '<p class="pop-cond">' + offer.cond + '</p>' +
         memberHTML(offer, true) +
         (near ? '<p class="pop-addr">📍 <a data-track="navigate_click" data-brand="' + offer.id + '" href="' + gmapsPlace(near.pt) + '" target="_blank" rel="noopener">' + (near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
@@ -551,7 +555,7 @@
       var cat = CATMAP[item.o.cat];
       var icon = L.divIcon({
         className: '',
-        html: '<div class="pin' + (state.sel === item.o.id ? ' is-sel' : '') + '" style="--c:' + cat.color + '"><span>' + cat.emoji + '</span></div>',
+        html: '<div class="pin' + (state.sel === item.o.id ? ' is-sel' : '') + (item.o.advanceJoin ? ' advance-join' : '') + '" style="--c:' + cat.color + '"><span>' + cat.emoji + '</span></div>',
         iconSize: [38, 38],
         iconAnchor: [19, 34],
         popupAnchor: [0, -30]
@@ -691,10 +695,6 @@
     Array.prototype.forEach.call(listEl.querySelectorAll('.card'), function (el) {
       el.classList.toggle('is-sel', el.getAttribute('data-id') === state.sel);
     });
-    var strip = document.getElementById('browseStrip');
-    if (strip) Array.prototype.forEach.call(strip.querySelectorAll('.browse-card'), function (el) {
-      el.classList.toggle('is-sel', el.getAttribute('data-id') === state.sel);
-    });
   }
 
   function cardHTML(item, rank) {
@@ -710,7 +710,7 @@
       ? '<button class="card-count" data-branches="' + o.id + '" type="button">共 ' + o.points.length + ' 間分店</button>'
       : '<span class="card-count">待查門市</span>';
     return '' +
-      '<div class="card' + (state.sel === o.id ? ' is-sel' : '') + '" data-id="' + o.id + '" role="button" tabindex="0" style="--c:' + cat.color + '">' +
+      '<div class="card' + (state.sel === o.id ? ' is-sel' : '') + (o.advanceJoin ? ' advance-join' : '') + '" data-id="' + o.id + '" role="button" tabindex="0" style="--c:' + cat.color + '">' +
         '<div class="card-top">' +
           '<span class="card-emoji">' + cat.emoji + '</span>' +
           '<div class="card-title"><h3>' + o.brand + regionTag + '</h3><p class="dist">' + distTxt + '</p></div>' +
@@ -718,7 +718,7 @@
         '</div>' +
         '<p class="card-offer">' + o.offer + '</p>' +
         '<p class="card-cond">' + o.cond + '</p>' +
-         '<div class="card-tags">' + tagsHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
+         '<div class="card-tags">' + tagsHTML(o) + advanceHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
         (o.savings ? '<p class="savings-basis">' + esc(o.savings.basis) + '（估計值，依條件為準）</p>' : '') +
         memberHTML(o) +
         '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + o.id + '" href="' + o.srcUrl + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + o.srcLabel + '</span>' + count + shareBtnHTML(o) + '</div>' +
@@ -754,35 +754,6 @@
       '</div>';
   }
 
-
-  // 卡片瀏覽：橫向滑動的精簡卡片（跟隨目前篩選與排序），點卡片跳地圖定位。
-  // 只取前 60 筆有門市的，避免 DOM 過重；完整清單在下方。
-  var BROWSE_MAX = 60;
-  function renderBrowse(items) {
-    var strip = document.getElementById('browseStrip');
-    if (!strip) return;
-    strip.hidden = !state.browse;
-    if (!state.browse) { strip.innerHTML = ''; return; }
-    var withStores = items.filter(function (it) { return it.near; }).slice(0, BROWSE_MAX);
-    if (!withStores.length) {
-      strip.innerHTML = '<p class="browse-empty">這個篩選下沒有可定位的優惠卡片。</p>';
-      return;
-    }
-    strip.innerHTML = withStores.map(function (item) {
-      var o = item.o;
-      var cat = CATMAP[o.cat];
-      return '<div class="browse-card' + (state.sel === o.id ? ' is-sel' : '') + '" data-id="' + o.id + '" role="button" tabindex="0" style="--c:' + cat.color + '">' +
-        '<div class="browse-top"><span class="card-emoji">' + cat.emoji + '</span><b>' + esc(o.brand) + '</b></div>' +
-        '<p class="browse-offer">' + esc(o.offer) + '</p>' +
-        '<p class="browse-dist">' + fmtDist(item.near.d) + ' · ' + cityOf(item.near.pt) + ' · 共 ' + o.points.length + ' 間</p>' +
-         '<div class="card-tags">' + tagsHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
-        memberHTML(o, true) +
-        '<span class="browse-go">點卡片看地圖定位 ↓</span>' + shareBtnHTML(o) +
-      '</div>';
-    }).join('') + (items.filter(function (it) { return it.near; }).length > BROWSE_MAX
-      ? '<p class="browse-more">先顯示最近 ' + BROWSE_MAX + ' 張，完整清單在下方</p>' : '');
-  }
-
   function render() {
     var items = visibleOffers();
     drawPins(items);
@@ -790,7 +761,7 @@
     var noStores = items.filter(function (it) { return !it.near; });
     var html = '';
     html += monthPanelHTML(items);
-    html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。本站只做匿名流量統計（例如各品牌被查看、入會連結被點擊的次數），不收集個人資料。' + (DATA.updated ? '<br><small>資料更新：' + esc(DATA.updated) + '</small>' : '') + '</div>';
+    html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。<b>紅框卡片與紅圈釘子＝明示需提前加入會員</b>，生日前先辦好。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。本站只做匿名流量統計（例如各品牌被查看、入會連結被點擊的次數），不收集個人資料。' + (DATA.updated ? '<br><small>資料更新：' + esc(DATA.updated) + '</small>' : '') + '</div>';
     withStores.forEach(function (item, i) { html += cardHTML(item, i + 1); });
     if (!items.length) html += '<p class="empty">' + (state.q ? '找不到符合的優惠，換個關鍵字試試。' : '這個組合沒有符合的優惠，換個條件試試。') + '</p>';
     if (noStores.length) {
@@ -808,7 +779,6 @@
       '<a href="https://supertaste.tvbs.com.tw/food/361436" target="_blank" rel="noopener" style="color:#FF5A5F">食尚玩家</a>。<br>' +
       '地圖免費開放，維護與每月查證靠大家支持：<a href="https://vocus.cc/pay/donate/@jokerandsharen?donateSourceType=exclusiveLink" target="_blank" rel="noopener" style="color:#FF5A5F">支持地圖維護（方格子贊助）</a>，金額用途公開。</div>';
     listEl.innerHTML = html;
-    renderBrowse(items);
 
     listTitle.textContent = state.sortSavings ? '約省金額高→低' : (state.located ? '離你最近' : '離' + state.refName + '最近');
     var catTxt = activeCatsList().map(function (id) { return CATMAP[id].label; }).join('、');
@@ -1103,7 +1073,7 @@
       function dragStart(ev) {
         if (!isMobileSheet()) return;
         if (ev.target.closest && ev.target.closest('button, select, input, a') && ev.target !== sheetHandle && !sheetHandle.contains(ev.target)) return;
-        var mainH = sheet.parentElement.clientHeight;
+        var mainH = window.innerHeight;
         drag = {
           startY: ev.clientY,
           startVisible: sheetVisiblePx(sheetSnap()),
@@ -1126,7 +1096,7 @@
         if (now > drag.lastT) drag.velocity = (ev.clientY - drag.lastY) / (now - drag.lastT); // px/ms，向下為正
         drag.lastY = ev.clientY;
         drag.lastT = now;
-        var visible = Math.max(SNAP_PEEK_PX, Math.min(drag.mainH * 0.98, drag.startVisible - dy));
+        var visible = Math.max(SNAP_PEEK_PX, Math.min(drag.mainH, drag.startVisible - dy));
         sheet.style.transform = 'translateY(' + (drag.mainH - visible) + 'px)';
         drag.visible = visible;
         if (ev.cancelable) ev.preventDefault();
@@ -1162,30 +1132,6 @@
     })();
     syncSheetPadding();
 
-    var browseBtn = document.getElementById('browseBtn');
-    var browseStrip = document.getElementById('browseStrip');
-    if (browseBtn) browseBtn.addEventListener('click', function () {
-      state.browse = !state.browse;
-      browseBtn.setAttribute('aria-pressed', String(state.browse));
-      browseBtn.classList.toggle('active', state.browse);
-      if (state.browse) track('card_browse', { brand: '' });
-      render();
-      if (state.browse && browseStrip) browseStrip.scrollLeft = 0;
-    });
-    if (browseStrip) {
-      browseStrip.addEventListener('click', function (ev) {
-        if (ev.target.closest('.member-cta a') || ev.target.closest('[data-share-offer]')) return;
-        var card = ev.target.closest('.browse-card');
-        if (card) { track('card_browse', { brand: card.getAttribute('data-id') }); selectOffer(card.getAttribute('data-id')); }
-      });
-      browseStrip.addEventListener('keydown', function (ev) {
-        if (ev.key !== 'Enter' && ev.key !== ' ') return;
-        if (ev.target.closest('a')) return;
-        var card = ev.target.closest('.browse-card');
-        if (card) { ev.preventDefault(); selectOffer(card.getAttribute('data-id')); }
-      });
-    }
-
     document.getElementById('shareBtn').addEventListener('click', function () {
       track('share_click');
       var data = {
@@ -1201,7 +1147,7 @@
     });
 
     document.getElementById('legendBtn').addEventListener('click', function () {
-      toast('釘子顏色代表類別：' + CATS.map(function (c) { return c.emoji + c.label; }).join(' '));
+      toast('釘子顏色代表類別：' + CATS.map(function (c) { return c.emoji + c.label; }).join(' ') + '；紅色外圈＝需提前加入會員');
     });
 
     showAllBtn.addEventListener('click', function () {
@@ -1329,8 +1275,6 @@
         markCard();
         var card = listEl.querySelector('.card[data-id="' + id + '"]');
         if (card) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        var bcard = document.querySelector('.browse-card[data-id="' + id + '"]');
-        if (bcard) bcard.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
         var offer = DATA.offers.filter(function (o) { return o.id === id; })[0];
         bindPopupActions(offer);
       }

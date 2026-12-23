@@ -204,33 +204,24 @@ const workerSrc = fs.readFileSync(path.join(ROOT, 'worker', 'index.js'), 'utf8')
 console.log('worker events', ['pageview', 'join_click', 'month_mode'].every((e) => workerSrc.indexOf('"' + e + '"') !== -1));
 console.log('app tracks month_mode', fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').indexOf("track('month_mode'") !== -1);
 
-// ---------- 卡片瀏覽＋圖釘聚合 ----------
-const browseBtn = window.document.getElementById('browseBtn');
-const browseStrip = window.document.getElementById('browseStrip');
-console.log('browse strip hidden initially', browseStrip.hidden === true, '| btn pressed', browseBtn.getAttribute('aria-pressed'));
-browseBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-const withStoresN = D.filter((o) => o.points.length > 0).length;
-console.log('browse cards', window.document.querySelectorAll('.browse-card').length, 'expected', Math.min(60, withStoresN),
-  '| strip shown', browseStrip.hidden === false);
-const bc0 = window.document.querySelector('.browse-card');
-const bcId = bc0.getAttribute('data-id');
-bc0.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-console.log('browse tap selects', bc0.classList.contains('is-sel'), bcId,
-  '| list card highlighted', window.document.querySelector('.card[data-id="' + bcId + '"]').classList.contains('is-sel'));
-// 篩選跟隨：甜點類別下瀏覽卡數 = min(60, 該類有門市數)
-click('[data-cat="dessert"]');
-const dessertStores = D.filter((o) => o.cat === 'dessert' && o.points.length > 0).length;
-console.log('browse follows filter', window.document.querySelectorAll('.browse-card').length, 'expected', Math.min(60, dessertStores));
-click('[data-cat="all"]');
-browseBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-console.log('browse strip hidden after toggle off', browseStrip.hidden === true);
+// ---------- 卡片瀏覽已移除（2026-12-24，card_browse 僅 1 次點擊）＋圖釘聚合 ----------
+console.log('advance-join red mark',
+  window.document.querySelectorAll('.card.advance-join').length,
+  'expected', D.filter((o) => o.advanceJoin).length,
+  '| badges', window.document.querySelectorAll('.advance-badge').length,
+  '| legend explains', fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').indexOf('紅色外圈＝需提前加入會員') !== -1);
+console.log('card browse removed',
+  !window.document.getElementById('browseBtn'),
+  !window.document.getElementById('browseStrip'),
+  window.document.querySelectorAll('.browse-card').length === 0,
+  '| list cards ok', window.document.querySelectorAll('.card').length > 0,
+  '| share btn on list card', !!window.document.querySelector('.card [data-share-offer]'));
 // 聚合設定與事件白名單（靜態檢查）
 const appSrc = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
 console.log('clustering chunked', appSrc.indexOf('chunkedLoading: true') !== -1,
   '| markerClusterGroup', appSrc.indexOf('markerClusterGroup') !== -1,
   '| spiderfy', appSrc.indexOf('spiderfyOnMaxZoom: true') !== -1);
-console.log('worker card_browse', workerSrc.indexOf('"card_browse"') !== -1,
-  '| app tracks card_browse', appSrc.indexOf("track('card_browse'") !== -1);
+console.log('app no card_browse event', appSrc.indexOf("track('card_browse'") === -1);
 
 // ---------- 手機底部抽屜 ----------
 const sheetEl = window.document.getElementById('sheet');
@@ -262,6 +253,10 @@ console.log('css snap transforms',
   cssSrc.indexOf('[data-snap="half"]') !== -1,
   cssSrc.indexOf('[data-snap="full"]') !== -1,
   '| desktop transform none', /@media \(min-width: 900px\)[\s\S]*?transform: none/.test(cssSrc));
+console.log('mobile fullsheet fixed 100dvh covers header',
+  /@media \(max-width: 899px\)[\s\S]*?\.sheet \{[\s\S]*?position: fixed;[\s\S]*?height: 100dvh; z-index: 1300;/.test(cssSrc),
+  '| full translateY(0)', cssSrc.indexOf('.sheet[data-snap="full"] { transform: translateY(0);') !== -1,
+  '| half 48dvh', cssSrc.indexOf('transform: translateY(48dvh)') !== -1);
 console.log('worker sheet_snap', workerSrc.indexOf('"sheet_snap"') !== -1,
   '| app tracks sheet_snap', appSrc.indexOf("track('sheet_snap'") !== -1);
 
@@ -286,8 +281,8 @@ console.log('install hint dom', !!window.document.getElementById('installHint'),
   '| dismissal stored', appSrc.indexOf('bday-install-dismissed') !== -1);
 // 桌機修正：data-snap 特異性覆寫 + 手機滿版
 console.log('desktop snap override', /\.sheet\[data-snap="half"\][\s\S]{0,120}transform: none/.test(cssSrc));
-console.log('mobile full sheet', cssSrc.indexOf('.sheet[data-snap="full"] { transform: translateY(2%); }') !== -1,
-  '| js full 98%', appSrc.indexOf('mainH * 0.98') !== -1,
+console.log('mobile full sheet', cssSrc.indexOf('.sheet[data-snap="full"] { transform: translateY(0);') !== -1,
+  '| js full viewport', appSrc.indexOf("if (snap === 'full') return viewH;") !== -1,
   '| mobile compact topbar', /@media \(max-width: 899px\)[\s\S]*?\.title \{ font-size: 19px/.test(cssSrc),
   '| 100dvh', cssSrc.indexOf('height: 100dvh') !== -1);
 
