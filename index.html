@@ -17,6 +17,12 @@
 <meta name="twitter:description" content="台灣生日優惠地圖：678 個壽星優惠、6,613 個門市點位，定位找附近、由近到遠排序、一鍵導航。不用提前加入 318 筆、一人也能用 617 筆、不用證件 219 筆；生日月模式提醒提前加入會員，每月 5 號全量查證、每筆附出處。" />
 <meta name="twitter:image" content="https://birthday-tw.joker-23c.workers.dev/og-image.png" />
 <meta name="theme-color" content="#FFF7EF" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="生日優惠" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -170,6 +176,11 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="install-hint" id="installHint" hidden>
+  <span>把生日優惠地圖加到主畫面，下次一鍵打開</span>
+  <button id="installBtn" type="button">加入</button>
+  <button id="installClose" type="button" aria-label="關閉加入主畫面提示">✕</button>
+</div>
 
 <div class="branch-panel" id="branchPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="branchTitle">
   <div class="branch-sheet">

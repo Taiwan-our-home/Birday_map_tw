@@ -132,6 +132,30 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
 
+  // ---------- 單卡分享 ----------
+  // 連結格式 /#<offer-id>：靜態站不用路由，開啟時 openFromHash 定位該優惠。
+  function offerShareURL(offer) {
+    return location.origin + location.pathname + '#' + offer.id;
+  }
+  function shareOffer(offer) {
+    if (!offer) return;
+    track('share_click', { brand: offer.id });
+    var text = '🎂 ' + offer.brand + ' 生日優惠：' + offer.offer +
+      (offer.savings ? '（約省 NT$' + offer.savings.amount + '，估計值）' : '');
+    var url = offerShareURL(offer);
+    if (navigator.share) {
+      navigator.share({ title: offer.brand + ' 生日優惠', text: text, url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + url).then(function () { toast('分享連結已複製'); });
+    } else {
+      toast(url);
+    }
+  }
+  function shareBtnHTML(offer) {
+    return '<button class="share-offer-btn" type="button" data-share-offer="' + offer.id +
+      '" aria-label="分享 ' + esc(offer.brand) + ' 的生日優惠">分享</button>';
+  }
+
   // ---------- 手機底部抽屜 ----------
   // 地圖全屏鋪底，清單抽屜覆蓋在上面，三段吸附：peek（只露把手與標題）／
   // half（半屏）／full（覆蓋地圖瀏覽）。桌機（≥900px）維持左右分欄，不啟用。
@@ -145,7 +169,7 @@
     var mainH = sheet.parentElement ? sheet.parentElement.clientHeight : 0;
     if (!mainH) return 0;
     if (snap === 'peek') return SNAP_PEEK_PX;
-    if (snap === 'full') return Math.round(mainH * 0.92);
+    if (snap === 'full') return Math.round(mainH * 0.98);
     return Math.round(mainH * 0.52);
   }
   // 抽屜本體與地圖同高、靠 transform 移動，捲動區底部要補上被遮住的高度，
@@ -475,7 +499,7 @@
           (offer.verified ? '<span class="pop-verified" title="入會連結最後一次確認的日期">・入會連結 ' + esc(offer.verified) + ' 確認</span>' : '') + '</p>' +
         '<div class="pop-actions">' +
           '<a class="go" data-track="navigate_click" data-brand="' + offer.id + '" href="' + dir + '" target="_blank" rel="noopener">導航過去</a>' +
-          extra +
+          extra + shareBtnHTML(offer) +
         '</div>' +
       '</div>';
   }
@@ -697,7 +721,7 @@
          '<div class="card-tags">' + tagsHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
         (o.savings ? '<p class="savings-basis">' + esc(o.savings.basis) + '（估計值，依條件為準）</p>' : '') +
         memberHTML(o) +
-        '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + o.id + '" href="' + o.srcUrl + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + o.srcLabel + '</span>' + count + '</div>' +
+        '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + o.id + '" href="' + o.srcUrl + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + o.srcLabel + '</span>' + count + shareBtnHTML(o) + '</div>' +
         extra +
       '</div>';
   }
@@ -753,7 +777,7 @@
         '<p class="browse-dist">' + fmtDist(item.near.d) + ' · ' + cityOf(item.near.pt) + ' · 共 ' + o.points.length + ' 間</p>' +
          '<div class="card-tags">' + tagsHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
         memberHTML(o, true) +
-        '<span class="browse-go">點卡片看地圖定位 ↓</span>' +
+        '<span class="browse-go">點卡片看地圖定位 ↓</span>' + shareBtnHTML(o) +
       '</div>';
     }).join('') + (items.filter(function (it) { return it.near; }).length > BROWSE_MAX
       ? '<p class="browse-more">先顯示最近 ' + BROWSE_MAX + ' 張，完整清單在下方</p>' : '');
@@ -793,7 +817,7 @@
       ' · 點卡片看地圖' + (noStores.length ? ' · 另有 ' + noStores.length + ' 個無門市優惠在下方' : '');
   }
 
-  function selectOffer(id) {
+  function selectOffer(id, opts) {
     var offer = DATA.offers.filter(function (o) { return o.id === id; })[0];
     if (!offer) return;
     captureBack();
@@ -814,7 +838,11 @@
     if (marker) {
       showMarkerPopup(marker, near);
     }
-    if (isMobileSheet() && sheetSnap() !== 'peek') {
+    if (opts && opts.fromShare && isMobileSheet()) {
+      setSnap('half'); snapCycleIdx = SNAP_CYCLE.indexOf('half');
+      var sc = listEl.querySelector('.card[data-id="' + id + '"]');
+      if (sc && sc.scrollIntoView) sc.scrollIntoView({ block: 'center' });
+    } else if (isMobileSheet() && sheetSnap() !== 'peek') {
       // 點卡片看地圖：抽屜收起到 peek，地圖與資訊窗完整露出來
       setSnap('peek');
       snapCycleIdx = SNAP_CYCLE.indexOf('peek');
@@ -1024,6 +1052,12 @@
   function bindUI() {
     // 入會／導航／出處連結點擊：統一用 data-track 屬性委派計數
     document.addEventListener('click', function (ev) {
+      var sb = ev.target.closest ? ev.target.closest('[data-share-offer]') : null;
+      if (sb) {
+        ev.preventDefault(); ev.stopPropagation();
+        shareOffer(DATA.offers.filter(function (o) { return o.id === sb.getAttribute('data-share-offer'); })[0]);
+        return;
+      }
       var a = ev.target.closest ? ev.target.closest('[data-track]') : null;
       if (a) track(a.getAttribute('data-track'), { brand: a.getAttribute('data-brand') || '' });
     });
@@ -1037,7 +1071,7 @@
       new ResizeObserver(function () { map.invalidateSize(); }).observe(document.getElementById('map'));
     }
     listEl.addEventListener('click', function (ev) {
-      if (ev.target.closest('.card-link')) return;
+      if (ev.target.closest('.card-link') || ev.target.closest('[data-share-offer]')) return;
       if (ev.target.closest('.member-cta a')) return;
       var b = ev.target.closest('.card-count[data-branches]');
       if (b) {
@@ -1092,7 +1126,7 @@
         if (now > drag.lastT) drag.velocity = (ev.clientY - drag.lastY) / (now - drag.lastT); // px/ms，向下為正
         drag.lastY = ev.clientY;
         drag.lastT = now;
-        var visible = Math.max(SNAP_PEEK_PX, Math.min(drag.mainH * 0.92, drag.startVisible - dy));
+        var visible = Math.max(SNAP_PEEK_PX, Math.min(drag.mainH * 0.98, drag.startVisible - dy));
         sheet.style.transform = 'translateY(' + (drag.mainH - visible) + 'px)';
         drag.visible = visible;
         if (ev.cancelable) ev.preventDefault();
@@ -1140,7 +1174,7 @@
     });
     if (browseStrip) {
       browseStrip.addEventListener('click', function (ev) {
-        if (ev.target.closest('.member-cta a')) return;
+        if (ev.target.closest('.member-cta a') || ev.target.closest('[data-share-offer]')) return;
         var card = ev.target.closest('.browse-card');
         if (card) { track('card_browse', { brand: card.getAttribute('data-id') }); selectOffer(card.getAttribute('data-id')); }
       });
@@ -1308,7 +1342,8 @@
     var id = (location.hash || '').replace('#', '');
     if (!id) return;
     var found = DATA.offers.some(function (o) { return o.id === id; });
-    if (found) selectOffer(id);
+    if (found) selectOffer(id, { fromShare: true });
+    else toast('這個分享連結的優惠已下架或不存在，先看全部優惠');
   }
 
   setTimeout(function () {
@@ -1319,6 +1354,35 @@
     ref: document.referrer ? (function () { try { return new URL(document.referrer).hostname; } catch (e) { return ''; } })() : '',
     device: window.innerWidth < 900 ? 'mobile' : 'desktop'
   });
+  // 加到主畫面提示：手機、未安裝、未關閉過才顯示；Android 用 beforeinstallprompt，
+  // iOS Safari 沒有該事件，顯示手動步驟。關閉後記在 localStorage，不再打擾。
+  (function installHint() {
+    var hint = document.getElementById('installHint');
+    if (!hint || window.innerWidth >= 900) return;
+    var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+    var dismissed = false;
+    try { dismissed = !!window.localStorage.getItem('bday-install-dismissed'); } catch (e) {}
+    if (standalone || dismissed) return;
+    var deferred = null;
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    function show() { hint.hidden = false; }
+    window.addEventListener('beforeinstallprompt', function (ev) {
+      ev.preventDefault(); deferred = ev; show();
+    });
+    if (isIOS) setTimeout(show, 2500);
+    document.getElementById('installClose').addEventListener('click', function () {
+      hint.hidden = true;
+      try { window.localStorage.setItem('bday-install-dismissed', '1'); } catch (e) {}
+    });
+    document.getElementById('installBtn').addEventListener('click', function () {
+      if (deferred) {
+        deferred.prompt();
+        deferred.userChoice.then(function () { hint.hidden = true; deferred = null; });
+      } else {
+        toast('點 Safari 下方分享按鈕，再選「加入主畫面」');
+      }
+    });
+  })();
   buildChips();
   buildMonthSelect();
   buildCitySelect();

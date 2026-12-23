@@ -1,0 +1,16 @@
+{
+  "name": "生日優惠地圖",
+  "short_name": "生日優惠",
+  "description": "台灣壽星生日優惠地圖：定位找附近優惠、每月查證、每筆附出處。",
+  "lang": "zh-Hant",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF7EF",
+  "theme_color": "#FFF7EF",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

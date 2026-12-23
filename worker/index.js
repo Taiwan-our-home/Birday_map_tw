@@ -29,7 +29,7 @@ const EVENTS = new Set([
   "sheet_snap",
 ]);
 // 需要帶品牌 id 的事件
-const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click", "card_browse"]);
+const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click", "card_browse", "share_click"]);
 const BRAND_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const HOST_RE = /^[a-z0-9.-]{1,80}$/i;
 const MAX_BODY = 1024;
@@ -84,7 +84,9 @@ async function handleEvent(request, env) {
     let brand = "";
     if (BRAND_EVENTS.has(event)) {
       brand = typeof body.brand === "string" ? body.brand : "";
-      if (!BRAND_RE.test(brand)) return noContent;
+      // share_click 可不帶品牌（分享整個地圖）；帶了就必須是合法 id
+      if (brand && !BRAND_RE.test(brand)) return noContent;
+      if (!brand && event !== "share_click") return noContent;
     }
     let dim = "";
     let dim2 = "";
