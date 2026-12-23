@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>生日優惠地圖｜全台壽星優惠，就近找、附出處</title>
-<meta name="description" content="把 Threads、IG、部落格整理的台灣壽星生日優惠，變成可以定位、由近到遠排序、一鍵導航的互動地圖；每筆附原始出處，連鎖品牌列出全台分店地址。" />
+<title>生日優惠地圖｜全台 678 個壽星優惠、6,613 個門市點位，附近找免會員也能領（2027 每月查證）</title>
+<meta name="description" content="台灣生日優惠地圖：678 個壽星優惠、6,613 個門市點位，定位找附近、由近到遠排序、一鍵導航。不用提前加入 318 筆、一人也能用 617 筆、不用證件 219 筆；生日月模式提醒提前加入會員，每月 5 號全量查證、每筆附出處。" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="生日優惠地圖｜全台壽星優惠，就近找、附出處" />
-<meta property="og:description" content="把 Threads、IG、部落格整理的台灣壽星生日優惠，變成可以定位、由近到遠排序、一鍵導航的互動地圖；每筆附原始出處，連鎖品牌列出全台分店地址。" />
+<meta property="og:title" content="生日優惠地圖｜全台 678 個壽星優惠、6,613 個門市點位，附近找免會員也能領（2027 每月查證）" />
+<meta property="og:description" content="台灣生日優惠地圖：678 個壽星優惠、6,613 個門市點位，定位找附近、由近到遠排序、一鍵導航。不用提前加入 318 筆、一人也能用 617 筆、不用證件 219 筆；生日月模式提醒提前加入會員，每月 5 號全量查證、每筆附出處。" />
 <meta property="og:url" content="https://birthday-tw.joker-23c.workers.dev/" />
 <meta property="og:image" content="https://birthday-tw.joker-23c.workers.dev/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="生日優惠地圖｜全台壽星優惠，就近找、附出處" />
-<meta name="twitter:description" content="把 Threads、IG、部落格整理的台灣壽星生日優惠，變成可以定位、由近到遠排序、一鍵導航的互動地圖；每筆附原始出處，連鎖品牌列出全台分店地址。" />
+<meta name="twitter:title" content="生日優惠地圖｜全台 678 個壽星優惠、6,613 個門市點位，附近找免會員也能領（2027 每月查證）" />
+<meta name="twitter:description" content="台灣生日優惠地圖：678 個壽星優惠、6,613 個門市點位，定位找附近、由近到遠排序、一鍵導航。不用提前加入 318 筆、一人也能用 617 筆、不用證件 219 筆；生日月模式提醒提前加入會員，每月 5 號全量查證、每筆附出處。" />
 <meta name="twitter:image" content="https://birthday-tw.joker-23c.workers.dev/og-image.png" />
 <meta name="theme-color" content="#FFF7EF" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
@@ -25,6 +25,70 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
 <link rel="stylesheet" href="styles.css?v=20261215a" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "生日當天免費的優惠有哪些？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "地圖收錄 678 個壽星優惠，其中 113 筆標示為生日當日使用、551 筆為生日當月使用。用上方「生日當日」條件篩選，就能只看當天能領的免費餐點、蛋糕與禮物，每筆都附條件與出處連結。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "一個人也可以用生日優惠嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。678 筆裡有 617 筆一人也能用，不需要湊同行人數；點上方「一人也能用」篩選即可只看這類優惠。少數吃到飽或同行優惠需要兩人以上，條件會寫在卡片上。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "要提前加入會員嗎？免會員的有哪些？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "318 筆不用提前加入（包含不需會員、當月加入就能領）；明示需要提前加入的有 15 筆；另外 345 筆需要會員但官方未明示加入時機，當月才註冊可能領不到，建議提早加入。設定「我的生日月份」後，地圖會列出提前加入提醒。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "不用證件也能領嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "219 筆不用證件，多半用 App、LINE 或電子券兌換；需要出示身分證件的優惠，卡片條件會註明。點「不用證件」篩選可以只看免證件的優惠。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "怎麼找我附近的生日優惠？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "按右上角「定位」，地圖會用你的位置把 6,613 個門市點位由近到遠排序，點卡片可以看分店地址並一鍵導航；也可以選縣市或在地圖上點一個位置來排序。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "優惠資料可信嗎？多久查證一次？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "每筆優惠都附原始出處連結，官方頁面優先，非官方來源會誠實標示。2027 年 1 月 5 日起，每月 5 號全量查證一次：確認存在、內容變更、已下架會分別標示，查不到的標「查不到・不確定」，不會假裝還有效。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "「約省金額」是怎麼算的？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "約省金額是估計值，依優惠面額、贈品的台灣常見價格或典型消費推估，卡片上有估計依據，實際省多少依店家條件為準。它適合拿來排序比較，不是要店家照這個金額給你。"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="app">
@@ -81,8 +145,24 @@
           <button id="searchClear" class="search-clear" type="button" aria-label="清除搜尋" hidden>✕</button>
         </div>
       </div>
+      <details class="seo-intro">
+        <summary>全台 678 個壽星優惠、6,613 個門市點位，附近直接找</summary>
+        <p>這是台灣的生日優惠地圖：把餐廳、手搖飲、蛋糕、遊樂園等壽星優惠整理成可以定位的地圖，按「定位」就能找附近的門市，由近到遠排序、一鍵導航。</p>
+        <p>怕麻煩的人先看這三個篩選：不用提前加入 318 筆（免會員或當月加入就能領）、一人也能用 617 筆、不用證件 219 筆。設定「我的生日月份」，還會提醒哪些優惠要提前加入會員才來得及。</p>
+        <p>每筆優惠都附出處連結；2027 年起每月 5 號全量查證，查不到的標示不確定，不假裝還有效。</p>
+      </details>
       <div class="browse-strip" id="browseStrip" hidden aria-label="卡片瀏覽（左右滑動，點卡片跳地圖）"></div>
       <div class="list" id="list"></div>
+      <details class="faq">
+        <summary>生日優惠常見問題（一個人、免會員、提前加入、附近怎麼找）</summary>
+        <details><summary>生日當天免費的優惠有哪些？</summary><p>地圖收錄 678 個壽星優惠，其中 113 筆標示為生日當日使用、551 筆為生日當月使用。用上方「生日當日」條件篩選，就能只看當天能領的免費餐點、蛋糕與禮物，每筆都附條件與出處連結。</p></details>
+        <details><summary>一個人也可以用生日優惠嗎？</summary><p>可以。678 筆裡有 617 筆一人也能用，不需要湊同行人數；點上方「一人也能用」篩選即可只看這類優惠。少數吃到飽或同行優惠需要兩人以上，條件會寫在卡片上。</p></details>
+        <details><summary>要提前加入會員嗎？免會員的有哪些？</summary><p>318 筆不用提前加入（包含不需會員、當月加入就能領）；明示需要提前加入的有 15 筆；另外 345 筆需要會員但官方未明示加入時機，當月才註冊可能領不到，建議提早加入。設定「我的生日月份」後，地圖會列出提前加入提醒。</p></details>
+        <details><summary>不用證件也能領嗎？</summary><p>219 筆不用證件，多半用 App、LINE 或電子券兌換；需要出示身分證件的優惠，卡片條件會註明。點「不用證件」篩選可以只看免證件的優惠。</p></details>
+        <details><summary>怎麼找我附近的生日優惠？</summary><p>按右上角「定位」，地圖會用你的位置把 6,613 個門市點位由近到遠排序，點卡片可以看分店地址並一鍵導航；也可以選縣市或在地圖上點一個位置來排序。</p></details>
+        <details><summary>優惠資料可信嗎？多久查證一次？</summary><p>每筆優惠都附原始出處連結，官方頁面優先，非官方來源會誠實標示。2027 年 1 月 5 日起，每月 5 號全量查證一次：確認存在、內容變更、已下架會分別標示，查不到的標「查不到・不確定」，不會假裝還有效。</p></details>
+        <details><summary>「約省金額」是怎麼算的？</summary><p>約省金額是估計值，依優惠面額、贈品的台灣常見價格或典型消費推估，卡片上有估計依據，實際省多少依店家條件為準。它適合拿來排序比較，不是要店家照這個金額給你。</p></details>
+      </details>
     </section>
   </main>
 </div>
