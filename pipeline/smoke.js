@@ -146,3 +146,35 @@ console.log('after practical reset', window.document.querySelectorAll('.card').l
 // 查證標示：有 verification 的卡片才有 badge，數量一致
 const badgeExpected = D.filter((o) => o.verification).length;
 console.log('ver badges', window.document.querySelectorAll('.ver-badge').length, 'expected', badgeExpected);
+
+// ---------- 生日月模式 ----------
+const monthSel = window.document.getElementById('monthSel');
+console.log('month options', monthSel.options.length, 'expected 13');
+console.log('no month panel initially', !window.document.querySelector('.month-panel'));
+monthSel.value = '3';
+monthSel.dispatchEvent(new window.Event('change', { bubbles: true }));
+const panel = window.document.querySelector('.month-panel');
+const memberN = D.filter((o) => o.tags.indexOf('member') !== -1).length;
+const advanceN = D.filter((o) => o.advanceJoin).length;
+console.log('month panel shown', !!panel, '| 3 月', panel && panel.textContent.indexOf('3 月壽星模式') !== -1);
+console.log('panel counts', panel && panel.textContent.indexOf('共 ' + D.length + ' 筆') !== -1,
+  panel && panel.textContent.indexOf('需會員的共 ' + memberN + ' 筆') !== -1,
+  panel && panel.textContent.indexOf(advanceN + ' 筆明示要提前加入') !== -1);
+console.log('cards unchanged in month mode', window.document.querySelectorAll('.card').length, 'expected', D.length);
+console.log('localStorage saved', window.localStorage.getItem('bday-month') === '3');
+// 篩選疊加：生日月 + 一人也能用
+click('[data-practical="solo"]');
+const soloN = D.filter((o) => (o.practical || []).indexOf('solo') !== -1).length;
+console.log('month + solo cards', window.document.querySelectorAll('.card').length, 'expected', soloN,
+  '| panel follows filter', window.document.querySelector('.month-panel').textContent.indexOf('共 ' + soloN + ' 筆') !== -1);
+click('[data-practical="solo"]');
+// 清除
+window.document.getElementById('monthClear').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('panel cleared', !window.document.querySelector('.month-panel'),
+  '| localStorage cleared', window.localStorage.getItem('bday-month') === null,
+  '| cards', window.document.querySelectorAll('.card').length, 'expected', D.length);
+
+// ---------- 流量統計端點（靜態檢查） ----------
+const workerSrc = fs.readFileSync(path.join(ROOT, 'worker', 'index.js'), 'utf8');
+console.log('worker events', ['pageview', 'join_click', 'month_mode'].every((e) => workerSrc.indexOf('"' + e + '"') !== -1));
+console.log('app tracks month_mode', fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').indexOf("track('month_mode'") !== -1);

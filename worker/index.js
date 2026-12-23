@@ -23,6 +23,7 @@ const EVENTS = new Set([
   "navigate_click",
   "source_click",
   "share_click",
+  "month_mode",
 ]);
 // 需要帶品牌 id 的事件
 const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click"]);
@@ -87,6 +88,11 @@ async function handleEvent(request, env) {
     if (event === "pageview") {
       dim = typeof body.ref === "string" && HOST_RE.test(body.ref) ? body.ref.toLowerCase() : "direct";
       dim2 = body.device === "mobile" || body.device === "desktop" ? body.device : "";
+    } else if (event === "month_mode") {
+      // 只記月份的聚合計數（哪個月的壽星在用），不連到任何個人
+      const m = Number(body.month);
+      if (!Number.isInteger(m) || m < 1 || m > 12) return noContent;
+      dim = String(m);
     } else if (event === "search") {
       dim = typeof body.term === "string" ? body.term.trim().slice(0, 40) : "";
       if (!dim) return noContent;

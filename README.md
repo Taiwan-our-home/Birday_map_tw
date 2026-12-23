@@ -269,6 +269,15 @@ node smoke.js                # 煙霧測試
 - 指紋只能抓「整份照抄」的人，刻意改寫的人抓不到；它的價值是留下證據，不是阻止複製。
 - 想要更嚴格的防護（例如登入才看得到資料、Cloudflare WAF 限流規則、Bot 管理），需要改資料架構或升級 Cloudflare 方案，屬另一個層級的決定。
 
+## 生日月模式與流量統計
+
+- **生日月模式**：在篩選列上方選自己的生日月份，清單上方會出現當月可領筆數與提前加入提醒（明示需提前加入的品牌、入會時機未明示的筆數、當月加入來得及的筆數），類別／條件／搜尋篩選照常疊加。多數優惠是生日當月或當日制、不分月份，所以模式不篩掉任何優惠，只把提醒講清楚。月份只存在使用者裝置的 localStorage，不上傳、不問完整生日。
+- **匿名流量統計**：前端用 `sendBeacon` 把事件送到同源 `/api/event`（Worker 驗證白名單後寫入 Cloudflare D1 `birday-analytics` 的 `event_counts` 聚合計數表），不用 cookie、不存 IP、不收集個人資料。事件：`pageview`（含來源網域、手機／桌機）、`search`（搜尋詞與結果數）、`card_open`、`join_click`、`navigate_click`、`source_click`（含品牌 id）、`share_click`、`month_mode`（只記月份）。同一 IP 每分鐘超過 60 次事件會被丟棄，避免計數灌水。
+- **怎麼讀數字**：到 Cloudflare 後台 → Workers & Pages → D1 → `birday-analytics` → Console，跑 SQL 例如：
+  - 每日瀏覽：`SELECT day, SUM(count) FROM event_counts WHERE event='pageview' GROUP BY day ORDER BY day DESC LIMIT 30;`
+  - 品牌入會點擊排行：`SELECT brand, SUM(count) AS n FROM event_counts WHERE event='join_click' GROUP BY brand ORDER BY n DESC LIMIT 20;`
+  - 搜尋不到的詞：`SELECT dim, SUM(count) AS n FROM event_counts WHERE event='search' AND dim2='0' GROUP BY dim ORDER BY n DESC LIMIT 20;`
+
 ## 支持地圖維護
 
 地圖免費開放，不收費、不賣排名、不收上架費。維護成本（每月逐筆查證優惠是否還在、補門市點位、修網站）靠大家贊助支持：
