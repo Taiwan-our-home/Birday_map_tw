@@ -2,7 +2,7 @@
 
 把台灣各家餐廳、飲料店、樂園、飯店的「壽星生日優惠」整理成可互動地圖：開啟定位或選擇地點後，按距離由近到遠排序，點卡片就看得到優惠內容、使用條件、原始出處連結，以及離你最近的門市。
 
-線上版：<https://birthday-tw.joker-23c.workers.dev>
+線上版：<https://birthday.sharendou.com>
 
 作者：Joker
 
@@ -207,7 +207,7 @@ npx wrangler deploy   # 先跑 build.command 產生 dist/，再上傳 dist/
 
 Workers 保留最近的版本，Rollback 會產生新的 deployment，將 100% 流量導回選擇的版本。這個網站沒有資料庫；唯一的 binding 是 `data.js` 限流器（`DATA_LIMITER`，設定寫在 `wrangler.jsonc`），回滾時會跟著版本一起換，不需要額外處理。
 
-目前線上版：<https://birthday-tw.joker-23c.workers.dev/>
+目前線上版：<https://birthday.sharendou.com/>
 
 > 曾試過 Cloudflare Pages（專案 `bday-map-tw`），但該帳號的 `pages.dev` 主機名一直回 HTTP 500，連單檔最小專案都一樣，屬帳號層級問題，因此改走 Workers 靜態資產。
 
@@ -301,7 +301,7 @@ node smoke.js                # 煙霧測試
 本專案採雙授權：程式碼與資料分開看。
 
 - **程式碼：AGPL-3.0**（見 [`LICENSE`](LICENSE)）。網站與 pipeline 腳本可以自由使用、修改與散布，包括商業用途；但修改後的版本若對外提供服務或散布，必須以相同授權公開原始碼。
-- **資料：CC BY-NC-SA 4.0**（見 [`LICENSE-DATA`](LICENSE-DATA)）。優惠彙整、門市點位、入會入口、分類與地圖整理等資料集（`pipeline/` 內的資料檔與產生的 `data.js` 資料內容）可以轉載與改作，但必須標示出處（「資料來源：生日優惠地圖 Taiwan」並附上 https://birthday-tw.joker-23c.workers.dev/）、**禁止商業使用**、衍生資料以相同授權釋出。
+- **資料：CC BY-NC-SA 4.0**（見 [`LICENSE-DATA`](LICENSE-DATA)）。優惠彙整、門市點位、入會入口、分類與地圖整理等資料集（`pipeline/` 內的資料檔與產生的 `data.js` 資料內容）可以轉載與改作，但必須標示出處（「資料來源：生日優惠地圖 Taiwan」並附上 https://birthday.sharendou.com/）、**禁止商業使用**、衍生資料以相同授權釋出。
 
 各品牌優惠資訊的原始權利屬各店家與原始出處所有；上述授權涵蓋的是本站的彙整、查證、分類與整理成果。
 
