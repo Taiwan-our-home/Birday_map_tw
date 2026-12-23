@@ -128,8 +128,8 @@
     <button class="show-all-btn" id="showAllBtn" type="button" aria-label="回到顯示全部優惠" hidden>↩ 顯示全部優惠</button>
     <button class="back-btn" id="backBtn" type="button" aria-label="回到剛剛瀏覽的位置" hidden>↩ 回到剛剛瀏覽的位置</button>
 
-    <section class="sheet" id="sheet" aria-label="優惠清單">
-      <button class="sheet-handle" id="sheetHandle" type="button" aria-label="展開或收合清單"><span></span></button>
+    <section class="sheet" id="sheet" data-snap="half" aria-label="優惠清單">
+      <button class="sheet-handle" id="sheetHandle" type="button" aria-label="拖曳或點按展開、收合清單" aria-expanded="true"><span></span></button>
       <div class="sheet-head">
         <div>
           <h2 id="listTitle">離你最近</h2>
@@ -145,6 +145,7 @@
           <button id="searchClear" class="search-clear" type="button" aria-label="清除搜尋" hidden>✕</button>
         </div>
       </div>
+      <div class="sheet-scroll" id="sheetScroll">
       <details class="seo-intro">
         <summary>全台 678 個壽星優惠、6,613 個門市點位，附近直接找</summary>
         <p>這是台灣的生日優惠地圖：把餐廳、手搖飲、蛋糕、遊樂園等壽星優惠整理成可以定位的地圖，按「定位」就能找附近的門市，由近到遠排序、一鍵導航。</p>
@@ -163,6 +164,7 @@
         <details><summary>優惠資料可信嗎？多久查證一次？</summary><p>每筆優惠都附原始出處連結，官方頁面優先，非官方來源會誠實標示。2027 年 1 月 5 日起，每月 5 號全量查證一次：確認存在、內容變更、已下架會分別標示，查不到的標「查不到・不確定」，不會假裝還有效。</p></details>
         <details><summary>「約省金額」是怎麼算的？</summary><p>約省金額是估計值，依優惠面額、贈品的台灣常見價格或典型消費推估，卡片上有估計依據，實際省多少依店家條件為準。它適合拿來排序比較，不是要店家照這個金額給你。</p></details>
       </details>
+      </div>
     </section>
   </main>
 </div>

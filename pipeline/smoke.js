@@ -231,3 +231,36 @@ console.log('clustering chunked', appSrc.indexOf('chunkedLoading: true') !== -1,
   '| spiderfy', appSrc.indexOf('spiderfyOnMaxZoom: true') !== -1);
 console.log('worker card_browse', workerSrc.indexOf('"card_browse"') !== -1,
   '| app tracks card_browse', appSrc.indexOf("track('card_browse'") !== -1);
+
+// ---------- 手機底部抽屜 ----------
+const sheetEl = window.document.getElementById('sheet');
+const sheetHandleEl = window.document.getElementById('sheetHandle');
+console.log('sheet initial snap', sheetEl.getAttribute('data-snap'), 'expected half');
+console.log('sheet scroll wrap has seo+faq+list',
+  !!window.document.querySelector('#sheetScroll .seo-intro'),
+  !!window.document.querySelector('#sheetScroll .faq'),
+  !!window.document.querySelector('#sheetScroll #list'));
+Object.defineProperty(window, 'innerWidth', { value: 390, configurable: true });
+sheetHandleEl.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('handle tap half->full', sheetEl.getAttribute('data-snap'), 'expected full',
+  '| aria-expanded', sheetHandleEl.getAttribute('aria-expanded'));
+sheetHandleEl.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('handle tap full->half', sheetEl.getAttribute('data-snap'), 'expected half');
+sheetHandleEl.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('handle tap half->peek', sheetEl.getAttribute('data-snap'), 'expected peek',
+  '| aria-expanded', sheetHandleEl.getAttribute('aria-expanded'));
+sheetHandleEl.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('handle tap peek->half', sheetEl.getAttribute('data-snap'), 'expected half');
+// 點卡片看地圖：抽屜收起到 peek
+const sc0 = window.document.querySelector('.card');
+sc0.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('card tap collapses to peek', sheetEl.getAttribute('data-snap'), 'expected peek',
+  '| selected', sc0.classList.contains('is-sel'));
+const cssSrc = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
+console.log('css snap transforms',
+  cssSrc.indexOf('[data-snap="peek"]') !== -1,
+  cssSrc.indexOf('[data-snap="half"]') !== -1,
+  cssSrc.indexOf('[data-snap="full"]') !== -1,
+  '| desktop transform none', /@media \(min-width: 900px\)[\s\S]*?transform: none/.test(cssSrc));
+console.log('worker sheet_snap', workerSrc.indexOf('"sheet_snap"') !== -1,
+  '| app tracks sheet_snap', appSrc.indexOf("track('sheet_snap'") !== -1);
