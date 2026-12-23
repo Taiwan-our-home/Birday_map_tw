@@ -59,7 +59,7 @@ const CANARY = JSON.parse(fs.readFileSync(path.join(__dirname, "canary.json"), "
 
 const ROBOTS = `# 生日優惠地圖 Taiwan
 # 歡迎搜尋引擎與 AI 助理引用本站內容並註明出處（Content-Signal: search=yes, ai-input=yes）。
-# 整份資料或整站轉載請先告知：https://github.com/Taiwan-our-home/Birday_map_tw/issues
+# 整份資料或整站轉載請先告知
 User-agent: *
 Allow: /
 `;
