@@ -671,6 +671,20 @@ a.icon-btn { text-decoration: none; color: inherit; }
 .ver-badge.ver-delisted { background: #F3D9D9; color: #A33B3B; }
 .pop-tags { display: flex; flex-wrap: wrap; gap: 5px; }
 
+.savings-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #FFF0D6;
+  color: #9A6200;
+}
+.savings-basis {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--muted, #8A7A6E);
+}
+
 .back-btn {
   background: var(--ink);
   color: #FFF7EF;

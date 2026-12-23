@@ -25,6 +25,7 @@ const EVENTS = new Set([
   "share_click",
   "month_mode",
   "card_browse",
+  "sort_savings",
 ]);
 // 需要帶品牌 id 的事件
 const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click", "card_browse"]);
