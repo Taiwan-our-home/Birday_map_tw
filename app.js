@@ -71,6 +71,7 @@
     sel: null,
     picking: false,
     browse: false, // 卡片瀏覽條開關
+    sortSavings: false, // 約省金額排序（高→低，無法估的排最後）
     month: 0 // 生日月份 1–12，0＝未設定；只存 localStorage，不離開裝置
   };
   try {
@@ -365,6 +366,14 @@
     return '<span class="ver-badge ver-' + v.status + '" title="' + esc(v.note || '每月查證結果，實際內容以店家公告為準') + '">' + esc(label) + '</span>';
   }
 
+  // 約省金額：依優惠文字推估（口徑見 pipeline/savings.json），不是店家標價；
+  // 無法合理估的優惠不顯示金額。basis 放 title，卡片上也有一行小字說明。
+  function savingsHTML(offer) {
+    var sv = offer.savings;
+    if (!sv) return '';
+    return '<span class="savings-badge" title="' + esc(sv.basis + '。估計值，實際依店家條件為準') + '">約省 NT$' + sv.amount.toLocaleString('en-US') + '</span>';
+  }
+
   function visibleOffers() {
     var activeTags = Object.keys(state.tags).filter(function (k) { return state.tags[k]; });
     var activeCats = activeCatsList();
@@ -385,6 +394,11 @@
     }).sort(function (a, b) {
       var da = a.near ? a.near.d : Infinity;
       var db = b.near ? b.near.d : Infinity;
+      if (state.sortSavings) {
+        var sa = a.o.savings ? a.o.savings.amount : -1;
+        var sb = b.o.savings ? b.o.savings.amount : -1;
+        if (sb !== sa) return sb - sa;
+      }
       return da - db;
     });
   }
@@ -403,7 +417,7 @@
           '<div><b>' + offer.brand + '</b><small>' + sub + '</small></div>' +
         '</div>' +
         '<p class="pop-offer">' + offer.offer + '</p>' +
-        '<div class="pop-tags">' + tagsHTML(offer) + verificationHTML(offer) + '</div>' +
+         '<div class="pop-tags">' + tagsHTML(offer) + verificationHTML(offer) + savingsHTML(offer) + '</div>' +
         '<p class="pop-cond">' + offer.cond + '</p>' +
         memberHTML(offer, true) +
         (near ? '<p class="pop-addr">📍 <a data-track="navigate_click" data-brand="' + offer.id + '" href="' + gmapsPlace(near.pt) + '" target="_blank" rel="noopener">' + (near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
@@ -626,7 +640,8 @@
         '</div>' +
         '<p class="card-offer">' + o.offer + '</p>' +
         '<p class="card-cond">' + o.cond + '</p>' +
-        '<div class="card-tags">' + tagsHTML(o) + verificationHTML(o) + '</div>' +
+         '<div class="card-tags">' + tagsHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
+        (o.savings ? '<p class="savings-basis">' + esc(o.savings.basis) + '（估計值，依條件為準）</p>' : '') +
         memberHTML(o) +
         '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + o.id + '" href="' + o.srcUrl + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + o.srcLabel + '</span>' + count + '</div>' +
         extra +
@@ -682,7 +697,7 @@
         '<div class="browse-top"><span class="card-emoji">' + cat.emoji + '</span><b>' + esc(o.brand) + '</b></div>' +
         '<p class="browse-offer">' + esc(o.offer) + '</p>' +
         '<p class="browse-dist">' + fmtDist(item.near.d) + ' · ' + cityOf(item.near.pt) + ' · 共 ' + o.points.length + ' 間</p>' +
-        '<div class="card-tags">' + tagsHTML(o) + verificationHTML(o) + '</div>' +
+         '<div class="card-tags">' + tagsHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
         memberHTML(o, true) +
         '<span class="browse-go">點卡片看地圖定位 ↓</span>' +
       '</div>';
@@ -717,7 +732,7 @@
     listEl.innerHTML = html;
     renderBrowse(items);
 
-    listTitle.textContent = state.located ? '離你最近' : '離' + state.refName + '最近';
+    listTitle.textContent = state.sortSavings ? '約省金額高→低' : (state.located ? '離你最近' : '離' + state.refName + '最近');
     var catTxt = activeCatsList().map(function (id) { return CATMAP[id].label; }).join('、');
     listSub.textContent = '共 ' + withStores.length + ' 個優惠' +
       (catTxt ? ' · 已選類型：' + catTxt : '') +
@@ -800,10 +815,17 @@
       return '<button class="chip" data-tag="' + k + '" aria-pressed="false">' + TAG_LABEL[k] + '</button>';
     }).join('') + practicalKeys.map(function (k) {
       return '<button class="chip practical" data-practical="' + k + '" aria-pressed="false">' + PRACTICAL_LABEL[k] + '</button>';
-    }).join('');
+    }).join('') + '<button class="chip practical" data-sort-savings="1" aria-pressed="false" title="依推估的約省金額由高到低排序，無法估的排最後">約省金額排序</button>';
     tagBox.addEventListener('click', function (ev) {
       var btn = ev.target.closest('.chip');
       if (!btn) return;
+      if (btn.getAttribute('data-sort-savings')) {
+        state.sortSavings = !state.sortSavings;
+        btn.setAttribute('aria-pressed', String(state.sortSavings));
+        if (state.sortSavings) track('sort_savings', {});
+        render();
+        return;
+      }
       var pk = btn.getAttribute('data-practical');
       if (pk) {
         state.practical[pk] = !state.practical[pk];

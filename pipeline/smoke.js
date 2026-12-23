@@ -147,6 +147,31 @@ console.log('after practical reset', window.document.querySelectorAll('.card').l
 const badgeExpected = D.filter((o) => o.verification).length;
 console.log('ver badges', window.document.querySelectorAll('.ver-badge').length, 'expected', badgeExpected);
 
+// ---------- 約省金額＋排序 ----------
+const savingsExpected = D.filter((o) => o.savings).length;
+console.log('savings badges', window.document.querySelectorAll('.savings-badge').length, 'expected', savingsExpected);
+console.log('savings basis lines', window.document.querySelectorAll('.savings-basis').length, 'expected', savingsExpected);
+click('[data-sort-savings="1"]');
+const sortedCards = Array.from(window.document.querySelectorAll('.card'));
+const amounts = sortedCards.map((el) => {
+  const o = D.find((x) => x.id === el.getAttribute('data-id'));
+  return o && o.savings ? o.savings.amount : -1;
+});
+// 有門市區與無門市區各自排序：整體檢查前段（有門市）遞減且 null 在該區最後
+const withStoreN = D.filter((o) => o.points.length).length;
+const head = amounts.slice(0, withStoreN);
+let headSorted = true;
+for (let i = 1; i < head.length; i++) if (head[i] > head[i - 1]) headSorted = false;
+console.log('savings sort descending (with-store section)', headSorted, '| top amount', head[0],
+  '| expected max', Math.max.apply(null, D.filter((o) => o.points.length && o.savings).map((o) => o.savings.amount)));
+console.log('list title savings', window.document.getElementById('listTitle').textContent === '約省金額高→低');
+// 與實用篩選疊加
+click('[data-practical="solo"]');
+console.log('savings sort + solo cards', window.document.querySelectorAll('.card').length, 'expected', practicalCount('solo'));
+click('[data-practical="solo"]');
+click('[data-sort-savings="1"]');
+console.log('savings sort off, cards', window.document.querySelectorAll('.card').length, 'expected', D.length);
+
 // ---------- 生日月模式 ----------
 const monthSel = window.document.getElementById('monthSel');
 console.log('month options', monthSel.options.length, 'expected 13');

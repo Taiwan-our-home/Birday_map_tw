@@ -272,11 +272,16 @@ node smoke.js                # 煙霧測試
 ## 生日月模式與流量統計
 
 - **生日月模式**：在篩選列上方選自己的生日月份，清單上方會出現當月可領筆數與提前加入提醒（明示需提前加入的品牌、入會時機未明示的筆數、當月加入來得及的筆數），類別／條件／搜尋篩選照常疊加。多數優惠是生日當月或當日制、不分月份，所以模式不篩掉任何優惠，只把提醒講清楚。月份只存在使用者裝置的 localStorage，不上傳、不問完整生日。
-- **匿名流量統計**：前端用 `sendBeacon` 把事件送到同源 `/api/event`（Worker 驗證白名單後寫入 Cloudflare D1 `birday-analytics` 的 `event_counts` 聚合計數表），不用 cookie、不存 IP、不收集個人資料。事件：`pageview`（含來源網域、手機／桌機）、`search`（搜尋詞與結果數）、`card_open`、`join_click`、`navigate_click`、`source_click`（含品牌 id）、`share_click`、`month_mode`（只記月份）。同一 IP 每分鐘超過 60 次事件會被丟棄，避免計數灌水。
+- **匿名流量統計**：前端用 `sendBeacon` 把事件送到同源 `/api/event`（Worker 驗證白名單後寫入 Cloudflare D1 `birday-analytics` 的 `event_counts` 聚合計數表），不用 cookie、不存 IP、不收集個人資料。事件：`pageview`（含來源網域、手機／桌機）、`search`（搜尋詞與結果數）、`card_open`、`join_click`、`navigate_click`、`source_click`（含品牌 id）、`share_click`、`month_mode`（只記月份）、`card_browse`、`sort_savings`。同一 IP 每分鐘超過 60 次事件會被丟棄，避免計數灌水。
 - **怎麼讀數字**：到 Cloudflare 後台 → Workers & Pages → D1 → `birday-analytics` → Console，跑 SQL 例如：
   - 每日瀏覽：`SELECT day, SUM(count) FROM event_counts WHERE event='pageview' GROUP BY day ORDER BY day DESC LIMIT 30;`
   - 品牌入會點擊排行：`SELECT brand, SUM(count) AS n FROM event_counts WHERE event='join_click' GROUP BY brand ORDER BY n DESC LIMIT 20;`
   - 搜尋不到的詞：`SELECT dim, SUM(count) AS n FROM event_counts WHERE event='search' AND dim2='0' GROUP BY dim ORDER BY n DESC LIMIT 20;`
+
+## 約省金額與排序
+
+- 卡片與資訊窗的「約省 NT$X」是依優惠文字推估的參考值，不是店家標價：明示金額（折抵／禮金／券面額）取面額，免費贈品以台灣常見價格估，買一送一省一份，折扣型以類別典型消費估；點數、抽獎、贈品未明示等無法合理估的優惠不顯示金額。每筆估算依據寫在卡片小字與 `pipeline/savings.json`，口徑與價格假設在 `pipeline/estimate_savings.py`，改口徑後重跑該檔再跑 `gen_data4.py`。
+- 篩選列「約省金額排序」可依推估金額由高到低排（無法估的排最後），與搜尋、類別、實用篩選、生日月模式、卡片瀏覽照常疊加。實際能省多少依店家條件與個人消費為準。
 
 ## 支持地圖維護
 

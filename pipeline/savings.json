@@ -1,0 +1,4075 @@
+{
+ "_meta": {
+  "說明": "約省金額估算：依優惠文字規則推估，非店家標價。amount 為 NT$（四捨五入至十位），null＝無法合理估。basis 為估算依據，confidence 為 high/medium/low。",
+  "口徑": "明示金額取面額；免費贈品以台灣常見價格估；買一送一省一份；折扣以類別典型消費估；點數/抽獎/資格/贈品未明示者不估。",
+  "產生方式": "pipeline/estimate_savings.py（規則＋人工覆寫清單），2026-12-24 首版，待 Van 抽查口徑後上線。"
+ },
+ "mcd": {
+  "amount": 90,
+  "basis": "優惠明示券面額 NT$89",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "kfc": {
+  "amount": 50,
+  "basis": "優惠明示禮金/券 NT$50",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "pizzahut": {
+  "amount": 50,
+  "basis": "優惠明示禮金/券 NT$50",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "mos": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "chun": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jenjudan": {
+  "amount": 60,
+  "basis": "買一送一約省一半，以手搖飲典型消費 NT$60 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "daming": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "seven": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "longjiao": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "jiyuan": {
+  "amount": 60,
+  "basis": "買一送一約省一半，以手搖飲典型消費 NT$60 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "ug": {
+  "amount": 60,
+  "basis": "買一送一約省一半，以手搖飲典型消費 NT$60 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "sleep5": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "hotpot2202": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "heye": {
+  "amount": 500,
+  "basis": "免費贈品：龍蝦約 NT$500（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yimushi": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "shier": {
+  "amount": 180,
+  "basis": "免費贈品：肉品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tgmala": {
+  "amount": 660,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600＋飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiaomengniu": {
+  "amount": 300,
+  "basis": "半價，以火鍋典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "ruduoduo": {
+  "amount": 280,
+  "basis": "免費贈品：肉盤約 NT$280",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yeren": {
+  "amount": 280,
+  "basis": "免費贈品：肉盤約 NT$280",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "wanke": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jiuwei": {
+  "amount": 280,
+  "basis": "免費贈品：肉盤約 NT$280",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "taigun": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "zhujian": {
+  "amount": 180,
+  "basis": "免費贈品：肉品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "ju": {
+  "amount": 280,
+  "basis": "免費贈品：肉盤約 NT$280",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "douniushi": {
+  "amount": 60,
+  "basis": "免費贈品：薯條約 NT$55",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "mii": {
+  "amount": 500,
+  "basis": "免費贈品：龍蝦約 NT$500",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tanzuomali": {
+  "amount": 210,
+  "basis": "免費贈品：蛋糕約 NT$150＋飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "aniki": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shaoroutonghua": {
+  "amount": 280,
+  "basis": "免費贈品：肉盤約 NT$280",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shaorouzhong": {
+  "amount": 160,
+  "basis": "8折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "yakiniku": {
+  "amount": 280,
+  "basis": "免費贈品：肉盤約 NT$280（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "sensen": {
+  "amount": 180,
+  "basis": "免費贈品：肉品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "dagu": {
+  "amount": 450,
+  "basis": "免費贈品：牛排約 NT$450",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "niujiao": {
+  "amount": 200,
+  "basis": "優惠明示券面額 NT$200",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "kimurato": {
+  "amount": 400,
+  "basis": "5折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "yuanshao": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "sanchuang": {
+  "amount": 120,
+  "basis": "買一送一約省一半，炸雞以 NT$120 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "xiaohun": {
+  "amount": 180,
+  "basis": "買一送一約省一半，麵食以 NT$180 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "fushengting": {
+  "amount": 200,
+  "basis": "買一送一約省一半，肉品以 NT$200 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "zhoudafu": {
+  "amount": 200,
+  "basis": "買一送一約省一半，以麵食典型消費 NT$200 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "ice31": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "puffy": {
+  "amount": 80,
+  "basis": "免費贈品：烘焙點心約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "beardpapa": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "eggold": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "haochiu": {
+  "amount": 80,
+  "basis": "免費贈品：烘焙點心約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yuzhenxin": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "santong": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "ladym": {
+  "amount": 30,
+  "basis": "8.5折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "ladynara": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tokyo": {
+  "amount": 80,
+  "basis": "免費贈品：餅類約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "nara": {
+  "amount": 70,
+  "basis": "免費贈品：甜湯約 NT$70",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "qingmu": {
+  "amount": 280,
+  "basis": "免費贈品：排餐主餐約 NT$280",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "wacheng": {
+  "amount": 70,
+  "basis": "免費贈品：甜湯約 NT$70",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "juandoufu": {
+  "amount": 120,
+  "basis": "免費贈品：炸雞約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "leblanc": {
+  "amount": 260,
+  "basis": "免費贈品：蛋糕約 NT$150＋甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiangshi": {
+  "amount": 40,
+  "basis": "9.6折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "xiangxiang": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xuji": {
+  "amount": null,
+  "basis": "資格/權益型，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "hanlai": {
+  "amount": 180,
+  "basis": "8折，以典型消費 NT$900 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "daoyu": {
+  "amount": 300,
+  "basis": "免費贈品：禮盒約 NT$300",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "fengfood": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "caesar": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "brother": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "kaida": {
+  "amount": 900,
+  "basis": "壽星免費，以吃到飽典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_full"
+ },
+ "lianshang": {
+  "amount": 360,
+  "basis": "6折，以典型消費 NT$900 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "taisugar": {
+  "amount": 450,
+  "basis": "5折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "xingxiangdao": {
+  "amount": 270,
+  "basis": "7折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "meifu": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "ruxi": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "garden": {
+  "amount": 900,
+  "basis": "壽星免費，以吃到飽典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_full"
+ },
+ "cosmos": {
+  "amount": 120,
+  "basis": "優惠明示贈送金額 NT$120",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "fulong": {
+  "amount": 450,
+  "basis": "免費贈品：蛋糕約 NT$150＋禮盒約 NT$300",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shanghai": {
+  "amount": null,
+  "basis": "資格/權益型，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "chianye": {
+  "amount": 300,
+  "basis": "5折，以典型消費 NT$600 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "wuxianji": {
+  "amount": 200,
+  "basis": "免費贈品：拼盤約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "laosichuan": {
+  "amount": null,
+  "basis": "抽獎型，中獎與否不定，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "dingwang": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "wulaoguo": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shuannaiye": {
+  "amount": 200,
+  "basis": "免費贈品：鮑魚約 NT$200（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yangguo": {
+  "amount": 200,
+  "basis": "6.6折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "guotainuan": {
+  "amount": null,
+  "basis": "依年齡浮動（幾歲送幾份），無法合理估單一金額",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "heiniuwu": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "sukiyaki1": {
+  "amount": 600,
+  "basis": "同行一人免費，以火鍋每人典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "qiaoshan": {
+  "amount": 80,
+  "basis": "免費贈品：烘焙點心約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jindachu": {
+  "amount": 300,
+  "basis": "半價，以火鍋典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "gouwo": {
+  "amount": 60,
+  "basis": "免費贈品：傳統點心約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "heniushuan": {
+  "amount": 60,
+  "basis": "9折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "qinghuajiao": {
+  "amount": 80,
+  "basis": "免費贈品：冰淇淋約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jiushao": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "chunxi": {
+  "amount": 880,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600＋肉盤約 NT$280",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jixian": {
+  "amount": 60,
+  "basis": "9折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "harou": {
+  "amount": 240,
+  "basis": "免費贈品：餃類/火鍋料約 NT$90＋蝦品約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tianjifaye": {
+  "amount": 400,
+  "basis": "半價，以燒肉典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "aikaoaidui": {
+  "amount": 800,
+  "basis": "同行一人免費，以燒肉每人典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "kkerou": {
+  "amount": 530,
+  "basis": "免費贈品：肉品約 NT$180＋火鍋品項約 NT$350",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "farrow": {
+  "amount": null,
+  "basis": "權益/升級型，無公開價格可估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "waqi": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "chifuji": {
+  "amount": 120,
+  "basis": "8.5折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "laoyebbg": {
+  "amount": 280,
+  "basis": "6.5折，以典型消費 NT$800 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "chaliu": {
+  "amount": 80,
+  "basis": "9折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "haohaochirou": {
+  "amount": 80,
+  "basis": "9折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "wuma": {
+  "amount": 80,
+  "basis": "9折，以典型消費 NT$800 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "roucifang": {
+  "amount": 80,
+  "basis": "9折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "beicun": {
+  "amount": 120,
+  "basis": "免費贈品：炸雞約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "fridays": {
+  "amount": 320,
+  "basis": "免費贈品：拼盤約 NT$320",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "rencongzhong": {
+  "amount": 800,
+  "basis": "同行一人免費，以牛排每人典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "tangjikede": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "leiyale": {
+  "amount": 500,
+  "basis": "同行一人免費，以異國料理每人典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "tinos": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "zheweitaiai": {
+  "amount": 500,
+  "basis": "買一送一約省一半，以異國料理典型消費 NT$500 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "weiduo": {
+  "amount": 300,
+  "basis": "免費贈品：切片蛋糕約 NT$120＋鬆餅約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xienxiang": {
+  "amount": 320,
+  "basis": "免費贈品：拼盤約 NT$320（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "wuzangye": {
+  "amount": 290,
+  "basis": "免費贈品：甜點約 NT$110＋鬆餅約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tianmu": {
+  "amount": 400,
+  "basis": "5折，以典型消費 NT$800 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "pengyuan": {
+  "amount": 60,
+  "basis": "免費贈品：傳統點心約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiangduck": {
+  "amount": 90,
+  "basis": "免費贈品：餐點約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "putien": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "fenghe": {
+  "amount": 90,
+  "basis": "免費贈品：壽麵約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "banqian": {
+  "amount": 120,
+  "basis": "免費贈品：水果約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jiuxiang": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "longhou": {
+  "amount": 280,
+  "basis": "免費贈品：排餐主餐約 NT$280",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiaoshihou": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "guizushijia": {
+  "amount": 280,
+  "basis": "免費贈品：排餐主餐約 NT$280（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "texasroad": {
+  "amount": 450,
+  "basis": "免費贈品：牛排約 NT$450",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "lawrys": {
+  "amount": 600,
+  "basis": "優惠明示贈送金額 NT$600",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "wangpin": {
+  "amount": 80,
+  "basis": "9折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "cayennes": {
+  "amount": 800,
+  "basis": "同行一人免費，以牛排每人典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "mita": {
+  "amount": 100,
+  "basis": "免費贈品：雞翅/雞腿約 NT$100",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "lebang": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "niushi": {
+  "amount": 210,
+  "basis": "免費贈品：蛋糕約 NT$150＋飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "godfather": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "ponderosa": {
+  "amount": 320,
+  "basis": "6折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "douniushi-classic": {
+  "amount": 400,
+  "basis": "半價，以牛排典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "chigui": {
+  "amount": 160,
+  "basis": "8折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "sundongbao": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "ippudo": {
+  "amount": 180,
+  "basis": "買一送一約省一半，麵食以 NT$180 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "lemenya": {
+  "amount": 70,
+  "basis": "免費贈品：布丁/奶酪約 NT$70",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "menyaittou": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "yoshinoya": {
+  "amount": 50,
+  "basis": "9折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "jisanwa": {
+  "amount": 100,
+  "basis": "8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "anzu": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "kyotokatsugyu": {
+  "amount": 100,
+  "basis": "8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "saboten": {
+  "amount": 180,
+  "basis": "免費贈品：魚品約 NT$180（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "maojiang": {
+  "amount": 20,
+  "basis": "9.6折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "sushiexpress": {
+  "amount": 180,
+  "basis": "免費贈品：魚品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yayoiken": {
+  "amount": 80,
+  "basis": "8.5折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "teishoku8": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "osakaou": {
+  "amount": 100,
+  "basis": "8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "kaneko": {
+  "amount": 100,
+  "basis": "8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "takagi": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "pataijia": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xintai": {
+  "amount": 70,
+  "basis": "免費贈品：甜湯約 NT$70",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jingtangchi": {
+  "amount": 220,
+  "basis": "免費贈品：炸雞約 NT$120＋雞翅/雞腿約 NT$100",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "verythai": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "daxin": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiangtaiduo": {
+  "amount": 20,
+  "basis": "9.6折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "papaya": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "chutai": {
+  "amount": 200,
+  "basis": "優惠明示禮金/券 NT$200",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "chutai2": {
+  "amount": 120,
+  "basis": "7.5折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "lanxiangting": {
+  "amount": 90,
+  "basis": "免費贈品：小菜/前菜約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yabikitchen": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tianhaoyun": {
+  "amount": 190,
+  "basis": "優惠明示折抵 NT$100；免費贈品：餐點約 NT$90",
+  "confidence": "medium",
+  "rule": "explicit_money+free_item"
+ },
+ "letian": {
+  "amount": 90,
+  "basis": "免費贈品：餃類/火鍋料約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "diandianxin": {
+  "amount": 300,
+  "basis": "優惠明示折抵 NT$300",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "mingshuiran": {
+  "amount": 600,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shangcai": {
+  "amount": 60,
+  "basis": "免費贈品：傳統點心約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shizhu": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "xiangshou": {
+  "amount": 200,
+  "basis": "免費贈品：鮑魚約 NT$200（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "kaifan": {
+  "amount": 20,
+  "basis": "9.6折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "zhenzhu": {
+  "amount": 20,
+  "basis": "9.6折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "pintian": {
+  "amount": 60,
+  "basis": "8.8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "eryu": {
+  "amount": 260,
+  "basis": "免費贈品：蛋糕約 NT$150＋甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "pokepoke": {
+  "amount": 100,
+  "basis": "優惠明示禮金/券 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "yinggelili": {
+  "amount": 100,
+  "basis": "8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "thechips": {
+  "amount": 160,
+  "basis": "免費贈品：雞翅/雞腿約 NT$100＋薯條約 NT$55",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "lezi": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "moer": {
+  "amount": 180,
+  "basis": "買一送一約省一半，麵食以 NT$180 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "meatup": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "movempick": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "gulage": {
+  "amount": 170,
+  "basis": "免費贈品：甜點約 NT$110＋飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "dongshouwan": {
+  "amount": 150,
+  "basis": "7折，以典型消費 NT$500 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "qilingsheng": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "dicos": {
+  "amount": 120,
+  "basis": "免費贈品：炸雞約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "dindon": {
+  "amount": 20,
+  "basis": "8.5折，以典型消費 NT$150 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "wusa": {
+  "amount": 90,
+  "basis": "免費贈品：餐點約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shuncheng": {
+  "amount": 80,
+  "basis": "免費贈品：烘焙點心約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tosilia": {
+  "amount": 600,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "mateas": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "chayatohui": {
+  "amount": 70,
+  "basis": "優惠明示折抵 NT$10；免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "explicit_money+free_item"
+ },
+ "gui_ji": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "dayuanzi": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "chatime": {
+  "amount": 10,
+  "basis": "8折，以典型消費 NT$60 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "tenren": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "tsujiri": {
+  "amount": 150,
+  "basis": "優惠明示贈送金額 NT$150",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "cremia": {
+  "amount": 20,
+  "basis": "優惠明示券面額 NT$20",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "haagendazs": {
+  "amount": 20,
+  "basis": "8.8折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "starbucks": {
+  "amount": 120,
+  "basis": "免費贈品：切片蛋糕約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "u2": {
+  "amount": 300,
+  "basis": "免費贈品：電影票約 NT$300",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "cashbox": {
+  "amount": 100,
+  "basis": "免費贈品：咖啡約 NT$100",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "holiday": {
+  "amount": null,
+  "basis": "贈品內容未明示，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "kaiyue": {
+  "amount": 320,
+  "basis": "免費贈品：拼盤約 NT$320",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yingui": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "superstar": {
+  "amount": 180,
+  "basis": "免費贈品：酒類飲品約 NT$180（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiaorenguo": {
+  "amount": 100,
+  "basis": "優惠明示券面額 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "jiuzu": {
+  "amount": null,
+  "basis": "贈品內容未明示，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "eda": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "hala": {
+  "amount": 300,
+  "basis": "買一送一約省一半，電影票以 NT$300 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "ikea": {
+  "amount": 100,
+  "basis": "優惠明示贈送金額 NT$100",
+  "confidence": "medium",
+  "rule": "explicit_money+bogo_cat"
+ },
+ "urliving": {
+  "amount": 200,
+  "basis": "優惠明示券面額 NT$200",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "laojing": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tianma": {
+  "amount": 500,
+  "basis": "免費贈品：龍蝦約 NT$500",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "fanqiecunhanbao": {
+  "amount": null,
+  "basis": "資格/權益型，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "momoparadise": {
+  "amount": null,
+  "basis": "點數/紅利型，換算依各品牌規則，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "wendinghuangshangj": {
+  "amount": 680,
+  "basis": "優惠明示贈送金額 NT$680",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "sichuanlongfu": {
+  "amount": 180,
+  "basis": "免費贈品：干貝約 NT$180（多選一取其一）",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "haoshiduoshuanshua": {
+  "amount": 350,
+  "basis": "免費贈品：火鍋品項約 NT$350（多選一取其一）",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "xiaofulimalaguo": {
+  "amount": 20,
+  "basis": "9.6折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "zenmala": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "youzhiheniuguowufa": {
+  "amount": 70,
+  "basis": "8.8折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "haidilaohuoguo": {
+  "amount": null,
+  "basis": "贈品內容未明示，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "wenyecairibenshuan": {
+  "amount": 230,
+  "basis": "免費贈品：蛋糕約 NT$150＋烘焙點心約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "liuliusuancaiyuzhu": {
+  "amount": 70,
+  "basis": "8.8折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "chaoroushouxishao": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "laohuiweimalayuany": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200（多選一取其一）",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "huiyedalaosuancaiy": {
+  "amount": 60,
+  "basis": "9折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "qiandourishishuans": {
+  "amount": 180,
+  "basis": "免費贈品：肉品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "aguanhuoguo": {
+  "amount": 630,
+  "basis": "免費贈品：肉盤約 NT$280＋火鍋品項約 NT$350",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "kunkunsuancaiyu": {
+  "amount": 180,
+  "basis": "免費贈品：魚品約 NT$180（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "dingshengshiliguow": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "shangjishaorou": {
+  "amount": 600,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "babakoudingjishaor": {
+  "amount": 80,
+  "basis": "9折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "baheheniushaorouzh": {
+  "amount": 150,
+  "basis": "免費贈品：巴斯克蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "moshangxintiebanli": {
+  "amount": 600,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiamunixinxiangxie": {
+  "amount": 100,
+  "basis": "8.8折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "dabutiebanshao": {
+  "amount": 120,
+  "basis": "免費贈品：蛤蜊約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "haokeshaorou": {
+  "amount": 200,
+  "basis": "7.5折，以典型消費 NT$800 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "haoxiangshaorou": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "nijiangshaorou": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "zhaoritangshaorou": {
+  "amount": 400,
+  "basis": "免費贈品：和牛品項約 NT$400",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jiyeyanshaorouzhua": {
+  "amount": 320,
+  "basis": "6折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "shaorouyakinikusho": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "laoqianbei": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jinhuanyuan": {
+  "amount": 800,
+  "basis": "壽星免費，以燒肉典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "free_full"
+ },
+ "luerdaoshaorouzhua": {
+  "amount": 160,
+  "basis": "8折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "19housezhishaoniup": {
+  "amount": 120,
+  "basis": "8.5折，以典型消費 NT$800 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "19to1xianxuanniupa": {
+  "amount": 400,
+  "basis": "半價，以牛排典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "acutniupaiguan": {
+  "amount": 600,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jiekexiongdiniupai": {
+  "amount": 400,
+  "basis": "5折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "chuangyimian": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shidikexianshengni": {
+  "amount": 180,
+  "basis": "免費贈品：干貝約 NT$180（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yushuyuanshishangn": {
+  "amount": 800,
+  "basis": "同行一人免費，以牛排每人典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "chenggongniupai": {
+  "amount": 400,
+  "basis": "半價，以牛排典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "wojianiupai": {
+  "amount": 400,
+  "basis": "半價，以牛排典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "duoyiniupai": {
+  "amount": 30,
+  "basis": "9.6折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "yangcongniupai": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yanniupaiguan": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "rusikuijingdianniu": {
+  "amount": 210,
+  "basis": "優惠明示折抵 NT$100；免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "explicit_money+free_item"
+ },
+ "baoduoyi": {
+  "amount": 100,
+  "basis": "免費贈品：雞翅/雞腿約 NT$100",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "xidiniupai": {
+  "amount": 80,
+  "basis": "9折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "taobanwu": {
+  "amount": 80,
+  "basis": "9折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "50loucaf": {
+  "amount": 360,
+  "basis": "6折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "jrdongribendafandi": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "nagomiheshixiangya": {
+  "amount": 500,
+  "basis": "免費贈品：龍蝦約 NT$500",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "taizhonglinjiudian": {
+  "amount": 120,
+  "basis": "免費贈品：切片蛋糕約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "taizhongyuyuanhuay": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "taibeijunyuejiudia": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "taibeixilaidengdaf": {
+  "amount": 140,
+  "basis": "8.5折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "taibeixinbanxierdu": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "tainandayuanhuangg": {
+  "amount": 90,
+  "basis": "9折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "tainanyuandongxian": {
+  "amount": 180,
+  "basis": "8折，以典型消費 NT$900 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "naluwandajiudianzh": {
+  "amount": 450,
+  "basis": "5折，以典型消費 NT$900 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "yilanliliweisiting": {
+  "amount": 450,
+  "basis": "5折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "xinzhufengyixilaid": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "penghufupengxilaid": {
+  "amount": 450,
+  "basis": "5折，以典型消費 NT$900 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "jiaoxihanmujiudian": {
+  "amount": 140,
+  "basis": "8.5折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "yidahuangjiajiudia": {
+  "amount": 140,
+  "basis": "8.5折，以典型消費 NT$900 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "jinhufandianhuguan": {
+  "amount": 90,
+  "basis": "9折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "zhangrongfenghuang": {
+  "amount": null,
+  "basis": "資格/權益型，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "gaoxiongwanhaojiud": {
+  "amount": 180,
+  "basis": "8折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "ndoo": {
+  "amount": 180,
+  "basis": "免費贈品：麵食約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jingwushengji": {
+  "amount": 120,
+  "basis": "免費贈品：切片蛋糕約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yihuanlamian": {
+  "amount": 180,
+  "basis": "免費贈品：麵食約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "wanguizhimian": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "wanfankalizhuanmai": {
+  "amount": 600,
+  "basis": "同行一人免費，以日式料理每人典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "yishilushengshiris": {
+  "amount": 120,
+  "basis": "免費贈品：切片蛋糕約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "mukali": {
+  "amount": null,
+  "basis": "資格/權益型，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "lexialamian": {
+  "amount": 320,
+  "basis": "免費贈品：拼盤約 NT$320",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shuishirishiliaoli": {
+  "amount": 330,
+  "basis": "免費贈品：蛋糕約 NT$150＋干貝約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "wuershousi": {
+  "amount": 340,
+  "basis": "免費贈品：切片蛋糕約 NT$120＋日式/飯食約 NT$220",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "milunjingfanwu": {
+  "amount": 300,
+  "basis": "免費贈品：切片蛋糕約 NT$120＋魚品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "zhuangshousi": {
+  "amount": 180,
+  "basis": "免費贈品：干貝約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "kaijing": {
+  "amount": 220,
+  "basis": "免費贈品：日式/飯食約 NT$220（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jinggangshengzheng": {
+  "amount": 120,
+  "basis": "免費贈品：切片蛋糕約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "mofakali": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "mianwuwucang": {
+  "amount": 270,
+  "basis": "免費贈品：麵食約 NT$180＋小菜/前菜約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "mrpigzhuxianshengh": {
+  "amount": 250,
+  "basis": "5折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "jingxinggangshiyin": {
+  "amount": 200,
+  "basis": "優惠明示標示價值 NT$200",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "dazhaimenqianguoya": {
+  "amount": 240,
+  "basis": "免費贈品：壽麵約 NT$90＋蝦品約 NT$150",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "dahanmingguohanshi": {
+  "amount": 120,
+  "basis": "免費贈品：炸雞約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "qingyanyueshiliaol": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "bojichacanting": {
+  "amount": 670,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600＋布丁/奶酪約 NT$70",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "taishetaishiliaoli": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "gangsoulgangshilia": {
+  "amount": 60,
+  "basis": "免費贈品：傳統點心約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "ganglaodagangyinba": {
+  "amount": 100,
+  "basis": "8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "gangdouchalou": {
+  "amount": 80,
+  "basis": "8.5折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "chaotaicai": {
+  "amount": 90,
+  "basis": "免費贈品：壽麵約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yudoufuhanshiliaol": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "hejichacanting": {
+  "amount": 90,
+  "basis": "免費贈品：餐點約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "meimeixingangshiyi": {
+  "amount": 500,
+  "basis": "同行一人免費，以異國料理每人典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "shuchuanxiangsuanc": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "qijiaji": {
+  "amount": 100,
+  "basis": "免費贈品：飯糰約 NT$70＋白飯約 NT$30",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yuehaochiyuenanlia": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "yueyuexinyuenanlia": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jinchunxihanchu": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "feijihefen": {
+  "amount": 120,
+  "basis": "免費贈品：炸雞約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "gaoliyuantongpanka": {
+  "amount": 100,
+  "basis": "8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "21shijifengweiguan": {
+  "amount": 350,
+  "basis": "優惠明示特價價差 NT$348",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "popeyes": {
+  "amount": 60,
+  "basis": "免費贈品：比司吉約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "bbqchicken": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "sanshangzhaji": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "xiaoyongshidezhouz": {
+  "amount": 120,
+  "basis": "免費贈品：炸雞約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "dezhoumeimozhaji": {
+  "amount": 110,
+  "basis": "免費贈品：炸雞品項約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "napolipisa": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "lehanbao": {
+  "amount": 120,
+  "basis": "免費贈品：炸雞約 NT$120",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "qiaocunzhaji": {
+  "amount": 30,
+  "basis": "8折，以典型消費 NT$150 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "fadazhaji": {
+  "amount": 150,
+  "basis": "買一送一約省一半，以速食典型消費 NT$150 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "malizhenpisa": {
+  "amount": 30,
+  "basis": "8折，以典型消費 NT$150 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "jiguangxiangxiangj": {
+  "amount": 30,
+  "basis": "8折，以典型消費 NT$150 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "dameilepisa": {
+  "amount": 300,
+  "basis": "免費贈品：披薩約 NT$300",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "cafenyingkafei": {
+  "amount": 100,
+  "basis": "優惠明示贈送金額 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "teatopdiyiwei": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "camacaf": {
+  "amount": 50,
+  "basis": "優惠明示贈送金額 NT$25 × 2 張",
+  "confidence": "medium",
+  "rule": "explicit_money+bogo_cat"
+ },
+ "qiusenchashi": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "liushengchayuan": {
+  "amount": 90,
+  "basis": "5折，以典型消費 NT$180 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "kebukeshuchenghong": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "wujiahongchabing": {
+  "amount": 30,
+  "basis": "優惠明示贈送金額 NT$30 × 1 張",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "shanqikafeisuo": {
+  "amount": 140,
+  "basis": "免費贈品：烘焙點心約 NT$80＋比司吉約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "chengzhenkafei": {
+  "amount": 320,
+  "basis": "優惠明示標示價值 NT$320",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "qingxinfuquan": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "chajuchage": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "wanbodaoyuhongcha": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "heiwokafei": {
+  "amount": null,
+  "basis": "點數/紅利型，換算依各品牌規則，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "habibiptisserie": {
+  "amount": 380,
+  "basis": "免費贈品：烘焙點心約 NT$80＋禮盒約 NT$300",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "paul": {
+  "amount": 320,
+  "basis": "優惠明示贈送金額 NT$320",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "semeurshengna": {
+  "amount": 100,
+  "basis": "免費贈品：咖啡約 NT$100（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yizhixuan": {
+  "amount": 800,
+  "basis": "優惠明示券面額 NT$800",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "hakenpu": {
+  "amount": 20,
+  "basis": "9折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "shanguowu": {
+  "amount": 80,
+  "basis": "免費贈品：烘焙點心約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "duonazhidonutes": {
+  "amount": 30,
+  "basis": "8.5折，以典型消費 NT$200 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "shanhaidouhua": {
+  "amount": 140,
+  "basis": "免費贈品：甜湯約 NT$70＋冰品/豆花約 NT$70",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yuqianshangcha": {
+  "amount": 80,
+  "basis": "買一送一約省一半，冰淇淋以 NT$80 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "mingxingxidiankafe": {
+  "amount": 120,
+  "basis": "免費贈品：切片蛋糕約 NT$120（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "liangshitie": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shengmalisunmerry": {
+  "amount": 150,
+  "basis": "買一送一約省一半，蛋糕以 NT$150 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "zijizuohongbeijule": {
+  "amount": 600,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "ailidangaoellyfami": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "huabimianbaofang": {
+  "amount": 600,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "boluomianbaobolopa": {
+  "amount": 90,
+  "basis": "免費贈品：餐點約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "kushengshicoldston": {
+  "amount": 200,
+  "basis": "優惠明示折抵 NT$200",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "xianyuxian": {
+  "amount": 20,
+  "basis": "8.8折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "e7play": {
+  "amount": 500,
+  "basis": "同行一人免費，以娛樂每人典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "escapeholicsmishit": {
+  "amount": 250,
+  "basis": "半價，以娛樂典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "funlockfanglegongz": {
+  "amount": 500,
+  "basis": "壽星免費，以娛樂典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "free_full"
+ },
+ "muviecinemas": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "singgojuchangpaidu": {
+  "amount": 1100,
+  "basis": "優惠明示券面額 NT$1099",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "in89haohuayingchen": {
+  "amount": 300,
+  "basis": "免費贈品：電影票約 NT$300",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiangwenxinktv": {
+  "amount": null,
+  "basis": "免費慶生服務與代訂蛋糕，無公開價格，無法合理估",
+  "confidence": "low",
+  "rule": "manual"
+ },
+ "liufucunzhutiyoule": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "jianhushanshijie": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "xingjudianktv": {
+  "amount": 520,
+  "basis": "免費贈品：拼盤約 NT$320＋肉品約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tangmuxionghuanles": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "huanqiuyingcheng": {
+  "amount": 300,
+  "basis": "免費贈品：電影票約 NT$300",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yuanxionghaiyanggo": {
+  "amount": 400,
+  "basis": "買一送一約省一半，門票以 NT$400 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "wanpishijieyesheng": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "libaoleyuan": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "giordano": {
+  "amount": null,
+  "basis": "資格/權益型，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "holatelihele": {
+  "amount": null,
+  "basis": "贈品內容未明示，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "owndays": {
+  "amount": 200,
+  "basis": "8折，以典型消費 NT$1000 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "dingdingyaoju": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "quanguodianzi": {
+  "amount": 500,
+  "basis": "優惠明示折抵 NT$500",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "dashuyaoju": {
+  "amount": 100,
+  "basis": "優惠明示券面額 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "yidelijiaju": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "baodaoyanjing": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "baoya": {
+  "amount": 250,
+  "basis": "優惠明示贈送金額 NT$250",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "xiaobeibaihuo": {
+  "amount": 10,
+  "basis": "優惠明示贈送金額 NT$10",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "quchenshi": {
+  "amount": 300,
+  "basis": "優惠明示折抵 NT$300",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "kangshimei": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "chengpin": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "ashoupixie": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "zhongtianwenquandu": {
+  "amount": 330,
+  "basis": "免費贈品：蛋糕約 NT$150＋酒類飲品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "beitouyataifandian": {
+  "amount": 780,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600＋酒類飲品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "beitoudadijiudian": {
+  "amount": 600,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "taizhonggangjiudia": {
+  "amount": 300,
+  "basis": "免費贈品：蛋糕約 NT$150＋小禮品約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "taibeilaoyedajiudi": {
+  "amount": 900,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600＋旅行組約 NT$300",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tainanyuandongxian2": {
+  "amount": 800,
+  "basis": "8折，以典型消費 NT$4000 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "xianghainayang": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "heyifandian": {
+  "amount": 800,
+  "basis": "8折，以典型消費 NT$4000 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "kendingzhangtanxiu": {
+  "amount": null,
+  "basis": "權益/升級型，無公開價格可估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "naluwandajiudian": {
+  "amount": 450,
+  "basis": "5折，以典型消費 NT$900 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "rishengshengjiahew": {
+  "amount": 600,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "dubaishishangliang": {
+  "amount": null,
+  "basis": "權益/升級型，無公開價格可估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "dongyoujiwenquandu": {
+  "amount": 600,
+  "basis": "免費贈品：整顆生日蛋糕約 NT$600",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "fenghuataiyidujiac": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "penghufupengxilaid2": {
+  "amount": 450,
+  "basis": "5折，以典型消費 NT$900 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "jiaoxilaoyejiudian": {
+  "amount": 1380,
+  "basis": "優惠明示券面額 NT$600；免費贈品：整顆生日蛋糕約 NT$600＋酒類飲品約 NT$180",
+  "confidence": "medium",
+  "rule": "explicit_money+free_item"
+ },
+ "saerzibaozhuangyua": {
+  "amount": 400,
+  "basis": "9折，以典型消費 NT$4000 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "jinhufandian": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "zhangyuelvzhan": {
+  "amount": 330,
+  "basis": "免費贈品：蛋糕約 NT$150＋酒類飲品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yangmingshantianla": {
+  "amount": 270,
+  "basis": "免費贈品：蛋糕約 NT$150＋水果約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "marugame": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "muji": {
+  "amount": 150,
+  "basis": "優惠明示券面額 NT$150",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "uniqlo": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "yuanshan": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "eslitehotel": {
+  "amount": 180,
+  "basis": "用餐8折，以餐飲典型消費 NT$900 估；入住贈餐飲折抵金金額未明示，不計",
+  "confidence": "medium",
+  "rule": "manual"
+ },
+ "breeze": {
+  "amount": null,
+  "basis": "點數/紅利型，換算依各品牌規則，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "skm": {
+  "amount": null,
+  "basis": "點數/紅利型，換算依各品牌規則，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "monggarden": {
+  "amount": 500,
+  "basis": "壽星免費，以娛樂典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "free_full"
+ },
+ "daybyday": {
+  "amount": 200,
+  "basis": "壽星免費，以甜點典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "free_full"
+ },
+ "mandarin": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shangrilataipei": {
+  "amount": 180,
+  "basis": "8折，以典型消費 NT$900 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "siadu": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "yoloniku": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "abolang": {
+  "amount": 90,
+  "basis": "免費贈品：餃類/火鍋料約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "ganbei": {
+  "amount": 390,
+  "basis": "免費贈品：肉盤約 NT$280＋甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "soto": {
+  "amount": 70,
+  "basis": "8.8折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "nmst": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "illusion": {
+  "amount": 250,
+  "basis": "半價，以娛樂典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "bambi": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "fulong_food": {
+  "amount": 450,
+  "basis": "5折，以典型消費 NT$900 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "dayuan_zhuazhou": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "meifu_room": {
+  "amount": 4000,
+  "basis": "買一送一約省一半，以住宿典型消費 NT$4000 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "lohas": {
+  "amount": 1000,
+  "basis": "優惠明示折抵 NT$1000",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "qianbingwei": {
+  "amount": 400,
+  "basis": "半價，以燒肉典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "yitouniu": {
+  "amount": 450,
+  "basis": "免費贈品：牛排約 NT$450（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "rizhi": {
+  "amount": 370,
+  "basis": "免費贈品：蛋糕約 NT$150＋日式/飯食約 NT$220",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jiaziyuan": {
+  "amount": null,
+  "basis": "抽獎型，中獎與否不定，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "chaoxiangchang": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "heting": {
+  "amount": 60,
+  "basis": "免費贈品：小吃約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "oz": {
+  "amount": 150,
+  "basis": "7折，以典型消費 NT$500 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "gu": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "henlike": {
+  "amount": 320,
+  "basis": "6折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "shanjing": {
+  "amount": 260,
+  "basis": "免費贈品：蛋糕約 NT$150＋甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "happymode": {
+  "amount": 500,
+  "basis": "壽星免費，以娛樂典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "free_full"
+ },
+ "boduotianfuluoshan": {
+  "amount": 300,
+  "basis": "優惠明示折抵 NT$300",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "lixiaolushouzuohon": {
+  "amount": 30,
+  "basis": "8.5折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "maoxiaqu": {
+  "amount": 250,
+  "basis": "半價，以異國料理典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "qingchunaoharuburg": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "ermuyanwuxerzizaow": {
+  "amount": null,
+  "basis": "資格/權益型，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "lostandfound": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jiuyang": {
+  "amount": 70,
+  "basis": "免費贈品：布丁/奶酪約 NT$70",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "lazypastayonglanyi": {
+  "amount": 190,
+  "basis": "免費贈品：烘焙點心約 NT$80＋炸雞品項約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "liufuwanyijiudian": {
+  "amount": 900,
+  "basis": "壽星免費，以吃到飽典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_full"
+ },
+ "taizhonglifangaime": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "xianwujing": {
+  "amount": 220,
+  "basis": "免費贈品：日式/飯食約 NT$220",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "pinchuanlan": {
+  "amount": 200,
+  "basis": "買一送一約省一半，肉品以 NT$200 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "yiqi": {
+  "amount": 60,
+  "basis": "9折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "nuanzhaizhuyi": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "zhuanyunzhanmaozho": {
+  "amount": 250,
+  "basis": "免費招待主餐一份，以 NT$250 估",
+  "confidence": "medium",
+  "rule": "manual"
+ },
+ "qishiyaoyikoucanti": {
+  "amount": 180,
+  "basis": "免費生日蛋糕雞尾酒，以調酒約 NT$180 估",
+  "confidence": "medium",
+  "rule": "manual"
+ },
+ "badoushifu": {
+  "amount": 320,
+  "basis": "免費贈品：拼盤約 NT$320",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "huigeguo": {
+  "amount": 280,
+  "basis": "免費贈品：肉盤約 NT$280（多選一取其一）",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "senchuandongdong": {
+  "amount": 400,
+  "basis": "免費贈品：日式/飯食約 NT$220＋魚品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xianggangfandian": {
+  "amount": null,
+  "basis": "依年齡浮動（幾歲送幾份），無法合理估單一金額",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "jinanhuangmenji": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "tongshanjingdenghai": {
+  "amount": 600,
+  "basis": "同行一人免費，以日式料理每人典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "arenniugabing": {
+  "amount": 200,
+  "basis": "買一送一約省一半，以甜點典型消費 NT$200 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "shijiedoujiang": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "changtian": {
+  "amount": 240,
+  "basis": "優惠明示標示價值 NT$239",
+  "confidence": "medium",
+  "rule": "explicit_money+bogo_cat"
+ },
+ "kafeinong": {
+  "amount": 160,
+  "basis": "優惠明示標示價值 NT$160",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "qiaofuplus": {
+  "amount": 260,
+  "basis": "免費贈品：飲料約 NT$60＋肉品約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shilinchufang": {
+  "amount": 900,
+  "basis": "同行一人免費，以吃到飽每人典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "yixishiguang": {
+  "amount": 50,
+  "basis": "9折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "tianjingshaorou": {
+  "amount": 400,
+  "basis": "買一送一約省一半，和牛品項以 NT$400 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "bengehewu": {
+  "amount": 100,
+  "basis": "8.8折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "shaoroushan": {
+  "amount": null,
+  "basis": "贈品內容未明示，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "hongruizhen": {
+  "amount": 40,
+  "basis": "優惠明示標示價值 NT$45",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "kenangan": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tandao": {
+  "amount": 60,
+  "basis": "免費贈品：傳統點心約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yipinhuadiaoji": {
+  "amount": 500,
+  "basis": "優惠明示折抵 NT$500",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "eightpercentice": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "haoluosuo": {
+  "amount": 200,
+  "basis": "買一送一約省一半，以麵食典型消費 NT$200 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "bencunhanshi": {
+  "amount": 180,
+  "basis": "免費贈品：酒類飲品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "zimujin": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "lishang": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "gelatopique": {
+  "amount": 60,
+  "basis": "7折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "zilibingguo": {
+  "amount": 70,
+  "basis": "買一送一約省一半，冰品/豆花以 NT$70 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "glofroyo": {
+  "amount": 150,
+  "basis": "優惠明示券面額 NT$150",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "maccanti": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "doufucun": {
+  "amount": 120,
+  "basis": "免費贈品：蛤蜊約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xinniuwo": {
+  "amount": 280,
+  "basis": "免費贈品：排餐主餐約 NT$280（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "hanlaishanghai": {
+  "amount": 210,
+  "basis": "優惠明示券面額 NT$100；免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "explicit_money+free_item"
+ },
+ "dianshuilou": {
+  "amount": 60,
+  "basis": "免費贈品：傳統點心約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "wangguo": {
+  "amount": 120,
+  "basis": "免費贈品：蛤蜊約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "fore": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shuguoyi": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yantaizhu": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiangmutong": {
+  "amount": 180,
+  "basis": "買一送一約省一半，酒類飲品以 NT$180 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "yetang": {
+  "amount": 90,
+  "basis": "免費贈品：餐點約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "laoziguo": {
+  "amount": 70,
+  "basis": "8.8折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "dahewu": {
+  "amount": 110,
+  "basis": "免費贈品：炸雞品項約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jsfoodies": {
+  "amount": 180,
+  "basis": "免費贈品：鬆餅約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "magictouch": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "pizzarock": {
+  "amount": 300,
+  "basis": "免費贈品：披薩約 NT$300",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "guobinyingcheng": {
+  "amount": 360,
+  "basis": "免費贈品：飲料約 NT$60＋電影票約 NT$300",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yanike": {
+  "amount": 20,
+  "basis": "9折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "kuangyiguo": {
+  "amount": 280,
+  "basis": "免費贈品：肉盤約 NT$280",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "zheyiguo": {
+  "amount": null,
+  "basis": "贈品內容未明示，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "cairibenliaoli": {
+  "amount": 600,
+  "basis": "同行一人免費，以日式料理每人典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "lego": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "hutong": {
+  "amount": null,
+  "basis": "贈品內容未明示，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "kazama": {
+  "amount": 150,
+  "basis": "免費贈品：巴斯克蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "kaozhuangyuan": {
+  "amount": 280,
+  "basis": "6.5折，以典型消費 NT$800 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "yakinikusmile": {
+  "amount": 180,
+  "basis": "免費贈品：肉品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "waku": {
+  "amount": 160,
+  "basis": "8折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "sanqi": {
+  "amount": 800,
+  "basis": "同行一人免費，以燒肉每人典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "mala": {
+  "amount": null,
+  "basis": "權益/升級型，無公開價格可估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "hansheaimer": {
+  "amount": 30,
+  "basis": "免費贈品：白飯約 NT$30",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "guoranhui": {
+  "amount": 40,
+  "basis": "9.6折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "jiaojiao": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "jiduo": {
+  "amount": 120,
+  "basis": "免費贈品：切片蛋糕約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shinyehcaishan": {
+  "amount": null,
+  "basis": "贈品內容未明示，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "jiangmantang": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "basekaorou": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "hanjiangxi": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "pushu": {
+  "amount": 60,
+  "basis": "8.8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "shijian": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "lindedianbeef": {
+  "amount": null,
+  "basis": "贈品內容未明示，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "lindediantea": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xichen": {
+  "amount": 90,
+  "basis": "免費贈品：餐點約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "qianfang": {
+  "amount": null,
+  "basis": "贈品內容未明示，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "honmei": {
+  "amount": 100,
+  "basis": "8.8折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "sensei": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "pigfriend": {
+  "amount": 80,
+  "basis": "8.5折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "tianle": {
+  "amount": 180,
+  "basis": "免費贈品：鬆餅約 NT$180（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yangcheng": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "kayili": {
+  "amount": 280,
+  "basis": "免費贈品：排餐主餐約 NT$280",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "banco": {
+  "amount": 100,
+  "basis": "優惠明示特價價差 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "chtvip": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "jingchebtp": {
+  "amount": 150,
+  "basis": "優惠明示券面額 NT$150",
+  "confidence": "medium",
+  "rule": "explicit_money+bogo_cat"
+ },
+ "hsuanrifen": {
+  "amount": null,
+  "basis": "資格/權益型，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "shichajiang": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "dintaifung": {
+  "amount": 140,
+  "basis": "優惠明示標示價值 NT$135",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "auntstella": {
+  "amount": 80,
+  "basis": "免費贈品：烘焙點心約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "starbrands": {
+  "amount": 450,
+  "basis": "免費贈品：禮盒約 NT$300＋小禮品約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "daheyuan": {
+  "amount": 400,
+  "basis": "5折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "baiheniupai": {
+  "amount": 400,
+  "basis": "5折，以典型消費 NT$800 估（階梯折扣取最優級距，實際依消費門檻）",
+  "confidence": "low",
+  "rule": "discount_zhe"
+ },
+ "mufang": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "fuluoli": {
+  "amount": null,
+  "basis": "資格/權益型，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "huahuohecha": {
+  "amount": 60,
+  "basis": "買一送一約省一半，以手搖飲典型消費 NT$60 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "yusizang": {
+  "amount": 60,
+  "basis": "買一送一約省一半，以手搖飲典型消費 NT$60 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "meicun": {
+  "amount": 400,
+  "basis": "優惠明示禮金/券 NT$400",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "niaojuting": {
+  "amount": 370,
+  "basis": "免費贈品：蛋糕約 NT$150＋日式/飯食約 NT$220",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "zhanlu": {
+  "amount": 210,
+  "basis": "免費贈品：甜點約 NT$110＋咖啡約 NT$100",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "ailingcha": {
+  "amount": 60,
+  "basis": "買一送一約省一半，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "hanlaisushi": {
+  "amount": 170,
+  "basis": "優惠明示折抵 NT$100；免費贈品：冰品/豆花約 NT$70",
+  "confidence": "medium",
+  "rule": "explicit_money+free_item"
+ },
+ "taihu": {
+  "amount": 180,
+  "basis": "免費贈品：酒類飲品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "qinghuayuan": {
+  "amount": 800,
+  "basis": "同行一人免費，以燒肉每人典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "free_companion"
+ },
+ "att4fun": {
+  "amount": 100,
+  "basis": "優惠明示券面額 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "bellissimo": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "gonnaeat": {
+  "amount": 100,
+  "basis": "免費贈品：咖啡約 NT$100",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "noke": {
+  "amount": 280,
+  "basis": "優惠明示券面額 NT$200；免費贈品：烘焙點心約 NT$80（多選一取其一）",
+  "confidence": "medium",
+  "rule": "explicit_money+free_item"
+ },
+ "paindekai": {
+  "amount": 20,
+  "basis": "8.8折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "pastaapepe": {
+  "amount": 500,
+  "basis": "買一送一約省一半，以異國料理典型消費 NT$500 估",
+  "confidence": "low",
+  "rule": "bogo_cat"
+ },
+ "liaofanyouji": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "ershixiong": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "dashouqian": {
+  "amount": 430,
+  "basis": "免費贈品：排餐主餐約 NT$280＋蝦品約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jibixianniang": {
+  "amount": 180,
+  "basis": "免費贈品：酒類飲品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "lanew": {
+  "amount": 1000,
+  "basis": "依會員等級派發，鑽石卡實例單張最高折 NT$1,000，保守取單張",
+  "confidence": "medium",
+  "rule": "manual"
+ },
+ "uncleshawn": {
+  "amount": 180,
+  "basis": "免費贈品：肉品約 NT$180（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "sanshanshaorou": {
+  "amount": 80,
+  "basis": "9折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "damodamanzu": {
+  "amount": 280,
+  "basis": "免費贈品：肉盤約 NT$280",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiaoquexing": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "wuyueshiwu": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "jinriyushi": {
+  "amount": 350,
+  "basis": "免費贈單份料理（鮭魚龍蝦沙拉披薩壽司），以 NT$350 估",
+  "confidence": "medium",
+  "rule": "manual"
+ },
+ "tailangfantuan": {
+  "amount": 300,
+  "basis": "免費贈品：螃蟹約 NT$300",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yuxinzhen": {
+  "amount": 270,
+  "basis": "免費贈品：壽麵約 NT$90＋麵食約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "tongleshiguo": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "fangxiamianzi": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "mikeba": {
+  "amount": 160,
+  "basis": "免費贈品：咖啡約 NT$100＋飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shikenuanguo": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "jilongchangrong": {
+  "amount": 220,
+  "basis": "7.5折，以典型消費 NT$900 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "weilexianjing": {
+  "amount": 120,
+  "basis": "免費贈品：蛤蜊約 NT$120",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "senlinxiaojing": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "sungsung": {
+  "amount": 80,
+  "basis": "免費贈品：烘焙點心約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "mumuning": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "longoo": {
+  "amount": 90,
+  "basis": "優惠明示標示價值 NT$90",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "jaizhai": {
+  "amount": 80,
+  "basis": "免費贈品：烘焙點心約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "kitchencreafe": {
+  "amount": 300,
+  "basis": "免費贈品：雞翅/雞腿約 NT$100＋肉品約 NT$200",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "sidaimujuchuan": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "decathlon": {
+  "amount": 100,
+  "basis": "優惠明示贈送金額 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "xiequanjiafu": {
+  "amount": 100,
+  "basis": "優惠明示折抵 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "abvbarkitchen": {
+  "amount": 300,
+  "basis": "優惠明示折抵 NT$300",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "xiaoxiaomai": {
+  "amount": 180,
+  "basis": "免費贈品：麵食約 NT$180（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jingheguowu": {
+  "amount": 280,
+  "basis": "免費贈品：肉盤約 NT$280",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "bellinipasta": {
+  "amount": 260,
+  "basis": "免費贈品：蛋糕約 NT$150＋甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "ohher": {
+  "amount": 150,
+  "basis": "8.5折，以典型消費 NT$1000 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "qicaiyunnan": {
+  "amount": 100,
+  "basis": "優惠明示券面額 NT$100 × 1 張",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "xiaoshitake": {
+  "amount": 80,
+  "basis": "9折，以典型消費 NT$800 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "sizzlove": {
+  "amount": 110,
+  "basis": "免費贈品：炸雞品項約 NT$110",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "tsujihan": {
+  "amount": 120,
+  "basis": "8折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "niuxiaozi": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "pinglushousi": {
+  "amount": 90,
+  "basis": "8.5折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "heshitieban": {
+  "amount": null,
+  "basis": "權益/升級型，無公開價格可估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "dupain": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "rouzhishi": {
+  "amount": 180,
+  "basis": "免費贈品：肉品約 NT$180",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "qingqingyidali": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "daotingjiaxiangliao": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "huarihe": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "daotingjiashitang": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "suosuo": {
+  "amount": 80,
+  "basis": "免費贈品：烘焙點心約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "meiledi": {
+  "amount": 200,
+  "basis": "優惠明示折抵 NT$200",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "hutao": {
+  "amount": 120,
+  "basis": "免費贈品：蛤蜊約 NT$120",
+  "confidence": "low",
+  "rule": "free_item"
+ },
+ "gaolu": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "enjidao": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "xingangchacanting": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "leqihuoguo": {
+  "amount": 280,
+  "basis": "免費贈品：肉盤約 NT$280（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shaopingzi": {
+  "amount": 320,
+  "basis": "免費贈品：拼盤約 NT$320（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "yanan": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "hunhun": {
+  "amount": 120,
+  "basis": "免費贈品：蛤蜊約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "japoli": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "laonebakery": {
+  "amount": 300,
+  "basis": "優惠明示禮金/券 NT$150；免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "explicit_money+free_item"
+ },
+ "lapasta": {
+  "amount": 100,
+  "basis": "優惠明示券面額 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "madxiaocanguan": {
+  "amount": 120,
+  "basis": "免費贈品：切片蛋糕約 NT$120",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "puzzlekitchen": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "rico": {
+  "amount": 100,
+  "basis": "優惠明示券面額 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "skylark": {
+  "amount": 50,
+  "basis": "9折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "duanchunzhen": {
+  "amount": 40,
+  "basis": "8折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "meilixianggang": {
+  "amount": 100,
+  "basis": "8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "kenxiang": {
+  "amount": 100,
+  "basis": "8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "chunsunbuding": {
+  "amount": 40,
+  "basis": "8折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "hanlinchaguan": {
+  "amount": 10,
+  "basis": "8折，以典型消費 NT$60 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "hanlinchazhan": {
+  "amount": 10,
+  "basis": "8折，以典型消費 NT$60 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "hanlinguowu": {
+  "amount": 120,
+  "basis": "8折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "meilihe": {
+  "amount": 100,
+  "basis": "8折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "liuduaihuofang": {
+  "amount": 180,
+  "basis": "免費贈品：布丁/奶酪約 NT$70＋甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "gongfucha": {
+  "amount": 30,
+  "basis": "優惠明示禮金/券 NT$30",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "maiweideng": {
+  "amount": 20,
+  "basis": "9折，以典型消費 NT$150 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "jitangsang": {
+  "amount": 200,
+  "basis": "免費贈品：肉品約 NT$200（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shieryue": {
+  "amount": 150,
+  "basis": "免費贈品：蝦品約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "zhongqing": {
+  "amount": 200,
+  "basis": "優惠明示券面額 NT$200",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "everrich": {
+  "amount": 100,
+  "basis": "優惠明示禮金/券 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "donq": {
+  "amount": 80,
+  "basis": "免費贈品：烘焙點心約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "qingniaolvxing": {
+  "amount": 100,
+  "basis": "優惠明示禮金/券 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "shaodong": {
+  "amount": 60,
+  "basis": "9折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "huayuelan": {
+  "amount": 20,
+  "basis": "9折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "pingguoshu": {
+  "amount": 60,
+  "basis": "9折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "laishanyu": {
+  "amount": 220,
+  "basis": "免費贈品：日式/飯食約 NT$220（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jitangdashu": {
+  "amount": 80,
+  "basis": "免費贈品：湯品約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "globalmall": {
+  "amount": 100,
+  "basis": "優惠明示券面額 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "godiva": {
+  "amount": 80,
+  "basis": "免費贈品：冰淇淋約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiang1010": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "xiang1010shitang": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shishixiang": {
+  "amount": 110,
+  "basis": "免費贈品：甜點約 NT$110",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "pasta235": {
+  "amount": null,
+  "basis": "優惠內容無金額或可估品項，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "jiulongcheng": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "bameipopo": {
+  "amount": 80,
+  "basis": "免費贈品：餅類約 NT$80",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "shanchengfanzhuo": {
+  "amount": 300,
+  "basis": "半價，以火鍋典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "half_price"
+ },
+ "taibeirichang": {
+  "amount": 70,
+  "basis": "免費贈品：布丁/奶酪約 NT$70",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "baiwushiguang": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jingduwangjiang": {
+  "amount": 60,
+  "basis": "9折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "mucha": {
+  "amount": 30,
+  "basis": "5折，以典型消費 NT$60 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "mamijidanzai": {
+  "amount": 60,
+  "basis": "免費贈品：飲料約 NT$60",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "lurenkafei": {
+  "amount": 50,
+  "basis": "優惠明示折抵 NT$50",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "taiyiniunai": {
+  "amount": 70,
+  "basis": "免費贈品：甜湯約 NT$70",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "mofanbeiguo": {
+  "amount": 80,
+  "basis": "免費贈品：烘焙點心約 NT$80（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "jiuzhennan": {
+  "amount": 50,
+  "basis": "優惠明示禮金/券 NT$50",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "eisenbistro": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "greedybeagle": {
+  "amount": 60,
+  "basis": "9折，以典型消費 NT$600 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "laohana": {
+  "amount": 150,
+  "basis": "免費贈品：蛋糕約 NT$150（多選一取其一）",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "meltingfinger": {
+  "amount": 100,
+  "basis": "優惠明示禮金/券 NT$100",
+  "confidence": "high",
+  "rule": "explicit_money"
+ },
+ "zaoanmeizhicheng": {
+  "amount": null,
+  "basis": "點數/紅利型，換算依各品牌規則，無法合理估",
+  "confidence": "low",
+  "rule": "null"
+ },
+ "zhajidashi": {
+  "amount": 20,
+  "basis": "9折，以典型消費 NT$200 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "laolaichazhan": {
+  "amount": 100,
+  "basis": "9折，以典型消費 NT$60 估，共 10 張券",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "jinchawu": {
+  "amount": 10,
+  "basis": "9折，以典型消費 NT$60 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ },
+ "taojinguowu": {
+  "amount": 90,
+  "basis": "免費贈品：餐點約 NT$90",
+  "confidence": "medium",
+  "rule": "free_item"
+ },
+ "matcha108": {
+  "amount": 30,
+  "basis": "第二件半價約省四分之一，飲料以 NT$60 估",
+  "confidence": "medium",
+  "rule": "bogo"
+ },
+ "transitmahei": {
+  "amount": 80,
+  "basis": "8.5折，以典型消費 NT$500 估",
+  "confidence": "medium",
+  "rule": "discount_zhe"
+ }
+}

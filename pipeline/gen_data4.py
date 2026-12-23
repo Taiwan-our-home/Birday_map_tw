@@ -111,6 +111,11 @@ _ver_path = os.path.join(HERE, 'verification.json')
 VERIFICATION = json.load(open(_ver_path, encoding='utf-8')) if os.path.exists(_ver_path) else {}
 VER_STATUSES = ('verified', 'uncertain', 'changed', 'delisted')
 
+# 約省金額估算：pipeline/savings.json（estimate_savings.py 產生，口徑見該檔與 savings.json _meta）
+# amount null＝無法合理估，網站不顯示金額、排序排最後；不宣稱精確。
+_sav_path = os.path.join(HERE, 'savings.json')
+SAVINGS = json.load(open(_sav_path, encoding='utf-8')) if os.path.exists(_sav_path) else {}
+
 
 def _data_updated():
     """資料最後變動日：offers*.py／joins.json／pending_join_notes.json 最後一次 commit 的日期；
@@ -118,7 +123,7 @@ def _data_updated():
     env = os.environ.get('BDAY_UPDATED')
     if env:
         return env
-    tracked = ['offers.py', 'offers2.py', 'offers3.py', 'joins.json', 'pending_join_notes.json', 'practical_flags.json', 'verification.json']
+    tracked = ['offers.py', 'offers2.py', 'offers3.py', 'joins.json', 'pending_join_notes.json', 'practical_flags.json', 'verification.json', 'savings.json']
     import subprocess, datetime
     try:
         dirty = subprocess.run(['git', 'status', '--porcelain', '--'] + tracked, cwd=HERE,
@@ -170,6 +175,12 @@ for o in OFFERS3:
         _d['verification'] = {'status': _ver['status'], 'checkedAt': _ver['checkedAt']}
         if _ver.get('note'):
             _d['verification']['note'] = _ver['note']
+    _sav = SAVINGS.get(o['id'])
+    if _sav and _sav.get('amount') is not None:
+        assert isinstance(_sav['amount'], int) and _sav['amount'] % 10 == 0 and _sav['amount'] > 0, 'bad savings amount: %s' % o['id']
+        assert _sav.get('confidence') in ('high', 'medium', 'low'), 'bad savings confidence: %s' % o['id']
+        assert _sav.get('basis'), 'savings without basis: %s' % o['id']
+        _d['savings'] = {'amount': _sav['amount'], 'basis': _sav['basis'], 'confidence': _sav['confidence']}
     data['offers'].append(_d)
 
 _orphan = sorted(set(JOINS) - _used - {o['id'] for o in OFFERS3 if o.get('joinUrl')})
@@ -182,6 +193,8 @@ _orphan_flags = sorted(set(PRACTICAL) - _offer_ids - {'_meta'})
 assert not _orphan_flags, 'practical_flags.json orphan ids: %s' % _orphan_flags
 _orphan_ver = sorted(set(VERIFICATION) - _offer_ids - {'_meta'})
 assert not _orphan_ver, 'verification.json orphan ids: %s' % _orphan_ver
+_orphan_sav = sorted(set(SAVINGS) - _offer_ids - {'_meta'})
+assert not _orphan_sav, 'savings.json orphan ids: %s' % _orphan_sav
 data['updated'] = _data_updated()
 # 本站指紋：整份資料被複製時會跟著帶走，canary_search.js 每週用它搜尋外站
 with open(os.path.join(HERE, 'canary.json'), encoding='utf-8') as _f:
