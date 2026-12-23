@@ -1009,3 +1009,10 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
 .browse-dist { margin: 0; font-size: 12px; color: var(--ink-soft); }
 .browse-go { margin-top: auto; font-size: 12px; font-weight: 700; color: var(--coral); }
 .browse-empty, .browse-more { flex: 0 0 auto; align-self: center; font-size: 13px; color: var(--ink-soft); padding: 0 6px; }
+
+/* SEO 說明段與 FAQ（可收合，不占清單空間） */
+.seo-intro, .faq { margin: 0 16px 10px; font-size: 13px; color: #6B5B52; }
+.seo-intro summary, .faq summary { cursor: pointer; font-weight: 700; color: var(--ink); padding: 4px 0; }
+.seo-intro p, .faq p { margin: 6px 0; line-height: 1.6; }
+.faq { max-height: 40%; overflow-y: auto; }
+.faq details { border-top: 1px solid var(--line); padding: 2px 0; }
