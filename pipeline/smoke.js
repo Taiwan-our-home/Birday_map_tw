@@ -296,3 +296,10 @@ console.log('worker redirect', workerSrc.indexOf('OLD_HOST = "birthday-tw.joker-
   '| api exempt', workerSrc.indexOf('pathname !== "/api/event"') !== -1);
 const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
 console.log('wrangler run_worker_first all', wranglerSrc.indexOf('"run_worker_first": true') !== -1);
+
+// ---------- 免費招待文案（關鍵詞小補 A，2026-12-24） ----------
+const FREE_EXCLUDE = ['jingchebtp', 'abvbarkitchen', 'jingduwangjiang'];
+const freeCount = D.filter((o) => (o.offer + (o.cond || '')).indexOf('免費') !== -1 && FREE_EXCLUDE.indexOf(o.id) === -1).length;
+console.log('free offers count', freeCount, 'expected 125 (pipeline/count_free.py)',
+  '| meta/intro/table/faq copy', (html.match(/125/g) || []).length >= 8,
+  '| faq q visible+jsonld', (html.match(/生日有哪些免費優惠/g) || []).length === 2);
