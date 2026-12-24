@@ -151,7 +151,7 @@
     }
   }
   function shareBtnHTML(offer) {
-    return '<button class="share-offer-btn" type="button" data-share-offer="' + offer.id +
+    return '<button class="share-offer-btn" type="button" data-share-offer="' + esc(offer.id) +
       '" aria-label="分享 ' + esc(offer.brand) + ' 的生日優惠">分享</button>';
   }
 
@@ -392,7 +392,7 @@
 
   function tagsHTML(offer) {
     return offer.tags.map(function (t) {
-      return '<span class="tag ' + t + '">' + TAG_LABEL[t] + '</span>';
+      return TAG_LABEL[t] ? '<span class="tag ' + esc(t) + '">' + esc(TAG_LABEL[t]) + '</span>' : '';
     }).join('');
   }
 
@@ -402,13 +402,16 @@
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // 連結 scheme 白名單：只允許 http/https（長悅旅棧官網僅支援 http，2026-12-24 實測 https 連不上，故保留 http）；
+  // javascript:/data: 等一律擋下，回傳 '#'。回傳值已 esc，可直接進 href 屬性。
+  function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? esc(u) : '#'; }
 
   // 需加會員的優惠：有官方入會連結就給明顯的「加入會員」按鈕，沒有就顯示待補狀態
   function memberHTML(offer, compact) {
     if (offer.tags.indexOf('member') === -1) return '';
     if (offer.joinUrl) {
-      return '<div class="member-cta"><a class="join-go" data-track="join_click" data-brand="' + offer.id + '" href="' + offer.joinUrl + '" target="_blank" rel="noopener">' +
-        '<b>加入會員</b><span>' + (offer.joinLabel || '前往官方入會頁') + ' \u2197</span></a>' +
+      return '<div class="member-cta"><a class="join-go" data-track="join_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(offer.joinUrl) + '" target="_blank" rel="noopener">' +
+        '<b>加入會員</b><span>' + esc(offer.joinLabel || '前往官方入會頁') + ' \u2197</span></a>' +
         (compact ? '' : '<small>生日優惠多半要提前加入會員，建議生日前就先加入</small>') + '</div>';
     }
     return '<div class="member-cta pending"><b>需先加會員</b><span>' + esc(offer.joinNote || '入會入口待補，先點「查看出處」確認入會方式') + '</span></div>';
@@ -440,7 +443,7 @@
       delisted: '已下架 ' + v.checkedAt
     }[v.status];
     if (!label) return '';
-    return '<span class="ver-badge ver-' + v.status + '" title="' + esc(v.note || '每月查證結果，實際內容以店家公告為準') + '">' + esc(label) + '</span>';
+    return '<span class="ver-badge ver-' + esc(v.status) + '" title="' + esc(v.note || '每月查證結果，實際內容以店家公告為準') + '">' + esc(label) + '</span>';
   }
 
   // 約省金額：依優惠文字推估（口徑見 pipeline/savings.json），不是店家標價；
@@ -485,24 +488,24 @@
     var sub = near ? fmtDist(near.d) + ' · ' + cityOf(near.pt) + (near.pt.n && near.pt.n !== offer.brand ? ' · ' + near.pt.n : '') : '需查詢附近分店';
     var dir = near ? gmapsDir(near.pt) : gmapsSearch(offer);
     var extra = near && offer.points.length > 1
-      ? '<a href="#" data-more="' + offer.id + '">在地圖看 ' + offer.points.length + ' 間</a>'
-      : '<a data-track="navigate_click" data-brand="' + offer.id + '" href="' + gmapsSearch(offer) + '" target="_blank" rel="noopener">查分店</a>';
+      ? '<a href="#" data-more="' + esc(offer.id) + '">在地圖看 ' + offer.points.length + ' 間</a>'
+      : '<a data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(gmapsSearch(offer)) + '" target="_blank" rel="noopener">查分店</a>';
     return '' +
-      '<div class="pop" style="--c:' + cat.color + '">' +
+      '<div class="pop" style="--c:' + esc(cat.color) + '">' +
         '<div class="pop-top">' +
-          '<span class="pop-emoji">' + cat.emoji + '</span>' +
-          '<div><b>' + offer.brand + '</b><small>' + sub + '</small></div>' +
+          '<span class="pop-emoji">' + esc(cat.emoji) + '</span>' +
+          '<div><b>' + esc(offer.brand) + '</b><small>' + esc(sub) + '</small></div>' +
         '</div>' +
-        '<p class="pop-offer">' + offer.offer + '</p>' +
+        '<p class="pop-offer">' + esc(offer.offer) + '</p>' +
          '<div class="pop-tags">' + tagsHTML(offer) + advanceHTML(offer) + verificationHTML(offer) + savingsHTML(offer) + '</div>' +
-        '<p class="pop-cond">' + offer.cond + '</p>' +
+        '<p class="pop-cond">' + esc(offer.cond) + '</p>' +
         memberHTML(offer, true) +
-        (near ? '<p class="pop-addr">📍 <a data-track="navigate_click" data-brand="' + offer.id + '" href="' + gmapsPlace(near.pt) + '" target="_blank" rel="noopener">' + (near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
-        '<p class="pop-src">出處：<a data-track="source_click" data-brand="' + offer.id + '" href="' + offer.srcUrl + '" target="_blank" rel="noopener">' + offer.srcLabel + '</a>' +
-          (offer.points.length ? ' · <a href="#" data-branches="' + offer.id + '">共 ' + offer.points.length + ' 間分店</a>' : '') +
+        (near ? '<p class="pop-addr">📍 <a data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(gmapsPlace(near.pt)) + '" target="_blank" rel="noopener">' + esc(near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
+        '<p class="pop-src">出處：<a data-track="source_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(offer.srcUrl) + '" target="_blank" rel="noopener">' + esc(offer.srcLabel) + '</a>' +
+          (offer.points.length ? ' · <a href="#" data-branches="' + esc(offer.id) + '">共 ' + offer.points.length + ' 間分店</a>' : '') +
           (offer.verified ? '<span class="pop-verified" title="入會連結最後一次確認的日期">・入會連結 ' + esc(offer.verified) + ' 確認</span>' : '') + '</p>' +
         '<div class="pop-actions">' +
-          '<a class="go" data-track="navigate_click" data-brand="' + offer.id + '" href="' + dir + '" target="_blank" rel="noopener">導航過去</a>' +
+          '<a class="go" data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(dir) + '" target="_blank" rel="noopener">導航過去</a>' +
           extra + shareBtnHTML(offer) +
         '</div>' +
       '</div>';
@@ -528,7 +531,7 @@
           weight: 1.5,
           fillColor: CATMAP[offer.cat].color,
           fillOpacity: 1
-        }).bindTooltip(p.n, { direction: 'top' }).addTo(brandLayer);
+        }).bindTooltip(esc(p.n), { direction: 'top' }).addTo(brandLayer);
       });
       map.closePopup();
       enterBranchMode();
@@ -555,7 +558,7 @@
       var cat = CATMAP[item.o.cat];
       var icon = L.divIcon({
         className: '',
-        html: '<div class="pin' + (state.sel === item.o.id ? ' is-sel' : '') + (item.o.advanceJoin ? ' advance-join' : '') + '" style="--c:' + cat.color + '"><span>' + cat.emoji + '</span></div>',
+        html: '<div class="pin' + (state.sel === item.o.id ? ' is-sel' : '') + (item.o.advanceJoin ? ' advance-join' : '') + '" style="--c:' + esc(cat.color) + '"><span>' + esc(cat.emoji) + '</span></div>',
         iconSize: [38, 38],
         iconAnchor: [19, 34],
         popupAnchor: [0, -30]
@@ -641,21 +644,21 @@
     var name = x.p.n || branchZoomOffer.brand;
     var icon = L.divIcon({
       className: '',
-      html: '<div class="pin is-sel" style="--c:' + cat.color + '"><span>' + cat.emoji + '</span></div>',
+      html: '<div class="pin is-sel" style="--c:' + esc(cat.color) + '"><span>' + esc(cat.emoji) + '</span></div>',
       iconSize: [38, 38],
       iconAnchor: [19, 34],
       popupAnchor: [0, -30]
     });
     branchZoomMarker = L.marker(x.p.ll, { icon: icon, title: name });
     branchZoomMarker.bindPopup(
-      '<div class="pop" style="--c:' + cat.color + '">' +
+      '<div class="pop" style="--c:' + esc(cat.color) + '">' +
         '<div class="pop-top">' +
-          '<span class="pop-emoji">' + cat.emoji + '</span>' +
-          '<div><b>' + name + '</b><small>' + branchZoomOffer.brand + '</small></div>' +
+          '<span class="pop-emoji">' + esc(cat.emoji) + '</span>' +
+          '<div><b>' + esc(name) + '</b><small>' + esc(branchZoomOffer.brand) + '</small></div>' +
         '</div>' +
-        '<p class="pop-addr">📍 ' + (x.p.addr || '地址待補，點導航在 Google 地圖確認') + '</p>' +
+        '<p class="pop-addr">📍 ' + esc(x.p.addr || '地址待補，點導航在 Google 地圖確認') + '</p>' +
         '<div class="pop-actions">' +
-          '<a class="go" data-track="navigate_click" data-brand="' + branchZoomOffer.id + '" href="' + gmapsDir(x.p) + '" target="_blank" rel="noopener">導航過去</a>' +
+          '<a class="go" data-track="navigate_click" data-brand="' + esc(branchZoomOffer.id) + '" href="' + safeUrl(gmapsDir(x.p)) + '" target="_blank" rel="noopener">導航過去</a>' +
         '</div>' +
       '</div>', { maxWidth: 270 });
     branchZoomMarker.addTo(map);
@@ -676,10 +679,10 @@
     branchList.innerHTML = pts.map(function (x, i) {
       var name = x.p.n && x.p.n !== offer.brand ? x.p.n : offer.brand + ' 第 ' + (i + 1) + ' 間';
       return '<div class="branch" data-i="' + i + '" role="button" tabindex="0">' +
-        '<div class="branch-main"><b>' + name + '</b>' +
-        '<span>' + (x.p.addr || '地址待補（Google 地圖可查）') + '</span></div>' +
+        '<div class="branch-main"><b>' + esc(name) + '</b>' +
+        '<span>' + esc(x.p.addr || '地址待補（Google 地圖可查）') + '</span></div>' +
         '<div class="branch-side"><em>' + fmtDist(x.d) + '</em>' +
-        '<a data-track="navigate_click" data-brand="' + offer.id + '" href="' + gmapsDir(x.p) + '" target="_blank" rel="noopener">導航</a></div>' +
+        '<a data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(gmapsDir(x.p)) + '" target="_blank" rel="noopener">導航</a></div>' +
       '</div>';
     }).join('');
     branchPanel.classList.add('show');
@@ -704,24 +707,24 @@
       ? fmtDist(item.near.d) + ' · ' + cityOf(item.near.pt)
       : (o.note || '需線上查詢門市');
     var extra = item.near ? '' :
-      '<a class="card-link" data-track="navigate_click" data-brand="' + o.id + '" href="' + gmapsSearch(o) + '" target="_blank" rel="noopener">在 Google 地圖查附近分店 ↗</a>';
-    var regionTag = o.region && o.region !== '全台' ? '<span class="region">' + o.region + '專屬</span>' : '';
+      '<a class="card-link" data-track="navigate_click" data-brand="' + esc(o.id) + '" href="' + safeUrl(gmapsSearch(o)) + '" target="_blank" rel="noopener">在 Google 地圖查附近分店 ↗</a>';
+    var regionTag = o.region && o.region !== '全台' ? '<span class="region">' + esc(o.region) + '專屬</span>' : '';
     var count = o.points.length
-      ? '<button class="card-count" data-branches="' + o.id + '" type="button">共 ' + o.points.length + ' 間分店</button>'
+      ? '<button class="card-count" data-branches="' + esc(o.id) + '" type="button">共 ' + o.points.length + ' 間分店</button>'
       : '<span class="card-count">待查門市</span>';
     return '' +
-      '<div class="card' + (state.sel === o.id ? ' is-sel' : '') + (o.advanceJoin ? ' advance-join' : '') + '" data-id="' + o.id + '" role="button" tabindex="0" style="--c:' + cat.color + '">' +
+      '<div class="card' + (state.sel === o.id ? ' is-sel' : '') + (o.advanceJoin ? ' advance-join' : '') + '" data-id="' + esc(o.id) + '" role="button" tabindex="0" style="--c:' + esc(cat.color) + '">' +
         '<div class="card-top">' +
-          '<span class="card-emoji">' + cat.emoji + '</span>' +
-          '<div class="card-title"><h3>' + o.brand + regionTag + '</h3><p class="dist">' + distTxt + '</p></div>' +
+          '<span class="card-emoji">' + esc(cat.emoji) + '</span>' +
+          '<div class="card-title"><h3>' + esc(o.brand) + regionTag + '</h3><p class="dist">' + esc(distTxt) + '</p></div>' +
           '<span class="card-rank">#' + rank + '</span>' +
         '</div>' +
-        '<p class="card-offer">' + o.offer + '</p>' +
-        '<p class="card-cond">' + o.cond + '</p>' +
+        '<p class="card-offer">' + esc(o.offer) + '</p>' +
+        '<p class="card-cond">' + esc(o.cond) + '</p>' +
          '<div class="card-tags">' + tagsHTML(o) + advanceHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
         (o.savings ? '<p class="savings-basis">' + esc(o.savings.basis) + '（估計值，依條件為準）</p>' : '') +
         memberHTML(o) +
-        '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + o.id + '" href="' + o.srcUrl + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + o.srcLabel + '</span>' + count + shareBtnHTML(o) + '</div>' +
+        '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + esc(o.id) + '" href="' + safeUrl(o.srcUrl) + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + esc(o.srcLabel) + '</span>' + count + shareBtnHTML(o) + '</div>' +
         extra +
       '</div>';
   }
@@ -842,7 +845,7 @@
     var catBox = document.getElementById('catChips');
     var all = '<button class="chip" data-cat="all" aria-pressed="true">全部</button>';
     catBox.innerHTML = all + CATS.map(function (c) {
-      return '<button class="chip" data-cat="' + c.id + '" aria-pressed="false"><span class="em">' + c.emoji + '</span>' + c.label + '</button>';
+      return '<button class="chip" data-cat="' + esc(c.id) + '" aria-pressed="false"><span class="em">' + esc(c.emoji) + '</span>' + esc(c.label) + '</button>';
     }).join('');
     function syncCatChips() {
       Array.prototype.forEach.call(catBox.children, function (b) {
@@ -865,9 +868,9 @@
     var tagKeys = ['free', 'bogo', 'member', 'birthday', 'month'];
     var practicalKeys = ['verifiedOnly', 'noAdvanceJoin', 'solo', 'noId'];
     tagBox.innerHTML = tagKeys.map(function (k) {
-      return '<button class="chip" data-tag="' + k + '" aria-pressed="false">' + TAG_LABEL[k] + '</button>';
+      return '<button class="chip" data-tag="' + esc(k) + '" aria-pressed="false">' + esc(TAG_LABEL[k]) + '</button>';
     }).join('') + practicalKeys.map(function (k) {
-      return '<button class="chip practical" data-practical="' + k + '" aria-pressed="false">' + PRACTICAL_LABEL[k] + '</button>';
+      return '<button class="chip practical" data-practical="' + esc(k) + '" aria-pressed="false">' + esc(PRACTICAL_LABEL[k]) + '</button>';
     }).join('') + '<button class="chip practical" data-sort-savings="1" aria-pressed="false" title="依推估的約省金額由高到低排序，無法估的排最後">約省金額排序</button>';
     tagBox.addEventListener('click', function (ev) {
       var btn = ev.target.closest('.chip');
@@ -932,7 +935,7 @@
     var sel = document.getElementById('citySel');
     var html = '<option value="me">📍 我的位置</option>';
     CITIES.forEach(function (c) {
-      html += '<option value="' + c.id + '">' + c.name + '</option>';
+      html += '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>';
     });
     sel.innerHTML = html;
     sel.value = 'me';
@@ -967,7 +970,7 @@
       if (state.q && state.q !== lastTrackedQ) {
         trackTimer = setTimeout(function () {
           lastTrackedQ = state.q;
-          track('search', { term: state.q.slice(0, 40), results: visibleOffers().length });
+          track('search', { results: visibleOffers().length }); // 不送搜尋詞原文，只記結果數（隱私）
         }, 800);
       }
     }
