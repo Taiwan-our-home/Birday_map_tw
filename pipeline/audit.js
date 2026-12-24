@@ -100,6 +100,29 @@ const nJoin = D.offers.filter(o => o.joinUrl).length;
 const nPending = D.offers.filter(o => o.tags.indexOf('member') !== -1 && !o.joinUrl).length;
 console.log(`  有入會連結 ${nJoin} 筆｜待補 ${nPending} 筆`);
 
+
+// ---- 4c. 資料字元與連結 scheme（防 HTML 注入：欄位含 <>" 或非 http/https 連結直接 fail）----
+console.log('== 資料字元／連結 scheme ==');
+const badChar = [];
+const httpLinks = [];
+const checkField = (where, v) => { if (typeof v === 'string' && /[<>"]/.test(v)) badChar.push(where + ' 含 <>"'); };
+for (const c of D.cats || []) { checkField('cat ' + c.id, c.label); checkField('cat ' + c.id, c.emoji); checkField('cat ' + c.id, c.color); }
+for (const o of D.offers) {
+  if (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(o.id)) badChar.push(o.id + ' id 格式不符');
+  for (const f of ['brand', 'offer', 'cond', 'srcLabel', 'joinLabel', 'joinNote', 'note', 'region']) checkField(o.id + '.' + f, o[f]);
+  for (const f of ['srcUrl', 'joinUrl']) {
+    if (!o[f]) continue;
+    if (!/^https?:\/\//i.test(o[f])) badChar.push(o.id + '.' + f + ' scheme 非 http/https');
+    else if (/^http:\/\//i.test(o[f])) httpLinks.push(o.id + '.' + f + ' ' + o[f]);
+  }
+  for (const pt of o.points) { checkField(o.id + ' 店名', pt.n); checkField(o.id + ' 地址', pt.addr); }
+}
+errors += badChar.length;
+badChar.forEach(x => console.log('  ' + x));
+console.log('  http 連結（已知，官網不支援 https 才保留）' + httpLinks.length + ' 筆');
+httpLinks.forEach(x => console.log('    ' + x));
+if (!badChar.length) console.log('  無注入字元、scheme 皆合法');
+
 // ---- 5. 概況 ----
 const rows = [];
 for (const o of D.offers) {

@@ -24,15 +24,30 @@ const EVENTS = new Set([
   "source_click",
   "share_click",
   "month_mode",
-  "card_browse",
   "sort_savings",
   "sheet_snap",
 ]);
 // 需要帶品牌 id 的事件
-const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click", "card_browse", "share_click"]);
+const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click", "share_click"]);
 const BRAND_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const HOST_RE = /^[a-z0-9.-]{1,80}$/i;
 const MAX_BODY = 1024;
+// 只收本站頁面送出的事件（擋瀏覽器跨站灌水；curl 偽造 Origin 擋不了，靠限流與欄位收斂兜底）
+const ALLOWED_ORIGINS = new Set([
+  "https://birthday.sharendou.com",
+  "https://birthday-tw.joker-23c.workers.dev",
+]);
+// pageview 來源只記分類不記完整 host，避免任意 host 灌出新列
+function refCategory(ref) {
+  if (typeof ref !== "string" || !HOST_RE.test(ref)) return "direct";
+  const h = ref.toLowerCase();
+  if (/(^|\.)google\.|(^|\.)bing\.com$|(^|\.)yahoo\.|duckduckgo\.com$/.test(h)) return "search";
+  if (/(threads\.(com|net)|instagram\.com|facebook\.com|line\.me|t\.co|twitter\.com|x\.com)$/.test(h)) return "social";
+  if (h === "vocus.cc" || h.endsWith(".vocus.cc")) return "vocus";
+  if (h === "github.com") return "github";
+  if (h === "birthday.sharendou.com" || h.endsWith(".workers.dev")) return "direct";
+  return "other";
+}
 
 let tableReady = null;
 function ensureTable(db) {
@@ -67,6 +82,8 @@ async function handleEvent(request, env) {
   if (request.method !== "POST") {
     return new Response(null, { status: 405, headers: { allow: "POST", "cache-control": "no-store" } });
   }
+  // Origin 檢查：sendBeacon 同源必帶 Origin；缺失或非本站一律丟棄
+  if (!ALLOWED_ORIGINS.has(request.headers.get("origin") || "")) return noContent;
   // 預覽站不繼承頂層 bindings（沒有 DB／EVENT_LIMITER）：靜默放行，不擋預覽
   if (!env.DB) return noContent;
   try {
@@ -91,7 +108,7 @@ async function handleEvent(request, env) {
     let dim = "";
     let dim2 = "";
     if (event === "pageview") {
-      dim = typeof body.ref === "string" && HOST_RE.test(body.ref) ? body.ref.toLowerCase() : "direct";
+      dim = refCategory(body.ref);
       dim2 = body.device === "mobile" || body.device === "desktop" ? body.device : "";
     } else if (event === "month_mode") {
       // 只記月份的聚合計數（哪個月的壽星在用），不連到任何個人
@@ -103,10 +120,10 @@ async function handleEvent(request, env) {
       if (body.snap !== "peek" && body.snap !== "half" && body.snap !== "full") return noContent;
       dim = body.snap;
     } else if (event === "search") {
-      dim = typeof body.term === "string" ? body.term.trim().slice(0, 40) : "";
-      if (!dim) return noContent;
+      // 不存搜尋詞原文（隱私＋防灌列）：只記結果數級距。舊版前端送來的 term 一律忽略。
       const n = Number(body.results);
-      dim2 = Number.isFinite(n) && n >= 0 && n <= 10000 ? String(Math.floor(n)) : "";
+      if (!Number.isFinite(n) || n < 0 || n > 10000) return noContent;
+      dim2 = n === 0 ? "0" : n <= 10 ? "1-10" : n <= 50 ? "11-50" : n <= 200 ? "51-200" : "201+";
     }
 
     await ensureTable(env.DB);

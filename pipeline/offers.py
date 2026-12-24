@@ -54,7 +54,7 @@ OFFERS = [
     # ---------- 麵食炸雞 ----------
     ('sanchuang', '三商巧福', 'noodle', '原汁牛肉麵＋燙青菜＋飲料買一送一；三商炸雞買雞腿送雞柳條', '需三商 i 美食卡 APP', ['bogo', 'member'], TH, THU, '三商巧福', '三商巧福'),
     ('xiaohun', '大師兄銷魂麵舖', 'noodle', '當月壽星 Ocard 生日券：318元套餐買一送一＋拌麵1包免消費兌換', '需加入 Ocard 會員憑券兌換；套餐面額與補差額方式依門市券面為準（PLUS／機場店面額不同）', ['month', 'member', 'bogo', 'free'], JC, JCU, '大師兄銷魂麵舖', '銷魂'),
-    ('fushengting', '福勝亭', 'noodle', '鮮嫩炸雞柳定食套餐買一送一', '當月壽星，需三商 i 美食卡 APP 會員憑生日禮券兌換', ['bogo', 'member', 'month'], '福勝亭官網｜i-美食 APP 會員好康', 'http://www.tonkatsu.com.tw/info/NewsDetail/e2e114ac3f5b4360986338147fa7311d', '福勝亭', '福勝亭'),
+    ('fushengting', '福勝亭', 'noodle', '鮮嫩炸雞柳定食套餐買一送一', '當月壽星，需三商 i 美食卡 APP 會員憑生日禮券兌換', ['bogo', 'member', 'month'], '福勝亭官網｜i-美食 APP 會員好康', 'https://www.tonkatsu.com.tw/info/NewsDetail/e2e114ac3f5b4360986338147fa7311d', '福勝亭', '福勝亭'),
     ('zhoudafu', '粥大福', 'noodle', '買一送一（可不同口味，送低價者）', '當月壽星，需會員', ['bogo', 'member'], TH, THU, '粥大福', '粥大福'),
     # ---------- 甜點麵包 ----------
     ('ice31', '31 冰淇淋', 'dessert', '生日單球免費兌換', '當月壽星，需會員', ['free', 'member'], TH, THU, '31冰淇淋', '31冰淇淋'),
