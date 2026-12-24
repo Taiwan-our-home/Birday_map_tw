@@ -297,6 +297,21 @@ console.log('worker redirect', workerSrc.indexOf('OLD_HOST = "birthday-tw.joker-
 const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
 console.log('wrangler run_worker_first all', wranglerSrc.indexOf('"run_worker_first": true') !== -1);
 
+// ---------- 安全修復（2026-12-24 稽核） ----------
+console.log('SRI unpkg', (html.match(/integrity="sha384-/g) || []).length, 'expected 5',
+  '| crossorigin', (html.match(/crossorigin="anonymous"/g) || []).length >= 5);
+const buildSrc = fs.readFileSync(path.join(ROOT, 'pipeline', 'build_dist.js'), 'utf8');
+console.log('HSTS header', buildSrc.indexOf('Strict-Transport-Security: max-age=15552000') !== -1,
+  '| object-src none', buildSrc.indexOf("object-src 'none'") !== -1);
+console.log('worker origin check', workerSrc.indexOf('ALLOWED_ORIGINS') !== -1,
+  '| search no raw term', workerSrc.indexOf('body.term') === -1,
+  '| ref categorized', workerSrc.indexOf('refCategory') !== -1,
+  '| no card_browse event', workerSrc.indexOf('card_browse') === -1);
+console.log('app safeUrl', appSrc.indexOf('function safeUrl') !== -1,
+  '| no raw term track', appSrc.indexOf('term: state.q') === -1,
+  '| esc brand/offer/cond', ['esc(o.brand)', 'esc(o.offer)', 'esc(o.cond)', 'esc(offer.brand)', 'esc(offer.offer)', 'esc(offer.cond)'].every((s) => appSrc.indexOf(s) !== -1));
+const httpSrc = D.filter((o) => /^http:\/\//.test(o.srcUrl || '') || /^http:\/\//.test(o.joinUrl || ''));
+console.log('http outbound links', httpSrc.map((o) => o.id).join(','), '(expected only changyu zhangyuelvzhan)');
 // ---------- 免費招待文案（關鍵詞小補 A，2026-12-24） ----------
 const FREE_EXCLUDE = ['jingchebtp', 'abvbarkitchen', 'jingduwangjiang'];
 const freeCount = D.filter((o) => (o.offer + (o.cond || '')).indexOf('免費') !== -1 && FREE_EXCLUDE.indexOf(o.id) === -1).length;
