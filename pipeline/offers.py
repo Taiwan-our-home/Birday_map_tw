@@ -18,7 +18,7 @@ OFFERS = [
     # ---------- 手搖飲 ----------
     ('chun', '鮮茶道', 'tea', '免費兌換紅茶一杯', '當月壽星，需會員／APP', ['free', 'member'], TH, THU, '鮮茶道', '鮮茶道'),
     ('jenjudan', '珍煮丹', 'tea', '買一送一', '當月壽星，多為 Ocard 或官方會員發券', ['bogo', 'member'], TH, THU, '珍煮丹', '珍煮丹'),
-    ('daming', '大茗本位製茶堂', 'tea', '會員生日禮：酪梨奶蓋冬瓜露或蘋果玉露青（依券面）', '當月壽星，需加入官方 LINE／會員', ['free', 'member'], BT, BTU, '大茗', '大茗'),
+    ('daming', '大茗本位製茶堂', 'tea', '會員生日禮：消費任一飲品贈酪梨奶蓋冬瓜露（依券面）', '當月壽星，需 Ocard 會員並綁定官方 LINE；本人兌換需攜帶身分證明文件', ['free', 'member', 'month', 'id'], '大茗本位製茶堂官網｜會員制度', 'https://www.damingtea.com.tw/news-detail/1__4/', '大茗', '大茗'),
     ('seven', '七盞茶', 'tea', '免費換任一飲品', '加官方 LINE 即可領取', ['free', 'member'], TH, THU, '七盞茶', '七盞茶'),
     ('longjiao', '龍角手作茶', 'tea', 'Ocard 會員生日優惠', '網友推薦，券種依 Ocard 公告', ['member'], TH, THU, '龍角 手作茶', '龍角'),
     ('jiyuan', '季緣', 'tea', 'Ocard 領券享買一送一', '當月壽星，需 Ocard 會員', ['bogo', 'member'], BT, BTU, '季緣 手搖', '季緣'),
@@ -54,7 +54,7 @@ OFFERS = [
     # ---------- 麵食炸雞 ----------
     ('sanchuang', '三商巧福', 'noodle', '原汁牛肉麵＋燙青菜＋飲料買一送一；三商炸雞買雞腿送雞柳條', '需三商 i 美食卡 APP', ['bogo', 'member'], TH, THU, '三商巧福', '三商巧福'),
     ('xiaohun', '大師兄銷魂麵舖', 'noodle', '當月壽星 Ocard 生日券：318元套餐買一送一＋拌麵1包免消費兌換', '需加入 Ocard 會員憑券兌換；套餐面額與補差額方式依門市券面為準（PLUS／機場店面額不同）', ['month', 'member', 'bogo', 'free'], JC, JCU, '大師兄銷魂麵舖', '銷魂'),
-    ('fushengting', '福勝亭', 'noodle', '牛肉麵買一送一＋註冊禮燙青菜', '當月壽星，需會員', ['bogo', 'member'], TH, THU, '福勝亭', '福勝亭'),
+    ('fushengting', '福勝亭', 'noodle', '鮮嫩炸雞柳定食套餐買一送一', '當月壽星，需三商 i 美食卡 APP 會員憑生日禮券兌換', ['bogo', 'member', 'month'], '福勝亭官網｜i-美食 APP 會員好康', 'http://www.tonkatsu.com.tw/info/NewsDetail/e2e114ac3f5b4360986338147fa7311d', '福勝亭', '福勝亭'),
     ('zhoudafu', '粥大福', 'noodle', '買一送一（可不同口味，送低價者）', '當月壽星，需會員', ['bogo', 'member'], TH, THU, '粥大福', '粥大福'),
     # ---------- 甜點麵包 ----------
     ('ice31', '31 冰淇淋', 'dessert', '生日單球免費兌換', '當月壽星，需會員', ['free', 'member'], TH, THU, '31冰淇淋', '31冰淇淋'),
