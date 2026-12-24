@@ -312,3 +312,9 @@ console.log('app safeUrl', appSrc.indexOf('function safeUrl') !== -1,
   '| esc brand/offer/cond', ['esc(o.brand)', 'esc(o.offer)', 'esc(o.cond)', 'esc(offer.brand)', 'esc(offer.offer)', 'esc(offer.cond)'].every((s) => appSrc.indexOf(s) !== -1));
 const httpSrc = D.filter((o) => /^http:\/\//.test(o.srcUrl || '') || /^http:\/\//.test(o.joinUrl || ''));
 console.log('http outbound links', httpSrc.map((o) => o.id).join(','), '(expected only changyu zhangyuelvzhan)');
+// ---------- 免費招待文案（關鍵詞小補 A，2026-12-24） ----------
+const FREE_EXCLUDE = ['jingchebtp', 'abvbarkitchen', 'jingduwangjiang'];
+const freeCount = D.filter((o) => (o.offer + (o.cond || '')).indexOf('免費') !== -1 && FREE_EXCLUDE.indexOf(o.id) === -1).length;
+console.log('free offers count', freeCount, 'expected 125 (pipeline/count_free.py)',
+  '| meta/intro/table/faq copy', (html.match(/125/g) || []).length >= 8,
+  '| faq q visible+jsonld', (html.match(/生日有哪些免費優惠/g) || []).length === 2);
