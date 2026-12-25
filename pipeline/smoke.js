@@ -380,6 +380,9 @@ console.log('external links rendered', window.document.querySelectorAll('a[href^
 const srcExt = (appSrc + html).match(/target="_blank" rel="noopener noreferrer"/g) || [];
 const srcBare = (appSrc + html).match(/rel="noopener"(?! noreferrer)/g) || [];
 console.log('external link templates new-tab', srcExt.length, '| bare noopener bad', srcBare.length, 'expected 0');
+// popup 動作列 2 欄 grid 等高（Van 2026-12-25 截圖：4 顆擠一列亂折）
+console.log('pop-actions 2col grid', /\.pop-actions \{ display: grid; grid-template-columns: 1fr 1fr;/.test(cssSrc),
+  '| share same shape', cssSrc.indexOf('.pop-actions a, .pop-actions .share-offer-btn') !== -1);
 console.log('back button svg icon, no emoji arrow',
   html.indexOf('id="backBtn"') !== -1 && html.indexOf('↩') === -1 &&
   (html.match(/class="btn-icon"/g) || []).length === 2);

@@ -405,22 +405,31 @@ a.icon-btn { text-decoration: none; color: inherit; }
 
 .pop-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
 
-.pop-actions { display: flex; gap: 6px; margin-top: 10px; }
+/* popup 動作列（2026-12-25 Van 截圖：4 顆擠一列文字亂折、方格突兀）
+   改 2 欄 grid：等寬等高、單行不折，分享鈕同形 */
+.pop-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
 
-.pop-actions a {
-  flex: 1;
+.pop-actions a, .pop-actions .share-offer-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  box-sizing: border-box;
   text-align: center;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
-  padding: 7px 4px;
+  line-height: 1.25;
+  padding: 6px 4px;
   border-radius: 10px;
   text-decoration: none;
   border: 1.5px solid var(--ink);
   color: var(--ink);
   background: #fff;
+  white-space: nowrap;
 }
 
 .pop-actions a.go { background: var(--ink); color: #FFF7EF; }
+.pop-actions > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* ---------- sheet（手機底部抽屜） ----------
    抽屜本體與地圖同高，靠 transform 三段吸附：peek 只露把手與標題、
@@ -1060,7 +1069,7 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
   box-shadow: 0 2px 0 var(--ink); white-space: nowrap;
 }
 .share-offer-btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
-.pop-actions .share-offer-btn { flex: 0 0 auto; padding: 7px 10px; font-size: 11.5px; }
+.pop-actions .share-offer-btn { box-shadow: none; font-family: inherit; }
 
 /* ---------- 加到主畫面提示 ---------- */
 .install-hint {
