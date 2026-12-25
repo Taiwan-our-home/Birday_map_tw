@@ -2,7 +2,7 @@
  "_meta": {
   "說明": "官方菜單/商品/票價頁直達連結（2026-12-25 Van 需求）。每筆皆開頁或搜尋確認官方頁標題與品項；未列出者前端 fallback Google Maps 搜尋品牌看菜單照片（2026-12-25 Van 指定）。http 者為官網僅 http 或搜尋索引為 http。",
   "updated": "2026-12-25",
-  "count": 156
+  "count": 183
  },
  "mcd": {
   "url": "https://www.mcdonalds.com/tw/zh-tw/full-menu.html",
@@ -783,5 +783,140 @@
   "url": "https://www.dimdimsum.tw/pages/menu",
   "label": "官方菜單",
   "evidence": "2026-12-25 官方頁查證 batch2（開頁/搜尋確認標題與品項）"
+ },
+ "kangshimei": {
+  "url": "https://shop.cosmed.com.tw/?nosmb=1",
+  "label": "官方商品",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "muji": {
+  "url": "https://shop.muji.tw/site/new-product",
+  "label": "官方商品",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "wojianiupai": {
+  "url": "https://steakmyhome.com.tw/menu-category/%E7%89%9B%E8%82%89%E9%A1%9E/",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "yizhixuan": {
+  "url": "https://www.ijysheng.com/collections/all",
+  "label": "官方商品",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "qingniaolvxing": {
+  "url": "https://www.bluebirdtravel.com.tw/en/products",
+  "label": "官方商品",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "ju": {
+  "url": "https://giguo.com.tw/menu-list.php",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "anzu": {
+  "url": "https://ikingza.com/%e4%ba%ba%e6%b0%a3%e8%8f%9c%e5%96%ae/",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "mateas": {
+  "url": "https://www.mateas.com.tw/products/",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "lehanbao": {
+  "url": "https://lovssburger.oddle.me/zh_TW",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "lanew": {
+  "url": "https://www.lanew.com.tw/Shop/HotSaleRanking/38115",
+  "label": "官方商品",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "dayuanzi": {
+  "url": "https://www.dayungs.com/home/product/",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "abvbarkitchen": {
+  "url": "https://www.abv.com.tw/americano-menu/",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "jiyuan": {
+  "url": "https://www.chiyuantea.com/products/",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "zhenzhu": {
+  "url": "https://jinzhu.com.tw/zh-TW/menu/main_menu",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "shier": {
+  "url": "https://www.12sukiyak.com/2",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "jiuwei": {
+  "url": "https://site-2063236-8567-8257.mystrikingly.com/",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "pengyuan": {
+  "url": "https://www.pengyuan.com.tw/branch/menu/taipei",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "wanguizhimian": {
+  "url": "https://www.toridoll.com.tw/marugame/tw/menu",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "jinggangshengzheng": {
+  "url": "https://www.mulino.tw/tw/brand/katsumasa",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "guobinyingcheng": {
+  "url": "http://www.ambassador.com.tw/home/theater_intro_b1",
+  "label": "官方票價",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "lego": {
+  "url": "https://www.lego.com/zh-tw/categories/new-sets-and-products",
+  "label": "官方商品",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "nara": {
+  "url": "https://nara.com.tw/menu_catagories/",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "roucifang": {
+  "url": "https://www.powerofmeat.com.tw/menu-page",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "kyotokatsugyu": {
+  "url": "https://kyoto-katsugyu.com.tw/menu/",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "teishoku8": {
+  "url": "https://www.sushiexpress.com.tw/teishoku8/menu",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "chayatohui": {
+  "url": "https://tw.tp-tea.com/menu/",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
+ },
+ "popeyes": {
+  "url": "https://www.popeyes.com.tw/menu",
+  "label": "官方菜單",
+  "evidence": "2026-12-25 官方頁查證（開頁確認標題與品項；本批依門市點位數優先，menu_click 數據累積前的代理指標）"
  }
 }
