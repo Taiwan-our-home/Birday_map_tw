@@ -122,8 +122,8 @@ async function handleEvent(request, env) {
       if (body.snap !== "peek" && body.snap !== "half" && body.snap !== "full") return noContent;
       dim = body.snap;
     } else if (event === "menu_click") {
-      // 官方菜單直達 vs Google 搜尋 fallback，只記分類
-      dim = body.dim === "direct" || body.dim === "search" ? body.dim : "";
+      // 官方菜單直達 vs Google Maps fallback，只記分類（search 為舊版前端，併入 maps）
+      dim = body.dim === "direct" ? "direct" : (body.dim === "maps" || body.dim === "search") ? "maps" : "";
     } else if (event === "search") {
       // 不存搜尋詞原文（隱私＋防灌列）：只記結果數級距。舊版前端送來的 term 一律忽略。
       const n = Number(body.results);

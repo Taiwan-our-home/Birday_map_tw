@@ -320,7 +320,7 @@ console.log('free offers count', freeCount, 'expected 125 (pipeline/count_free.p
   '| faq q visible+jsonld', (html.match(/生日有哪些免費優惠/g) || []).length === 2);
 
 // ---------- 店名菜單連結（2026-12-25 Van：點店名跳轉看菜單） ----------
-// 每張卡片標題都是 Google 搜尋「<品牌> 菜單」連結，編碼正確、開新分頁、帶 menu_click 計數
+// 每張卡片標題都是菜單連結（官方直達或 Google Maps fallback），編碼正確、開新分頁、帶 menu_click 計數
 const menuLinks = window.document.querySelectorAll('.card .menu-link');
 console.log('menu links on cards', menuLinks.length, 'expected', window.document.querySelectorAll('.card').length);
 const menuBad = Array.from(menuLinks).filter((a) => {
@@ -331,9 +331,9 @@ const menuBad = Array.from(menuLinks).filter((a) => {
   if (o.menu) return a.getAttribute('href') !== o.menu.url ||
     a.getAttribute('data-dim') !== 'direct' ||
     a.getAttribute('title') !== '看菜單（' + o.menu.label + '）';
-  return a.getAttribute('href') !== 'https://www.google.com/search?q=' + encodeURIComponent(o.brand + ' 菜單') ||
-    a.getAttribute('data-dim') !== 'search' ||
-    a.getAttribute('title') !== '看菜單（Google 搜尋）';
+  return a.getAttribute('href') !== 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.brand) ||
+    a.getAttribute('data-dim') !== 'maps' ||
+    a.getAttribute('title') !== '看菜單（Google Maps）';
 });
 console.log('menu link format/encoding bad', menuBad.length, 'expected 0',
   '| direct official', D.filter((o) => o.menu).length, '/', D.length);
@@ -351,9 +351,9 @@ bc2.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 const branchMenus = window.document.querySelectorAll('#branchList .branch .menu-link');
 const branchOffer = D.find((x) => x.id === bc2.closest('.card').getAttribute('data-id'));
 console.log('branch menu links', branchMenus.length, 'expected', window.document.querySelectorAll('#branchList .branch').length,
-  '| href official-or-search', branchMenus[0] && branchMenus[0].getAttribute('href') ===
+  '| href official-or-maps', branchMenus[0] && branchMenus[0].getAttribute('href') ===
     (branchOffer.menu ? branchOffer.menu.url
-      : 'https://www.google.com/search?q=' + encodeURIComponent(branchOffer.brand + ' 菜單')));
+      : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(branchOffer.brand)));
 const branchMaps = window.document.querySelectorAll('#branchList .branch .maps-link');
 const mapsBad = Array.from(branchMaps).filter((a) => {
   const href = a.getAttribute('href') || '';
@@ -365,7 +365,7 @@ console.log('branch maps links', branchMaps.length, 'expected', window.document.
   '| place_id form', Array.from(branchMaps).filter((a) => (a.getAttribute('href') || '').indexOf('query_place_id=') !== -1).length);
 console.log('worker menu_click/maps_click brand event',
   /BRAND_EVENTS = new Set\(\[[^\]]*"menu_click"[^\]]*"maps_click"\]\)/.test(workerSrc),
-  '| menu dim direct/search', workerSrc.indexOf('body.dim === "direct"') !== -1);
+  '| menu dim direct/maps', workerSrc.indexOf('body.dim === "direct"') !== -1);
 console.log('popup menu link', appSrc.indexOf('menuLinkHTML(offer)') !== -1 &&
   appSrc.indexOf('menuLinkHTML(branchZoomOffer, name)') !== -1 &&
-  appSrc.indexOf("encodeURIComponent(String(brand || '') + ' 菜單')") !== -1);
+  appSrc.indexOf("maps/search/?api=1&query=' + encodeURIComponent(String(brand || ''))") !== -1);
