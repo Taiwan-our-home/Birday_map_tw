@@ -809,8 +809,8 @@
     var withStores = items.filter(function (it) { return it.near; });
     var noStores = items.filter(function (it) { return !it.near; });
     var html = '';
-    html += monthPanelHTML(items);
-    html += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。<b>紅框卡片與紅圈釘子＝明示需提前加入會員</b>，生日前先辦好。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。本站只做匿名流量統計（例如各品牌被查看、入會連結被點擊的次數），不收集個人資料。' + (DATA.updated ? '<br><small>資料更新：' + esc(DATA.updated) + '</small>' : '') + '</div>';
+    var infoHtml = monthPanelHTML(items);
+    infoHtml += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。<b>紅框卡片與紅圈釘子＝明示需提前加入會員</b>，生日前先辦好。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。本站只做匿名流量統計（例如各品牌被查看、入會連結被點擊的次數），不收集個人資料。' + (DATA.updated ? '<br><small>資料更新：' + esc(DATA.updated) + '</small>' : '') + '</div>';
     withStores.forEach(function (item, i) { html += cardHTML(item, i + 1); });
     if (!items.length) html += '<p class="empty">' + (state.q ? '找不到符合的優惠，換個關鍵字試試。' : '這個組合沒有符合的優惠，換個條件試試。') + '</p>';
     if (noStores.length) {
@@ -829,6 +829,15 @@
       '地圖免費開放，維護與每月查證靠大家支持：<a href="https://vocus.cc/pay/donate/@jokerandsharen?donateSourceType=exclusiveLink" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">支持地圖維護（方格子贊助）</a>，金額用途公開。<br>' +
       '<button class="contact-foot-btn" id="contactBtn" type="button" aria-haspopup="dialog">與我聯絡／回報優惠</button></div>';
     listEl.innerHTML = html;
+    var infoEl = document.getElementById('infoDynamic');
+    if (infoEl) infoEl.innerHTML = infoHtml;
+    var sumEl = document.getElementById('infoSummary');
+    if (sumEl) {
+      var advN = items.filter(function (it) { return it.o.advanceJoin; }).length;
+      sumEl.textContent = state.month
+        ? '🎂 ' + state.month + ' 月壽星模式 · ' + advN + ' 筆需提前加入 · 說明與提醒'
+        : '說明與提醒：懶人包 · 提前加入 · 領取前先看';
+    }
 
     listTitle.textContent = state.sortSavings ? '約省金額高→低' : (state.located ? '離你最近' : '離' + state.refName + '最近');
     var catTxt = activeCatsList().map(function (id) { return CATMAP[id].label; }).join('、');

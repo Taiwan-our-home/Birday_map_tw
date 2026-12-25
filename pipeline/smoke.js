@@ -415,3 +415,20 @@ console.log('envelope removed contact in list footer',
   html.indexOf('✉') === -1 &&
   appSrc.indexOf('contact-foot-btn') !== -1 &&
   appSrc.indexOf("closest('#contactBtn')") !== -1);
+
+
+// 說明與提醒單一 toggle（Van 2026-12-25）：全部文字收進一個，預設收合，內容仍在 DOM
+monthSel.value = '4';
+monthSel.dispatchEvent(new window.Event('change', { bubbles: true }));
+const infoT = window.document.getElementById('infoToggle');
+console.log('single info toggle collapsed',
+  !!infoT && !infoT.open &&
+  window.document.querySelectorAll('#sheetScroll > details').length === 2, // info + faq
+  '| contains month+note+seo',
+  !!infoT.querySelector('.month-panel') && !!infoT.querySelector('.note-card') &&
+  infoT.textContent.indexOf('懶人包') !== -1 && infoT.textContent.indexOf('提前加入提醒') !== -1 &&
+  infoT.textContent.indexOf('領取前先看') !== -1 && infoT.textContent.indexOf('資料更新') !== -1,
+  '| summary one line', window.document.getElementById('infoSummary').textContent.indexOf('4 月壽星模式') !== -1,
+  '| cards still rendered', window.document.querySelectorAll('.card').length === D.length,
+  '| toggle before list', html.indexOf('id="infoToggle"') < html.indexOf('id="list"'));
+window.document.getElementById('monthClear').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
