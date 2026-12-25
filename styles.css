@@ -238,8 +238,11 @@ a.icon-btn { text-decoration: none; color: inherit; }
 .leaflet-container.picking { cursor: crosshair; }
 
 .leaflet-control-attribution {
-  font-size: 9px !important;
-  background: rgba(255, 253, 250, .8) !important;
+  font-size: 8px !important;
+  line-height: 1.35;
+  padding: 0 3px;
+  color: rgba(60, 48, 42, .72);
+  background: rgba(255, 253, 250, .55) !important;
 }
 
 /* 手機抽屜收起時，地圖版權標示抬到抽屜上方才看得到 */
@@ -252,34 +255,19 @@ a.icon-btn { text-decoration: none; color: inherit; }
   right: 12px;
   top: 12px;
   z-index: 500;
-  width: 30px; height: 30px;
+  width: 28px; height: 28px;
+  padding: 5px;
   border-radius: 50%;
   border: 1.5px solid var(--ink);
-  background: var(--card);
-  font-weight: 900;
+  background: rgba(255, 253, 250, .88);
+  color: var(--ink);
   cursor: pointer;
   box-shadow: 0 2px 0 var(--ink);
 }
 
-.map-pick {
-  position: absolute;
-  right: 12px;
-  top: 50px;
-  z-index: 500;
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  border: 1.5px solid var(--ink);
-  background: var(--card);
-  font-size: 14px;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 2px 0 var(--ink);
-}
 
-.map-pick.active {
-  background: var(--mango);
-  box-shadow: 0 0 0 4px rgba(255, 176, 32, .3), 0 2px 0 var(--ink);
-}
+.map-legend svg { width: 100%; height: 100%; display: block; }
+
 
 .show-all-btn,
 .back-btn {
@@ -290,12 +278,12 @@ a.icon-btn { text-decoration: none; color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 6px 14px;
+  min-height: 32px;
+  padding: 4px 11px;
   border-radius: 999px;
   border: 1.5px solid var(--ink);
   background: var(--card);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 2px 0 var(--ink);
@@ -991,7 +979,7 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
   color: #FFF7EF;
   padding: 10px 16px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   opacity: 0;
   pointer-events: none;
