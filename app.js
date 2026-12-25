@@ -93,6 +93,45 @@
     attribution: 'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, OpenStreetMap contributors'
   }).addTo(map);
 
+  // Attribution 折疊（Van 2026-12-25）：OSM 指引要求進站先顯示，
+  // 5 秒後或第一次地圖互動才可收合成 ⓘ，點 ⓘ 展開完整標示。
+  (function setupAttributionCollapse() {
+    var el = map.attributionControl && map.attributionControl.getContainer();
+    if (!el) return;
+    var text = document.createElement('span');
+    text.className = 'attr-text';
+    while (el.firstChild) text.appendChild(el.firstChild);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'attr-toggle';
+    btn.textContent = 'ⓘ';
+    btn.setAttribute('aria-label', '地圖資料來源與授權標示');
+    btn.setAttribute('aria-expanded', 'true');
+    el.appendChild(text);
+    el.appendChild(btn);
+    var timer = null;
+    function collapse() {
+      el.classList.add('attr-collapsed');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    function expand() {
+      el.classList.remove('attr-collapsed');
+      btn.setAttribute('aria-expanded', 'true');
+      clearTimeout(timer);
+      timer = setTimeout(collapse, 5000);
+    }
+    btn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (el.classList.contains('attr-collapsed')) expand();
+      else { clearTimeout(timer); collapse(); }
+    });
+    timer = setTimeout(collapse, 5000);
+    map.once('movestart zoomstart dragstart', function () {
+      clearTimeout(timer);
+      collapse();
+    });
+  })();
+
   var markersById = {};
 
   var pinLayer = L.markerClusterGroup({
