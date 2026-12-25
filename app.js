@@ -826,7 +826,8 @@
       '<a href="https://www.threads.com/@record.food_j/post/DV29V8SkqBz" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">record.food_j</a>、' +
       '<a href="https://www.beauty321.com/post/73819" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">BEAUTY 美人圈</a>、' +
       '<a href="https://supertaste.tvbs.com.tw/food/361436" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">食尚玩家</a>。<br>' +
-      '地圖免費開放，維護與每月查證靠大家支持：<a href="https://vocus.cc/pay/donate/@jokerandsharen?donateSourceType=exclusiveLink" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">支持地圖維護（方格子贊助）</a>，金額用途公開。</div>';
+      '地圖免費開放，維護與每月查證靠大家支持：<a href="https://vocus.cc/pay/donate/@jokerandsharen?donateSourceType=exclusiveLink" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">支持地圖維護（方格子贊助）</a>，金額用途公開。<br>' +
+      '<button class="contact-foot-btn" id="contactBtn" type="button" aria-haspopup="dialog">與我聯絡／回報優惠</button></div>';
     listEl.innerHTML = html;
 
     listTitle.textContent = state.sortSavings ? '約省金額高→低' : (state.located ? '離你最近' : '離' + state.refName + '最近');
@@ -1156,17 +1157,14 @@
         sheet.classList.remove('dragging');
         if (!d.moved) { sheet.style.transform = ''; return; } // 交給 click 循環
         suppressHandleClick = true;
-        // 快速甩動直接往該方向跳一段，否則吸附最近一段
+        // 依放開位置＋甩動速度投影吸附：一次拖曳可直達 full（最上）或 peek（最下），
+        // 不再只跳一段（舊版從 peek 快速上拉會被拉回 half，感覺卡住）
         var snaps = ['peek', 'half', 'full'];
-        var cur = snaps.indexOf(sheetSnap());
-        var target;
-        if (d.velocity < -0.45) target = snaps[Math.min(2, cur + 1)];
-        else if (d.velocity > 0.45) target = snaps[Math.max(0, cur - 1)];
-        else {
-          target = snaps.reduce(function (best, s) {
-            return Math.abs(sheetVisiblePx(s) - d.visible) < Math.abs(sheetVisiblePx(best) - d.visible) ? s : best;
-          }, 'half');
-        }
+        var projected = d.visible - d.velocity * 180;
+        projected = Math.max(SNAP_PEEK_PX, Math.min(d.mainH, projected));
+        var target = snaps.reduce(function (best, s) {
+          return Math.abs(sheetVisiblePx(s) - projected) < Math.abs(sheetVisiblePx(best) - projected) ? s : best;
+        }, 'half');
         setSnap(target);
         snapCycleIdx = Math.max(0, SNAP_CYCLE.indexOf(target));
       }
@@ -1231,7 +1229,6 @@
       zoomToBranch(branchZoomPts[parseInt(row.getAttribute('data-i'), 10)]);
     });
     var contactPanel = document.getElementById('contactPanel');
-    var contactBtn = document.getElementById('contactBtn');
     function openContact() {
       contactPanel.classList.add('show');
       contactPanel.setAttribute('aria-hidden', 'false');
@@ -1241,12 +1238,15 @@
       if (!contactPanel.classList.contains('show')) return;
       contactPanel.classList.remove('show');
       contactPanel.setAttribute('aria-hidden', 'true');
-      contactBtn.focus();
+      var cb = document.getElementById('contactBtn'); if (cb) cb.focus();
     }
     Array.prototype.forEach.call(document.querySelectorAll('.js-contact-link'), function (a) {
       a.href = CONTACT_FORM_URL;
     });
-    contactBtn.addEventListener('click', openContact);
+    // 聯絡入口在清單底部（頂欄信封鈕已移除 Van 2026-12-25），清單重繪故用委派
+    document.addEventListener('click', function (ev) {
+      if (ev.target.closest && ev.target.closest('#contactBtn')) openContact();
+    });
     document.getElementById('contactClose').addEventListener('click', closeContact);
     contactPanel.addEventListener('click', function (ev) {
       if (ev.target === contactPanel) closeContact();

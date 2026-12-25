@@ -270,14 +270,15 @@ a.icon-btn { text-decoration: none; color: inherit; }
 
 .map-pick {
   position: absolute;
-  right: 12px;
-  top: 48px;
+  right: 48px;
+  top: 12px;
   z-index: 500;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 32px;
-  padding: 5px 10px;
+  height: 28px;
+  min-height: 28px;
+  padding: 4px 10px;
   border-radius: 999px;
   border: 1.5px solid var(--ink);
   background: rgba(255, 253, 250, .88);
@@ -480,7 +481,7 @@ a.icon-btn { text-decoration: none; color: inherit; }
   flex: 0 0 auto;
 }
 
-.sheet-head { touch-action: pan-y; }
+.sheet-head { touch-action: none; } /* 標題列拖曳：none 防瀏覽器接管捲動造成 pointercancel 卡住 */
 
 /* 抽屜內捲動區：說明段／卡片瀏覽／清單／FAQ 都在這裡捲，
    把手、標題、搜尋固定在抽屜頂部。padding-bottom 由 JS 依吸附段補上
@@ -1141,4 +1142,18 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
   .sheet[data-snap="half"],
   .sheet[data-snap="full"] { transform: none; }
   .install-hint { display: none !important; }
+}
+
+/* 聯絡入口（清單底部，取代頂欄信封鈕 Van 2026-12-25） */
+.contact-foot-btn {
+  margin-top: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ink);
 }
