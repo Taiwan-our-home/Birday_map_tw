@@ -410,11 +410,13 @@ console.log('sheet drag extremes',
   cssSrc.indexOf('.sheet-head { touch-action: none; }') !== -1 &&
   cssSrc.indexOf('.sheet[data-snap="peek"] { transform: translateY(calc(100dvh - 128px') !== -1 &&
   cssSrc.indexOf('.sheet[data-snap="full"] { transform: translateY(0);') !== -1);
-// 頂欄信封鈕移除，聯絡入口移清單底部
-console.log('envelope removed contact in list footer',
+// 頂欄「聯絡我」文字鈕（不要信封 icon，Van 2026-12-25 更正）＋清單底部入口保留
+console.log('contact text button in header no envelope',
   html.indexOf('✉') === -1 &&
+  html.indexOf('id="contactTopBtn"') !== -1 &&
+  html.indexOf('>聯絡我</span>') !== -1 &&
   appSrc.indexOf('contact-foot-btn') !== -1 &&
-  appSrc.indexOf("closest('#contactBtn')") !== -1);
+  appSrc.indexOf("closest('#contactTopBtn, #contactBtn')") !== -1);
 
 
 // 說明與提醒單一 toggle（Van 2026-12-25）：全部文字收進一個，預設收合，內容仍在 DOM
