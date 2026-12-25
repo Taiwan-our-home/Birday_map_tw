@@ -407,16 +407,16 @@
   function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? esc(u) : '#'; }
 
   // 店家名稱點下去看菜單（2026-12-25 Van 需求）：有逐筆查證的官方菜單/商品/票價頁
-  // （pipeline/menus.json）就直接跳官網；沒有的 fallback Google 搜尋「<品牌> 菜單」，不編造網址。
+  // （pipeline/menus.json）就直接跳官網；沒有官方菜單頁的 fallback Google Maps 搜尋品牌（看菜單照片/評論，2026-12-25 Van 指定），不編造網址。
   // 顯示文字可為分店名，搜尋詞一律用品牌名（分店名搜菜單常查不到）。
   function menuUrl(brand) {
-    return 'https://www.google.com/search?q=' + encodeURIComponent(String(brand || '') + ' 菜單');
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(brand || ''));
   }
   function menuLinkHTML(offer, displayName) {
     var direct = offer.menu && offer.menu.url;
     var href = direct ? offer.menu.url : menuUrl(offer.brand);
-    var label = direct ? (offer.menu.label || '官方菜單') : 'Google 搜尋';
-    return '<a class="menu-link" data-track="menu_click" data-dim="' + (direct ? 'direct' : 'search') +
+    var label = direct ? (offer.menu.label || '官方菜單') : 'Google Maps';
+    return '<a class="menu-link" data-track="menu_click" data-dim="' + (direct ? 'direct' : 'maps') +
       '" data-brand="' + esc(offer.id) +
       '" href="' + safeUrl(href) + '" target="_blank" rel="noopener"' +
       ' title="看菜單（' + esc(label) + '）" aria-label="看 ' + esc(offer.brand) + ' 菜單（' + esc(label) + '，開新分頁）">' +
