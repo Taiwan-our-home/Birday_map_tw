@@ -1157,3 +1157,14 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
   cursor: pointer;
   box-shadow: 0 2px 0 var(--ink);
 }
+
+
+/* 說明與提醒單一 toggle（2026-12-25）：預設收合一行，店家卡片直接露出來 */
+.info-toggle { margin: 0 14px 12px; border: 1.5px solid var(--line); border-radius: 16px; background: #FFFDFA; padding: 10px 13px; }
+.info-toggle > summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--ink); list-style: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.info-toggle > summary::-webkit-details-marker { display: none; }
+.info-toggle > summary::after { content: "▸"; float: right; opacity: .6; }
+.info-toggle[open] > summary::after { content: "▾"; }
+.info-toggle .month-panel, .info-toggle .note-card { margin-top: 10px; margin-bottom: 0; }
+.info-toggle .seo-intro { margin: 10px 0 0; }
+.info-toggle .seo-intro h3 { font-size: 13px; color: var(--ink); margin: 0 0 4px; }
