@@ -6,7 +6,7 @@
 在其他機器或舊的 /home/ubuntu/bday 佈局上跑時，可用環境變數覆寫：
     BDAY_DATA_DIR=/path/to/pipeline BDAY_OUT=/path/to/data.js python3 gen_data4.py
 """
-import json, math, os, sys
+import json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -113,6 +113,12 @@ VER_STATUSES = ('verified', 'uncertain', 'changed', 'delisted')
 
 # 約省金額估算：pipeline/savings.json（estimate_savings.py 產生，口徑見該檔與 savings.json _meta）
 # amount null＝無法合理估，網站不顯示金額、排序排最後；不宣稱精確。
+# 官方菜單直達：pipeline/menus.json（id → url/label/evidence，逐筆開頁查證）
+# 未列出＝無可驗證官方菜單頁，前端 fallback Google 搜尋「品牌 菜單」，不編造網址。
+_menus_path = os.path.join(HERE, 'menus.json')
+MENUS = json.load(open(_menus_path, encoding='utf-8')) if os.path.exists(_menus_path) else {}
+MENU_LABELS = ('官方菜單', '官方商品', '官方票價')
+
 _sav_path = os.path.join(HERE, 'savings.json')
 SAVINGS = json.load(open(_sav_path, encoding='utf-8')) if os.path.exists(_sav_path) else {}
 
@@ -123,7 +129,7 @@ def _data_updated():
     env = os.environ.get('BDAY_UPDATED')
     if env:
         return env
-    tracked = ['offers.py', 'offers2.py', 'offers3.py', 'joins.json', 'pending_join_notes.json', 'practical_flags.json', 'verification.json', 'savings.json']
+    tracked = ['offers.py', 'offers2.py', 'offers3.py', 'joins.json', 'pending_join_notes.json', 'practical_flags.json', 'verification.json', 'savings.json', 'menus.json']
     import subprocess, datetime
     try:
         dirty = subprocess.run(['git', 'status', '--porcelain', '--'] + tracked, cwd=HERE,
@@ -175,6 +181,12 @@ for o in OFFERS3:
         _d['verification'] = {'status': _ver['status'], 'checkedAt': _ver['checkedAt']}
         if _ver.get('note'):
             _d['verification']['note'] = _ver['note']
+    _menu = MENUS.get(o['id'])
+    if _menu:
+        assert _menu.get('label') in MENU_LABELS, 'bad menu label: %s' % o['id']
+        assert re.match(r'^https?://', _menu.get('url', '')), 'bad menu url: %s' % o['id']
+        assert _menu.get('evidence'), 'menu without evidence: %s' % o['id']
+        _d['menu'] = {'url': _menu['url'], 'label': _menu['label']}
     _sav = SAVINGS.get(o['id'])
     if _sav and _sav.get('amount') is not None:
         assert isinstance(_sav['amount'], int) and _sav['amount'] % 10 == 0 and _sav['amount'] > 0, 'bad savings amount: %s' % o['id']
@@ -193,6 +205,8 @@ _orphan_flags = sorted(set(PRACTICAL) - _offer_ids - {'_meta'})
 assert not _orphan_flags, 'practical_flags.json orphan ids: %s' % _orphan_flags
 _orphan_ver = sorted(set(VERIFICATION) - _offer_ids - {'_meta'})
 assert not _orphan_ver, 'verification.json orphan ids: %s' % _orphan_ver
+_orphan_menus = sorted(set(MENUS) - _offer_ids - {'_meta'})
+assert not _orphan_menus, 'menus.json orphan ids: %s' % _orphan_menus
 _orphan_sav = sorted(set(SAVINGS) - _offer_ids - {'_meta'})
 assert not _orphan_sav, 'savings.json orphan ids: %s' % _orphan_sav
 data['updated'] = _data_updated()

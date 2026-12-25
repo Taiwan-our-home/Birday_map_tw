@@ -5,7 +5,7 @@
 // 超過就回 429，並在回應裡註明出處要求。
 //
 // /api/event 是同源匿名事件計數：前端用 sendBeacon 送 pageview、search、card_open、
-// join_click、navigate_click、source_click、share_click、menu_click，Worker 驗證白名單後寫入
+// join_click、navigate_click、source_click、share_click、menu_click、maps_click，Worker 驗證白名單後寫入
 // D1 聚合計數（依日期／事件／品牌），不存 IP、不用 cookie、不收集個人資料。
 // 目的是知道有多少人用、哪些品牌被查看與點擊，之後才能向品牌證明價值。
 //
@@ -24,12 +24,13 @@ const EVENTS = new Set([
   "source_click",
   "share_click",
   "menu_click",
+  "maps_click",
   "month_mode",
   "sort_savings",
   "sheet_snap",
 ]);
 // 需要帶品牌 id 的事件
-const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click", "share_click", "menu_click"]);
+const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click", "share_click", "menu_click", "maps_click"]);
 const BRAND_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const HOST_RE = /^[a-z0-9.-]{1,80}$/i;
 const MAX_BODY = 1024;
@@ -120,6 +121,9 @@ async function handleEvent(request, env) {
       // 手機底部抽屜吸附段的聚合計數（peek／half／full）
       if (body.snap !== "peek" && body.snap !== "half" && body.snap !== "full") return noContent;
       dim = body.snap;
+    } else if (event === "menu_click") {
+      // 官方菜單直達 vs Google 搜尋 fallback，只記分類
+      dim = body.dim === "direct" || body.dim === "search" ? body.dim : "";
     } else if (event === "search") {
       // 不存搜尋詞原文（隱私＋防灌列）：只記結果數級距。舊版前端送來的 term 一律忽略。
       const n = Number(body.results);

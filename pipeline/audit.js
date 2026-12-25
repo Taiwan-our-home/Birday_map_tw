@@ -115,6 +115,12 @@ for (const o of D.offers) {
     if (!/^https?:\/\//i.test(o[f])) badChar.push(o.id + '.' + f + ' scheme 非 http/https');
     else if (/^http:\/\//i.test(o[f])) httpLinks.push(o.id + '.' + f + ' ' + o[f]);
   }
+  if (o.menu) {
+    checkField(o.id + '.menu.label', o.menu.label);
+    if (!/^https?:\/\//i.test(o.menu.url || '')) badChar.push(o.id + '.menu.url scheme 非 http/https');
+    else if (/^http:\/\//i.test(o.menu.url)) httpLinks.push(o.id + '.menu.url ' + o.menu.url);
+    if (['官方菜單', '官方商品', '官方票價'].indexOf(o.menu.label) === -1) badChar.push(o.id + '.menu.label 不合法');
+  }
   for (const pt of o.points) { checkField(o.id + ' 店名', pt.n); checkField(o.id + ' 地址', pt.addr); }
 }
 errors += badChar.length;

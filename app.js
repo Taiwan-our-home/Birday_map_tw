@@ -406,17 +406,33 @@
   // javascript:/data: 等一律擋下，回傳 '#'。回傳值已 esc，可直接進 href 屬性。
   function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? esc(u) : '#'; }
 
-  // 店家名稱點下去看菜單（2026-12-25 Van 需求）：資料裡沒有逐店菜單網址，不編造，
-  // 統一開 Google 搜尋「<品牌> 菜單」，使用者自己挑官方菜單／外送平台頁。
+  // 店家名稱點下去看菜單（2026-12-25 Van 需求）：有逐筆查證的官方菜單/商品/票價頁
+  // （pipeline/menus.json）就直接跳官網；沒有的 fallback Google 搜尋「<品牌> 菜單」，不編造網址。
   // 顯示文字可為分店名，搜尋詞一律用品牌名（分店名搜菜單常查不到）。
   function menuUrl(brand) {
     return 'https://www.google.com/search?q=' + encodeURIComponent(String(brand || '') + ' 菜單');
   }
   function menuLinkHTML(offer, displayName) {
-    return '<a class="menu-link" data-track="menu_click" data-brand="' + esc(offer.id) +
-      '" href="' + safeUrl(menuUrl(offer.brand)) + '" target="_blank" rel="noopener"' +
-      ' title="看菜單（Google 搜尋）" aria-label="看 ' + esc(offer.brand) + ' 菜單（Google 搜尋，開新分頁）">' +
+    var direct = offer.menu && offer.menu.url;
+    var href = direct ? offer.menu.url : menuUrl(offer.brand);
+    var label = direct ? (offer.menu.label || '官方菜單') : 'Google 搜尋';
+    return '<a class="menu-link" data-track="menu_click" data-dim="' + (direct ? 'direct' : 'search') +
+      '" data-brand="' + esc(offer.id) +
+      '" href="' + safeUrl(href) + '" target="_blank" rel="noopener"' +
+      ' title="看菜單（' + esc(label) + '）" aria-label="看 ' + esc(offer.brand) + ' 菜單（' + esc(label) + '，開新分頁）">' +
       esc(displayName || offer.brand) + '<span class="menu-link-arrow" aria-hidden="true"> \u2197</span></a>';
+  }
+  // 門市 Google Maps 頁（2026-12-25 Van：從 Google Maps 看菜單/照片/評論）：
+  // 有 place_id 用 query_place_id 精準定位，沒有就用店名+地址搜尋。
+  function gmapsStore(offer, pt) {
+    var q = encodeURIComponent((pt.n || offer.brand) + (pt.pid ? '' : ' ' + (pt.addr || '')));
+    return 'https://www.google.com/maps/search/?api=1&query=' + q +
+      (pt.pid ? '&query_place_id=' + encodeURIComponent(pt.pid) : '');
+  }
+  function mapsLinkHTML(offer, pt, text) {
+    return '<a class="maps-link" data-track="maps_click" data-brand="' + esc(offer.id) +
+      '" href="' + safeUrl(gmapsStore(offer, pt)) + '" target="_blank" rel="noopener"' +
+      ' title="在 Google Maps 看這間店的菜單、照片與評論">' + esc(text || 'Google Maps') + ' \u2197</a>';
   }
 
   // 需加會員的優惠：有官方入會連結就給明顯的「加入會員」按鈕，沒有就顯示待補狀態
@@ -519,6 +535,7 @@
           (offer.verified ? '<span class="pop-verified" title="入會連結最後一次確認的日期">・入會連結 ' + esc(offer.verified) + ' 確認</span>' : '') + '</p>' +
         '<div class="pop-actions">' +
           '<a class="go" data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(dir) + '" target="_blank" rel="noopener">導航過去</a>' +
+          (near ? mapsLinkHTML(offer, near.pt, 'Maps 看菜單') : '') +
           extra + shareBtnHTML(offer) +
         '</div>' +
       '</div>';
@@ -672,6 +689,7 @@
         '<p class="pop-addr">📍 ' + esc(x.p.addr || '地址待補，點導航在 Google 地圖確認') + '</p>' +
         '<div class="pop-actions">' +
           '<a class="go" data-track="navigate_click" data-brand="' + esc(branchZoomOffer.id) + '" href="' + safeUrl(gmapsDir(x.p)) + '" target="_blank" rel="noopener">導航過去</a>' +
+          mapsLinkHTML(branchZoomOffer, x.p, 'Maps 看菜單') +
         '</div>' +
       '</div>', { maxWidth: 270 });
     branchZoomMarker.addTo(map);
@@ -688,13 +706,14 @@
     branchZoomOffer = offer;
     branchZoomPts = pts;
     branchTitle.textContent = offer.brand + ' 全台 ' + pts.length + ' 間分店';
-    branchSub.textContent = '依「' + state.refName + '」由近到遠排序，點分店列跳到地圖位置，點店名看菜單，點導航直接出發';
+    branchSub.textContent = '依「' + state.refName + '」由近到遠排序，點分店列跳到地圖位置，點店名看官方菜單，點 Maps 看該店菜單/照片/評論，點導航直接出發';
     branchList.innerHTML = pts.map(function (x, i) {
       var name = x.p.n && x.p.n !== offer.brand ? x.p.n : offer.brand + ' 第 ' + (i + 1) + ' 間';
       return '<div class="branch" data-i="' + i + '" role="button" tabindex="0">' +
         '<div class="branch-main"><b>' + menuLinkHTML(offer, name) + '</b>' +
         '<span>' + esc(x.p.addr || '地址待補（Google 地圖可查）') + '</span></div>' +
         '<div class="branch-side"><em>' + fmtDist(x.d) + '</em>' +
+        mapsLinkHTML(offer, x.p, 'Maps') +
         '<a data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(gmapsDir(x.p)) + '" target="_blank" rel="noopener">導航</a></div>' +
       '</div>';
     }).join('');
@@ -1045,7 +1064,7 @@
         return;
       }
       var a = ev.target.closest ? ev.target.closest('[data-track]') : null;
-      if (a) track(a.getAttribute('data-track'), { brand: a.getAttribute('data-brand') || '' });
+      if (a) track(a.getAttribute('data-track'), { brand: a.getAttribute('data-brand') || '', dim: a.getAttribute('data-dim') || '' });
     });
     window.addEventListener('resize', function () {
       map.invalidateSize();
