@@ -272,7 +272,7 @@ node smoke.js                # 煙霧測試
 ## 生日月模式與流量統計
 
 - **生日月模式**：在篩選列上方選自己的生日月份，清單上方會出現當月可領筆數與提前加入提醒（明示需提前加入的品牌、入會時機未明示的筆數、當月加入來得及的筆數），類別／條件／搜尋篩選照常疊加。多數優惠是生日當月或當日制、不分月份，所以模式不篩掉任何優惠，只把提醒講清楚。月份只存在使用者裝置的 localStorage，不上傳、不問完整生日。
-- **匿名流量統計**：前端用 `sendBeacon` 把事件送到同源 `/api/event`（Worker 驗證白名單後寫入 Cloudflare D1 `birday-analytics` 的 `event_counts` 聚合計數表），不用 cookie、不存 IP、不收集個人資料。事件：`pageview`（含來源網域、手機／桌機）、`search`（搜尋詞與結果數）、`card_open`、`join_click`、`navigate_click`、`source_click`（含品牌 id）、`share_click`、`menu_click`（點店名看菜單）、`month_mode`（只記月份）、`card_browse`、`sort_savings`。同一 IP 每分鐘超過 60 次事件會被丟棄，避免計數灌水。
+- **匿名流量統計**：前端用 `sendBeacon` 把事件送到同源 `/api/event`（Worker 驗證白名單後寫入 Cloudflare D1 `birday-analytics` 的 `event_counts` 聚合計數表），不用 cookie、不存 IP、不收集個人資料。事件：`pageview`（含來源網域、手機／桌機）、`search`（只記結果數級距，不存搜尋詞）、`card_open`、`join_click`、`navigate_click`、`source_click`（含品牌 id）、`share_click`、`menu_click`（點店名看菜單，含官方直達／Google 搜尋分類）、`maps_click`（點門市 Google Maps 看菜單/照片/評論）、`month_mode`（只記月份）、`sort_savings`、`sheet_snap`。同一 IP 每分鐘超過 60 次事件會被丟棄，避免計數灌水。
 - **怎麼讀數字**：到 Cloudflare 後台 → Workers & Pages → D1 → `birday-analytics` → Console，跑 SQL 例如：
   - 每日瀏覽：`SELECT day, SUM(count) FROM event_counts WHERE event='pageview' GROUP BY day ORDER BY day DESC LIMIT 30;`
   - 品牌入會點擊排行：`SELECT brand, SUM(count) AS n FROM event_counts WHERE event='join_click' GROUP BY brand ORDER BY n DESC LIMIT 20;`

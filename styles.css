@@ -644,6 +644,7 @@ a.icon-btn { text-decoration: none; color: inherit; }
 }
 .menu-link:hover, .menu-link:focus-visible { color: var(--coral); text-decoration-style: solid; }
 .menu-link-arrow { font-size: .78em; font-weight: 700; }
+.maps-link { white-space: nowrap; }
 
 .card-title h3 {
   margin: 0;
