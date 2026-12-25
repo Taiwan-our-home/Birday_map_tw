@@ -1238,7 +1238,9 @@
       zoomToBranch(branchZoomPts[parseInt(row.getAttribute('data-i'), 10)]);
     });
     var contactPanel = document.getElementById('contactPanel');
-    function openContact() {
+    var contactOpener = null;
+    function openContact(opener) {
+      contactOpener = opener || null;
       contactPanel.classList.add('show');
       contactPanel.setAttribute('aria-hidden', 'false');
       document.getElementById('contactClose').focus();
@@ -1247,14 +1249,16 @@
       if (!contactPanel.classList.contains('show')) return;
       contactPanel.classList.remove('show');
       contactPanel.setAttribute('aria-hidden', 'true');
-      var cb = document.getElementById('contactBtn'); if (cb) cb.focus();
+      var cb = contactOpener || document.getElementById('contactTopBtn'); if (cb) cb.focus();
     }
     Array.prototype.forEach.call(document.querySelectorAll('.js-contact-link'), function (a) {
       a.href = CONTACT_FORM_URL;
     });
-    // 聯絡入口在清單底部（頂欄信封鈕已移除 Van 2026-12-25），清單重繪故用委派
+    // 聯絡入口：頂欄「聯絡我」文字鈕（不要信封 icon，Van 2026-12-25 更正）＋清單底部按鈕
     document.addEventListener('click', function (ev) {
-      if (ev.target.closest && ev.target.closest('#contactBtn')) openContact();
+      if (!ev.target.closest) return;
+      var opener = ev.target.closest('#contactTopBtn, #contactBtn');
+      if (opener) openContact(opener);
     });
     document.getElementById('contactClose').addEventListener('click', closeContact);
     contactPanel.addEventListener('click', function (ev) {
