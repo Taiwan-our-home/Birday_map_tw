@@ -309,7 +309,7 @@ console.log('worker origin check', workerSrc.indexOf('ALLOWED_ORIGINS') !== -1,
   '| no card_browse event', workerSrc.indexOf('card_browse') === -1);
 console.log('app safeUrl', appSrc.indexOf('function safeUrl') !== -1,
   '| no raw term track', appSrc.indexOf('term: state.q') === -1,
-  '| esc brand/offer/cond', ['esc(o.brand)', 'esc(o.offer)', 'esc(o.cond)', 'esc(offer.brand)', 'esc(offer.offer)', 'esc(offer.cond)'].every((s) => appSrc.indexOf(s) !== -1));
+  '| esc brand/offer/cond', ['menuLinkHTML(o)', 'esc(o.offer)', 'esc(o.cond)', 'menuLinkHTML(offer)', 'esc(offer.offer)', 'esc(offer.cond)', 'esc(displayName || offer.brand)'].every((s) => appSrc.indexOf(s) !== -1));
 const httpSrc = D.filter((o) => /^http:\/\//.test(o.srcUrl || '') || /^http:\/\//.test(o.joinUrl || ''));
 console.log('http outbound links', httpSrc.map((o) => o.id).join(','), '(expected only changyu zhangyuelvzhan)');
 // ---------- 免費招待文案（關鍵詞小補 A，2026-12-24） ----------
@@ -318,3 +318,39 @@ const freeCount = D.filter((o) => (o.offer + (o.cond || '')).indexOf('免費') !
 console.log('free offers count', freeCount, 'expected 125 (pipeline/count_free.py)',
   '| meta/intro/table/faq copy', (html.match(/125/g) || []).length >= 8,
   '| faq q visible+jsonld', (html.match(/生日有哪些免費優惠/g) || []).length === 2);
+
+// ---------- 店名菜單連結（2026-12-25 Van：點店名跳轉看菜單） ----------
+// 每張卡片標題都是 Google 搜尋「<品牌> 菜單」連結，編碼正確、開新分頁、帶 menu_click 計數
+const menuLinks = window.document.querySelectorAll('.card .menu-link');
+console.log('menu links on cards', menuLinks.length, 'expected', window.document.querySelectorAll('.card').length);
+const menuBad = Array.from(menuLinks).filter((a) => {
+  const o = D.find((x) => x.id === a.getAttribute('data-brand'));
+  return !o || a.getAttribute('data-track') !== 'menu_click' ||
+    a.getAttribute('target') !== '_blank' || a.getAttribute('rel') !== 'noopener' ||
+    a.getAttribute('href') !== 'https://www.google.com/search?q=' + encodeURIComponent(o.brand + ' 菜單') ||
+    a.getAttribute('title') !== '看菜單（Google 搜尋）' ||
+    a.textContent.indexOf(o.brand) !== 0;
+});
+console.log('menu link format/encoding bad', menuBad.length, 'expected 0');
+// 點菜單連結不觸發卡片選取（不跳地圖）
+window.document.querySelector('[data-cat="all"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+const selBefore = window.document.querySelector('.card.is-sel') && window.document.querySelector('.card.is-sel').getAttribute('data-id');
+const otherMenu = Array.from(window.document.querySelectorAll('.card .menu-link'))
+  .find((a) => a.getAttribute('data-brand') !== selBefore);
+otherMenu.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+const selAfter = window.document.querySelector('.card.is-sel') && window.document.querySelector('.card.is-sel').getAttribute('data-id');
+console.log('menu click does not select card', selAfter === selBefore, '| sel', selAfter);
+// 分店清單店名也是菜單連結（搜尋詞用品牌名）
+const bc2 = window.document.querySelector('.card-count[data-branches]');
+bc2.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+const branchMenus = window.document.querySelectorAll('#branchList .branch .menu-link');
+const branchOffer = D.find((x) => x.id === bc2.closest('.card').getAttribute('data-id'));
+console.log('branch menu links', branchMenus.length, 'expected', window.document.querySelectorAll('#branchList .branch').length,
+  '| href brand query', branchMenus[0] && branchMenus[0].getAttribute('href') ===
+    'https://www.google.com/search?q=' + encodeURIComponent(branchOffer.brand + ' 菜單'));
+console.log('worker menu_click brand event',
+  workerSrc.indexOf('"menu_click"') !== -1 &&
+  /BRAND_EVENTS = new Set\(\[[^\]]*"menu_click"\]\)/.test(workerSrc));
+console.log('popup menu link', appSrc.indexOf('menuLinkHTML(offer)') !== -1 &&
+  appSrc.indexOf('menuLinkHTML(branchZoomOffer, name)') !== -1 &&
+  appSrc.indexOf("encodeURIComponent(String(brand || '') + ' 菜單')") !== -1);

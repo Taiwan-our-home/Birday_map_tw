@@ -634,6 +634,17 @@ a.icon-btn { text-decoration: none; color: inherit; }
 
 .card-title { flex: 1; min-width: 0; }
 
+/* 店名菜單連結：底線＋↗ 提示可點，顏色繼承標題不搶戲 */
+.menu-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+.menu-link:hover, .menu-link:focus-visible { color: var(--coral); text-decoration-style: solid; }
+.menu-link-arrow { font-size: .78em; font-weight: 700; }
+
 .card-title h3 {
   margin: 0;
   font-size: 15px;
