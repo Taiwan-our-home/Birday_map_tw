@@ -326,7 +326,7 @@ console.log('menu links on cards', menuLinks.length, 'expected', window.document
 const menuBad = Array.from(menuLinks).filter((a) => {
   const o = D.find((x) => x.id === a.getAttribute('data-brand'));
   if (!o || a.getAttribute('data-track') !== 'menu_click' ||
-    a.getAttribute('target') !== '_blank' || a.getAttribute('rel') !== 'noopener' ||
+    a.getAttribute('target') !== '_blank' || a.getAttribute('rel') !== 'noopener noreferrer' ||
     a.textContent.indexOf(o.brand) !== 0) return true;
   if (o.menu) return a.getAttribute('href') !== o.menu.url ||
     a.getAttribute('data-dim') !== 'direct' ||
@@ -369,3 +369,17 @@ console.log('worker menu_click/maps_click brand event',
 console.log('popup menu link', appSrc.indexOf('menuLinkHTML(offer)') !== -1 &&
   appSrc.indexOf('menuLinkHTML(branchZoomOffer, name)') !== -1 &&
   appSrc.indexOf("maps/search/?api=1&query=' + encodeURIComponent(String(brand || ''))") !== -1);
+
+// 外連一律開新分頁（Van 2026-12-25）：渲染出的 http(s) 連結都要 target=_blank + rel noopener noreferrer；
+// 站內 hash 連結（#）不算。原始碼層也掃一次，避免未渲染到的 popup/清單連結漏掉。
+const extBad = Array.from(window.document.querySelectorAll('a[href^="http"]')).filter((a) =>
+  a.getAttribute('target') !== '_blank' || !/noopener/.test(a.getAttribute('rel') || '') ||
+  !/noreferrer/.test(a.getAttribute('rel') || ''));
+console.log('external links rendered', window.document.querySelectorAll('a[href^="http"]').length,
+  '| not new-tab bad', extBad.length, 'expected 0');
+const srcExt = (appSrc + html).match(/target="_blank" rel="noopener noreferrer"/g) || [];
+const srcBare = (appSrc + html).match(/rel="noopener"(?! noreferrer)/g) || [];
+console.log('external link templates new-tab', srcExt.length, '| bare noopener bad', srcBare.length, 'expected 0');
+console.log('back button svg icon, no emoji arrow',
+  html.indexOf('id="backBtn"') !== -1 && html.indexOf('↩') === -1 &&
+  (html.match(/class="btn-icon"/g) || []).length === 2);

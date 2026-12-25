@@ -287,8 +287,11 @@ a.icon-btn { text-decoration: none; color: inherit; }
   left: 12px;
   top: 12px;
   z-index: 1100;
-  height: 30px;
-  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
   border-radius: 999px;
   border: 1.5px solid var(--ink);
   background: var(--card);
@@ -738,7 +741,8 @@ a.icon-btn { text-decoration: none; color: inherit; }
   color: #FFF7EF;
   box-shadow: 0 2px 0 rgba(0, 0, 0, .35);
 }
-.back-btn[hidden] { display: none; }
+.back-btn[hidden], .show-all-btn[hidden] { display: none; }
+.btn-icon { width: 15px; height: 15px; flex: none; }
 
 /* 會員入口 */
 .member-cta {
