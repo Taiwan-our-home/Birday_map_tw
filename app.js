@@ -1256,12 +1256,26 @@
       if (ev.key === 'Escape') { closeBranches(); closeContact(); closeLocFail(); }
     });
 
-    // 圖釘按鈕已移除（Van 2026-12-25）：選點排序功能保留，入口在定位失敗面板
+    // 圖釘按鈕保留功能、不用 emoji icon（Van 2026-12-25 更正）：SVG 圖釘＋「選位置」
+    var pickBtn = document.getElementById('pickBtn');
+    function setPicking(on) {
+      state.picking = on;
+      pickBtn.classList.toggle('active', on);
+      pickBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      map.getContainer().classList.toggle('picking', on);
+    }
     function startPicking() {
-      state.picking = true;
-      map.getContainer().classList.add('picking');
+      setPicking(true);
       toast('點地圖上任一點，就用那裡幫你找最近的優惠');
     }
+    pickBtn.addEventListener('click', function () {
+      if (state.picking) {
+        setPicking(false);
+        toast('已取消選點');
+      } else {
+        startPicking();
+      }
+    });
 
     // 定位失敗提示的三個按鈕
     document.getElementById('locFailClose').addEventListener('click', closeLocFail);
@@ -1286,8 +1300,7 @@
       if (!state.picking) return;
       var lat = e.latlng.lat;
       var lng = e.latlng.lng;
-      state.picking = false;
-      map.getContainer().classList.remove('picking');
+      setPicking(false);
       state.ref = { lat: lat, lng: lng };
       state.refName = '你選的地點';
       state.located = false;

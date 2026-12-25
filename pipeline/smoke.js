@@ -394,7 +394,8 @@ console.log('all store points drawn', markerCount >= totalPoints, '| markers cre
   '| drawPins iterates points', appSrc.indexOf('item.o.points.forEach') !== -1);
 // 地圖控制鈕不用 emoji（?／📌 換 SVG），attribution 縮小且拿掉 Leaflet 前綴
 console.log('map buttons svg no emoji',
-  html.indexOf('id="pickBtn"') === -1 && html.indexOf('map-pick') === -1 && !/id="legendBtn"[^>]*>\?</.test(html) &&
-  (html.match(/<svg viewBox="0 0 24 24"/g) || []).length >= 1,
+  /id="pickBtn"[^>]*><svg[\s\S]{0,300}?選位置<\/button>/.test(html) && !/id="pickBtn"[^>]*>📌/.test(html) &&
+  !/id="legendBtn"[^>]*>\?</.test(html) &&
+  (html.match(/<svg viewBox="0 0 24 24"/g) || []).length >= 2,
   '| attribution prefix off', appSrc.indexOf('setPrefix(false)') !== -1,
   '| attribution 8px', cssSrc.indexOf('font-size: 8px !important') !== -1);
