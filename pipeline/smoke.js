@@ -434,3 +434,12 @@ console.log('single info toggle collapsed',
   '| cards still rendered', window.document.querySelectorAll('.card').length === D.length,
   '| toggle before list', html.indexOf('id="infoToggle"') < html.indexOf('id="list"'));
 window.document.getElementById('monthClear').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+// 圖磚接縫白線修法守門（Van 2026-12-25 截圖）：tile outline 透明邊 + 257px 微重疊
+console.log('tile seam fix css',
+  /\.leaflet-tile \{\s*outline: 1px solid transparent;\s*\}/.test(cssSrc));
+// popup 高度 cap + 內部捲動，底部按鈕不被抽屜蓋住（Van 2026-12-25）
+console.log('popup maxheight scroll',
+  appSrc.indexOf("content.style.maxHeight = avail + 'px'") !== -1 &&
+  appSrc.indexOf("content.style.overflowY = 'auto'") !== -1 &&
+  appSrc.indexOf('sheetVisiblePx(sheetSnap())') !== -1);

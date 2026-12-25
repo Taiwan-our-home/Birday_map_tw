@@ -298,6 +298,16 @@
     var top = mr.top + (backBtn && !backBtn.hidden ? 48 : 8);
     // 手機抽屜覆蓋地圖下方，資訊窗下緣不能進到抽屜後面
     var bottom = mr.bottom - 8 - (isMobileSheet() ? Math.min(sheetVisiblePx(sheetSnap()), mr.height) : 0);
+    // 高 popup（加入會員區塊）底部按鈕會被抽屜蓋住點不到：依可見高度 cap 內容高、內部捲動，
+    // 導航／Maps 看菜單等動作捲得到、點得到（Van 2026-12-25 截圖）
+    var content = pop.querySelector('.leaflet-popup-content');
+    if (content) {
+      var avail = Math.max(180, bottom - top - 28); // 扣 tip 與上下邊距
+      content.style.maxHeight = avail + 'px';
+      content.style.overflowY = 'auto';
+      content.style.overscrollBehavior = 'contain';
+      pr = pop.getBoundingClientRect();
+    }
     var dy = 0;
     if (pr.height >= bottom - top) {
       // 資訊窗比地圖還高（手機常見）：只對齊頂端，讓品牌、優惠和會員按鈕先看得到，
