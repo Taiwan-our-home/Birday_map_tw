@@ -418,7 +418,7 @@
     var label = direct ? (offer.menu.label || '官方菜單') : 'Google Maps';
     return '<a class="menu-link" data-track="menu_click" data-dim="' + (direct ? 'direct' : 'maps') +
       '" data-brand="' + esc(offer.id) +
-      '" href="' + safeUrl(href) + '" target="_blank" rel="noopener"' +
+      '" href="' + safeUrl(href) + '" target="_blank" rel="noopener noreferrer"' +
       ' title="看菜單（' + esc(label) + '）" aria-label="看 ' + esc(offer.brand) + ' 菜單（' + esc(label) + '，開新分頁）">' +
       esc(displayName || offer.brand) + '<span class="menu-link-arrow" aria-hidden="true"> \u2197</span></a>';
   }
@@ -431,7 +431,7 @@
   }
   function mapsLinkHTML(offer, pt, text) {
     return '<a class="maps-link" data-track="maps_click" data-brand="' + esc(offer.id) +
-      '" href="' + safeUrl(gmapsStore(offer, pt)) + '" target="_blank" rel="noopener"' +
+      '" href="' + safeUrl(gmapsStore(offer, pt)) + '" target="_blank" rel="noopener noreferrer"' +
       ' title="在 Google Maps 看這間店的菜單、照片與評論">' + esc(text || 'Google Maps') + ' \u2197</a>';
   }
 
@@ -439,7 +439,7 @@
   function memberHTML(offer, compact) {
     if (offer.tags.indexOf('member') === -1) return '';
     if (offer.joinUrl) {
-      return '<div class="member-cta"><a class="join-go" data-track="join_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(offer.joinUrl) + '" target="_blank" rel="noopener">' +
+      return '<div class="member-cta"><a class="join-go" data-track="join_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(offer.joinUrl) + '" target="_blank" rel="noopener noreferrer">' +
         '<b>加入會員</b><span>' + esc(offer.joinLabel || '前往官方入會頁') + ' \u2197</span></a>' +
         (compact ? '' : '<small>生日優惠多半要提前加入會員，建議生日前就先加入</small>') + '</div>';
     }
@@ -518,7 +518,7 @@
     var dir = near ? gmapsDir(near.pt) : gmapsSearch(offer);
     var extra = near && offer.points.length > 1
       ? '<a href="#" data-more="' + esc(offer.id) + '">在地圖看 ' + offer.points.length + ' 間</a>'
-      : '<a data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(gmapsSearch(offer)) + '" target="_blank" rel="noopener">查分店</a>';
+      : '<a data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(gmapsSearch(offer)) + '" target="_blank" rel="noopener noreferrer">查分店</a>';
     return '' +
       '<div class="pop" style="--c:' + esc(cat.color) + '">' +
         '<div class="pop-top">' +
@@ -529,12 +529,12 @@
          '<div class="pop-tags">' + tagsHTML(offer) + advanceHTML(offer) + verificationHTML(offer) + savingsHTML(offer) + '</div>' +
         '<p class="pop-cond">' + esc(offer.cond) + '</p>' +
         memberHTML(offer, true) +
-        (near ? '<p class="pop-addr">📍 <a data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(gmapsPlace(near.pt)) + '" target="_blank" rel="noopener">' + esc(near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
-        '<p class="pop-src">出處：<a data-track="source_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(offer.srcUrl) + '" target="_blank" rel="noopener">' + esc(offer.srcLabel) + '</a>' +
+        (near ? '<p class="pop-addr">📍 <a data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(gmapsPlace(near.pt)) + '" target="_blank" rel="noopener noreferrer">' + esc(near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
+        '<p class="pop-src">出處：<a data-track="source_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(offer.srcUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(offer.srcLabel) + '</a>' +
           (offer.points.length ? ' · <a href="#" data-branches="' + esc(offer.id) + '">共 ' + offer.points.length + ' 間分店</a>' : '') +
           (offer.verified ? '<span class="pop-verified" title="入會連結最後一次確認的日期">・入會連結 ' + esc(offer.verified) + ' 確認</span>' : '') + '</p>' +
         '<div class="pop-actions">' +
-          '<a class="go" data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(dir) + '" target="_blank" rel="noopener">導航過去</a>' +
+          '<a class="go" data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(dir) + '" target="_blank" rel="noopener noreferrer">導航過去</a>' +
           (near ? mapsLinkHTML(offer, near.pt, 'Maps 看菜單') : '') +
           extra + shareBtnHTML(offer) +
         '</div>' +
@@ -688,7 +688,7 @@
         '</div>' +
         '<p class="pop-addr">📍 ' + esc(x.p.addr || '地址待補，點導航在 Google 地圖確認') + '</p>' +
         '<div class="pop-actions">' +
-          '<a class="go" data-track="navigate_click" data-brand="' + esc(branchZoomOffer.id) + '" href="' + safeUrl(gmapsDir(x.p)) + '" target="_blank" rel="noopener">導航過去</a>' +
+          '<a class="go" data-track="navigate_click" data-brand="' + esc(branchZoomOffer.id) + '" href="' + safeUrl(gmapsDir(x.p)) + '" target="_blank" rel="noopener noreferrer">導航過去</a>' +
           mapsLinkHTML(branchZoomOffer, x.p, 'Maps 看菜單') +
         '</div>' +
       '</div>', { maxWidth: 270 });
@@ -714,7 +714,7 @@
         '<span>' + esc(x.p.addr || '地址待補（Google 地圖可查）') + '</span></div>' +
         '<div class="branch-side"><em>' + fmtDist(x.d) + '</em>' +
         mapsLinkHTML(offer, x.p, 'Maps') +
-        '<a data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(gmapsDir(x.p)) + '" target="_blank" rel="noopener">導航</a></div>' +
+        '<a data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(gmapsDir(x.p)) + '" target="_blank" rel="noopener noreferrer">導航</a></div>' +
       '</div>';
     }).join('');
     branchPanel.classList.add('show');
@@ -739,7 +739,7 @@
       ? fmtDist(item.near.d) + ' · ' + cityOf(item.near.pt)
       : (o.note || '需線上查詢門市');
     var extra = item.near ? '' :
-      '<a class="card-link" data-track="navigate_click" data-brand="' + esc(o.id) + '" href="' + safeUrl(gmapsSearch(o)) + '" target="_blank" rel="noopener">在 Google 地圖查附近分店 ↗</a>';
+      '<a class="card-link" data-track="navigate_click" data-brand="' + esc(o.id) + '" href="' + safeUrl(gmapsSearch(o)) + '" target="_blank" rel="noopener noreferrer">在 Google 地圖查附近分店 ↗</a>';
     var regionTag = o.region && o.region !== '全台' ? '<span class="region">' + esc(o.region) + '專屬</span>' : '';
     var count = o.points.length
       ? '<button class="card-count" data-branches="' + esc(o.id) + '" type="button">共 ' + o.points.length + ' 間分店</button>'
@@ -756,7 +756,7 @@
          '<div class="card-tags">' + tagsHTML(o) + advanceHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
         (o.savings ? '<p class="savings-basis">' + esc(o.savings.basis) + '（估計值，依條件為準）</p>' : '') +
         memberHTML(o) +
-        '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + esc(o.id) + '" href="' + safeUrl(o.srcUrl) + '" target="_blank" rel="noopener" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + esc(o.srcLabel) + '</span>' + count + shareBtnHTML(o) + '</div>' +
+        '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + esc(o.id) + '" href="' + safeUrl(o.srcUrl) + '" target="_blank" rel="noopener noreferrer" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + esc(o.srcLabel) + '</span>' + count + shareBtnHTML(o) + '</div>' +
         extra +
       '</div>';
   }
@@ -806,13 +806,13 @@
       html += '</div>';
     }
     html += '<div class="note-card" style="border-color:#EADCCB;background:#FFFDFA;color:#6B5B52;margin-top:6px">主要出處：' +
-      '<a href="https://www.threads.com/@mzx_9052/post/DgpyQqCmB-B" target="_blank" rel="noopener" style="color:#FF5A5F">mzx_9052 討論串</a>、' +
-      '<a href="https://www.threads.com/@couplelovemoney/post/DgU6nCck5wl" target="_blank" rel="noopener" style="color:#FF5A5F">couplelovemoney 優惠圖文</a>、' +
-      '<a href="https://www.threads.com/@ttzz.12.80/post/DghlmDQk1_8" target="_blank" rel="noopener" style="color:#FF5A5F">ttzz.12.80 懶人包</a>、' +
-      '<a href="https://www.threads.com/@record.food_j/post/DV29V8SkqBz" target="_blank" rel="noopener" style="color:#FF5A5F">record.food_j</a>、' +
-      '<a href="https://www.beauty321.com/post/73819" target="_blank" rel="noopener" style="color:#FF5A5F">BEAUTY 美人圈</a>、' +
-      '<a href="https://supertaste.tvbs.com.tw/food/361436" target="_blank" rel="noopener" style="color:#FF5A5F">食尚玩家</a>。<br>' +
-      '地圖免費開放，維護與每月查證靠大家支持：<a href="https://vocus.cc/pay/donate/@jokerandsharen?donateSourceType=exclusiveLink" target="_blank" rel="noopener" style="color:#FF5A5F">支持地圖維護（方格子贊助）</a>，金額用途公開。</div>';
+      '<a href="https://www.threads.com/@mzx_9052/post/DgpyQqCmB-B" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">mzx_9052 討論串</a>、' +
+      '<a href="https://www.threads.com/@couplelovemoney/post/DgU6nCck5wl" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">couplelovemoney 優惠圖文</a>、' +
+      '<a href="https://www.threads.com/@ttzz.12.80/post/DghlmDQk1_8" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">ttzz.12.80 懶人包</a>、' +
+      '<a href="https://www.threads.com/@record.food_j/post/DV29V8SkqBz" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">record.food_j</a>、' +
+      '<a href="https://www.beauty321.com/post/73819" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">BEAUTY 美人圈</a>、' +
+      '<a href="https://supertaste.tvbs.com.tw/food/361436" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">食尚玩家</a>。<br>' +
+      '地圖免費開放，維護與每月查證靠大家支持：<a href="https://vocus.cc/pay/donate/@jokerandsharen?donateSourceType=exclusiveLink" target="_blank" rel="noopener noreferrer" style="color:#FF5A5F">支持地圖維護（方格子贊助）</a>，金額用途公開。</div>';
     listEl.innerHTML = html;
 
     listTitle.textContent = state.sortSavings ? '約省金額高→低' : (state.located ? '離你最近' : '離' + state.refName + '最近');
