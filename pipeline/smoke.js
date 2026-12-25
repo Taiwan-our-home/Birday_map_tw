@@ -386,3 +386,15 @@ console.log('pop-actions 2col grid', /\.pop-actions \{ display: grid; grid-templ
 console.log('back button svg icon, no emoji arrow',
   html.indexOf('id="backBtn"') !== -1 && html.indexOf('↩') === -1 &&
   (html.match(/class="btn-icon"/g) || []).length === 2);
+
+// 空地圖回歸（Van 2026-12-25）：地圖要畫全部門市點位，不是每品牌只畫最近一間，
+// 否則移到別的城市會看到空地圖。markerCount 是累計建立數，至少要涵蓋全部點位。
+const totalPoints = D.reduce((s, o) => s + o.points.length, 0);
+console.log('all store points drawn', markerCount >= totalPoints, '| markers created', markerCount, '| total points', totalPoints,
+  '| drawPins iterates points', appSrc.indexOf('item.o.points.forEach') !== -1);
+// 地圖控制鈕不用 emoji（?／📌 換 SVG），attribution 縮小且拿掉 Leaflet 前綴
+console.log('map buttons svg no emoji',
+  html.indexOf('id="pickBtn"') === -1 && html.indexOf('map-pick') === -1 && !/id="legendBtn"[^>]*>\?</.test(html) &&
+  (html.match(/<svg viewBox="0 0 24 24"/g) || []).length >= 1,
+  '| attribution prefix off', appSrc.indexOf('setPrefix(false)') !== -1,
+  '| attribution 8px', cssSrc.indexOf('font-size: 8px !important') !== -1);

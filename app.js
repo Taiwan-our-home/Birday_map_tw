@@ -85,6 +85,7 @@
   }).setView([25.0478, 121.517], 14);
 
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
+  if (map.attributionControl) map.attributionControl.setPrefix(false); // 保留 Esri/OSM 法定標示，拿掉 Leaflet 前綴縮短版面
   window.__bdayMap = map; // 給自動化測試與除錯讀地圖狀態用
 
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
@@ -583,6 +584,11 @@
     map.addLayer(pinLayer);
     pinLayer.clearLayers();
     markersById = {};
+    // 畫全部門市點位（不是每品牌只畫離參考點最近的一間）：
+    // 只畫最近一間時，使用者把地圖移到別的城市會看到幾乎空的地圖，
+    // 明明當地有上百間門市卻沒有標示（Van 2026-12-25 回報）。
+    // 叢集負責收合，popup 內容點開才產生，避免一次組 6,613 份 HTML。
+    var batch = [];
     items.forEach(function (item) {
       if (!item.near) return;
       var cat = CATMAP[item.o.cat];
@@ -593,17 +599,25 @@
         iconAnchor: [19, 34],
         popupAnchor: [0, -30]
       });
-      var m = L.marker(item.near.pt.ll, { icon: icon, title: item.o.brand });
-      m.__offerId = item.o.id;
-      m.bindPopup(popupHTML(item.o, item.near), {
-        maxWidth: 270,
-        autoPan: false,
-        autoPanPaddingTopLeft: [14, 14],
-        autoPanPaddingBottomRight: [14, 14]
+      item.o.points.forEach(function (pt) {
+        var m = L.marker(pt.ll, { icon: icon, title: item.o.brand });
+        m.__offerId = item.o.id;
+        (function (offer, point) {
+          m.bindPopup(function () {
+            return popupHTML(offer, { pt: point, d: hav(state.ref, { lat: point.ll[0], lng: point.ll[1] }) });
+          }, {
+            maxWidth: 270,
+            autoPan: false,
+            autoPanPaddingTopLeft: [14, 14],
+            autoPanPaddingBottomRight: [14, 14]
+          });
+        })(item.o, pt);
+        if (pt === item.near.pt) markersById[item.o.id] = m;
+        batch.push(m);
       });
-      markersById[item.o.id] = m;
-      pinLayer.addLayer(m);
     });
+    if (pinLayer.addLayers) pinLayer.addLayers(batch);
+    else batch.forEach(function (m) { pinLayer.addLayer(m); });
   }
 
   var branchPanel = document.getElementById('branchPanel');
@@ -1242,13 +1256,12 @@
       if (ev.key === 'Escape') { closeBranches(); closeContact(); closeLocFail(); }
     });
 
-    var pickBtn = document.getElementById('pickBtn');
-    pickBtn.addEventListener('click', function () {
-      state.picking = !state.picking;
-      pickBtn.classList.toggle('active', state.picking);
-      map.getContainer().classList.toggle('picking', state.picking);
-      toast(state.picking ? '點地圖上任一點，就用那裡幫你找最近的優惠' : '已取消選點');
-    });
+    // 圖釘按鈕已移除（Van 2026-12-25）：選點排序功能保留，入口在定位失敗面板
+    function startPicking() {
+      state.picking = true;
+      map.getContainer().classList.add('picking');
+      toast('點地圖上任一點，就用那裡幫你找最近的優惠');
+    }
 
     // 定位失敗提示的三個按鈕
     document.getElementById('locFailClose').addEventListener('click', closeLocFail);
@@ -1266,7 +1279,7 @@
     });
     document.getElementById('locFailPick').addEventListener('click', function () {
       closeLocFail();
-      if (!state.picking) pickBtn.click();
+      startPicking();
     });
 
     map.on('click', function (e) {
@@ -1274,7 +1287,6 @@
       var lat = e.latlng.lat;
       var lng = e.latlng.lng;
       state.picking = false;
-      pickBtn.classList.remove('active');
       map.getContainer().classList.remove('picking');
       state.ref = { lat: lat, lng: lng };
       state.refName = '你選的地點';
