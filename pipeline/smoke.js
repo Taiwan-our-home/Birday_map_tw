@@ -438,6 +438,13 @@ window.document.getElementById('monthClear').dispatchEvent(new window.MouseEvent
 // 圖磚接縫白線修法守門（Van 2026-12-25 截圖）：tile outline 透明邊 + 257px 微重疊
 console.log('tile seam fix css',
   /\.leaflet-tile \{\s*outline: 1px solid transparent;\s*\}/.test(cssSrc));
+// attribution 折疊（Van 2026-12-25）：先顯示，5 秒或首次互動收成 ⓘ，點開展開
+console.log('attribution collapse compliant',
+  appSrc.indexOf('setupAttributionCollapse') !== -1 &&
+  appSrc.indexOf('setTimeout(collapse, 5000)') !== -1 &&
+  appSrc.indexOf("map.once('movestart zoomstart dragstart'") !== -1 &&
+  cssSrc.indexOf('.attr-collapsed .attr-text { display: none; }') !== -1 &&
+  appSrc.indexOf('OpenStreetMap contributors') !== -1);
 // popup 高度 cap + 內部捲動，底部按鈕不被抽屜蓋住（Van 2026-12-25）
 console.log('popup maxheight scroll',
   appSrc.indexOf("content.style.maxHeight = avail + 'px'") !== -1 &&

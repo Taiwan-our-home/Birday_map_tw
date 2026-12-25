@@ -249,6 +249,23 @@ a.icon-btn { text-decoration: none; color: inherit; }
   padding: 0 3px;
   color: rgba(60, 48, 42, .72);
   background: rgba(255, 253, 250, .55) !important;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.attr-toggle {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px;
+  cursor: pointer;
+}
+.leaflet-control-attribution.attr-collapsed .attr-text { display: none; }
+.leaflet-control-attribution.attr-collapsed {
+  padding: 0 1px;
+  border-radius: 999px;
 }
 
 /* 手機抽屜收起時，地圖版權標示抬到抽屜上方才看得到 */
