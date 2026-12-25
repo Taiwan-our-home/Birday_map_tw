@@ -235,6 +235,12 @@ a.icon-btn { text-decoration: none; color: inherit; }
 
 .leaflet-container { font-family: inherit; }
 
+/* 圖磚接縫白線（手機高 DPR 下 tile 邊界次像素縫隙）：
+   outline 透明邊是 Chrome 系已知修法。實測寬高改 257px 拉伸反而更明顯，不要改尺寸。 */
+.leaflet-tile {
+  outline: 1px solid transparent;
+}
+
 .leaflet-container.picking { cursor: crosshair; }
 
 .leaflet-control-attribution {
