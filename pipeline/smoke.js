@@ -499,11 +499,26 @@ window.__bdayMap.setView([25.0478, 121.517], 14);
 window.__bdayUpdateMaxSavings();
 console.log('max savings back in taipei', maxEl.hidden === false, '| worker event',
   workerSrc.indexOf('"max_savings_click"') !== -1);
+// 此區最省開關（Van 2026-12-31）：預設開、關閉立即隱藏、localStorage 記住、可再開啟
+const maxToggle = window.document.getElementById('maxSavingsToggle');
+console.log('max savings toggle default on', !!maxToggle &&
+  maxToggle.getAttribute('aria-pressed') === 'true' && maxEl.hidden === false);
+maxToggle.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('max savings toggle off hides pill', maxEl.hidden === true &&
+  maxToggle.getAttribute('aria-pressed') === 'false' &&
+  window.localStorage.getItem('bday-max-savings') === '0' &&
+  maxToggle.textContent.indexOf('已關閉') !== -1);
+window.__bdayUpdateMaxSavings();
+console.log('max savings stays off on update', maxEl.hidden === true);
+maxToggle.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('max savings toggle back on', maxEl.hidden === false &&
+  maxToggle.getAttribute('aria-pressed') === 'true' &&
+  window.localStorage.getItem('bday-max-savings') === '1');
 
 // 推薦怎麼點（Van 2026-12-31）：pilot 20 + batch2 38 = 58 家（tea+fast）、至少兩出處、卡片按鈕、事件白名單
 const recOffers = D.filter((o) => o.recommend);
-console.log('recommend count', recOffers.length, '| expect 236', recOffers.length === 236,
-  '| tea+fast+noodle+dessert+hotpot+bbq', recOffers.every((o) => ['tea','fast','noodle','dessert','hotpot','bbq'].includes(o.cat)),
+console.log('recommend count', recOffers.length, '| expect 196', recOffers.length === 196,
+  '| tea+fast+noodle+dessert+hotpot', recOffers.every((o) => ['tea','fast','noodle','dessert','hotpot'].includes(o.cat)),
   '| >=2 sources', recOffers.every((o) => o.recommend.sources.length >= 2),
   '| worker event', workerSrc.indexOf('"recommend_click"') !== -1);
 click('[data-cat="tea"]');
