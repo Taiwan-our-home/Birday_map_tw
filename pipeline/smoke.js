@@ -500,10 +500,10 @@ window.__bdayUpdateMaxSavings();
 console.log('max savings back in taipei', maxEl.hidden === false, '| worker event',
   workerSrc.indexOf('"max_savings_click"') !== -1);
 
-// 推薦怎麼點 pilot（Van 2026-12-31）：飲料 20 家、至少兩出處、卡片按鈕、事件白名單
+// 推薦怎麼點（Van 2026-12-31）：pilot 20 + batch2 38 = 58 家（tea+fast）、至少兩出處、卡片按鈕、事件白名單
 const recOffers = D.filter((o) => o.recommend);
-console.log('recommend pilot count', recOffers.length,
-  '| all tea', recOffers.every((o) => o.cat === 'tea'),
+console.log('recommend count', recOffers.length, '| expect 58', recOffers.length === 58,
+  '| tea+fast only', recOffers.every((o) => o.cat === 'tea' || o.cat === 'fast'),
   '| >=2 sources', recOffers.every((o) => o.recommend.sources.length >= 2),
   '| worker event', workerSrc.indexOf('"recommend_click"') !== -1);
 click('[data-cat="tea"]');

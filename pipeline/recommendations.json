@@ -1,367 +1,1022 @@
 {
-  "_meta": {
-    "purpose": "推薦怎麼點：至少兩邊一致證據才收錄，未列出=尚無推薦",
-    "pilot": "2026-12-31 手搖飲咖啡 20 家",
-    "expansion": "最終覆蓋全餐飲品牌，見 recommend-pilot-log.md 批次計畫"
-  },
-  "teatopdiyiwei": {
-    "item": "招牌高山青",
-    "how": "無糖、微冰；想帶一點甜可改一分糖至微糖，不加配料單喝",
-    "reason": "兩邊都推為必點招牌且建議低糖，冬片青茶清香、回甘、不澀；正常冰久放會稀釋茶味。",
-    "strength": "medium",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "日常有解｜台灣第一味什麼茶好喝",
-        "url": "https://tyaward.com.tw/%e7%be%8e%e9%a3%9f/%e5%8f%b0%e7%81%a3%e7%ac%ac%e4%b8%80%e5%91%b3%e4%bb%80%e9%ba%bc%e8%8c%b6%e5%a5%bd%e5%96%9d/"
-      },
-      {
-        "label": "卡夫卡愛旅行｜TEA TOP第一味必點推薦",
-        "url": "https://kafu.tw/teatop-luodong/"
-      }
-    ]
-  },
-  "kebukeshuchenghong": {
-    "item": "熟成紅茶",
-    "how": "一分糖至微糖、微冰；搭配肉類料理、火鍋或燒烤",
-    "reason": "兩邊都列人氣／經典必喝，微冰與解膩用途一致，清爽適合配重口味食物。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "食尚玩家｜可不可菜單推薦TOP10",
-        "url": "https://supertaste.tvbs.com.tw/food/352136"
-      },
-      {
-        "label": "PopDaily｜可不可熟成紅茶必喝推薦",
-        "url": "https://www.popdaily.com.tw/food/1464350"
-      }
-    ]
-  },
-  "wujiahongchabing": {
-    "item": "吳家紅茶（古早味紅茶）",
-    "how": "微糖、微冰，保留小碎冰口感；先不加料",
-    "reason": "推薦表與點餐紀錄統計都以微糖微冰最多，古早味決明子茶香配碎冰。",
-    "strength": "medium",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "日常有解｜吳家紅茶冰什麼好喝",
-        "url": "https://tyaward.com.tw/%e7%be%8e%e9%a3%9f/%e5%90%b3%e5%ae%b6%e7%b4%85%e8%8c%b6%e5%86%b0%e4%bb%80%e9%ba%bc%e5%a5%bd%e5%96%9d/"
-      },
-      {
-        "label": "茶尋Tearch｜吳家紅茶甜度冰塊統計",
-        "url": "https://tearch.stopover.cc/product/c1d44c89-dd9c-45b2-a4ed-bcd959ebfe9c/"
-      }
-    ]
-  },
-  "qingxinfuquan": {
-    "item": "優多綠茶",
-    "how": "微糖、微冰至少冰；怕甜不要再往半糖以上加",
-    "reason": "兩邊都列必喝前段，交集為微糖、微冰至少冰，特級綠茶配獨家優多酸甜清爽。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "食尚玩家｜清心福全人氣必喝Top10",
-        "url": "https://supertaste.tvbs.com.tw/food/352352"
-      },
-      {
-        "label": "妞新聞｜清心福全飲料推薦必點",
-        "url": "https://www.niusnews.com/=P275j55j5"
-      }
-    ]
-  },
-  "wanbodaoyuhongcha": {
-    "item": "蘭葉那堤＋杏仁凍",
-    "how": "一分糖至微糖、微冰，加杏仁凍",
-    "reason": "兩邊都列人氣必喝，低糖與加杏仁凍一致，店員私推也是這個搭配。",
-    "strength": "medium",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "CashFeel｜萬波島嶼紅茶人氣茶飲彙整",
-        "url": "https://www.cashfeel.com.tw/article/%E8%90%AC%E6%B3%A2%E5%B3%B6%E5%B6%BC%E7%B4%85%E8%8C%B6-%E8%90%AC%E6%B3%A2%E8%8F%9C%E5%96%AE-%E6%89%8B%E6%90%96%E9%A3%B2"
-      },
-      {
-        "label": "女人我最大｜萬波TOP5人氣飲品",
-        "url": "https://woman.tvbs.com.tw/lifestyle/36701"
-      }
-    ]
-  },
-  "camacaf": {
-    "item": "燕麥拿鐵（經典燕麥拿鐵 by OATLY）",
-    "how": "熱飲",
-    "reason": "官方人氣拿鐵排行榜 TOP 2，媒體亦推薦熱燕麥拿鐵，燕麥奶與咖啡比例恰好、濃郁順口。",
-    "strength": "medium",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "cama café 官方｜超人氣拿鐵排行榜 TOP 5",
-        "url": "https://www.camacafe.com/NewDetail/215"
-      },
-      {
-        "label": "Beauty美人圈｜Cama 推薦必點 Top 10",
-        "url": "https://www.beauty321.com/post/58747"
-      }
-    ]
-  },
-  "chajuchage": {
-    "item": "香片姍姍",
-    "how": "無糖；冰量未見一致建議，不指定",
-    "reason": "官網列熱銷產品並獲 iTi 風味獎，官網引述與實喝都建議無糖喝原味，甘潤不澀。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "茶聚官方網站｜熱銷產品",
-        "url": "https://www.chage.com.tw/"
-      },
-      {
-        "label": "茶聚官方網站｜媒體推薦",
-        "url": "https://chage.com.tw/edcontent.php?lang=tw&tb=6"
-      },
-      {
-        "label": "Pengu Travel｜茶聚香片飲品推薦",
-        "url": "https://pengu777.com/chage/"
-      }
-    ]
-  },
-  "heiwokafei": {
-    "item": "黑糖黑玉拿鐵",
-    "how": "冰飲；甜度未見一致建議，不另指定",
-    "reason": "兩份推薦清單都列必點前段，台中珍奶節冠軍，濃縮、黑糖、紅茶、牛乳與珍珠結合，冰飲珍珠更 Q 彈。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "GIRLSTALK｜黑沃咖啡推薦飲料",
-        "url": "https://www.girlstalk.cc/article/75118"
-      },
-      {
-        "label": "PopDaily｜黑沃咖啡店員推薦必點 TOP 8",
-        "url": "https://www.popdaily.com.tw/food/1022529"
-      },
-      {
-        "label": "饞寶又子｜黑沃咖啡實喝",
-        "url": "https://bagaxn.com/hwcroasters/"
-      }
-    ]
-  },
-  "gui_ji": {
-    "item": "紅柚翡翠",
-    "how": "三分糖、微冰至少冰",
-    "reason": "兩邊都列必喝第 1 名，翡翠綠茶配大量葡萄柚果粒酸甜清爽，三分糖建議一致。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "食尚玩家｜龜記必喝 TOP 10",
-        "url": "https://supertaste.tvbs.com.tw/food/351280"
-      },
-      {
-        "label": "PopDaily｜龜記店員推薦必點 TOP 8",
-        "url": "https://www.popdaily.com.tw/food/1547630"
-      }
-    ]
-  },
-  "cafenyingkafei": {
-    "item": "冠軍拿鐵",
-    "how": "冰飲；可搭配輕食",
-    "reason": "兩邊都推薦冠軍拿鐵，混合三產區豆帶果乾、麥芽糖與可可香，冰塊融化仍濃郁。",
-    "strength": "medium",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "GIRLSTALK｜CAFE!N 硬咖啡推薦飲料",
-        "url": "https://www.girlstalk.cc/article/75084"
-      },
-      {
-        "label": "日常有解｜CAFE!N 什麼好喝",
-        "url": "https://tyaward.com.tw/%e7%be%8e%e9%a3%9f/cafein%e4%bb%80%e9%ba%bc%e5%a5%bd%e5%96%9d/"
-      }
-    ]
-  },
-  "jinchawu": {
-    "item": "Q粿紅茶",
-    "how": "微糖；冰塊未見兩來源一致建議，不指定",
-    "reason": "官網列獨家推薦並建議微糖以上，實訪亦稱微糖為店員推薦甜度，純蜜 Q 粿帶蜂蜜香。",
-    "strength": "medium",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "金茶伍官網",
-        "url": "https://woocha.com.tw/"
-      },
-      {
-        "label": "兔貝比的菲比尋嚐｜金茶伍實訪",
-        "url": "https://2baby.tw/golden-tea-wood/"
-      }
-    ]
-  },
-  "daming": {
-    "item": "烤糖蕎麥凍奶青",
-    "how": "無糖微冰",
-    "reason": "小編清單建議無糖微冰，蕎麥茶凍本身甜味明顯，無糖已有淡淡甜味，不掩蓋焦糖與奶青。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "Beauty美人圈｜大茗小編必喝清單",
-        "url": "https://www.beauty321.com/post/62064"
-      },
-      {
-        "label": "PopDaily｜大茗飲品推薦TOP6",
-        "url": "https://www.popdaily.com.tw/forum/food/1547588"
-      }
-    ]
-  },
-  "gongfucha": {
-    "item": "黑糖波霸鮮奶",
-    "how": "固定甜度（無外加糖）、少冰；最低微冰，不能完全去冰",
-    "reason": "兩邊都列掌門推薦，甜味來自黑糖波霸本身，不需再加糖。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "CashFeel｜功夫茶必喝飲料",
-        "url": "https://www.cashfeel.com.tw/article/%E5%8A%9F%E5%A4%AB%E8%8C%B6-%E8%8F%9C%E5%96%AE%E6%8E%A8%E8%96%A6-%E5%BF%85%E5%96%9D%E9%A3%B2%E6%96%99"
-      },
-      {
-        "label": "BALIMAN情報局｜功夫茶菜單",
-        "url": "https://baliman.tw/blog/post/kungfutea-menu"
-      }
-    ]
-  },
-  "laolaichazhan": {
-    "item": "豆香紅茶",
-    "how": "微糖微冰",
-    "reason": "兩邊都列經典必喝且一致建議微糖微冰，手工豆漿豆香配紅茶溫潤，適合不愛太甜者。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "PopDaily｜老賴茶棧必喝推薦",
-        "url": "https://www.popdaily.com.tw/food/1584656"
-      },
-      {
-        "label": "Beauty美人圈｜老賴茶棧必喝Top10",
-        "url": "https://www.beauty321.com/post/70576"
-      }
-    ]
-  },
-  "jenjudan": {
-    "item": "黑糖珍珠鮮奶",
-    "how": "三分糖；冰塊少冰至正常冰（兩來源冰量不一致）",
-    "reason": "兩邊都列招牌必喝且甜度同為三分糖，黑糖珍珠已蜜入黑糖搭配鮮奶。",
-    "strength": "medium",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "Beauty美人圈｜珍煮丹必喝Top10",
-        "url": "https://www.beauty321.com/post/68082"
-      },
-      {
-        "label": "PopDaily｜珍煮丹必喝Top5",
-        "url": "https://www.popdaily.com.tw/food/938377"
-      }
-    ]
-  },
-  "chengzhenkafei": {
-    "item": "杜鵑",
-    "how": "依店家原配方點，喝之前先攪拌均勻；可搭配店內舒芙蕾",
-    "reason": "三個來源一致列必喝招牌，洛神、水蜜桃與義式咖啡組成，白桃香甜、洛神酸味與咖啡甘醇融合。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "熱血台中｜成真咖啡推薦",
-        "url": "https://taiwan17go.com/cometrue/"
-      },
-      {
-        "label": "GirlsTalk｜成真咖啡5款推薦飲料",
-        "url": "https://www.girlstalk.cc/article/75087"
-      },
-      {
-        "label": "旅人桑妮｜成真咖啡杜鵑實喝",
-        "url": "https://travelersunny.com/cometrue-coffee/"
-      }
-    ]
-  },
-  "hanlinchazhan": {
-    "item": "國宴珍奶；原創珍珠奶茶選熊貓珍珠",
-    "how": "國宴珍奶甜度不能調、週末限量建議提早；原創珍奶選黑白雙珠熊貓珍珠，半糖以上",
-    "reason": "人氣茶飲前段，國宴珍奶以斯里蘭卡紅茶加鮮奶，熊貓珍奶黑白雙珠口感多層次。",
-    "strength": "medium",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "LadyLook｜翰林茶棧飲料推薦7款",
-        "url": "https://ladylook.com.tw/best/food-best/pM0LPxEFvm5i8WGt"
-      },
-      {
-        "label": "三立新聞網｜國宴珍奶販售資訊",
-        "url": "https://www.setn.com/news/1099476"
-      },
-      {
-        "label": "Mys旅人誌｜翰林外帶必喝Top 5",
-        "url": "https://sekainomys.com/hanlin/"
-      }
-    ]
-  },
-  "qiusenchashi": {
-    "item": "重乳白玉璽；堅果鮮奶綠",
-    "how": "重乳白玉璽固定微糖、固定去冰、不可加料，先喝奶蓋再喝鮮奶茶最後攪拌，每日限量提早；堅果鮮奶綠無糖、冰量固定",
-    "reason": "兩邊都將兩者列必喝前段，冠軍奶蓋、鮮奶、黃豆粉鹹甜層次，糖冰與喝法有實喝來源支持。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "食尚玩家｜丘森茶室必喝",
-        "url": "https://supertaste.tvbs.com.tw/food/356916"
-      },
-      {
-        "label": "琪樂無窮｜丘森茶室推薦與糖冰喝法",
-        "url": "https://kikifunlife.com/chosen-tea/"
-      }
-    ]
-  },
-  "starbucks": {
-    "item": "那堤；醇濃抹茶那堤",
-    "how": "冰那堤可點去冰補滿牛奶（可能加價依門市）；醇濃抹茶那堤無糖，怕微苦點半糖，不含咖啡但抹茶含咖啡因",
-    "reason": "兩邊定位一致：第一次喝咖啡點那堤最穩，不喝咖啡點醇濃抹茶那堤。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "Beauty美人圈｜星巴克必喝Top 10與推薦喝法",
-        "url": "https://www.beauty321.com/post/66371"
-      },
-      {
-        "label": "Mys旅人誌｜星巴克台灣必喝推薦",
-        "url": "https://sekainomys.com/starbucks_coffee/"
-      }
-    ]
-  },
-  "hanlinchaguan": {
-    "item": "原創熊貓珍奶／熊貓鮮奶茶",
-    "how": "選熊貓珍珠，半糖以上；可優先試熱飲，茶香與乳韻更明顯",
-    "reason": "官方招牌加兩個外部來源一致推薦黑白雙珠，黑珠 Q 潤、白珠清彈。",
-    "strength": "strong",
-    "checkedAt": "2026-12-31",
-    "sources": [
-      {
-        "label": "翰林官方｜原創珍奶與熊貓珍奶介紹",
-        "url": "http://www.hanlin-tea.com.tw/Meal/"
-      },
-      {
-        "label": "NOWnews｜翰林茶館必點Top 3",
-        "url": "https://www.nownews.com/news/6470027"
-      },
-      {
-        "label": "Mys旅人誌｜翰林茶館必喝Top 5",
-        "url": "https://sekainomys.com/hanlin/"
-      }
-    ]
-  }
+ "_meta": {
+  "purpose": "推薦怎麼點：至少兩邊一致證據才收錄，未列出=尚無推薦",
+  "pilot": "2026-12-31 手搖飲咖啡 20 家",
+  "expansion": "最終覆蓋全餐飲品牌，見 recommend-pilot-log.md 批次計畫",
+  "batch2": "2026-12-31 手搖咖啡剩餘+速食前10，新增38，尚無推薦2（山崎咖啡所、Bellissimo）"
+ },
+ "teatopdiyiwei": {
+  "item": "招牌高山青",
+  "how": "無糖、微冰；想帶一點甜可改一分糖至微糖，不加配料單喝",
+  "reason": "兩邊都推為必點招牌且建議低糖，冬片青茶清香、回甘、不澀；正常冰久放會稀釋茶味。",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "日常有解｜台灣第一味什麼茶好喝",
+    "url": "https://tyaward.com.tw/%e7%be%8e%e9%a3%9f/%e5%8f%b0%e7%81%a3%e7%ac%ac%e4%b8%80%e5%91%b3%e4%bb%80%e9%ba%bc%e8%8c%b6%e5%a5%bd%e5%96%9d/"
+   },
+   {
+    "label": "卡夫卡愛旅行｜TEA TOP第一味必點推薦",
+    "url": "https://kafu.tw/teatop-luodong/"
+   }
+  ]
+ },
+ "kebukeshuchenghong": {
+  "item": "熟成紅茶",
+  "how": "一分糖至微糖、微冰；搭配肉類料理、火鍋或燒烤",
+  "reason": "兩邊都列人氣／經典必喝，微冰與解膩用途一致，清爽適合配重口味食物。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "食尚玩家｜可不可菜單推薦TOP10",
+    "url": "https://supertaste.tvbs.com.tw/food/352136"
+   },
+   {
+    "label": "PopDaily｜可不可熟成紅茶必喝推薦",
+    "url": "https://www.popdaily.com.tw/food/1464350"
+   }
+  ]
+ },
+ "wujiahongchabing": {
+  "item": "吳家紅茶（古早味紅茶）",
+  "how": "微糖、微冰，保留小碎冰口感；先不加料",
+  "reason": "推薦表與點餐紀錄統計都以微糖微冰最多，古早味決明子茶香配碎冰。",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "日常有解｜吳家紅茶冰什麼好喝",
+    "url": "https://tyaward.com.tw/%e7%be%8e%e9%a3%9f/%e5%90%b3%e5%ae%b6%e7%b4%85%e8%8c%b6%e5%86%b0%e4%bb%80%e9%ba%bc%e5%a5%bd%e5%96%9d/"
+   },
+   {
+    "label": "茶尋Tearch｜吳家紅茶甜度冰塊統計",
+    "url": "https://tearch.stopover.cc/product/c1d44c89-dd9c-45b2-a4ed-bcd959ebfe9c/"
+   }
+  ]
+ },
+ "qingxinfuquan": {
+  "item": "優多綠茶",
+  "how": "微糖、微冰至少冰；怕甜不要再往半糖以上加",
+  "reason": "兩邊都列必喝前段，交集為微糖、微冰至少冰，特級綠茶配獨家優多酸甜清爽。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "食尚玩家｜清心福全人氣必喝Top10",
+    "url": "https://supertaste.tvbs.com.tw/food/352352"
+   },
+   {
+    "label": "妞新聞｜清心福全飲料推薦必點",
+    "url": "https://www.niusnews.com/=P275j55j5"
+   }
+  ]
+ },
+ "wanbodaoyuhongcha": {
+  "item": "蘭葉那堤＋杏仁凍",
+  "how": "一分糖至微糖、微冰，加杏仁凍",
+  "reason": "兩邊都列人氣必喝，低糖與加杏仁凍一致，店員私推也是這個搭配。",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "CashFeel｜萬波島嶼紅茶人氣茶飲彙整",
+    "url": "https://www.cashfeel.com.tw/article/%E8%90%AC%E6%B3%A2%E5%B3%B6%E5%B6%BC%E7%B4%85%E8%8C%B6-%E8%90%AC%E6%B3%A2%E8%8F%9C%E5%96%AE-%E6%89%8B%E6%90%96%E9%A3%B2"
+   },
+   {
+    "label": "女人我最大｜萬波TOP5人氣飲品",
+    "url": "https://woman.tvbs.com.tw/lifestyle/36701"
+   }
+  ]
+ },
+ "camacaf": {
+  "item": "燕麥拿鐵（經典燕麥拿鐵 by OATLY）",
+  "how": "熱飲",
+  "reason": "官方人氣拿鐵排行榜 TOP 2，媒體亦推薦熱燕麥拿鐵，燕麥奶與咖啡比例恰好、濃郁順口。",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "cama café 官方｜超人氣拿鐵排行榜 TOP 5",
+    "url": "https://www.camacafe.com/NewDetail/215"
+   },
+   {
+    "label": "Beauty美人圈｜Cama 推薦必點 Top 10",
+    "url": "https://www.beauty321.com/post/58747"
+   }
+  ]
+ },
+ "chajuchage": {
+  "item": "香片姍姍",
+  "how": "無糖；冰量未見一致建議，不指定",
+  "reason": "官網列熱銷產品並獲 iTi 風味獎，官網引述與實喝都建議無糖喝原味，甘潤不澀。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "茶聚官方網站｜熱銷產品",
+    "url": "https://www.chage.com.tw/"
+   },
+   {
+    "label": "茶聚官方網站｜媒體推薦",
+    "url": "https://chage.com.tw/edcontent.php?lang=tw&tb=6"
+   },
+   {
+    "label": "Pengu Travel｜茶聚香片飲品推薦",
+    "url": "https://pengu777.com/chage/"
+   }
+  ]
+ },
+ "heiwokafei": {
+  "item": "黑糖黑玉拿鐵",
+  "how": "冰飲；甜度未見一致建議，不另指定",
+  "reason": "兩份推薦清單都列必點前段，台中珍奶節冠軍，濃縮、黑糖、紅茶、牛乳與珍珠結合，冰飲珍珠更 Q 彈。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "GIRLSTALK｜黑沃咖啡推薦飲料",
+    "url": "https://www.girlstalk.cc/article/75118"
+   },
+   {
+    "label": "PopDaily｜黑沃咖啡店員推薦必點 TOP 8",
+    "url": "https://www.popdaily.com.tw/food/1022529"
+   },
+   {
+    "label": "饞寶又子｜黑沃咖啡實喝",
+    "url": "https://bagaxn.com/hwcroasters/"
+   }
+  ]
+ },
+ "gui_ji": {
+  "item": "紅柚翡翠",
+  "how": "三分糖、微冰至少冰",
+  "reason": "兩邊都列必喝第 1 名，翡翠綠茶配大量葡萄柚果粒酸甜清爽，三分糖建議一致。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "食尚玩家｜龜記必喝 TOP 10",
+    "url": "https://supertaste.tvbs.com.tw/food/351280"
+   },
+   {
+    "label": "PopDaily｜龜記店員推薦必點 TOP 8",
+    "url": "https://www.popdaily.com.tw/food/1547630"
+   }
+  ]
+ },
+ "cafenyingkafei": {
+  "item": "冠軍拿鐵",
+  "how": "冰飲；可搭配輕食",
+  "reason": "兩邊都推薦冠軍拿鐵，混合三產區豆帶果乾、麥芽糖與可可香，冰塊融化仍濃郁。",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "GIRLSTALK｜CAFE!N 硬咖啡推薦飲料",
+    "url": "https://www.girlstalk.cc/article/75084"
+   },
+   {
+    "label": "日常有解｜CAFE!N 什麼好喝",
+    "url": "https://tyaward.com.tw/%e7%be%8e%e9%a3%9f/cafein%e4%bb%80%e9%ba%bc%e5%a5%bd%e5%96%9d/"
+   }
+  ]
+ },
+ "jinchawu": {
+  "item": "Q粿紅茶",
+  "how": "微糖；冰塊未見兩來源一致建議，不指定",
+  "reason": "官網列獨家推薦並建議微糖以上，實訪亦稱微糖為店員推薦甜度，純蜜 Q 粿帶蜂蜜香。",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "金茶伍官網",
+    "url": "https://woocha.com.tw/"
+   },
+   {
+    "label": "兔貝比的菲比尋嚐｜金茶伍實訪",
+    "url": "https://2baby.tw/golden-tea-wood/"
+   }
+  ]
+ },
+ "daming": {
+  "item": "烤糖蕎麥凍奶青",
+  "how": "無糖微冰",
+  "reason": "小編清單建議無糖微冰，蕎麥茶凍本身甜味明顯，無糖已有淡淡甜味，不掩蓋焦糖與奶青。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "Beauty美人圈｜大茗小編必喝清單",
+    "url": "https://www.beauty321.com/post/62064"
+   },
+   {
+    "label": "PopDaily｜大茗飲品推薦TOP6",
+    "url": "https://www.popdaily.com.tw/forum/food/1547588"
+   }
+  ]
+ },
+ "gongfucha": {
+  "item": "黑糖波霸鮮奶",
+  "how": "固定甜度（無外加糖）、少冰；最低微冰，不能完全去冰",
+  "reason": "兩邊都列掌門推薦，甜味來自黑糖波霸本身，不需再加糖。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "CashFeel｜功夫茶必喝飲料",
+    "url": "https://www.cashfeel.com.tw/article/%E5%8A%9F%E5%A4%AB%E8%8C%B6-%E8%8F%9C%E5%96%AE%E6%8E%A8%E8%96%A6-%E5%BF%85%E5%96%9D%E9%A3%B2%E6%96%99"
+   },
+   {
+    "label": "BALIMAN情報局｜功夫茶菜單",
+    "url": "https://baliman.tw/blog/post/kungfutea-menu"
+   }
+  ]
+ },
+ "laolaichazhan": {
+  "item": "豆香紅茶",
+  "how": "微糖微冰",
+  "reason": "兩邊都列經典必喝且一致建議微糖微冰，手工豆漿豆香配紅茶溫潤，適合不愛太甜者。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "PopDaily｜老賴茶棧必喝推薦",
+    "url": "https://www.popdaily.com.tw/food/1584656"
+   },
+   {
+    "label": "Beauty美人圈｜老賴茶棧必喝Top10",
+    "url": "https://www.beauty321.com/post/70576"
+   }
+  ]
+ },
+ "jenjudan": {
+  "item": "黑糖珍珠鮮奶",
+  "how": "三分糖；冰塊少冰至正常冰（兩來源冰量不一致）",
+  "reason": "兩邊都列招牌必喝且甜度同為三分糖，黑糖珍珠已蜜入黑糖搭配鮮奶。",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "Beauty美人圈｜珍煮丹必喝Top10",
+    "url": "https://www.beauty321.com/post/68082"
+   },
+   {
+    "label": "PopDaily｜珍煮丹必喝Top5",
+    "url": "https://www.popdaily.com.tw/food/938377"
+   }
+  ]
+ },
+ "chengzhenkafei": {
+  "item": "杜鵑",
+  "how": "依店家原配方點，喝之前先攪拌均勻；可搭配店內舒芙蕾",
+  "reason": "三個來源一致列必喝招牌，洛神、水蜜桃與義式咖啡組成，白桃香甜、洛神酸味與咖啡甘醇融合。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "熱血台中｜成真咖啡推薦",
+    "url": "https://taiwan17go.com/cometrue/"
+   },
+   {
+    "label": "GirlsTalk｜成真咖啡5款推薦飲料",
+    "url": "https://www.girlstalk.cc/article/75087"
+   },
+   {
+    "label": "旅人桑妮｜成真咖啡杜鵑實喝",
+    "url": "https://travelersunny.com/cometrue-coffee/"
+   }
+  ]
+ },
+ "hanlinchazhan": {
+  "item": "國宴珍奶；原創珍珠奶茶選熊貓珍珠",
+  "how": "國宴珍奶甜度不能調、週末限量建議提早；原創珍奶選黑白雙珠熊貓珍珠，半糖以上",
+  "reason": "人氣茶飲前段，國宴珍奶以斯里蘭卡紅茶加鮮奶，熊貓珍奶黑白雙珠口感多層次。",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "LadyLook｜翰林茶棧飲料推薦7款",
+    "url": "https://ladylook.com.tw/best/food-best/pM0LPxEFvm5i8WGt"
+   },
+   {
+    "label": "三立新聞網｜國宴珍奶販售資訊",
+    "url": "https://www.setn.com/news/1099476"
+   },
+   {
+    "label": "Mys旅人誌｜翰林外帶必喝Top 5",
+    "url": "https://sekainomys.com/hanlin/"
+   }
+  ]
+ },
+ "qiusenchashi": {
+  "item": "重乳白玉璽；堅果鮮奶綠",
+  "how": "重乳白玉璽固定微糖、固定去冰、不可加料，先喝奶蓋再喝鮮奶茶最後攪拌，每日限量提早；堅果鮮奶綠無糖、冰量固定",
+  "reason": "兩邊都將兩者列必喝前段，冠軍奶蓋、鮮奶、黃豆粉鹹甜層次，糖冰與喝法有實喝來源支持。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "食尚玩家｜丘森茶室必喝",
+    "url": "https://supertaste.tvbs.com.tw/food/356916"
+   },
+   {
+    "label": "琪樂無窮｜丘森茶室推薦與糖冰喝法",
+    "url": "https://kikifunlife.com/chosen-tea/"
+   }
+  ]
+ },
+ "starbucks": {
+  "item": "那堤；醇濃抹茶那堤",
+  "how": "冰那堤可點去冰補滿牛奶（可能加價依門市）；醇濃抹茶那堤無糖，怕微苦點半糖，不含咖啡但抹茶含咖啡因",
+  "reason": "兩邊定位一致：第一次喝咖啡點那堤最穩，不喝咖啡點醇濃抹茶那堤。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "Beauty美人圈｜星巴克必喝Top 10與推薦喝法",
+    "url": "https://www.beauty321.com/post/66371"
+   },
+   {
+    "label": "Mys旅人誌｜星巴克台灣必喝推薦",
+    "url": "https://sekainomys.com/starbucks_coffee/"
+   }
+  ]
+ },
+ "hanlinchaguan": {
+  "item": "原創熊貓珍奶／熊貓鮮奶茶",
+  "how": "選熊貓珍珠，半糖以上；可優先試熱飲，茶香與乳韻更明顯",
+  "reason": "官方招牌加兩個外部來源一致推薦黑白雙珠，黑珠 Q 潤、白珠清彈。",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "翰林官方｜原創珍奶與熊貓珍奶介紹",
+    "url": "http://www.hanlin-tea.com.tw/Meal/"
+   },
+   {
+    "label": "NOWnews｜翰林茶館必點Top 3",
+    "url": "https://www.nownews.com/news/6470027"
+   },
+   {
+    "label": "Mys旅人誌｜翰林茶館必喝Top 5",
+    "url": "https://sekainomys.com/hanlin/"
+   }
+  ]
+ },
+ "chayatohui": {
+  "checkedAt": "2026-12-31",
+  "how": "半糖、微冰，可加珍珠",
+  "item": "觀音拿鐵",
+  "reason": "炭燒鐵觀音加鮮奶，茶感濃、尾韻回甘，兩來源都列必喝第一且點法一致",
+  "sources": [
+   {
+    "label": "BEAUTY美人圈茶湯會必喝Top10",
+    "url": "https://www.beauty321.com/post/67489"
+   },
+   {
+    "label": "UpToGo茶湯會必喝清單",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e9%a3%b2%e6%96%99/%e8%8c%b6%e6%b9%af%e6%9c%83%e4%bb%80%e9%ba%bc%e8%8c%b6%e5%a5%bd%e5%96%9d%ef%bc%9f/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "chun": {
+  "checkedAt": "2026-12-31",
+  "how": "微糖、少冰；另有半糖說法，配料有甜怕甜選微糖，配料需另加價",
+  "item": "伯爵奶茶（加珍珠、仙草凍、布丁）",
+  "reason": "佛手柑伯爵茶香配三種配料，咀嚼感豐富，是鮮茶道討論度最高的招牌點法",
+  "sources": [
+   {
+    "label": "Mys旅人誌鮮茶道推薦",
+    "url": "https://sekainomys.com/presotea/"
+   },
+   {
+    "label": "日常有解鮮茶道推薦",
+    "url": "https://tyaward.com.tw/%e7%be%8e%e9%a3%9f/%e9%ae%ae%e8%8c%b6%e9%81%93%e6%8e%a8%e8%96%a6%e4%bb%80%e9%ba%bc%e9%a3%b2%e6%96%99/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "dayuanzi": {
+  "checkedAt": "2026-12-31",
+  "how": "全糖、少冰",
+  "item": "柚美粒",
+  "reason": "紅寶石葡萄柚加蘆薈果粒，清甜爽口；大苑子全糖約為他家半糖，兩來源都建議全糖",
+  "sources": [
+   {
+    "label": "PopDaily波波黛莉大苑子推薦",
+    "url": "https://www.popdaily.com.tw/food/983885"
+   },
+   {
+    "label": "連續365天喝飲料推薦實喝",
+    "url": "https://365dailydrinks.com/dayungs/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "jiyuan": {
+  "checkedAt": "2026-12-31",
+  "how": "微糖、微冰；怕甜可改一分糖",
+  "item": "水蜜桃青烏龍（水蜜桃青韻茶王）",
+  "reason": "杉林溪茶王加水蜜桃果肉與貴妃烏龍茶凍，果香茶香兼具，食尚玩家與WalkerLand點法一致",
+  "sources": [
+   {
+    "label": "食尚玩家季緣必喝Top8",
+    "url": "https://supertaste.tvbs.com.tw/food/358475"
+   },
+   {
+    "label": "WalkerLand窩客島水蜜桃飲料清單",
+    "url": "https://www.walkerland.com.tw/subject/view/424728"
+   }
+  ],
+  "strength": "strong"
+ },
+ "lurenkafei": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先點熱的，糖冰照店家預設；來源未一致說明糖冰調整",
+  "item": "楊桃拿鐵",
+  "reason": "路人咖啡少見的招牌特調，楊桃酸鹹與咖啡奶味結合，多篇報導都點名必喝",
+  "sources": [
+   {
+    "label": "走在採訪的路上路人咖啡2號店",
+    "url": "https://ailsa.tw/ruhcafeno-2/"
+   },
+   {
+    "label": "WalkerLand窩客島路人咖啡2號店",
+    "url": "https://www.walkerland.com.tw/subject/view/393836"
+   }
+  ],
+  "strength": "medium"
+ },
+ "mateas": {
+  "checkedAt": "2026-12-31",
+  "how": "三分糖、微冰，可加白玉珍珠",
+  "item": "盧哈娜鮮奶茶",
+  "reason": "斯里蘭卡紅茶帶焦糖尾韻，奶味濃但不蓋茶香，兩篇實喝文都以三分糖微冰推薦，官網仍列為推薦飲品",
+  "sources": [
+   {
+    "label": "Mateas官網推薦飲品",
+    "url": "https://www.mateas.com.tw/products/"
+   },
+   {
+    "label": "連續365天喝飲料推薦實喝",
+    "url": "https://365dailydrinks.com/mateas/"
+   },
+   {
+    "label": "帶著心去旅行實喝",
+    "url": "https://kenji.life/mateas/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "sleep5": {
+  "checkedAt": "2026-12-31",
+  "how": "微糖；冰量說法不一，一說去冰保奶蓋層次、一說微冰，先就口喝奶蓋不攪拌",
+  "item": "棉被午茉綠",
+  "reason": "招牌厚奶蓋配茉香綠茶，鹹甜奶蓋與清爽茶底是品牌代表作，兩來源都列第一",
+  "sources": [
+   {
+    "label": "Mys旅人誌再睡5分鐘推薦",
+    "url": "https://sekainomys.com/nap-tea/"
+   },
+   {
+    "label": "袋鼠金融再睡5分鐘菜單推薦",
+    "url": "https://roo.cash/blog/nap-tea-menu/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "tenren": {
+  "checkedAt": "2026-12-31",
+  "how": "無糖、去冰；另有少冰說法，冰量依個人喜好",
+  "item": "913茶王",
+  "reason": "高山烏龍加粉光參，回甘不苦澀，是天仁茗茶最具代表性的一杯，兩來源都建議無糖",
+  "sources": [
+   {
+    "label": "CubeLV天仁茗茶菜單推薦",
+    "url": "https://cubelv.com/share/181e924ebdc8a538d30ffbd3"
+   },
+   {
+    "label": "UpToGo天仁茗茶必點清單",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e9%a3%b2%e6%96%99/%e5%a4%a9%e4%bb%81%e8%8c%97%e8%8c%b6%e6%8e%a8%e8%96%a6%e5%96%9d%e4%bb%80%e9%ba%bc%ef%bc%9f/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "ug": {
+  "checkedAt": "2026-12-31",
+  "how": "無糖、微冰；怕茶澀者另有推薦一分糖，說法不一",
+  "item": "三窨十五茉（研選純茶）",
+  "reason": "招牌純茶，三窨工法帶茉莉花香，兩家媒體都列必喝第一並建議無糖微冰",
+  "sources": [
+   {
+    "label": "BEAUTY美人圈UG必喝Top10",
+    "url": "https://www.beauty321.com/post/70687"
+   },
+   {
+    "label": "PopDaily波波黛莉UG必喝TOP5",
+    "url": "https://www.popdaily.com.tw/food/1520906"
+   }
+  ],
+  "strength": "strong"
+ },
+ "yantaizhu": {
+  "checkedAt": "2026-12-31",
+  "how": "無糖至微糖、微冰，任選三種配料；配料本身有甜，怕甜選無糖",
+  "item": "三盛濃韻厚乳（舊名三喜厚奶茶）",
+  "reason": "熱賣第一的厚奶茶，可一次選三種配料；2026年已改新品名，點餐時新舊名都可對照",
+  "sources": [
+   {
+    "label": "BALIMAN情報局顏太煮菜單新舊品名對照",
+    "url": "https://baliman.tw/blog/post/super-milk-tea-menu"
+   },
+   {
+    "label": "食尚玩家顏太煮推薦",
+    "url": "https://supertaste.tvbs.com.tw/food/354500"
+   }
+  ],
+  "strength": "medium"
+ },
+ "jiuyang": {
+  "checkedAt": "2026-12-31",
+  "how": "加珍珠時不喜甜可點無糖；不加珍珠可點三分糖",
+  "item": "濃醒赤烏龍珍珠鮮奶茶",
+  "reason": "兩篇實訪都把濃醒列為招牌，烏龍茶香明顯、奶香與茶香融合順口，珍珠本身帶甜所以甜度宜降低。",
+  "sources": [
+   {
+    "label": "怪獸的E視野實訪",
+    "url": "https://monsteresee.com/jiuyang/"
+   },
+   {
+    "label": "吹著魔笛的浮士德實訪",
+    "url": "https://www.qbnews.tw/nineyang/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "kafeinong": {
+  "checkedAt": "2026-12-31",
+  "how": "官方菜單標示為春季限定，先確認當季供應；份量足，建議與同行者分食",
+  "item": "草莓冰淇淋鬆餅",
+  "reason": "官方菜單列有鮮切草莓、草莓果泥、奶油卡士達與冰淇淋的組合，實訪者也常點此口味並喜歡外酥內軟、酸甜的口感。",
+  "sources": [
+   {
+    "label": "咖啡弄官方菜單",
+    "url": "https://www.coffeealley.com.tw/menu/"
+   },
+   {
+    "label": "FanFan美好生活實訪",
+    "url": "https://fanfan.com.tw/coffeealley/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "kenangan": {
+  "checkedAt": "2026-12-31",
+  "how": "可先點熱飲，並選微糖或減糖",
+  "item": "棕櫚糖拿鐵（凱娜克拿鐵）",
+  "reason": "兩家媒體都稱它為招牌，天然棕櫚糖帶焦糖與堅果香，記者試喝認為香氣足、熱喝療癒，台灣版另有微糖與減糖選擇。",
+  "sources": [
+   {
+    "label": "食尚玩家試喝",
+    "url": "https://supertaste.tvbs.com.tw/food/359184"
+   },
+   {
+    "label": "鏡週刊報導",
+    "url": "https://www.mirrormedia.mg/story/20260423food002"
+   }
+  ],
+  "strength": "strong"
+ },
+ "liushengchayuan": {
+  "checkedAt": "2026-12-31",
+  "how": "現點現做需等候，趁熱搭配附的珍珠吃，份量適合1至2人分食",
+  "item": "炙燒焦糖舒芙蕾",
+  "reason": "兩篇實訪分別稱它為店內招牌與超人氣品項，脆焦糖、鬆軟舒芙蕾與Q彈珍珠形成多層次口感。",
+  "sources": [
+   {
+    "label": "微笑的眼實訪",
+    "url": "https://smile-eye.net/blog/post/213"
+   },
+   {
+    "label": "Mandy's美食筆記實訪",
+    "url": "https://mandynotes.tw/liushengtea-2/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "longoo": {
+  "checkedAt": "2026-12-31",
+  "how": "可加茶凍，也可加鮮奶",
+  "item": "白桃清香烏龍",
+  "reason": "多篇報導都把白桃清香烏龍列為招牌或必喝，白桃果香與清雅茶韻交織，官方推薦喝法為加茶凍。",
+  "sources": [
+   {
+    "label": "女人我最大報導",
+    "url": "https://woman.tvbs.com.tw/lifestyle/60499"
+   },
+   {
+    "label": "萍子實訪整理",
+    "url": "https://upssmile.com/260911/longoo-tea-lab"
+   }
+  ],
+  "strength": "strong"
+ },
+ "mikeba": {
+  "checkedAt": "2026-12-31",
+  "how": "使用義美無乳糖鮮奶，甜度可點無糖至一分糖",
+  "item": "黃金蕎麥拿鐵",
+  "reason": "推薦文把黃金蕎麥拿鐵列入咪可吧必喝並指出穀物堅果香，外送平台顧客評論也稱蕎麥拿鐵超好喝、建議無糖至一分糖。",
+  "sources": [
+   {
+    "label": "咪可吧金華店推薦文",
+    "url": "https://www.gliserland.com/threads-%e7%88%86%e6%ac%be%ef%bc%81%e5%92%aa%e5%8f%af%e5%90%a7-%e9%87%91%e8%8f%af%e5%ba%97-%e6%96%b0%e9%96%8b%e5%b9%95-%e5%85%8d%e8%b2%bb%e9%80%81%e4%bd%a0%e5%96%9d%ef%bc%81%e5%92%aa%e5%8f%af%e5%90%a7/"
+   },
+   {
+    "label": "foodpanda咪可吧富農店",
+    "url": "https://www.foodpanda.com.tw/restaurant/lb6x/mi-ke-ba-dong-qu-fu-nong-dian"
+   }
+  ],
+  "strength": "medium"
+ },
+ "mufang": {
+  "checkedAt": "2026-12-31",
+  "how": "可選鮮乳坊桂芳鮮奶並加布丁",
+  "item": "蕎麥拿鐵",
+  "reason": "一篇實訪稱蕎麥香與清爽奶香融合得恰到好處，另一處顧客評論也推薦蕎麥拿鐵給喜歡拿鐵的人；但也有評論覺得偏水，故列中等強度。",
+  "sources": [
+   {
+    "label": "學習家Manor實訪",
+    "url": "https://learnermanor.pixnet.net/blog/posts/16180301231"
+   },
+   {
+    "label": "FooTinder顧客評論",
+    "url": "https://blog.footinder.app/%e5%8f%b0%e5%8c%97%e5%b8%82%e4%b8%ad%e5%b1%b1%e5%8d%80-2/64c303d271b10768134b27ef/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "seven": {
+  "checkedAt": "2026-12-31",
+  "how": "怕甜可點無糖；想喝到較明顯甜味可點半糖少冰",
+  "item": "七盞紅萃",
+  "reason": "兩篇推薦都把七盞紅萃列為招牌或第一次必點，帶蘋果等果香、不苦澀，並曾獲2022年iTQi風味大獎。",
+  "sources": [
+   {
+    "label": "療癒系希亞筆記",
+    "url": "https://vocus.cc/article/6a4c8a1afd89780001626a59"
+   },
+   {
+    "label": "Mys旅人誌推薦",
+    "url": "https://sekainomys.com/7tea/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "shichajiang": {
+  "checkedAt": "2026-12-31",
+  "how": "點微糖或無糖，可再加抹茶凍或焙茶凍",
+  "item": "麒麟青茶豆乳奶蓋",
+  "reason": "兩篇實訪都推薦這杯，其中一篇稱它為最熱銷的兩大豆乳奶蓋招牌之一，清爽青茶配豆香奶蓋不厚重。",
+  "sources": [
+   {
+    "label": "美食好芃友實訪",
+    "url": "https://angelala.tw/tea-sommeier-kh/"
+   },
+   {
+    "label": "鯊魚大口咬實訪",
+    "url": "https://bigsharkgogogo.tw/teasommelier/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "mucha": {
+  "item": "黑醇奶",
+  "how": "加一份Q米",
+  "reason": "兩家食記都推手炒柴燒黑糖加初鹿鮮奶的黑醇奶，並都搭配帶脆度咀嚼感的Q米",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "虎麗笑嗨嗨",
+    "url": "https://hoolee.tw/mu-cha/"
+   },
+   {
+    "label": "高雄美食底對",
+    "url": "https://foodwhere.net/muchatea/"
+   }
+  ]
+ },
+ "huahuohecha": {
+  "item": "金魚花火玉露",
+  "how": "一至三分糖、少冰",
+  "reason": "兩家媒體都列為人氣必喝，日本綠茶配草莓、檸檬與薄荷且吃得到草莓果肉；甜度建議略有差異，但都指向低糖少冰",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "女人我最大",
+    "url": "https://woman.tvbs.com.tw/lifestyle/64869"
+   },
+   {
+    "label": "BEAUTY美人圈",
+    "url": "https://www.beauty321.com/post/72606"
+   }
+  ]
+ },
+ "mumuning": {
+  "item": "暴打檸檬慕慕紅",
+  "how": "正常糖、少冰、加酸",
+  "reason": "外送菜單列為招牌暴打檸檬並給出黃金比例；媒體報導也指出三種紅茶鍋煮的香港拉茶是店內人氣招牌",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "foodpanda慕慕檸菜單",
+    "url": "https://www.foodpanda.com.tw/restaurant/h8qh/mu-mu-ning-momore-lemon-tai-bei-long-jiang-dian"
+   },
+   {
+    "label": "風傳媒",
+    "url": "https://www.storm.mg/article/5153853"
+   }
+  ]
+ },
+ "longjiao": {
+  "item": "春燦桂花",
+  "how": "微糖、微冰",
+  "reason": "媒體票選列為必喝第一名，龍角店員在Dcard也給出相同甜度冰塊，強調是桂花花瓣薰香四季春而非桂花釀",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "BEAUTY美人圈",
+    "url": "https://www.beauty321.com/post/69455"
+   },
+   {
+    "label": "Dcard龍角店員推薦",
+    "url": "https://www.dcard.tw/f/food/p/261745181/b/2"
+   }
+  ]
+ },
+ "chatime": {
+  "item": "太極1號（太極厚茶拿鐵）",
+  "how": "無糖",
+  "reason": "食記推薦無糖以突顯厚奶、紅茶、黑珍珠與蒟蒻晶球；媒體必點清單稱其為銷售第一名",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "Nash，神之領域",
+    "url": "https://nash.tw/chatime/"
+   },
+   {
+    "label": "GIRLSTALK",
+    "url": "https://www.girlstalk.cc/article/74935"
+   }
+  ]
+ },
+ "tsujiri": {
+  "item": "辻利拿鐵",
+  "how": "冷飲或熱飲",
+  "reason": "辻利人氣排行榜冠軍，現刷抹茶配濃醇牛奶；另一媒體也推經典抹茶拿鐵，官方菜單確認冷熱皆可",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "WalkerLand窩客島",
+    "url": "https://today.line.me/tw/v3/article/3NWeaNM"
+   },
+   {
+    "label": "COOLSIS",
+    "url": "https://coolsis.cool-style.com.tw/life-style/food/43031"
+   },
+   {
+    "label": "辻利茶舖官方菜單",
+    "url": "https://tsujiri.com.tw/menu"
+   }
+  ]
+ },
+ "yusizang": {
+  "item": "燄燒布蕾黑龍奶",
+  "how": "三分糖",
+  "reason": "兩篇食記都稱其為紐約珍奶節冠軍招牌，珍珠配炙燒布蕾；其中一篇實喝三分糖仍濃郁",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "東蛙池塘",
+    "url": "https://dongwa.tw/cozytealoft-taipeidome/"
+   },
+   {
+    "label": "阿賴與莎莎",
+    "url": "https://rlaidiary.com/cozy-tea-zhongzheng/"
+   }
+  ]
+ },
+ "ailingcha": {
+  "item": "百年茶姬・普洱鹹奶茶",
+  "how": "五分甜",
+  "reason": "食記推薦初訪首嚐，普洱配海洋深層鹽與小農鮮乳；Dcard實喝五分糖，甜鹹交錯並帶可可香氣",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "化為六月息",
+    "url": "https://pa701009.blogspot.com/2025/10/iling-tea-making-workshop.html"
+   },
+   {
+    "label": "Dcard美食板",
+    "url": "https://www.dcard.tw/f/food/p/260298279"
+   }
+  ]
+ },
+ "jiulongcheng": {
+  "item": "凍檸茶",
+  "how": "甜度固定、不建議去冰",
+  "reason": "食記稱其為招牌且賣最好的必喝品項，新鮮檸檬加檸檬原汁配紅茶；外送菜單也列為精選與人氣品項並註明固定甜度",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "承錠旅行日記",
+    "url": "https://chungdiary.com/taiywannightmarket-2/"
+   },
+   {
+    "label": "Uber Eats陳記九龍城香港茶菜單",
+    "url": "https://www.ubereats.com/tw/store/%E9%99%B3%E8%A8%98%E4%B9%9D%E9%BE%8D%E5%9F%8E%E9%A6%99%E6%B8%AF%E8%8C%B6-%E6%96%87%E5%B1%B1%E6%99%AF%E7%BE%8E%E5%BA%97/bRhR_u86SvqWodCrXnKVKg"
+   }
+  ]
+ },
+ "mcd": {
+  "item": "大麥克",
+  "how": "點超值全餐A經典配餐，附中薯與飲料；想吃更飽可把中薯升級大薯，飲料選可樂",
+  "reason": "推薦清單列為必點，雙層牛肉配生菜、起司、酸黃瓜與大麥克醬，是第一次點牛肉堡的穩妥選擇",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "Mys旅人誌麥當勞必點推薦",
+    "url": "https://sekainomys.com/mcdonalds/"
+   },
+   {
+    "label": "BALIMAN麥當勞菜單與配餐整理",
+    "url": "https://baliman.tw/blog/post/mcdonalds-menu"
+   }
+  ]
+ },
+ "pizzahut": {
+  "item": "和風章魚燒披薩",
+  "how": "餅皮選芝心；多人吃可用外帶買大送大，另一顆可搭超級總匯，實際檔期以官網公告為準",
+  "reason": "兩份必點整理都把和風章魚燒列入推薦口味，芝心餅皮也被列為必點餅皮",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "台中美食阿新必勝客口味推薦",
+    "url": "https://shin.tw/pizzahut/"
+   },
+   {
+    "label": "蘋果樹旅遊玩樂誌必勝客必點",
+    "url": "https://appletrees.tw/blog/post/pizzahut"
+   }
+  ]
+ },
+ "fanqiecunhanbao": {
+  "item": "霸王鮮脆雞堡",
+  "how": "點速5速點套餐，附小杯紅茶與小份薯條",
+  "reason": "官網列為速點套餐，酥脆卡啦雞配田園醬、生菜與牛蕃茄；實吃心得也稱雞肉厚、外酥內嫩多汁",
+  "strength": "medium",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "蕃茄村官網速5套餐",
+    "url": "https://tomato-co.com.tw/meals/%e9%80%9f5-%e9%9c%b8%e7%8e%8b%e9%ae%ae%e8%84%86%e9%9b%9e%e5%a0%a1%e7%b4%85%e8%8c%b6%e5%b0%8f%e8%96%af%e6%a2%9d%e5%b0%8f/"
+   },
+   {
+    "label": "WalkerLand蕃茄村永和竹林店實吃",
+    "url": "https://www.walkerland.com.tw/article/view/382528"
+   }
+  ]
+ },
+ "mos": {
+  "item": "超級大麥海洋珍珠堡",
+  "how": "搭配摩斯紅茶，可請店員加檸檬片變成檸檬紅茶",
+  "reason": "兩份必點排行都列在前段，超級大麥米飯配鮮蝦、魷魚等海鮮天婦羅與特調海洋醬，鹹甜層次豐富",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "PopDaily摩斯必點推薦",
+    "url": "https://www.popdaily.com.tw/food/717320"
+   },
+   {
+    "label": "食尚玩家摩斯必點TOP10",
+    "url": "https://supertaste.tvbs.com.tw/food/353511"
+   }
+  ]
+ },
+ "kfc": {
+  "item": "原味蛋撻",
+  "how": "配咔啦雞腿堡一起點並趁熱吃；多人分享可買6入禮盒，外帶放涼可用小烤箱回烤",
+  "reason": "推薦清單列為第一名，酥皮配滑嫩蛋香內餡；另一整理也稱其為每回必加購的靈魂單品",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "Mys旅人誌肯德基必吃推薦",
+    "url": "https://sekainomys.com/kfc/"
+   },
+   {
+    "label": "拾選榜肯德基必點整理",
+    "url": "https://tenchoice.com/kfc-taiwan-brand-guide-and-ordering-tips/"
+   }
+  ]
+ },
+ "napolipisa": {
+  "item": "義式炸雞（辣味）",
+  "how": "外帶點6塊，再配一顆總匯大披薩多人分食；不吃辣可改原味炸雞或普羅旺斯烤雞",
+  "reason": "推薦文稱拿坡里被笑稱被披薩耽誤的炸雞店，辣味義式炸雞是其最愛；菜單推薦也把6塊炸雞列為披薩最佳搭配",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "PopDaily拿坡里推薦TOP6",
+    "url": "https://www.popdaily.com.tw/forum/food/1050382"
+   },
+   {
+    "label": "Mys旅人誌拿坡里必吃推薦",
+    "url": "https://sekainomys.com/napoli/"
+   }
+  ]
+ },
+ "jiguangxiangxiangj": {
+  "item": "香香炸雞",
+  "how": "一人點M份、辣度選小辣；兩到三人分食可直接點XL份",
+  "reason": "兩份整理都列為招牌第一名，數十種辛香料醃漬、現點現炸，再撒特製胡椒粉，外酥內嫩多汁",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "PopDaily繼光香香雞必點TOP8",
+    "url": "https://www.popdaily.com.tw/forum/food/1219107"
+   },
+   {
+    "label": "BALIMAN繼光香香雞菜單與必點",
+    "url": "https://baliman.tw/blog/post/jiguang-fried-chicken-menu"
+   }
+  ]
+ },
+ "21shijifengweiguan": {
+  "item": "21香草烤雞",
+  "how": "三到四人點全雞並請店員先剪好，配蜂蜜綠茶；兩人改點半雞",
+  "reason": "推薦清單列為第一名，整隻香草烤雞適合分食；新聞整理網友意見也顯示烤雞是最多人推薦的品項",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "Mys旅人誌21世紀必吃推薦",
+    "url": "https://sekainomys.com/21century/"
+   },
+   {
+    "label": "NOWnews21風味館網友推薦整理",
+    "url": "https://www.nownews.com/news/5824948"
+   }
+  ]
+ },
+ "dameilepisa": {
+  "item": "經典四喜披薩",
+  "how": "點大披薩手拍餅皮並選外帶，多數口味外帶有5折；其中含辣味的超級墨西哥口味，怕辣者先留意",
+  "reason": "兩份整理都推薦經典四喜，一張披薩同時吃到夏威夷、墨西哥、海鮮與豪華等四種風味，適合口味不一或有選擇障礙時分食",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "GOMAJI達美樂人氣口味攻略",
+    "url": "https://www.gomaji.com/blog/%E9%81%94%E7%BE%8E%E6%A8%82/"
+   },
+   {
+    "label": "BALIMAN達美樂菜單與必點",
+    "url": "https://baliman.tw/blog/post/dominos-menu"
+   }
+  ]
+ },
+ "dindon": {
+  "item": "呱呱包",
+  "how": "點明星呱呱餐，含呱呱包、雞腿、地瓜薯條與飲料；趁熱吃",
+  "reason": "兩邊都列為招牌必點，炸雞皮包香菇豬肉糯米飯，口感像台式油飯，別家速食少見",
+  "strength": "strong",
+  "checkedAt": "2026-12-31",
+  "sources": [
+   {
+    "label": "Mys旅人誌頂呱呱必點推薦",
+    "url": "https://sekainomys.com/tkt/"
+   },
+   {
+    "label": "食尚玩家｜頂呱呱呱呱包",
+    "url": "https://supertaste.tvbs.com.tw/food/362709"
+   }
+  ]
+ }
 }
