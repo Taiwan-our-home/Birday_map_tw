@@ -133,6 +133,7 @@
   })();
 
   var markersById = {};
+  var markerByPoint = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
 
   var pinLayer = L.markerClusterGroup({
     maxClusterRadius: 46,
@@ -228,6 +229,7 @@
     sheet.style.transform = '';
     if (sheetHandle) sheetHandle.setAttribute('aria-expanded', String(snap !== 'peek'));
     syncSheetPadding();
+    if (changed) updateMaxSavingsSoon(); // 抽屜段位改變可見範圍
     if (changed && !(opts && opts.silent)) track('sheet_snap', { snap: snap });
   }
   // 點按把手循環：half → full → half → peek → half …
@@ -415,6 +417,94 @@
       else listEl.scrollTop = top;
     }
     toast('已回到剛剛瀏覽的位置');
+  }
+
+  // ---------- 此區最省提示（Van 2026-12-31） ----------
+  // 地圖目前可見範圍內（尊重現行篩選）、約省估計最高的那筆。
+  // savings 是推估值（592/678 可估），無法估的不列入，文案明示估計。
+  var maxSavingsEl = document.getElementById('maxSavings');
+  var lastItems = [];
+  var maxSavingsBest = null;
+  var maxSavingsTimer = null;
+
+  function visibleBounds() {
+    if (!map.getBounds) return null;
+    var b = map.getBounds();
+    var south = b.getSouth();
+    if (isMobileSheet()) {
+      // 手機抽屜覆蓋地圖下方，被蓋住的範圍不算「此區」
+      var size = map.getSize();
+      var visibleBottom = size.y - sheetVisiblePx(sheetSnap());
+      if (visibleBottom <= 40) return null; // 抽屜全開，地圖不可見
+      if (map.containerPointToLatLng) {
+        south = map.containerPointToLatLng([size.x / 2, visibleBottom]).lat;
+      }
+    }
+    return { north: b.getNorth(), south: south, east: b.getEast(), west: b.getWest() };
+  }
+
+  function computeMaxSavings(items, bounds) {
+    var best = null;
+    items.forEach(function (item) {
+      var o = item.o;
+      if (!o.savings || !(o.savings.amount > 0)) return;
+      o.points.forEach(function (pt) {
+        var lat = pt.ll[0], lng = pt.ll[1];
+        if (lat < bounds.south || lat > bounds.north || lng < bounds.west || lng > bounds.east) return;
+        var d = hav(state.ref, { lat: lat, lng: lng });
+        if (!best || o.savings.amount > best.amount ||
+            (o.savings.amount === best.amount && d < best.d)) {
+          best = { offer: o, pt: pt, amount: o.savings.amount, d: d };
+        }
+      });
+    });
+    return best;
+  }
+
+  function updateMaxSavings() {
+    if (!maxSavingsEl) return;
+    var bounds = branchOnly ? null : visibleBounds();
+    maxSavingsBest = bounds ? computeMaxSavings(lastItems, bounds) : null;
+    if (!maxSavingsBest) { maxSavingsEl.hidden = true; return; }
+    maxSavingsEl.textContent = '此區最省：' + maxSavingsBest.offer.brand +
+      ' 約省 NT$' + maxSavingsBest.amount.toLocaleString('en-US') + '（估計）›';
+    maxSavingsEl.setAttribute('aria-label',
+      '此區最省：' + maxSavingsBest.offer.brand + '，約省新台幣 ' + maxSavingsBest.amount + ' 元，估計值，點按看這間店');
+    maxSavingsEl.hidden = false;
+  }
+  window.__bdayUpdateMaxSavings = updateMaxSavings; // 給自動化測試用
+
+  function updateMaxSavingsSoon() {
+    clearTimeout(maxSavingsTimer);
+    maxSavingsTimer = setTimeout(updateMaxSavings, 250);
+  }
+
+  // 點提示跳到該店（範圍內的那間分店，不是離參考點最近的那間）
+  function selectOfferAtPoint(offer, pt) {
+    track('max_savings_click', { brand: offer.id });
+    captureBack();
+    clearBranchZoom();
+    if (branchOnly) exitBranchMode();
+    state.sel = offer.id;
+    markCard();
+    if (history.replaceState) history.replaceState(null, '', '#' + offer.id);
+    var marker = (markerByPoint && markerByPoint.get(pt)) || markersById[offer.id];
+    var near = { pt: pt, d: hav(state.ref, { lat: pt.ll[0], lng: pt.ll[1] }) };
+    if (marker) showMarkerPopup(marker, near);
+    if (isMobileSheet() && sheetSnap() !== 'peek') {
+      setSnap('peek');
+      snapCycleIdx = SNAP_CYCLE.indexOf('peek');
+      setTimeout(function () {
+        centerOnPoint(pt.ll[0], pt.ll[1], Math.max(map.getZoom(), 16));
+        setTimeout(ensurePopupVisible, 120);
+      }, 340);
+    }
+  }
+
+  if (maxSavingsEl) {
+    maxSavingsEl.addEventListener('click', function () {
+      if (maxSavingsBest) selectOfferAtPoint(maxSavingsBest.offer, maxSavingsBest.pt);
+    });
   }
 
   function nearestFor(offer) {
@@ -662,6 +752,7 @@
           });
         })(item.o, pt);
         if (pt === item.near.pt) markersById[item.o.id] = m;
+        if (markerByPoint) markerByPoint.set(pt, m);
         batch.push(m);
       });
     });
@@ -707,6 +798,7 @@
     map.removeLayer(pinLayer);
     showAllBtn.hidden = false;
     updateBack();
+    updateMaxSavings();
   }
 
   // 回到顯示全部優惠：清掉分店圓點、把釘子加回地圖、藏起回復按鈕
@@ -719,6 +811,7 @@
     map.addLayer(pinLayer);
     showAllBtn.hidden = true;
     updateBack();
+    updateMaxSavings();
   }
 
   // 清掉點分店清單時暫時標上的釘子（換篩選／縣市／定位、開別的優惠、再點另一間分店時呼叫）
@@ -854,7 +947,9 @@
 
   function render() {
     var items = visibleOffers();
+    lastItems = items;
     drawPins(items);
+    updateMaxSavings();
     var withStores = items.filter(function (it) { return it.near; });
     var noStores = items.filter(function (it) { return !it.near; });
     var html = '';
@@ -1378,6 +1473,7 @@
     });
 
     map.on('moveend', function () {
+      updateMaxSavingsSoon(); // 程式跳轉後範圍也變了，提示跟著更新
       if (Date.now() < progUntil) return;
       browseView = { center: map.getCenter(), zoom: map.getZoom() };
       lastBrowseAt = Date.now();
