@@ -20,9 +20,44 @@
   "batch2": "2026-12-31 手搖咖啡剩餘+速食前10，新增38，尚無推薦2（山崎咖啡所、Bellissimo）",
   "batch3": "2026-12-31 速食剩16+麵食炸雞20+甜點前4，新增33，尚無推薦7（樂漢堡、二師兄肉羹、巧福PLUS、玉欣珍、放下麵子、八妹婆婆、多那之）",
   "batch4": "2026-12-31 甜點麵包下一40家查證，新增33，尚無推薦7（GODIVA、一之軒、Aunt Stella、聖娜、自己做、涼食帖、花比麵包坊）",
+  "batch5": "2026-12-31 甜點剩20+火鍋前20查證，新增36，尚無推薦4（蛋金固、甘單作DIY、転運棧、台北日常咖啡商行）",
   "expansion": "最終覆蓋全餐飲品牌，見 recommend-pilot-log.md 批次計畫",
   "pilot": "2026-12-31 手搖飲咖啡 20 家",
   "purpose": "推薦怎麼點：至少兩邊一致證據才收錄，未列出=尚無推薦"
+ },
+ "aguanhuoguo": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次來酸菜白肉與精選牛肉各一鍋；沙茶醬照店內配方加蒜酥、蒜泥、海鮮醬油調配沾肉，海鮮用海鮮醬油加蔥花、蒜泥、白醋",
+  "item": "阿官特製沙茶醬（配酸菜白肉鍋／精選牛肉鍋）",
+  "reason": "兩篇獨立食記都把特製沙茶醬列為招牌靈魂，沾什麼都好吃、不過油過鹹",
+  "sources": [
+   {
+    "label": "熱血台中：阿官火鍋漢口店酸菜白肉與特製沙茶醬",
+    "url": "https://taiwan17go.com/akuan/"
+   },
+   {
+    "label": "滿分的旅遊札記：阿官火鍋特製沙茶醬沾什麼都好吃",
+    "url": "https://fullfenblog.tw/hc-akuan/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "ailidangaoellyfami": {
+  "checkedAt": "2026-12-31",
+  "how": "整模蛋糕先選芋泥布丁，冰涼吃滑嫩；芋泥清淡甜度約七分，適合全家分食",
+  "item": "芋泥布丁蛋糕",
+  "reason": "食記稱芋泥布丁長年熱銷，另一篇列經典芋泥布丁為常態口味",
+  "sources": [
+   {
+    "label": "寗好生活艾立蛋糕食記",
+    "url": "https://ningl.tw/%e8%89%be%e7%ab%8b%e8%9b%8b%e7%b3%95elly-family%e3%80%822022%e6%af%8d%e8%a6%aa%e7%af%80%e8%9b%8b%e7%b3%95%e6%8e%a8%e8%96%a6%ef%bc%81%e6%b3%95%e5%bc%8f%e6%a0%97%e5%ad%90%e8%9b%8b%e7%b3%95%e3%80%82/"
+   },
+   {
+    "label": "小花艾立蛋糕父親節蛋糕食記",
+    "url": "https://3yboy.tw/fatherscake2023/"
+   }
+  ],
+  "strength": "medium"
  },
  "ailingcha": {
   "checkedAt": "2026-12-31",
@@ -78,6 +113,23 @@
    }
   ],
   "strength": "strong"
+ },
+ "beardpapa": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次點經典日式派皮加香草卡士達，盡快吃派皮酥脆內餡香濃不膩；限定口味依當期加點",
+  "item": "香草卡士達日式泡芙",
+  "reason": "食記稱香草日式泡芙香濃不膩吃得到香草籽，媒體稱香草卡士達最經典",
+  "sources": [
+   {
+    "label": "小品 beard papa's 食記",
+    "url": "https://www.pinblog.tw/2014/03/beard-papas.html"
+   },
+   {
+    "label": "食尚玩家 beard papa's 聯名整理",
+    "url": "https://supertaste.tvbs.com.tw/pack/347534"
+   }
+  ],
+  "strength": "medium"
  },
  "bencunhanshi": {
   "checkedAt": "2026-12-31",
@@ -240,6 +292,23 @@
   ],
   "strength": "strong"
  },
+ "chianye": {
+  "checkedAt": "2026-12-31",
+  "how": "不要只拿自助區肉片，直接到現切肉區點肉，優先板腱牛；可配麻辣湯底涮，另留胃給自助吧壽司、手捲與熟食",
+  "item": "現切肉區肉片（優先板腱牛）",
+  "reason": "近期食記強烈推薦現切肉區板腱牛，與自助區肉片等級差距明顯；另一篇確認現點現切肉片與日式壽司、手捲供應",
+  "sources": [
+   {
+    "label": "Chewing Brother：千葉火鍋現切肉區強烈推薦板腱牛",
+    "url": "https://chewingbrother.pixnet.net/blog/posts/962168381388242763"
+   },
+   {
+    "label": "蘇珊食旅：千葉火鍋三重店現點現切肉片與日式料理",
+    "url": "https://susanlives.com/2020-01-28-1805/"
+   }
+  ],
+  "strength": "medium"
+ },
  "chun": {
   "checkedAt": "2026-12-31",
   "how": "微糖、少冰；另有半糖說法，配料有甜怕甜選微糖，配料需另加價",
@@ -277,6 +346,23 @@
    }
   ],
   "strength": "medium"
+ },
+ "cremia": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先點原味配招牌貓舌餅乾甜筒；想同時吃奶香可可選原味巧克力雙拼",
+  "item": "CREMIA 原味北海道牛奶霜淇淋",
+  "reason": "兩來源一致原味最能吃出北海道奶香，貓舌餅乾甜筒是招牌",
+  "sources": [
+   {
+    "label": "Aesk：CREMIA 必吃口味推薦",
+    "url": "https://www.aesk.app/edit/article/cremia-%e5%a4%8f%e5%ad%a3%e6%96%b0%e5%8f%a3%e5%91%b3%e5%8c%97%e6%b5%b7%e9%81%93%e6%aa%b8%e6%aa%ac%e5%b7%b4%e6%96%af%e5%85%8b%e7%99%bb%e5%a0%b4%ef%bc%817-8-%e9%96%8b%e8%b3%a3%ef%bc%8c%e9%85%b8%e7%94%9c/"
+   },
+   {
+    "label": "DocentPro：CREMIA 評論彙整",
+    "url": "https://docentpro.com/places/cremia-hokkaido-ice-cream-taipei-main-station_NTg4MjEz"
+   }
+  ],
+  "strength": "strong"
  },
  "dameilepisa": {
   "checkedAt": "2026-12-31",
@@ -384,6 +470,23 @@
   ],
   "strength": "strong"
  },
+ "dingwang": {
+  "checkedAt": "2026-12-31",
+  "how": "點鴛鴦鍋一次吃兩種鍋底，麻辣邊續鴨血豆腐、酸菜邊續酸白菜；牛小排涮麻辣邊、豬肉與海鮮涮酸菜邊，再加老油條沾麻辣湯",
+  "item": "鴛鴦鍋：麻辣鍋＋酸菜白肉鍋",
+  "reason": "菜單整理指鴛鴦鍋為官方標註最受歡迎搭配；食記亦稱多數客人點鴛鴦、麻辣鴨血入味",
+  "sources": [
+   {
+    "label": "BALIMAN情報局：鼎王菜單與鴛鴦鍋必點推薦",
+    "url": "https://baliman.tw/blog/post/tripodking-menu"
+   },
+   {
+    "label": "美食好芃友：鼎王麻辣鍋鴛鴦鍋與麻辣鴨血豆腐",
+    "url": "https://angelala.tw/pot-king/"
+   }
+  ],
+  "strength": "strong"
+ },
  "donq": {
   "checkedAt": "2026-12-31",
   "how": "以100公克秤重計價，先各抓幾顆原味與巧克力小可頌；原味吃奶油與麵香、表面微甜酥脆，搭咖啡或茶當下午茶，回家可稍微回烤。",
@@ -417,6 +520,23 @@
    }
   ],
   "strength": "strong"
+ },
+ "dupain": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先買鹹口味酸種如黑胡椒煙燻起司或番茄蒜香；甜的再加巧克力或橙香蔓越莓核桃",
+  "item": "舊金山風酸種麵包（黑胡椒煙燻起司／番茄蒜香）",
+  "reason": "兩來源一致主打72小時發酵舊金山酸種並列出招牌口味",
+  "sources": [
+   {
+    "label": "ReadyGo：台北麵包店推薦 Du Pain",
+    "url": "https://imreadygo.com/en/253809/"
+   },
+   {
+    "label": "ETtoday 旅遊雲：多邦 Du Pain 酸種麵包",
+    "url": "https://travel.ettoday.net/column/news/%E8%90%8D%E5%AD%90"
+   }
+  ],
+  "strength": "medium"
  },
  "eightpercentice": {
   "checkedAt": "2026-12-31",
@@ -541,6 +661,23 @@
   ],
   "strength": "strong"
  },
+ "greedybeagle": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先買招牌長型棒棒泡芙或經典日式泡芙，現灌內餡趁酥脆吃；限定口味有供應再加買丹麥菠蘿",
+  "item": "灌餡棒棒泡芙／日式泡芙",
+  "reason": "兩來源一致主打酥脆外皮現灌內餡泡芙，以棒棒泡芙丹麥菠蘿聞名",
+  "sources": [
+   {
+    "label": "WalkerLand：貪吃狗甜點泡芙",
+    "url": "https://today.line.me/tw/v3/article/OpGr8wD"
+   },
+   {
+    "label": "食尚玩家：GreedyBeagle 貪吃狗甜點",
+    "url": "https://supertaste.tvbs.com.tw/travel/362970"
+   }
+  ],
+  "strength": "strong"
+ },
  "gui_ji": {
   "checkedAt": "2026-12-31",
   "how": "三分糖、微冰至少冰",
@@ -571,6 +708,40 @@
    {
     "label": "Jeremy以食為天：哈根達斯最喜愛口味排名第一名抹茶",
     "url": "https://jeremyfoodie.tw/%e7%be%8e%e9%a3%9f%e6%87%b6%e4%ba%ba%e5%8c%85-%e5%8f%b0%e5%8d%97%e5%b8%82-%e4%be%9b%e6%87%89%e5%93%88%e6%a0%b9%e9%81%94%e6%96%afhaagen-dazs%e5%86%b0%e6%b7%87%e6%b7%8b%e5%90%83%e5%88%b0%e9%a3%bd/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "habibiptisserie": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先選72%巧克力，再混搭百香果草莓、黑醋栗或萊姆羅勒；主打減糖適合怕太甜的人",
+  "item": "72% 巧克力馬卡龍",
+  "reason": "官方招牌五款列72%巧克力首位，媒體整理亦推薦並指出減糖",
+  "sources": [
+   {
+    "label": "HABIBI 官方招牌五款",
+    "url": "https://habibimacaron.com/en/blog/best-macarons-taipei"
+   },
+   {
+    "label": "uniopen 馬卡龍整理",
+    "url": "https://www.uniopen.com/news/hashtag/%E9%A6%AC%E5%8D%A1%E9%BE%8D"
+   }
+  ],
+  "strength": "strong"
+ },
+ "haidilaohuoguo": {
+  "checkedAt": "2026-12-31",
+  "how": "兩人點鴛鴦一辣一清；四人以上四宮格，留一格三鮮或番茄給不吃辣者；肉品多用半份點餐吃更多種類",
+  "item": "鴛鴦／四宮格鍋底：三鮮＋番茄＋麻辣",
+  "reason": "兩來源一致推三鮮清淡甘甜、番茄酸甜濃郁，配麻辣兼顧嗜辣者",
+  "sources": [
+   {
+    "label": "海底撈必點推薦實測",
+    "url": "https://foundfoodie.com/haidolao-whole-food-1/"
+   },
+   {
+    "label": "海底撈菜單與雙人點法",
+    "url": "https://baliman.tw/blog/post/haidilao-menu"
    }
   ],
   "strength": "medium"
@@ -685,6 +856,23 @@
    {
     "label": "饞寶又子｜黑沃咖啡實喝",
     "url": "https://bagaxn.com/hwcroasters/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "heniushuan": {
+  "checkedAt": "2026-12-31",
+  "how": "選含炙燒和牛壽司吃到飽的和牛套餐，和牛片入沸騰高湯翻涮約5秒、帶嫩粉紅起鍋先吃原味再沾醬；自助區取黑咖哩，壽司現做趁熱吃，飯後吃鯛魚燒",
+  "item": "和牛三吃：極上和牛涮煮＋炙燒和牛壽司＋極上和牛黑咖哩",
+  "reason": "食尚玩家與食記都以和牛三吃為主打，推薦涮煮、炙燒壽司與黑咖哩",
+  "sources": [
+   {
+    "label": "食尚玩家：和牛涮極上和牛涮煮、黑咖哩、炙燒壽司",
+    "url": "https://supertaste.tvbs.com.tw/hot/352871"
+   },
+   {
+    "label": "Aki's Life：和牛涮和牛三吃與358涮法",
+    "url": "https://akilife.tw/blog/post/taipei-wagyushabu/"
    }
   ],
   "strength": "strong"
@@ -825,6 +1013,44 @@
   ],
   "strength": "medium"
  },
+ "jingheguowu": {
+  "checkedAt": "2026-12-31",
+  "how": "個人鍋加價換濃醇奶香鍋，等卡比巴拉造型牛奶冰磚融化後涮肉片與蔬菜；同行可另一鍋選相撲味噌或青花椒換口味",
+  "item": "濃醇奶香鍋（卡比巴拉牛奶高湯磚）",
+  "reason": "兩篇不同分店食記都推薦奶香鍋，香濃醇厚、順口不膩，涮肉吸附乳香",
+  "sources": [
+   {
+    "label": "糖糖's 享食生活：井賀鍋物南屯店湯底推薦",
+    "url": "https://candylife.tw/jinghehotpot/"
+   },
+   {
+    "label": "凱琳娜微笑生活：井賀鍋物左營店濃郁奶香鍋",
+    "url": "https://carina.tw/jinghe-hotpot-zuoying/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "jitangdashu": {
+  "checkedAt": "2026-12-31",
+  "how": "入座先試飲湯頭；選白蘭地燉雞湯，湯滾後倒入附的白蘭地，想吃酒香的肉趁開鍋初期涮；主餐配雪花牛",
+  "item": "白蘭地燉雞湯＋雪花牛",
+  "reason": "三來源一致把白蘭地燉雞湯與雪花牛列必點，溫潤厚實帶淺酒香",
+  "sources": [
+   {
+    "label": "雞湯大叔誠品南西店實吃",
+    "url": "https://kaleido0102.pixnet.net/blog/posts/976080230805402255"
+   },
+   {
+    "label": "雞湯大叔遠百A13實吃",
+    "url": "https://vocus.cc/article/6b1aaa5bfd89780001af4f5e"
+   },
+   {
+    "label": "FunNow雞湯大叔誠品南西店必點",
+    "url": "https://www.myfunnow.com/en/branches/3385296937316"
+   }
+  ],
+  "strength": "strong"
+ },
  "jiulongcheng": {
   "checkedAt": "2026-12-31",
   "how": "甜度固定、不建議去冰",
@@ -897,6 +1123,40 @@
   ],
   "strength": "strong"
  },
+ "jsfoodies": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先點水果口味，搭配甜度不高的靜岡抹茶拿鐵或微甜綜合莓果氣泡飲；份量較大適合分食",
+  "item": "奇蹟的舒芙蕾鬆餅（水果口味）",
+  "reason": "兩篇食記都視奇蹟的舒芙蕾鬆餅為招牌，水果酸甜平衡奶香",
+  "sources": [
+   {
+    "label": "QQblog 台中三井食記",
+    "url": "https://qqblog.tw/blog/post/a190303"
+   },
+   {
+    "label": "輕旅行台中三井攻略",
+    "url": "https://travel.yam.com/article/112132"
+   }
+  ],
+  "strength": "medium"
+ },
+ "ju": {
+  "checkedAt": "2026-12-31",
+  "how": "加價換札幌熊起司牛奶湯，牛奶熊奶磚入鍋融化、現場削起司絲；涮翼板牛、海鮮與魚片，雙人可配頂級雙人海陸瀑布聚，另一鍋選激辛麻辣湯對照",
+  "item": "札幌熊起司牛奶湯",
+  "reason": "食尚玩家稱網路人氣必點、濃厚不膩；食記稱全家最愛、濃郁涮什麼都好吃",
+  "sources": [
+   {
+    "label": "食尚玩家：聚札幌熊起司牛奶湯鍋人氣必點",
+    "url": "https://supertaste.tvbs.com.tw/hot/356678"
+   },
+   {
+    "label": "卡夫卡愛旅行：聚日式鍋物札幌熊起司牛奶湯與海陸瀑布聚",
+    "url": "https://kafu.tw/giguo-yilan/"
+   }
+  ],
+  "strength": "strong"
+ },
  "kafeinong": {
   "checkedAt": "2026-12-31",
   "how": "官方菜單標示為春季限定，先確認當季供應；份量足，建議與同行者分食",
@@ -965,6 +1225,27 @@
   ],
   "strength": "strong"
  },
+ "kuangyiguo": {
+  "checkedAt": "2026-12-31",
+  "how": "先選功夫排骨酥鍋再配肉；高湯倒入先煨煮5至10分鐘讓排骨酥釋放鹹香，可加芋頭，最後下米粉做排骨酥米粉",
+  "item": "功夫排骨酥鍋",
+  "reason": "三來源一致稱鎮店之寶、第一次必點，鹹香清甜不沾醬就有味道",
+  "sources": [
+   {
+    "label": "狂一鍋高雄台鋁店實吃",
+    "url": "https://angelala.tw/twfondueretro/"
+   },
+   {
+    "label": "狂一鍋台式火鍋實吃",
+    "url": "https://ctrls5460.com/twfondueretro/"
+   },
+   {
+    "label": "狂一鍋台北西門町店實吃",
+    "url": "https://salihaha.com/fondueretro/"
+   }
+  ],
+  "strength": "strong"
+ },
  "kushengshicoldston": {
   "checkedAt": "2026-12-31",
   "how": "點經典組合小杯Like It，現拌後盡快吃完避免小麻糬變硬；脆餅另外加購。",
@@ -1029,6 +1310,27 @@
    {
     "label": "Pinkoi：La one 鹽之花菠蘿蛋黃酥禮盒",
     "url": "https://en.pinkoi.com/product/8RBiaNep"
+   }
+  ],
+  "strength": "medium"
+ },
+ "laoziguo": {
+  "checkedAt": "2026-12-31",
+  "how": "先選湯底與主餐，自助吧到製麵機現壓寬麵；湯滾後下麵約煮2分鐘，先取一份想吃再續",
+  "item": "現壓自製寬麵",
+  "reason": "三來源一致指出自製現壓麵條是招牌，寬麵Q彈最受好評；湯底無一致結論不指定",
+  "sources": [
+   {
+    "label": "Dcard荖子鍋PLUS基隆店",
+    "url": "https://www.dcard.tw/@amyangelica/post/262547490"
+   },
+   {
+    "label": "荖子鍋PLUS愛買南雅店實吃",
+    "url": "https://zoey-world.com/%e6%9d%bf%e6%a9%8b%e7%81%ab%e9%8d%8b%e6%8e%a8%e8%96%a6%ef%bd%9c%e8%8d%96%e5%ad%90%e9%8d%8bplus-%e6%84%9b%e8%b2%b7%e5%8d%97%e9%9b%85%e5%ba%97/"
+   },
+   {
+    "label": "荖子鍋Plus基隆店實吃",
+    "url": "https://scotish10.pixnet.net/blog/posts/977743967930417640"
    }
   ],
   "strength": "medium"
@@ -1156,6 +1458,23 @@
   ],
   "strength": "medium"
  },
+ "maccanti": {
+  "checkedAt": "2026-12-31",
+  "how": "先試吃，第一次點開心果單球杯裝；堅果香濃郁口感細膩，兩球避免再搭提拉米蘇",
+  "item": "開心果義式冰淇淋",
+  "reason": "食記稱開心果香濃爽口細膩，評論彙整指比提拉米蘇更出色",
+  "sources": [
+   {
+    "label": "蹦啾謝蘿莉 Maccanti 食記",
+    "url": "https://fairylolita.com/maccanti1984/"
+   },
+   {
+    "label": "Wanderlog 顧客評論彙整",
+    "url": "https://wanderlog.com/place/details/5088851"
+   }
+  ],
+  "strength": "strong"
+ },
  "maiweideng": {
   "checkedAt": "2026-12-31",
   "how": "直接點特餐，一份含美式鬆餅、散蛋與培根；適合假日慢慢吃，先確認套餐內容再決定是否加點。",
@@ -1186,6 +1505,23 @@
    {
     "label": "Uber Eats台大店精選商品",
     "url": "https://delivery.uber.com/tw/store/maryjane-pizza-%E7%91%AA%E8%8E%89%E7%8F%8D-%E5%8F%B0%E5%A4%A7%E5%BA%97/-kJoJa5NSt2CQ6clM7DSpw"
+   }
+  ],
+  "strength": "medium"
+ },
+ "mamijidanzai": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次除了原味可直接點巧克力，趁熱外脆內軟；微苦不膩配無糖茶或港式奶茶",
+  "item": "媽咪巧克力雞蛋仔",
+  "reason": "官方簡介列巧克力雞蛋仔為創新代表，食評稱微苦不太甜外脆內軟",
+  "sources": [
+   {
+    "label": "媽咪雞蛋仔台灣官方帳號",
+    "url": "https://www.instagram.com/mammypancaketaiwan"
+   },
+   {
+    "label": "OpenRice 媽咪雞蛋仔食評",
+    "url": "https://jp.openrice.com/zh/hongkong/review/creative-egg-waffles-e4446597"
    }
   ],
   "strength": "medium"
@@ -1296,6 +1632,61 @@
   ],
   "strength": "medium"
  },
+ "mingxingxidiankafe": {
+  "checkedAt": "2026-12-31",
+  "how": "內用先點俄羅斯軟糖配俄羅斯紅茶或咖啡；多人改點點心盤，一樓也可買整包帶走",
+  "item": "俄羅斯軟糖",
+  "reason": "兩篇食記都列必吃幾乎每桌必點，軟Q包核桃帶杏仁香",
+  "sources": [
+   {
+    "label": "你今天微笑了嗎：明星咖啡館",
+    "url": "https://smilevivi.com/%E6%98%8E%E6%98%9F%E5%92%96%E5%95%A1%E9%A4%A8/"
+   },
+   {
+    "label": "莎莉哈小姐：明星咖啡館必吃俄羅斯軟糖",
+    "url": "https://salihaha.com/%e5%8f%b0%e5%8c%97%e8%bb%8a%e7%ab%99-%e8%a5%bf%e9%96%80%e7%94%ba%e4%b8%8d%e9%99%90%e6%99%82%e9%a4%90%e5%bb%b3%e6%8e%a8%e8%96%a6%e6%98%8e%e6%98%9f%e5%92%96%e5%95%a1%e9%a4%a8%e8%bf%9170%e5%80%8b/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "mofanbeiguo": {
+  "checkedAt": "2026-12-31",
+  "how": "先看當月口味，第一次選有推薦標誌的野生藍莓，再搭鹹口味如剝皮辣椒；數量有限建議預約",
+  "item": "紐約風有咬勁貝果（野生藍莓）",
+  "reason": "網友推薦模範貝果，食記實吃標示野生藍莓為推薦口味",
+  "sources": [
+   {
+    "label": "霸子食樂拼圖：模範貝果",
+    "url": "https://buuz.tw/mofanbagels/"
+   },
+   {
+    "label": "飛天璇的口袋：台中貝果彙整",
+    "url": "https://flyblog.cc/tag/%e5%8f%b0%e4%b8%ad%e8%b2%9d%e6%9e%9c/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "momoparadise": {
+  "checkedAt": "2026-12-31",
+  "how": "選鴛鴦鍋：一邊招牌壽喜燒、一邊清爽涮涮鍋；牛肉壽喜燒涮熟沾打散蛋液，可加七味粉，湯太濃用桌邊醬油與水調整",
+  "item": "壽喜燒＋涮涮鍋鴛鴦鍋，涮牛肉沾蛋液",
+  "reason": "三來源一致：壽喜燒初訪必點，鹹甜配牛肉蛋液絕配；涮涮鍋清甜避免太膩",
+  "sources": [
+   {
+    "label": "MO-MO-PARADISE中壢大江牧場介紹",
+    "url": "https://dongwa.tw/metrowalk-xmas/"
+   },
+   {
+    "label": "MO-MO-PARADISE大江店實吃",
+    "url": "https://qpjj.tw/metrowalk2026/"
+   },
+   {
+    "label": "食尚玩家Mo-Mo-Paradise壽喜燒",
+    "url": "https://supertaste.tvbs.com.tw/food/328012"
+   }
+  ],
+  "strength": "medium"
+ },
  "mos": {
   "checkedAt": "2026-12-31",
   "how": "搭配摩斯紅茶，可請店員加檸檬片變成檸檬紅茶",
@@ -1397,6 +1788,23 @@
    }
   ],
   "strength": "strong"
+ },
+ "paindekai": {
+  "checkedAt": "2026-12-31",
+  "how": "先買可麗露試招牌口感，外殼酥脆內裡柔軟；有威士忌口味優先選它",
+  "item": "可麗露（威士忌口味）",
+  "reason": "美食整理列可麗露首推，顧客評論推薦威士忌可麗露焦糖酒香",
+  "sources": [
+   {
+    "label": "Wanderlog 顧客評論彙整",
+    "url": "https://wanderlog.com/place/details/2677242/pain-de-kai"
+   },
+   {
+    "label": "宜蘭必吃美食整理",
+    "url": "https://bjsmile.tw/foody/"
+   }
+  ],
+  "strength": "medium"
  },
  "paul": {
   "checkedAt": "2026-12-31",
@@ -1504,6 +1912,23 @@
   ],
   "strength": "medium"
  },
+ "qiandourishishuans": {
+  "checkedAt": "2026-12-31",
+  "how": "先選免費的經典日式昆布湯底，再選主鍋肉品並指定B餐；同價下B餐小菜盤配8盎司肉盤，想多吃菜才選A餐大菜盤配5盎司肉盤",
+  "item": "經典日式昆布湯底＋B餐（肉多）主鍋",
+  "reason": "兩來源一致指出昆布柴魚高湯是招牌、清甜百搭；B餐同價多3盎司肉",
+  "sources": [
+   {
+    "label": "錢都菜單與A/B餐攻略",
+    "url": "https://wfcyfadianjizu.com/caidan/chiando-menu/"
+   },
+   {
+    "label": "錢都菜單與點餐祕訣",
+    "url": "https://uptogo.com.tw/%e8%b2%a1%e7%b6%93/%e5%80%8b%e4%ba%ba%e7%90%86%e8%b2%b1/%e9%8c%a2%e9%83%bd%e4%b8%80%e9%8d%8b%e5%a4%9a%e5%b0%91%e9%8c%a2%ef%bc%9f/"
+   }
+  ],
+  "strength": "medium"
+ },
  "qiaocunzhaji": {
   "checkedAt": "2026-12-31",
   "how": "一人點熟成蜂蜜無骨腿肉個人餐；多人點蜂蜜口味半雞或全雞，搭配醃蘿蔔解膩。",
@@ -1575,6 +2000,23 @@
    }
   ],
   "strength": "strong"
+ },
+ "ruduoduo": {
+  "checkedAt": "2026-12-31",
+  "how": "一人一鍋選爆炒招牌石頭湯，看店員桌邊爆香再加高湯；喜歡麻辣改爆炒川府麻辣湯配鴨血豆腐老油條",
+  "item": "爆炒招牌石頭湯（附活力梅花豬或無骨鮮雞腿）",
+  "reason": "兩來源一致稱爆炒系列必點，招牌石頭湯人氣王，香氣足涮肉海鮮都搭",
+  "sources": [
+   {
+    "label": "肉多多淡水中正店實吃",
+    "url": "https://hanblog.tw/rododohotpot-tamsui/"
+   },
+   {
+    "label": "肉多多淡水中正店石頭湯介紹",
+    "url": "https://mypaper.pchome.com.tw:443/o4myo/post/1382007206"
+   }
+  ],
+  "strength": "medium"
  },
  "sanchuang": {
   "checkedAt": "2026-12-31",
@@ -1665,6 +2107,23 @@
   ],
   "strength": "strong"
  },
+ "shanguowu": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先從經典原味可麗露入手，外脆內軟帶蘭姆酒香；送禮再挑綜合禮盒，含酒品項先確認食用者適合",
+  "item": "經典原味可麗露",
+  "reason": "食記介紹原味可麗露外脆內軟蘭姆酒香，官方門市頁列可麗露為常態品項",
+  "sources": [
+   {
+    "label": "Stancy 善菓屋南西店食記",
+    "url": "https://stancylife.com/gooddeedstw/"
+   },
+   {
+    "label": "善菓屋官方門市頁",
+    "url": "https://www.gooddeedstw.com/pages/sharingnature"
+   }
+  ],
+  "strength": "medium"
+ },
  "shanhaidouhua": {
   "checkedAt": "2026-12-31",
   "how": "點有花生酥的絹豆花，例如綠島花生酥絹豆花或白玉粉圓花生酥絹豆花，先付款後取餐。",
@@ -1712,6 +2171,40 @@
    {
     "label": "鯊魚大口咬實訪",
     "url": "https://bigsharkgogogo.tw/teasommelier/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "shier": {
+  "checkedAt": "2026-12-31",
+  "how": "個人鍋加價換帕瑪森奶香，附起司片入鍋拌勻增濃；涮肉片與菇類，自助吧蔬菜火鍋料吃到飽，附餐可加價豬油拌飯",
+  "item": "帕瑪森奶香鍋（帕馬森牛奶鍋）",
+  "reason": "食尚玩家推薦必點清爽帕瑪森奶香；食記稱奶香濃稠、附起司片加分、愛喝湯必點",
+  "sources": [
+   {
+    "label": "食尚玩家：十二段鍋物堂推薦必點帕瑪森奶香與豬油拌飯",
+    "url": "https://supertaste.tvbs.com.tw/food/356759"
+   },
+   {
+    "label": "人類佑仔親子旅行團：十二段帕馬森牛奶鍋附起司片",
+    "url": "https://misshuan.tw/12sukiyak-2022-1027/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "shuannaiye": {
+  "checkedAt": "2026-12-31",
+  "how": "湯底二選一組鴛鴦：昆布湯涮蔬菜海鮮吃原味，壽喜燒風味湯涮牛肉並可加購雞蛋沾食；自助吧另必吃特製野菜豬肉咖哩飯",
+  "item": "鴛鴦湯底：北海道利尻昆布湯＋壽喜燒風味湯",
+  "reason": "食記稱幾乎每次都點昆布加壽喜燒；另一篇稱昆布最能品嚐原味、壽喜燒鹹甜清爽建議配雞蛋",
+  "sources": [
+   {
+    "label": "小涵的美食玩樂：涮乃葉昆布湯與壽喜燒風味湯、必吃咖哩飯",
+    "url": "https://hanblog.tw/syabuyo/"
+   },
+   {
+    "label": "Yoti生活：涮乃葉壽喜燒風味湯與北海道利尻昆布湯",
+    "url": "https://yoti.life/hualien-food-926/"
    }
   ],
   "strength": "strong"
@@ -1784,6 +2277,23 @@
    {
     "label": "Mys旅人誌｜星巴克台灣必喝推薦",
     "url": "https://sekainomys.com/starbucks_coffee/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "taiyiniunai": {
+  "checkedAt": "2026-12-31",
+  "how": "冬天芝麻湯圓配酒釀紅豆湯或花生湯；夏天八寶牛奶冰，想濃郁升級八寶奶酪牛奶冰",
+  "item": "芝麻湯圓（冬季）／八寶牛奶冰（夏季）",
+  "reason": "兩來源一致冬季芝麻湯圓與夏季牛奶刨冰為招牌",
+  "sources": [
+   {
+    "label": "贊贊小屋：臺一牛奶大王",
+    "url": "https://zanzan.tw/archives/a00304"
+   },
+   {
+    "label": "TaiwanTuan：Tai Yi Milk King",
+    "url": "https://taiwantuan.com/tai-yi-milk-king-gongguan-shaved-ice-tangyuan-taipei/"
    }
   ],
   "strength": "strong"
@@ -1945,6 +2455,23 @@
   ],
   "strength": "strong"
  },
+ "wuxianji": {
+  "checkedAt": "2026-12-31",
+  "how": "先選湯底與鍋型，第一次選招牌龍骨湯好料鍋；肉與海鮮另外單點，兩人以上加海鮮拼盤分食，單人配五鮮豬6盎司",
+  "item": "招牌龍骨湯好料鍋＋海鮮拼盤（或五鮮豬肉盤）",
+  "reason": "兩來源一致推龍骨湯清爽溫和可直接喝；海鮮拼盤被實吃文列必點",
+  "sources": [
+   {
+    "label": "五鮮級菜單與必點TOP5",
+    "url": "https://baliman.tw/blog/post/wuxianji-menu"
+   },
+   {
+    "label": "五鮮級彰化中正店實吃",
+    "url": "https://13blog.tw/changhua-food-231203/"
+   }
+  ],
+  "strength": "medium"
+ },
  "xianggangfandian": {
   "checkedAt": "2026-12-31",
   "how": "先吃一口原味，再輕沾另外附的糖醋醬，不要一次全淋上；多人分食，配洋蔥與紫高麗絲解膩。",
@@ -1996,6 +2523,23 @@
   ],
   "strength": "strong"
  },
+ "xiaoquexing": {
+  "checkedAt": "2026-12-31",
+  "how": "常態找香草珍珠，遇伯爵珍珠奶茶限定優先試；熱熱吃珍珠軟Q卡士達奶香明顯",
+  "item": "珍珠奶茶系車輪餅（香草珍珠／伯爵珍珠奶茶）",
+  "reason": "食記稱香草珍珠熱門，國宴款伯爵珍珠奶茶以茶香卡士達加珍珠為賣點",
+  "sources": [
+   {
+    "label": "寗好生活小鵲Sing食記",
+    "url": "https://ningl.tw/%e6%96%b0%e7%ab%b9%e6%9d%b1%e5%8d%80%ef%bd%9c%e5%b0%8f%e9%b5%b2sing%e7%b4%85%e8%b1%86%e9%a4%85%ef%bd%9e%e8%ae%93%e6%88%91%e5%81%9a/"
+   },
+   {
+    "label": "小花2025國宴車輪餅食記",
+    "url": "https://3yboy.tw/alittlehappinesscake2025/"
+   }
+  ],
+  "strength": "medium"
+ },
  "xiaoyongshidezhouz": {
   "checkedAt": "2026-12-31",
   "how": "點炸雞搭配波浪薯條與古早味紅茶；現炸需預留等候時間。",
@@ -2009,6 +2553,23 @@
    {
     "label": "小勇士德州炸雞官方Facebook",
     "url": "https://m.facebook.com/%E5%B0%8F%E5%8B%87%E5%A3%AB%E5%BE%B7%E5%B7%9E%E7%82%B8%E9%9B%9E-217794995768523/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "yangguo": {
+  "checkedAt": "2026-12-31",
+  "how": "先選湯底膠原魚仔湯，肉配伊比利豬；自助吧蔬菜火鍋料主食自行取用，現行菜單以門市為準",
+  "item": "膠原魚仔湯＋伊比利豬",
+  "reason": "兩來源一致推膠原魚仔湯鮮甜濃郁無腥味；伊比利豬油花豐富肥而不膩",
+  "sources": [
+   {
+    "label": "養鍋彰化旗艦店實吃（聯合新聞網）",
+    "url": "https://woman.udn.com/woman/story/123162/8169788?from=udn-listnews_ch4087&from=udn-referralnews_ch2artbottom"
+   },
+   {
+    "label": "養鍋台中大里店實吃",
+    "url": "https://candylife.tw/yangguo/"
    }
   ],
   "strength": "medium"
@@ -2047,6 +2608,40 @@
    {
     "label": "食尚玩家顏太煮推薦",
     "url": "https://supertaste.tvbs.com.tw/food/354500"
+   }
+  ],
+  "strength": "medium"
+ },
+ "yetang": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先點海鮮義大利麵，想吃濃郁椰奶咖哩選紅咖哩奶油鮮蝦麵；麵體偏硬可加套餐湯品",
+  "item": "南洋風海鮮義大利麵（紅咖哩奶油鮮蝦麵）",
+  "reason": "食記實吃紅咖哩奶油鮮蝦麵，食客評論亦推薦海鮮義大利麵",
+  "sources": [
+   {
+    "label": "Medium：椰糖南洋餐事",
+    "url": "https://medium.com/annnnnnns-blog/eat-taipei-pasta-restaurants-c1cc0044333b"
+   },
+   {
+    "label": "OpenTable：椰糖食客評論",
+    "url": "https://www.opentable.com/restaurant/profile/182453"
+   }
+  ],
+  "strength": "medium"
+ },
+ "yimushi": {
+  "checkedAt": "2026-12-31",
+  "how": "點招牌爆炒石頭鍋，讓店員桌邊以麻油爆炒肉品洋蔥後沖高湯；想吃重口味選燒酒烏骨雞鍋，開車騎車者請店員把酒精燒乾或改選石頭鍋",
+  "item": "爆炒石頭鍋／燒酒烏骨雞鍋",
+  "reason": "兩篇不同分店食記都主打桌邊爆炒石頭鍋與麻香燒酒鍋",
+  "sources": [
+   {
+    "label": "1817box：一畝石鍋彰化店桌邊爆炒烏骨雞與燒酒烏骨雞鍋",
+    "url": "https://1817box.tw/1mu_hotpot/"
+   },
+   {
+    "label": "Leona fun life：一畝石鍋必吃爆炒石頭鍋、麻香燒酒鍋",
+    "url": "https://leonafunlife.com/%e6%9d%b1%e5%b1%b1%e8%b7%af%e4%b8%80%e7%95%9d%e7%9f%b3%e9%8d%8b%e6%96%b0%e9%96%8b%e5%b9%95%ef%bc%8c%e5%bf%85%e5%90%83%e7%88%86%e7%82%92%e7%9f%b3%e9%a0%ad%e9%8d%8b%e3%80%81%e9%ba%bb%e9%a6%99%e7%87%92/"
    }
   ],
   "strength": "medium"
@@ -2153,6 +2748,23 @@
   ],
   "strength": "medium"
  },
+ "zheyiguo": {
+  "checkedAt": "2026-12-31",
+  "how": "點麻辣鍋配老火湯的鴛鴦；老火湯先喝原湯，胡椒辛香暖身，涮肉與蔬菜，麻辣邊吃鴨血豆腐",
+  "item": "老火湯（配麻辣鍋鴛鴦）",
+  "reason": "推薦文最推薦老火湯，中藥材大骨加胡椒濃郁帶辛辣；另一篇指很多人點麻辣配老火湯鴛鴦",
+  "sources": [
+   {
+    "label": "Hit FM：這一鍋最推薦老火湯",
+    "url": "https://www.hitoradio.com/newweb/590misshito"
+   },
+   {
+    "label": "PinPage台北麻辣鍋排行：這一鍋麻辣配老火湯鴛鴦",
+    "url": "https://pinpage.net/blog/taipei-mala-hotpot-ranking/"
+   }
+  ],
+  "strength": "strong"
+ },
  "zhoudafu": {
   "checkedAt": "2026-12-31",
   "how": "點極品海鮮粥，可加小干貝、小卷等配料；內用取免費老油條、蔥花、芹菜與辣菜脯搭配。",
@@ -2169,6 +2781,23 @@
    }
   ],
   "strength": "strong"
+ },
+ "zhujian": {
+  "checkedAt": "2026-12-31",
+  "how": "湯底與套餐分開點：套餐選牛五花＋梅花豚雙拼，湯底加價選個人鴛鴦鍋一辣一鮮；不吃辣改招牌石頭湯（留意含米酒）",
+  "item": "牛五花＋梅花豚雙拼套餐＋個人鴛鴦鍋（川味麻辣配海鮮干貝）",
+  "reason": "兩來源一致把雙拼列第一，牛豬都吃得到；鴛鴦鍋一辣一鮮最划算，惟兩篇內容相似獨立性打折",
+  "sources": [
+   {
+    "label": "築間菜單與必點TOP5",
+    "url": "https://baliman.tw/blog/post/jhujian-menu"
+   },
+   {
+    "label": "築間菜單與湯底推薦",
+    "url": "https://sekainomys.com/jhujian-2/"
+   }
+  ],
+  "strength": "medium"
  },
  "zilibingguo": {
   "checkedAt": "2026-12-31",
