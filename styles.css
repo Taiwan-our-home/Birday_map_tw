@@ -791,12 +791,18 @@ a.icon-btn { text-decoration: none; color: inherit; }
 .back-btn[hidden], .show-all-btn[hidden] { display: none; }
 
 /* 此區最省提示（Van 2026-12-31）：左上第二列，不蓋右上選位置／?，抽屜 z 高於它 */
-.max-savings {
+.max-savings-wrap {
   position: absolute;
   left: 12px;
   top: 52px;
   z-index: 550;
-  max-width: min(340px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+}
+.max-savings {
+  max-width: min(300px, calc(100vw - 110px));
   min-height: 32px;
   padding: 5px 12px;
   border-radius: 999px;
@@ -815,6 +821,23 @@ a.icon-btn { text-decoration: none; color: inherit; }
 }
 .max-savings[hidden] { display: none; }
 .max-savings:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+/* 此區最省開關（Van 2026-12-31）：pill 旁小鈕，關閉後留小提示可再開啟 */
+.max-savings-toggle {
+  flex: none;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: rgba(255, 247, 239, .92);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ink);
+}
+.max-savings-toggle.is-off { opacity: .75; font-weight: 700; }
+.max-savings-toggle:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
 .btn-icon { width: 15px; height: 15px; flex: none; }
 
 /* 會員入口 */
