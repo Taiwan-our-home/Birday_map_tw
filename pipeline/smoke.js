@@ -19,6 +19,8 @@ window.L = {
     _view: { center: [25, 121], zoom: 12 },
     setView(c, z) { const la = Array.isArray(c) ? c[0] : c.lat; const ln = Array.isArray(c) ? c[1] : c.lng; mv.setView = { center: { lat: la, lng: ln }, zoom: z }; this._view = { center: [la, ln], zoom: z }; return this; },
     getCenter() { return { lat: this._view.center[0], lng: this._view.center[1] }; },
+    getBounds() { const c = this._view.center; return { getNorth: () => c[0] + 0.05, getSouth: () => c[0] - 0.05, getEast: () => c[1] + 0.05, getWest: () => c[1] - 0.05 }; },
+    containerPointToLatLng() { return { lat: this._view.center[0] - 0.05, lng: this._view.center[1] }; },
     on() {}, flyTo() {}, closePopup() {}, panBy() {}, getZoom() { return this._view.zoom; },
     eachLayer() {}, addLayer() {}, invalidateSize() {}, getContainer() { return window.document.getElementById('map'); },
     project() { return { x: 0, y: 0, add(o) { return { x: this.x + o[0], y: this.y + o[1] }; } }; },
@@ -364,7 +366,7 @@ console.log('branch maps links', branchMaps.length, 'expected', window.document.
   '| format bad', mapsBad.length, 'expected 0',
   '| place_id form', Array.from(branchMaps).filter((a) => (a.getAttribute('href') || '').indexOf('query_place_id=') !== -1).length);
 console.log('worker menu_click/maps_click brand event',
-  /BRAND_EVENTS = new Set\(\[[^\]]*"menu_click"[^\]]*"maps_click"\]\)/.test(workerSrc),
+  /BRAND_EVENTS = new Set\(\[[^\]]*"menu_click"[^\]]*"maps_click"[^\]]*\]\)/.test(workerSrc),
   '| menu dim direct/maps', workerSrc.indexOf('body.dim === "direct"') !== -1);
 console.log('popup menu link', appSrc.indexOf('menuLinkHTML(offer)') !== -1 &&
   appSrc.indexOf('menuLinkHTML(branchZoomOffer, name)') !== -1 &&
@@ -450,3 +452,50 @@ console.log('popup maxheight scroll',
   appSrc.indexOf("content.style.maxHeight = avail + 'px'") !== -1 &&
   appSrc.indexOf("content.style.overflowY = 'auto'") !== -1 &&
   appSrc.indexOf('sheetVisiblePx(sheetSnap())') !== -1);
+
+// 此區最省提示（Van 2026-12-31）：可見範圍內約省最高、尊重篩選、空範圍隱藏、點按跳該店
+const maxEl = window.document.getElementById('maxSavings');
+const expectedMax = (center, pred) => {
+  let best = null;
+  D.forEach((o) => {
+    if (!o.savings || !(o.savings.amount > 0) || (pred && !pred(o))) return;
+    o.points.forEach((pt) => {
+      if (Math.abs(pt.ll[0] - center[0]) <= 0.05 && Math.abs(pt.ll[1] - center[1]) <= 0.05) {
+        if (!best || o.savings.amount > best.amount) best = { id: o.id, brand: o.brand, amount: o.savings.amount };
+      }
+    });
+  });
+  return best;
+};
+click('[data-cat="all"]');
+window.__bdayMap.setView([25.0478, 121.517], 14);
+window.__bdayUpdateMaxSavings();
+const expTpe = expectedMax([25.0478, 121.517]);
+console.log('max savings banner taipei', !!maxEl && !maxEl.hidden,
+  '| text', maxEl && maxEl.textContent,
+  '| expected brand+amount', expTpe && expTpe.brand, expTpe && expTpe.amount,
+  '| match', !!expTpe && maxEl.textContent.indexOf(expTpe.brand) !== -1 &&
+    maxEl.textContent.indexOf('NT$' + expTpe.amount.toLocaleString('en-US')) !== -1 &&
+    maxEl.textContent.indexOf('估計') !== -1);
+maxEl.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+const selCard = window.document.querySelector('.card.is-sel');
+console.log('max savings click selects store', !!selCard && selCard.getAttribute('data-id') === (expTpe && expTpe.id),
+  '| hash', window.location.hash);
+// 篩選尊重：只看甜點麵包時提示換成該類別最高
+click('[data-cat="dessert"]');
+window.__bdayMap.setView([25.0478, 121.517], 14);
+window.__bdayUpdateMaxSavings();
+const expDessert = expectedMax([25.0478, 121.517], (o) => o.cat === 'dessert');
+console.log('max savings respects filter', expDessert
+  ? (!maxEl.hidden && maxEl.textContent.indexOf(expDessert.brand) !== -1)
+  : maxEl.hidden, '| expected', expDessert && expDessert.brand, expDessert && expDessert.amount,
+  '| text', maxEl.textContent);
+click('[data-cat="all"]');
+// 空範圍（海上）隱藏
+window.__bdayMap.setView([20, 115], 12);
+window.__bdayUpdateMaxSavings();
+console.log('max savings hidden when empty', maxEl.hidden === true);
+window.__bdayMap.setView([25.0478, 121.517], 14);
+window.__bdayUpdateMaxSavings();
+console.log('max savings back in taipei', maxEl.hidden === false, '| worker event',
+  workerSrc.indexOf('"max_savings_click"') !== -1);
