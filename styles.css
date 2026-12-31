@@ -790,16 +790,18 @@ a.icon-btn { text-decoration: none; color: inherit; }
 }
 .back-btn[hidden], .show-all-btn[hidden] { display: none; }
 
-/* 此區最省提示（Van 2026-12-31）：左上第二列，不蓋右上選位置／?，抽屜 z 高於它 */
+/* 此區最省提示（Van 2026-12-31 位置修正）：左上太擠（回到剛剛位置下方），
+   改放地圖下方：桌機左下避開縮放鈕；手機貼抽屜上方隨段位移動（見下方 media query） */
 .max-savings-wrap {
   position: absolute;
-  left: 12px;
-  top: 52px;
+  left: 56px;
+  bottom: 12px;
   z-index: 550;
   display: flex;
   align-items: center;
   gap: 6px;
-  max-width: calc(100% - 24px);
+  max-width: calc(100% - 68px);
+  transition: bottom .32s cubic-bezier(.22, .8, .28, 1);
 }
 .max-savings {
   max-width: min(300px, calc(100vw - 110px));
@@ -1204,6 +1206,15 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
   .sheet[data-snap="half"] { transform: translateY(48dvh); }
   .sheet[data-snap="full"] { transform: translateY(0); border-radius: 0; border-top: 0; }
   .sheet[data-snap="full"] .sheet-handle { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+  /* 此區最省貼抽屜上方：half 露 52dvh、peek 露 128px（左移避開縮放鈕）、
+     full 抽屜蓋滿地圖直接隱藏，不蓋把手與右下 ⓘ */
+  .max-savings-wrap { left: 12px; bottom: calc(52dvh + 10px); max-width: calc(100% - 24px); }
+  .main:has(.sheet[data-snap="peek"]) .max-savings-wrap {
+    left: 56px;
+    bottom: calc(128px + var(--safe-b) + 10px);
+    max-width: calc(100% - 100px); /* 右留 ⓘ 授權標示位，不壓住 */
+  }
+  .main:has(.sheet[data-snap="full"]) .max-savings-wrap { display: none; }
 }
 
 /* ---------- 桌機修正 ----------
