@@ -26,11 +26,12 @@ const EVENTS = new Set([
   "menu_click",
   "maps_click",
   "month_mode",
+  "max_savings_click",
   "sort_savings",
   "sheet_snap",
 ]);
 // 需要帶品牌 id 的事件
-const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click", "share_click", "menu_click", "maps_click"]);
+const BRAND_EVENTS = new Set(["card_open", "join_click", "navigate_click", "source_click", "share_click", "menu_click", "maps_click", "max_savings_click"]);
 const BRAND_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const HOST_RE = /^[a-z0-9.-]{1,80}$/i;
 const MAX_BODY = 1024;
