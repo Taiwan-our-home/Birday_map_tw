@@ -499,3 +499,14 @@ window.__bdayMap.setView([25.0478, 121.517], 14);
 window.__bdayUpdateMaxSavings();
 console.log('max savings back in taipei', maxEl.hidden === false, '| worker event',
   workerSrc.indexOf('"max_savings_click"') !== -1);
+
+// 推薦怎麼點 pilot（Van 2026-12-31）：飲料 20 家、至少兩出處、卡片按鈕、事件白名單
+const recOffers = D.filter((o) => o.recommend);
+console.log('recommend pilot count', recOffers.length,
+  '| all tea', recOffers.every((o) => o.cat === 'tea'),
+  '| >=2 sources', recOffers.every((o) => o.recommend.sources.length >= 2),
+  '| worker event', workerSrc.indexOf('"recommend_click"') !== -1);
+click('[data-cat="tea"]');
+const recBtn = window.document.querySelector('.card .recommend summary');
+console.log('recommend button on card', !!recBtn, '| text', recBtn && recBtn.textContent,
+  '| track', recBtn && recBtn.getAttribute('data-track'));

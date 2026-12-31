@@ -1217,3 +1217,20 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
 .info-toggle .month-panel, .info-toggle .note-card { margin-top: 10px; margin-bottom: 0; }
 .info-toggle .seo-intro { margin: 10px 0 0; }
 .info-toggle .seo-intro h3 { font-size: 13px; color: var(--ink); margin: 0 0 4px; }
+
+/* 推薦怎麼點（2026-12-31 pilot） */
+.recommend { margin-top: 9px; }
+.recommend summary {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 5px 14px;
+  border: 1.5px solid var(--ink); border-radius: 999px; background: #E6F7F4; color: #0B6B5E;
+  font-size: 12.5px; font-weight: 800; cursor: pointer; list-style: none;
+}
+.recommend summary::-webkit-details-marker { display: none; }
+.recommend[open] summary { background: #0B6B5E; color: #fff; }
+.recommend-body {
+  margin-top: 8px; padding: 10px 12px; border: 1.5px dashed rgba(11,107,94,.45);
+  border-radius: 12px; background: #F2FBF9; font-size: 12.5px; line-height: 1.55; color: #23423D;
+}
+.recommend-body p { margin: 3px 0; }
+.recommend-src { font-size: 11px; color: #5A7A74; }
+.recommend-src a { color: #0B6B5E; }
