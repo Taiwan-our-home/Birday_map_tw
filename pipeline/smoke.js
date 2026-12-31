@@ -514,6 +514,13 @@ maxToggle.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 console.log('max savings toggle back on', maxEl.hidden === false &&
   maxToggle.getAttribute('aria-pressed') === 'true' &&
   window.localStorage.getItem('bday-max-savings') === '1');
+// 此區最省位置（Van 2026-12-31 截圖）：不在左上擠回到剛剛位置，改地圖下方貼抽屜上方
+console.log('max savings position bottom', 
+  cssSrc.indexOf('.max-savings-wrap {') !== -1 &&
+  cssSrc.indexOf('bottom: calc(52dvh + 10px)') !== -1 &&
+  cssSrc.indexOf('.main:has(.sheet[data-snap="peek"]) .max-savings-wrap') !== -1 &&
+  cssSrc.indexOf('.main:has(.sheet[data-snap="full"]) .max-savings-wrap { display: none; }') !== -1 &&
+  !/\.max-savings-wrap \{[^}]*top: 52px/.test(cssSrc));
 
 // 推薦怎麼點（Van 2026-12-31）：pilot 20 + batch2 38 = 58 家（tea+fast）、至少兩出處、卡片按鈕、事件白名單
 const recOffers = D.filter((o) => o.recommend);
