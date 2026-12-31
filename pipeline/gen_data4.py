@@ -119,6 +119,11 @@ _menus_path = os.path.join(HERE, 'menus.json')
 MENUS = json.load(open(_menus_path, encoding='utf-8')) if os.path.exists(_menus_path) else {}
 MENU_LABELS = ('官方菜單', '官方商品', '官方票價')
 
+# 推薦怎麼點：pipeline/recommendations.json（id → item/how/reason/sources/strength/checkedAt）
+# 至少兩邊一致證據才收錄；未列出＝尚無推薦，前端不顯示按鈕，不編造。
+_rec_path = os.path.join(HERE, 'recommendations.json')
+RECOMMENDATIONS = json.load(open(_rec_path, encoding='utf-8')) if os.path.exists(_rec_path) else {}
+
 _sav_path = os.path.join(HERE, 'savings.json')
 SAVINGS = json.load(open(_sav_path, encoding='utf-8')) if os.path.exists(_sav_path) else {}
 
@@ -129,7 +134,7 @@ def _data_updated():
     env = os.environ.get('BDAY_UPDATED')
     if env:
         return env
-    tracked = ['offers.py', 'offers2.py', 'offers3.py', 'joins.json', 'pending_join_notes.json', 'practical_flags.json', 'verification.json', 'savings.json', 'menus.json']
+    tracked = ['offers.py', 'offers2.py', 'offers3.py', 'joins.json', 'pending_join_notes.json', 'practical_flags.json', 'verification.json', 'savings.json', 'menus.json', 'recommendations.json']
     import subprocess, datetime
     try:
         dirty = subprocess.run(['git', 'status', '--porcelain', '--'] + tracked, cwd=HERE,
@@ -187,6 +192,17 @@ for o in OFFERS3:
         assert re.match(r'^https?://', _menu.get('url', '')), 'bad menu url: %s' % o['id']
         assert _menu.get('evidence'), 'menu without evidence: %s' % o['id']
         _d['menu'] = {'url': _menu['url'], 'label': _menu['label']}
+    _rec = RECOMMENDATIONS.get(o['id'])
+    if _rec:
+        assert _rec.get('item') and _rec.get('how') and _rec.get('reason'), 'recommendation incomplete: %s' % o['id']
+        assert _rec.get('strength') in ('strong', 'medium'), 'bad recommendation strength: %s' % o['id']
+        assert _rec.get('checkedAt'), 'recommendation without checkedAt: %s' % o['id']
+        _srcs = _rec.get('sources') or []
+        assert len(_srcs) >= 2, 'recommendation needs >=2 sources: %s' % o['id']
+        for _src in _srcs:
+            assert _src.get('label') and re.match(r'^https?://', _src.get('url', '')), 'bad recommendation source: %s' % o['id']
+        _d['recommend'] = {'item': _rec['item'], 'how': _rec['how'], 'reason': _rec['reason'],
+                           'sources': _srcs, 'strength': _rec['strength'], 'checkedAt': _rec['checkedAt']}
     _sav = SAVINGS.get(o['id'])
     if _sav and _sav.get('amount') is not None:
         assert isinstance(_sav['amount'], int) and _sav['amount'] % 10 == 0 and _sav['amount'] > 0, 'bad savings amount: %s' % o['id']
@@ -209,6 +225,8 @@ _orphan_menus = sorted(set(MENUS) - _offer_ids - {'_meta'})
 assert not _orphan_menus, 'menus.json orphan ids: %s' % _orphan_menus
 _orphan_sav = sorted(set(SAVINGS) - _offer_ids - {'_meta'})
 assert not _orphan_sav, 'savings.json orphan ids: %s' % _orphan_sav
+_orphan_rec = sorted(set(RECOMMENDATIONS) - _offer_ids - {'_meta'})
+assert not _orphan_rec, 'recommendations.json orphan ids: %s' % _orphan_rec
 data['updated'] = _data_updated()
 # 本站指紋：整份資料被複製時會跟著帶走，canary_search.js 每週用它搜尋外站
 with open(os.path.join(HERE, 'canary.json'), encoding='utf-8') as _f:

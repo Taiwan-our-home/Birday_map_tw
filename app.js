@@ -623,6 +623,22 @@
     return '<span class="savings-badge" title="' + esc(sv.basis + '。估計值，實際依店家條件為準') + '">約省 NT$' + sv.amount.toLocaleString('en-US') + '</span>';
   }
 
+
+  // 推薦怎麼點（Van 2026-12-31 pilot 飲料 20 家，設計可擴全餐飲）：
+  // 資料 pipeline/recommendations.json，至少兩邊一致證據才收錄；沒有資料不顯示，不編造。
+  function recommendHTML(offer) {
+    var r = offer.recommend;
+    if (!r) return '';
+    var srcs = (r.sources || []).map(function (x) {
+      return '<a href="' + safeUrl(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.label) + ' \u2197</a>';
+    }).join('、');
+    return '<details class="recommend"><summary data-track="recommend_click" data-brand="' + esc(offer.id) + '">推薦怎麼點</summary>' +
+      '<div class="recommend-body"><p><b>推薦：</b>' + esc(r.item) + '</p>' +
+      '<p><b>怎麼點：</b>' + esc(r.how) + '</p>' +
+      '<p>' + esc(r.reason) + '</p>' +
+      '<p class="recommend-src">出處：' + srcs + '（' + esc(r.checkedAt) + ' 查證，品項以店家現場為準）</p></div></details>';
+  }
+
   function visibleOffers() {
     var activeTags = Object.keys(state.tags).filter(function (k) { return state.tags[k]; });
     var activeCats = activeCatsList();
@@ -668,7 +684,7 @@
         '<p class="pop-offer">' + esc(offer.offer) + '</p>' +
          '<div class="pop-tags">' + tagsHTML(offer) + advanceHTML(offer) + verificationHTML(offer) + savingsHTML(offer) + '</div>' +
         '<p class="pop-cond">' + esc(offer.cond) + '</p>' +
-        memberHTML(offer, true) +
+        memberHTML(offer, true) + recommendHTML(offer) +
         (near ? '<p class="pop-addr">📍 <a data-track="navigate_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(gmapsPlace(near.pt)) + '" target="_blank" rel="noopener noreferrer">' + esc(near.pt.addr || '地址待補，點此在 Google 地圖確認') + '</a></p>' : '') +
         '<p class="pop-src">出處：<a data-track="source_click" data-brand="' + esc(offer.id) + '" href="' + safeUrl(offer.srcUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(offer.srcLabel) + '</a>' +
           (offer.points.length ? ' · <a href="#" data-branches="' + esc(offer.id) + '">共 ' + offer.points.length + ' 間分店</a>' : '') +
@@ -911,7 +927,7 @@
         '<p class="card-cond">' + esc(o.cond) + '</p>' +
          '<div class="card-tags">' + tagsHTML(o) + advanceHTML(o) + verificationHTML(o) + savingsHTML(o) + '</div>' +
         (o.savings ? '<p class="savings-basis">' + esc(o.savings.basis) + '（估計值，依條件為準）</p>' : '') +
-        memberHTML(o) +
+        memberHTML(o) + recommendHTML(o) +
         '<div class="card-foot"><a class="card-src" data-track="source_click" data-brand="' + esc(o.id) + '" href="' + safeUrl(o.srcUrl) + '" target="_blank" rel="noopener noreferrer" title="打開提到這個優惠的原始貼文">查看出處 ↗</a><span class="card-srcname">' + esc(o.srcLabel) + '</span>' + count + shareBtnHTML(o) + '</div>' +
         extra +
       '</div>';
@@ -1244,7 +1260,7 @@
       new ResizeObserver(function () { map.invalidateSize(); }).observe(document.getElementById('map'));
     }
     listEl.addEventListener('click', function (ev) {
-      if (ev.target.closest('a') || ev.target.closest('[data-share-offer]')) return;
+      if (ev.target.closest('a') || ev.target.closest('[data-share-offer]') || ev.target.closest('.recommend')) return;
       var b = ev.target.closest('.card-count[data-branches]');
       if (b) {
         ev.stopPropagation();
