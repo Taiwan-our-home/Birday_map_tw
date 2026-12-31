@@ -423,6 +423,10 @@
   // 地圖目前可見範圍內（尊重現行篩選）、約省估計最高的那筆。
   // savings 是推估值（533/681 可估（2026-12-31 核實口徑，不確定不顯示）），無法估的不列入，文案明示估計。
   var maxSavingsEl = document.getElementById('maxSavings');
+  var maxSavingsToggleEl = document.getElementById('maxSavingsToggle');
+  // 使用者可開關此區最省（Van 2026-12-31）：預設開，選擇只存這台裝置
+  var maxSavingsEnabled = true;
+  try { maxSavingsEnabled = window.localStorage.getItem('bday-max-savings') !== '0'; } catch (e) {}
   var lastItems = [];
   var maxSavingsBest = null;
   var maxSavingsTimer = null;
@@ -461,8 +465,17 @@
     return best;
   }
 
+  function syncMaxSavingsToggle() {
+    if (!maxSavingsToggleEl) return;
+    maxSavingsToggleEl.setAttribute('aria-pressed', maxSavingsEnabled ? 'true' : 'false');
+    maxSavingsToggleEl.textContent = maxSavingsEnabled ? '關閉' : '此區最省已關閉，點按開啟';
+    maxSavingsToggleEl.classList.toggle('is-off', !maxSavingsEnabled);
+  }
+
   function updateMaxSavings() {
     if (!maxSavingsEl) return;
+    syncMaxSavingsToggle();
+    if (!maxSavingsEnabled) { maxSavingsBest = null; maxSavingsEl.hidden = true; return; }
     var bounds = branchOnly ? null : visibleBounds();
     maxSavingsBest = bounds ? computeMaxSavings(lastItems, bounds) : null;
     if (!maxSavingsBest) { maxSavingsEl.hidden = true; return; }
@@ -506,6 +519,15 @@
       if (maxSavingsBest) selectOfferAtPoint(maxSavingsBest.offer, maxSavingsBest.pt);
     });
   }
+  if (maxSavingsToggleEl) {
+    maxSavingsToggleEl.addEventListener('click', function () {
+      maxSavingsEnabled = !maxSavingsEnabled;
+      try { window.localStorage.setItem('bday-max-savings', maxSavingsEnabled ? '1' : '0'); } catch (e) {}
+      updateMaxSavings();
+      toast(maxSavingsEnabled ? '已開啟此區最省提示' : '已關閉此區最省提示');
+    });
+  }
+  syncMaxSavingsToggle();
 
   function nearestFor(offer) {
     var best = null;
