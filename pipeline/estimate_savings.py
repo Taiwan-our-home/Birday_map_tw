@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # 約省金額估算 — 依優惠/條件文字規則推估，每筆附 basis 與 confidence，可稽核。
 # 讀 ../data.js 的 offers，寫 savings.json。改口徑後重跑本檔再跑 gen_data4.py。
+# 2026-12-31 Van 核實口徑：不確定的不顯示。low confidence（階梯折扣取最優、
+# 買一送一以類別消費估、幾歲送幾份等）一律 amount=null，徽章與「此區最省」
+# 自動排除；免費贈品多品項只計最高一項（避免同品項重複計價、不同時段疊加）；
+# 蛋糕依吋數計價；房價折扣/買一送一無公開房價者不估；購物折扣無消費門檻者不估。
 import json, re
 
 import os
@@ -22,7 +26,11 @@ ITEM_PRICE = [
  (r'肉蛋糕|肉肉山|肉肉蛋糕|一盤肉|肉一盤|肉肉花', 280, '肉盤'),
  (r'巴斯克', 150, '巴斯克蛋糕'),
  (r'雙拼|拼盤', 320, '拼盤'),
- (r'整顆蛋糕|生日蛋糕|6吋蛋糕|六吋蛋糕|5吋蛋糕|五吋蛋糕|4吋蛋糕|四吋蛋糕|蛋糕乙顆|蛋糕一顆|一整顆.*蛋糕|整顆.*蛋糕', 600, '整顆生日蛋糕'),
+ (r'6吋蛋糕|六吋蛋糕', 600, '6吋生日蛋糕'),
+ (r'5吋蛋糕|五吋蛋糕', 450, '5吋生日蛋糕'),
+ (r'4吋蛋糕|四吋蛋糕', 350, '4吋生日蛋糕'),
+ (r'3吋蛋糕|三吋蛋糕', 200, '3吋生日蛋糕'),
+ (r'整顆蛋糕|生日蛋糕|蛋糕乙顆|蛋糕一顆|一整顆.*蛋糕|整顆.*蛋糕', 450, '整顆生日蛋糕（吋數未明示，保守估）'),
  (r'切片蛋糕|蛋糕切片|蛋糕乙片|蛋糕一片|蛋糕一份|蛋糕一塊|單片.*蛋糕|蛋糕單片', 120, '切片蛋糕'),
  (r'蛋糕', 150, '蛋糕'),
  (r'肉盤|肉品拼盤|肉肉蛋糕|肉蛋糕', 280, '肉盤'),
@@ -225,13 +233,11 @@ def estimate(o):
             if any(p[3].startswith('discount') for p in parts) and not re.search(r'送|贈|招待|免費|兌換', text):
                 found = []
             if found:
-                either = bool(re.search(r'或|選\s*一|選\s*1|擇一|任選|／', text)) and len(found) > 1
-                if either:
-                    p, n = max(found)
-                    amt = r10(p); names = f'{n}約 NT${p}（多選一取其一）'
-                else:
-                    amt = r10(sum(p for p, _ in found))
-                    names = '＋'.join(f'{n}約 NT${p}' for p, n in found)
+                # 保守口徑：多品項只計最高一項，避免同品項重複計價
+                # （如生魚片蛋糕同時命中蛋糕與壽司）與不同時段贈品疊加。
+                p, n = max(found)
+                amt = r10(p)
+                names = f'{n}約 NT${p}' + ('（多品項只計最高一項）' if len(found) > 1 else '')
                 conf = 'low' if re.search(r'幾歲|歲數', text) else 'medium'
                 parts.append((amt, f'免費贈品：{names}', conf, 'free_item'))
 
@@ -265,17 +271,33 @@ OVERRIDES = {
  'qishiyaoyikoucanti': {'amount': 180, 'basis': '免費生日蛋糕雞尾酒，以調酒約 NT$180 估', 'confidence': 'medium', 'rule': 'manual'},
  'jinriyushi': {'amount': 350, 'basis': '免費贈單份料理（鮭魚龍蝦沙拉披薩壽司），以 NT$350 估', 'confidence': 'medium', 'rule': 'manual'},
  'zhuanyunzhanmaozho': {'amount': 250, 'basis': '免費招待主餐一份，以 NT$250 估', 'confidence': 'medium', 'rule': 'manual'},
- 'lanew': {'amount': 1000, 'basis': '依會員等級派發，鑽石卡實例單張最高折 NT$1,000，保守取單張', 'confidence': 'medium', 'rule': 'manual'},
+ 'lanew': {'amount': None, 'basis': '依會員等級派發金額差異大，一般會員金額未明示，不確定不顯示', 'confidence': 'low', 'rule': 'manual'},
+ 'heyifandian': {'amount': None, 'basis': '房價8折但公開房價未明示，無法正確計算，不顯示', 'confidence': 'low', 'rule': 'manual'},
+ 'tainanyuandongxian2': {'amount': 180, 'basis': '館內餐廳8折，以餐飲典型消費 NT$900 估；入住贈蛋糕紅酒不疊加', 'confidence': 'medium', 'rule': 'manual'},
+ 'owndays': {'amount': 360, 'basis': '8折，以門檻消費 NT$1,790 計算（1,790×20%）', 'confidence': 'medium', 'rule': 'manual'},
+ 'ohher': {'amount': None, 'basis': '85折但無消費門檻或典型金額可核實，不確定不顯示', 'confidence': 'low', 'rule': 'manual'},
+ 'hansheaimer': {'amount': None, 'basis': '獨家生日禮內容未明示，無法合理估，不顯示', 'confidence': 'low', 'rule': 'manual'},
+ 'quchenshi': {'amount': None, 'basis': '9折最高折 NT$300 為上限而非實際金額，依消費而定，不確定不顯示', 'confidence': 'low', 'rule': 'manual'},
+ 'meiledi': {'amount': 100, 'basis': '優惠明示現折 NT$100（2至3人同行；4人以上 NT$200，保守取一般情形）', 'confidence': 'high', 'rule': 'manual'},
+ 'chayatohui': {'amount': None, 'basis': '券面三種優惠依券而定，實際金額不確定，不顯示', 'confidence': 'low', 'rule': 'manual'},
+ 'laonebakery': {'amount': 300, 'basis': '優惠明示生日禮金 NT$150＋蛋糕禮金 NT$150', 'confidence': 'high', 'rule': 'manual'},
+ 'powerbeef': {'amount': 120, 'basis': '免費贈品三選一（薯條／生啤酒／炸雞），以炸雞約 NT$120 估（多品項只計最高一項）', 'confidence': 'medium', 'rule': 'manual'},
+ 'meifu_gmt': {'amount': None, 'basis': '主廚套餐兩人同行一人免費，但套餐價格未明示，無法正確計算，不顯示', 'confidence': 'low', 'rule': 'manual'},
+ 'meifu_haruyama': {'amount': None, 'basis': '炭火套餐兩人同行一人免費，但套餐價格未明示，無法正確計算，不顯示', 'confidence': 'low', 'rule': 'manual'},
 }
 
 results = {}
 for o in offers:
-    results[o['id']] = OVERRIDES.get(o['id']) or estimate(o)
+    r = OVERRIDES.get(o['id']) or estimate(o)
+    if r['amount'] is not None and r['confidence'] == 'low':
+        r = {'amount': None, 'basis': r['basis'] + '；信心低，不確定不顯示',
+             'confidence': 'low', 'rule': r['rule']}
+    results[o['id']] = r
 
 out = {'_meta': {
   '說明': '約省金額估算：依優惠文字規則推估，非店家標價。amount 為 NT$（四捨五入至十位），null＝無法合理估。basis 為估算依據，confidence 為 high/medium/low。',
-  '口徑': '明示金額取面額；免費贈品以台灣常見價格估；買一送一省一份；折扣以類別典型消費估；點數/抽獎/資格/贈品未明示者不估。',
-  '產生方式': 'pipeline/estimate_savings.py（規則＋人工覆寫清單），2026-12-24 首版，待 Van 抽查口徑後上線。',
+  '口徑': '2026-12-31 核實版：明示金額取面額；免費贈品以台灣常見價格估且多品項只計最高一項；蛋糕依吋數；買一送一省一份（品項不明者不估）；單一折扣以類別典型消費估，階梯折扣/房價折扣/無門檻購物折扣不估；low confidence 一律不顯示。',
+  '產生方式': 'pipeline/estimate_savings.py（規則＋人工覆寫清單），2026-12-24 首版，2026-12-31 依 Van 核實口徑修訂。',
 }}
 out.update(results)
 json.dump(out, open(os.path.join(_here, 'savings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

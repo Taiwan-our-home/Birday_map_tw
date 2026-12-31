@@ -421,7 +421,7 @@
 
   // ---------- 此區最省提示（Van 2026-12-31） ----------
   // 地圖目前可見範圍內（尊重現行篩選）、約省估計最高的那筆。
-  // savings 是推估值（592/678 可估），無法估的不列入，文案明示估計。
+  // savings 是推估值（533/681 可估（2026-12-31 核實口徑，不確定不顯示）），無法估的不列入，文案明示估計。
   var maxSavingsEl = document.getElementById('maxSavings');
   var lastItems = [];
   var maxSavingsBest = null;
