@@ -3,7 +3,8 @@
   "purpose": "推薦怎麼點：至少兩邊一致證據才收錄，未列出=尚無推薦",
   "pilot": "2026-12-31 手搖飲咖啡 20 家",
   "expansion": "最終覆蓋全餐飲品牌，見 recommend-pilot-log.md 批次計畫",
-  "batch2": "2026-12-31 手搖咖啡剩餘+速食前10，新增38，尚無推薦2（山崎咖啡所、Bellissimo）"
+  "batch2": "2026-12-31 手搖咖啡剩餘+速食前10，新增38，尚無推薦2（山崎咖啡所、Bellissimo）",
+  "batch3": "2026-12-31 速食剩16+麵食炸雞20+甜點前4，新增33，尚無推薦7（樂漢堡、二師兄肉羹、巧福PLUS、玉欣珍、放下麵子、八妹婆婆、多那之）"
  },
  "teatopdiyiwei": {
   "item": "招牌高山青",
@@ -1018,5 +1019,574 @@
     "url": "https://supertaste.tvbs.com.tw/food/362709"
    }
   ]
+ },
+ "bbqchicken": {
+  "checkedAt": "2026-12-31",
+  "how": "一到兩人點半雞；兩到四人點半半炸雞，一半黃金炸雞、一半秘製或其他裹醬口味，搭配醃蘿蔔解膩。",
+  "item": "bb.q黃金炸雞",
+  "reason": "菜單整理稱黃金炸雞為品牌招牌與第一次必吃；部落格實吃也選黃金炸雞加秘製炸雞的半半組合。",
+  "sources": [
+   {
+    "label": "BALIMAN情報局：bb.q炸雞菜單與必點推薦",
+    "url": "https://baliman.tw/blog/post/bbqchicken-menu"
+   },
+   {
+    "label": "Maruko與美食有個約會：bb.q CHICKEN",
+    "url": "https://www.maruko.tw/2020-10-8.html"
+   }
+  ],
+  "strength": "strong"
+ },
+ "bencunhanshi": {
+  "checkedAt": "2026-12-31",
+  "how": "選經典洋釀口味趁熱吃薄脆外皮；醬汁手工刷覆先甜後微辣，不想啃骨選無骨腿肉。",
+  "item": "經典洋釀炸雞（雞腿或無骨腿肉）",
+  "reason": "兩篇食記都實際點經典洋釀，一致肯定薄脆不厚粉外皮、均勻醬汁與甜中帶微辣。",
+  "sources": [
+   {
+    "label": "貪吃鬼熊熊：本村韓食炸雞高雄大立店",
+    "url": "https://bearlovefood.com/blog/post/bonchonchicken-kaohsiung"
+   },
+   {
+    "label": "Jeremy以食為天：本村韓食炸雞高雄新光左營店",
+    "url": "https://jeremyfoodie.tw/bonchon-chicken-kh-zuoying/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "changtian": {
+  "checkedAt": "2026-12-31",
+  "how": "坐板前看鐵板現炒趁熱吃；自製麵條裹鹹甜醬汁，配慢燉牛筋、牛肉與蒟蒻丁。食量大可搭套餐或大阪燒。",
+  "item": "牛筋蒟蒻經典炒麵",
+  "reason": "兩篇食記都將牛筋蒟蒻經典炒麵列為超人氣招牌，肯定自製麵嚼勁、鹹甜醬香與豐富口感。",
+  "sources": [
+   {
+    "label": "萍子：長田本庄軒新光南西店",
+    "url": "https://upssmile.com/259753/nagatatw"
+   },
+   {
+    "label": "熱血台中：長田本庄軒台中新光中港店",
+    "url": "https://taiwan17go.com/m2695/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "dezhoumeimozhaji": {
+  "checkedAt": "2026-12-31",
+  "how": "一人點2塊雞套餐，小配餐選美式薯泥或奶油玉米，附中杯飲料；部位隨機不能指定。",
+  "item": "德州經典美式炸雞",
+  "reason": "主力招牌，七種醬料醃製、兩道裹粉，外皮酥脆肉多汁，配餐具美式特色。",
+  "sources": [
+   {
+    "label": "BALIMAN情報局菜單整理",
+    "url": "https://baliman.tw/blog/post/rangers-menu"
+   },
+   {
+    "label": "Nash台北炸雞懶人包",
+    "url": "https://nash.tw/taipei-fried-chicken/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "dicos": {
+  "checkedAt": "2026-12-31",
+  "how": "一人點2塊，多人點6塊桶並選原味或辣味。",
+  "item": "咔滋脆皮炸雞",
+  "reason": "多家媒體都稱咔滋脆皮炸雞為德克士招牌，特色是金黃酥脆外皮與多汁雞肉；近期套餐也以2塊或6塊脆皮炸雞為核心。",
+  "sources": [
+   {
+    "label": "食尚玩家：德克士脆皮炸雞",
+    "url": "https://supertaste.tvbs.com.tw/food/362844"
+   },
+   {
+    "label": "風傳媒：德克士剝皮辣椒系列",
+    "url": "https://www.storm.mg/article/11189954"
+   },
+   {
+    "label": "ETtoday：德克士年末優惠",
+    "url": "https://www.ettoday.net/news/20261225/3294570.htm"
+   }
+  ],
+  "strength": "strong"
+ },
+ "duanchunzhen": {
+  "checkedAt": "2026-12-31",
+  "how": "選紅燒湯底換寬版手工麵；怕辣改原味。",
+  "item": "招牌半筋半肉牛肉麵（紅燒微辣、手工麵）",
+  "reason": "菜單整理列招牌半筋半肉與手工麵選項；新竹食記實際點半筋半肉加手工麵，肯定麻香湯頭、Q彈麵條與牛肉嚼勁。",
+  "sources": [
+   {
+    "label": "BALIMAN情報局：段純貞菜單",
+    "url": "https://baliman.tw/blog/post/duanchunzhen-menu"
+   },
+   {
+    "label": "Ann・榜哥：新竹牛肉麵",
+    "url": "https://haohui2017.com/lifestyle/hsinchu-beefnoodles/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "fadazhaji": {
+  "checkedAt": "2026-12-31",
+  "how": "兩人點小派對，內容為2隻雞腿、2個雞塊與2隻雞翅，先吃原味；想比較醬味再加點一份刷醬雞翅。",
+  "item": "小派對（原味炸雞）",
+  "reason": "兩篇食記都推薦小派對，稱薄皮多汁、兩人分享剛好；2026菜單整理也確認小派對仍為2腿2塊2翅雙人組合。",
+  "sources": [
+   {
+    "label": "小咪ma：法大炸雞板橋華江店",
+    "url": "https://mimima14.com/fukdup-chicken/"
+   },
+   {
+    "label": "沃爾夫：法大炸雞精誠總店",
+    "url": "https://www.1989wolfe.com/2022/07/Fukdup.html"
+   },
+   {
+    "label": "BALIMAN情報局：法大炸雞菜單",
+    "url": "https://baliman.tw/blog/post/fukdupchicken-menu"
+   }
+  ],
+  "strength": "medium"
+ },
+ "fushengting": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先點里肌開運豬排；內用可免費續加白飯、高麗菜絲與味噌湯，食量大先添飯不必直接升級厚切。",
+  "item": "開運豬排定食",
+  "reason": "兩來源都稱開運豬排為招牌，並一致指出內用白飯、高麗菜絲、味噌湯可續加。",
+  "sources": [
+   {
+    "label": "Picnic Story：福勝亭菜單價格",
+    "url": "https://picnicstory.tw/fushengting-tonkatsu-menu-price/"
+   },
+   {
+    "label": "聯合新聞網：福勝亭定食",
+    "url": "https://travel.udn.com/travel/story/7193/9924664?from=udn-catebreaknews_ch1013"
+   }
+  ],
+  "strength": "strong"
+ },
+ "haoluosuo": {
+  "checkedAt": "2026-12-31",
+  "how": "依口味選柳州重口味或台灣味湯頭調整辣度；虎皮豬腳先炸後滷，讓酥皮吸附湯汁後再吃。",
+  "item": "虎皮豬腳螺螄粉",
+  "reason": "兩來源都推薦虎皮豬腳螺螄粉：外皮酥脆內層軟嫩多汁，湯頭豬骨與爆炒螺螄熬煮，酸辣鮮爽。",
+  "sources": [
+   {
+    "label": "食尚玩家：好螺嗦螺螄粉桃園店",
+    "url": "https://supertaste.tvbs.com.tw/food/347039"
+   },
+   {
+    "label": "潔妮食旅生活：好螺嗦桃園藝文店",
+    "url": "https://janice.life/haoluosuo/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "hongruizhen": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先買招牌火腿口味；送人或多人分食買12個一盒混搭起司等口味，冷藏保存盡快吃完，配茶或咖啡較不膩。",
+  "item": "招牌三明治（火腿蛋）",
+  "reason": "食記稱招牌三明治為必吃，內餡火腿、蛋、沙拉與奶油鹹甜濕潤；另一篇也把火腿蛋三明治列為招牌並建議整盒混搭。",
+  "sources": [
+   {
+    "label": "虎麗笑嗨嗨：洪瑞珍三明治七種口味",
+    "url": "https://hoolee.tw/hrjcake-sandwich/"
+   },
+   {
+    "label": "Moonberry：Hong Rui Zhen Sandwich Taipei",
+    "url": "https://blog.moonberry.com/hong-rui-zhen-sandwich-taipei-a-must-try-taiwanese-delight/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "huayuelan": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先點原湯版單點；上桌後依口味加桌上免費生大蒜、黑胡椒或辣韭菜豆芽。",
+  "item": "大蒜拳骨拉麵（原湯）",
+  "reason": "官網人氣第一的招牌，豬拳骨、大蒜、背脂與秘傳蒜醬形成濃厚重口味湯頭。",
+  "sources": [
+   {
+    "label": "BALIMAN情報局菜單整理",
+    "url": "https://baliman.tw/blog/post/kagetsu-menu"
+   },
+   {
+    "label": "用快門記錄著生活台南店食記",
+    "url": "https://ikachalife.com/33592"
+   }
+  ],
+  "strength": "strong"
+ },
+ "hutao": {
+  "checkedAt": "2026-12-31",
+  "how": "以米粉湯為主食，再配一盤黑白切或炸物小菜；蛤蜊份量多，第一次先單點這一碗加一份小菜。",
+  "item": "痛風蛤蜊米粉湯",
+  "reason": "Fooday評論稱痛風蛤蜊米粉湯為胡饕招牌主食並搭配嘴邊肉；另一篇也認為米粉湯配小菜更完整。",
+  "sources": [
+   {
+    "label": "Fooday｜胡饕米粉湯公館店",
+    "url": "https://fooday.app/spots/fmSQvzKAprTDazmsXymtXq"
+   },
+   {
+    "label": "Fooday｜胡饕米粉湯天母德東店評論",
+    "url": "https://fooday.app/en/reviews/bc9wTZwBfNBLuReiEbw8vn"
+   }
+  ],
+  "strength": "medium"
+ },
+ "kushengshicoldston": {
+  "checkedAt": "2026-12-31",
+  "how": "點經典組合小杯Like It，現拌後盡快吃完避免小麻糬變硬；脆餅另外加購。",
+  "item": "宇治莓好",
+  "reason": "食記稱此組合為招牌經典風味，2026菜單整理也列入經典組合；配料一致：抹茶冰淇淋、草莓、小麻糬與煉乳。",
+  "sources": [
+   {
+    "label": "熱血台中｜Cold Stone食記",
+    "url": "https://taiwan17go.com/m2025112/"
+   },
+   {
+    "label": "BALIMAN情報局｜Cold Stone菜單整理",
+    "url": "https://baliman.tw/blog/post/coldstone-menu"
+   }
+  ],
+  "strength": "medium"
+ },
+ "lindedianbeef": {
+  "checkedAt": "2026-12-31",
+  "how": "選紅燒湯底配拉麵；先喝原湯，再依口味加酸菜或辣醬。",
+  "item": "紅燒半筋半肉牛肉麵（拉麵）",
+  "reason": "媒體開箱將紅燒半筋半肉列為傳統經典；PTT食記實際點紅燒半筋半肉拉麵，肯定Q彈麵條、牛肉厚度與不死鹹湯頭。",
+  "sources": [
+   {
+    "label": "旺得富理財網：麟德殿牛肉麵開箱",
+    "url": "https://wantrich.chinatimes.com/news/20250830900115-420101"
+   },
+   {
+    "label": "PTT TaichungBun：麟德殿食記",
+    "url": "https://www.ptt.cc/bbs/TaichungBun/M.1798530891.A.D16.html"
+   }
+  ],
+  "strength": "medium"
+ },
+ "maiweideng": {
+  "checkedAt": "2026-12-31",
+  "how": "直接點特餐，一份含美式鬆餅、散蛋與培根；適合假日慢慢吃，先確認套餐內容再決定是否加點。",
+  "item": "美式鬆餅特餐",
+  "reason": "食尚玩家年度必點排行榜列為第一名並稱蟬聯人氣榜首；另一篇也把美式鬆餅套餐列為有飽足感、適合慢慢吃的選擇。",
+  "sources": [
+   {
+    "label": "食尚玩家：麥味登菜單推薦Top10",
+    "url": "https://supertaste.tvbs.com.tw/food/355869"
+   },
+   {
+    "label": "日常有解：麥味登可以吃什麼",
+    "url": "https://tyaward.com.tw/%e7%be%8e%e9%a3%9f/%e9%ba%a5%e5%91%b3%e7%99%bb%e5%8f%af%e4%bb%a5%e5%90%83%e4%bb%80%e9%ba%bc/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "malizhenpisa": {
+  "checkedAt": "2026-12-31",
+  "how": "點一份最愛瑪莉珍；外送平台列為精選商品，內用依現場菜單尺寸點餐。",
+  "item": "最愛瑪莉珍披薩",
+  "reason": "招牌青醬搭配蘑菇與培根，菜單標示為熱門選擇，也列入外送精選商品。",
+  "sources": [
+   {
+    "label": "MenuFans台大店菜單",
+    "url": "https://menufans.com/place/mary-jane-pizza-ntu-branch-019b9771f3a97ca9906bf9c68a9d74df"
+   },
+   {
+    "label": "Uber Eats台大店精選商品",
+    "url": "https://delivery.uber.com/tw/store/maryjane-pizza-%E7%91%AA%E8%8E%89%E7%8F%8D-%E5%8F%B0%E5%A4%A7%E5%BA%97/-kJoJa5NSt2CQ6clM7DSpw"
+   }
+  ],
+  "strength": "medium"
+ },
+ "marugame": {
+  "checkedAt": "2026-12-31",
+  "how": "先向櫃台點中碗或大碗釜揚烏龍麵，再往前自選天婦羅炸物，最後結帳並加蔥花、薑泥等免費配料。",
+  "item": "釜揚烏龍麵",
+  "reason": "沾醬吃法最能呈現現做讚岐烏龍麵的Q彈口感，也是菜單整理必吃第一名及代表品項。",
+  "sources": [
+   {
+    "label": "Mys旅人誌菜單與必吃整理",
+    "url": "https://sekainomys.com/marugame/"
+   },
+   {
+    "label": "虎麗笑嗨嗨食記",
+    "url": "https://hoolee.tw/marukame/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "pinchuanlan": {
+  "checkedAt": "2026-12-31",
+  "how": "選紅燒川湯配寬麵，吃牛腱心、牛筋、牛肚三種口感；可加桌邊酸菜提味，搭配手工斤餅。",
+  "item": "川味滿漢三寶牛肉麵（寬麵）",
+  "reason": "兩篇食記都點川味滿漢三寶，肯定厚重不油膩紅燒湯、大塊牛肉與三寶口感，且都提到寬麵與酸菜搭配。",
+  "sources": [
+   {
+    "label": "Alina愛琳娜：品川蘭牛肉麵",
+    "url": "https://alinalife.tw/pinchuanlan/"
+   },
+   {
+    "label": "Nikki小閃：品川蘭牛肉麵",
+    "url": "https://nikita57.blogspot.com/2015/11/blog-post_27.html"
+   }
+  ],
+  "strength": "strong"
+ },
+ "pizzarock": {
+  "checkedAt": "2026-12-31",
+  "how": "兩到三人點12吋分享，一人點8吋（每日限量）；怕辣可請店家更換墨西哥辣椒，桌邊可淋蒜味橄欖油提香。",
+  "item": "美式BBQ烤雞披薩",
+  "reason": "食記直接稱為店裡招牌人氣口味，另一篇也列為平常最愛點的口味；BBQ醬、切達起司、香烤雞肉與墨西哥辣椒形成鹹甜辣層次。",
+  "sources": [
+   {
+    "label": "高雄美食同好會：Pizza Rock搖滾披薩",
+    "url": "https://realplay.tw/11647/pizza-rock-%E6%90%96%E6%BB%BE%E6%8A%AB%E8%96%A9-%E9%AB%98%E9%9B%84%E5%BA%97/"
+   },
+   {
+    "label": "Jeremy以食為天：Pizza Rock高雄文化店",
+    "url": "https://jeremyfoodie.tw/%e9%a3%9f%e8%a8%98%e9%ab%98%e9%9b%84%e5%b8%82-pizza-rock-%e6%90%96%e6%bb%be%e6%8a%ab%e8%96%a9-%e9%ab%98%e9%9b%84%e6%96%87%e5%8c%96%e5%ba%97/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "popeyes": {
+  "checkedAt": "2026-12-31",
+  "how": "一人點個人餐，主餐選布里歐雞腿堡，附餐在肯瓊薯條與比司吉之間選一樣，再配飲料。",
+  "item": "布里歐雞腿堡",
+  "reason": "台灣開幕菜單報導把布里歐雞腿堡列為必點；近期食記也稱布里歐為招牌麵包，夾整片現炸去骨雞腿排。",
+  "sources": [
+   {
+    "label": "WalkerLand／LINE TODAY：Popeyes台灣菜單",
+    "url": "https://today.line.me/tw/v3/article/7NnX5y8"
+   },
+   {
+    "label": "Nash：Popeyes石牌店",
+    "url": "https://nash.tw/popeyeskdfs/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "puffy": {
+  "checkedAt": "2026-12-31",
+  "how": "第一次先點經典日式派皮配香草卡士達；偏好更酥脆派皮再改點波蘿派皮。",
+  "item": "日式泡芙（香草口味）",
+  "reason": "兩篇食記都把香草日式泡芙視為經典選擇，共同提到香草餡濃郁、派皮與飽滿內餡是主要特色。",
+  "sources": [
+   {
+    "label": "Via's旅行札記｜beard papa's日式泡芙",
+    "url": "https://vialife.tw/3537/"
+   },
+   {
+    "label": "小品就是愛旅行｜beard papa's香草日式泡芙",
+    "url": "https://www.pinblog.tw/2014/03/beard-papas.html"
+   }
+  ],
+  "strength": "medium"
+ },
+ "qiaocunzhaji": {
+  "checkedAt": "2026-12-31",
+  "how": "一人點熟成蜂蜜無骨腿肉個人餐；多人點蜂蜜口味半雞或全雞，搭配醃蘿蔔解膩。",
+  "item": "熟成蜂蜜炸雞／熟成蜂蜜無骨腿肉",
+  "reason": "蜂蜜系列是橋村代表口味，鹹甜脆皮肉嫩多汁，兩來源都列為必吃或私心推薦。",
+  "sources": [
+   {
+    "label": "米寶麻板橋環球店食記",
+    "url": "https://mibaoma.tw/kyochon-chicken/"
+   },
+   {
+    "label": "4號小編韓式炸雞推薦",
+    "url": "https://no4.online/recommended-korean-fried-chicken/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "sanchuang": {
+  "checkedAt": "2026-12-31",
+  "how": "內用點原汁牛肉麵單點並加免費酸菜；想吃飯再改點同為招牌的紅燒排骨飯。",
+  "item": "原汁牛肉麵",
+  "reason": "兩家新聞都稱其為人氣招牌主餐，日式風味湯頭搭配軟嫩牛肉，酸菜被稱為靈魂配菜。",
+  "sources": [
+   {
+    "label": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261208700593-431401"
+   },
+   {
+    "label": "NOWnews今日新聞",
+    "url": "https://www.nownews.com/news/6900721"
+   }
+  ],
+  "strength": "strong"
+ },
+ "sanshangzhaji": {
+  "checkedAt": "2026-12-31",
+  "how": "一人先點2塊；想吃成一餐選個人獨享餐A搭配薯條與飲料。炸雞部位不挑選，多人再改點6塊分享。",
+  "item": "2塊炸雞",
+  "reason": "三商餐飲官網說明品牌主打義式炸雞與酥脆炸雞；Uber Eats門市菜單把2塊炸雞放在精選商品分類。",
+  "sources": [
+   {
+    "label": "三商餐飲企業官網：三商炸雞",
+    "url": "https://www.mfb.com.tw/en/portfolio-item/napoli-fried-chicken/"
+   },
+   {
+    "label": "Uber Eats：三商炸雞裕誠店",
+    "url": "https://www.ubereats.com/tw-en/store/%E4%B8%89%E5%95%86%E7%82%B8%E9%9B%9E-%E8%A3%95%E8%AA%A0%E5%BA%97-8511/FMOZ49O2SHGZaq3fw7pNxA"
+   }
+  ],
+  "strength": "medium"
+ },
+ "shengmalisunmerry": {
+  "checkedAt": "2026-12-31",
+  "how": "整顆一口吃，奶香與餡料口感較完整；送禮或多人分食選盒裝，也可搭配烏龍茶酥、芒果酥等一口酥口味。",
+  "item": "一口鳳梨酥",
+  "reason": "評論稱聖瑪莉以鳳梨酥聞名並買盒裝作伴手禮；東門店食記也稱鳳梨酥系列最受觀光客喜愛，並說明一口鳳梨酥整顆入口吃法。",
+  "sources": [
+   {
+    "label": "Tripadvisor｜聖瑪莉中山店評論",
+    "url": "https://www.tripadvisor.co.nz/ShowUserReviews-g13808671-d9554401-r671793002-Sunmerry-Zhongshan_District_Taipei.html"
+   },
+   {
+    "label": "大手牽小手玩樂趣｜聖瑪莉東門店",
+    "url": "https://letsplay.tw/sunmerry/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "sizzlove": {
+  "checkedAt": "2026-12-31",
+  "how": "用自助點餐機點雙層厚牛堡套餐，搭配薯條、炸雞或濃湯及飲料。",
+  "item": "雙層厚牛堡",
+  "reason": "半筋半肉牛肉排厚實多汁，兩家食記都列為必吃招牌。",
+  "sources": [
+   {
+    "label": "美食好芃友食記",
+    "url": "https://angelala.tw/%e4%bf%a1%e7%be%a9%e5%9c%8b%e5%b0%8f%e7%ab%99%e7%be%8e%e9%a3%9f%e5%8f%8a%e6%99%82%e6%a8%82%e6%bc%a2%e5%a0%a1-%e7%b4%94%e7%99%bd%e5%8c%97%e6%ad%90%e9%a2%a8%e9%ab%98%e9%9b%84%e6%bc%a2%e5%a0%a1/"
+   },
+   {
+    "label": "虎麗笑嗨嗨食記彙整",
+    "url": "https://hoolee.tw/tag/%E9%AB%98%E9%9B%84%E8%81%9A%E9%A4%90/page/8/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "tianle": {
+  "checkedAt": "2026-12-31",
+  "how": "點田樂牛肉堡，可加價升級套餐選湯品或沙拉並附飲品。",
+  "item": "田樂牛肉堡",
+  "reason": "手打牛肉多汁，搭配烤香菇與味噌沾醬，是多則評論共同推薦的必試漢堡。",
+  "sources": [
+   {
+    "label": "出發吧沃爾夫食記",
+    "url": "https://www.1989wolfe.com/2023/06/FarmBurger.html"
+   },
+   {
+    "label": "Restaurant Guru顧客評論彙整",
+    "url": "https://restaurantguru.jp/Farm-Burger-Taichung/reviews/google/4"
+   }
+  ],
+  "strength": "medium"
+ },
+ "xianggangfandian": {
+  "checkedAt": "2026-12-31",
+  "how": "先吃一口原味，再輕沾另外附的糖醋醬，不要一次全淋上；多人分食，配洋蔥與紫高麗絲解膩。",
+  "item": "糖醋肉",
+  "reason": "兩篇內湖店食記都指出糖醋醬另外盛裝味道偏甜，沾食較能控制甜度保留酥脆；其中一篇明確稱糖醋肉為必點。",
+  "sources": [
+   {
+    "label": "雲端的胖達｜香港飯店0410內湖店食記",
+    "url": "https://rainbowfish0124.pixnet.net/blog/posts/969380469415119366"
+   },
+   {
+    "label": "百飲募集｜香港飯店0410食記",
+    "url": "https://www.omo100food.com/paiks-noodle-0410/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "xiaohun": {
+  "checkedAt": "2026-12-31",
+  "how": "敢吃辣點麻辣湯底；銷魂麵與湯分開吃，先拌勻微辣乾麵，再配牛肉片、牛筋、牛腱心與鴨血、溏心蛋；可加點招牌老油條蘸麻辣湯。",
+  "item": "麻辣三寶＋銷魂麵套餐",
+  "reason": "兩篇食記都把麻辣三寶配銷魂麵列為推薦，銷魂麵Q彈帶醋酸與油蔥香，麻辣湯與三寶最有滿足感。",
+  "sources": [
+   {
+    "label": "沒有洋蔥的食記：大師兄銷魂麵舖忠孝店",
+    "url": "https://noonion.tw/%e5%9c%8b%e7%88%b6%e7%b4%80%e5%bf%b5%e9%a4%a8-%e5%a4%a7%e5%b8%ab%e5%85%84%e9%8a%b7%e9%ad%82%e9%ba%b5%e8%88%96%ef%bc%8d%e5%bf%a0%e5%ad%9d%e5%ba%97%ef%bc%8c%e4%b8%80%e5%80%8b%e4%ba%ba%e5%90%83/"
+   },
+   {
+    "label": "虎麗笑嗨嗨：大師兄銷魂麵舖高雄店",
+    "url": "https://hoolee.tw/masterspicy/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "xiaoyongshidezhouz": {
+  "checkedAt": "2026-12-31",
+  "how": "點炸雞搭配波浪薯條與古早味紅茶；現炸需預留等候時間。",
+  "item": "薄皮多汁德州炸雞",
+  "reason": "延續京華城小鬥士的薄皮多汁炸雞，雞翅連著上方肉塊份量大，波浪薯條也是店家主打。",
+  "sources": [
+   {
+    "label": "Nash大安森林公園站美食懶人包",
+    "url": "https://nash.tw/daan-park-station-food/"
+   },
+   {
+    "label": "小勇士德州炸雞官方Facebook",
+    "url": "https://m.facebook.com/%E5%B0%8F%E5%8B%87%E5%A3%AB%E5%BE%B7%E5%B7%9E%E7%82%B8%E9%9B%9E-217794995768523/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "zaoanmeizhicheng": {
+  "checkedAt": "2026-12-31",
+  "how": "想保留生菜又要加蛋，點經典豬肉堡再加蛋；不在意生菜時改點1983經典豬肉蛋堡通常較划算。各門市價格與供應可能不同。",
+  "item": "1983經典豬肉堡",
+  "reason": "菜單整理把1983經典豬肉蛋堡列為必點推薦第一名；Uber Eats門市菜單也將1983經典豬肉堡標示為Signature Pork Burger。",
+  "sources": [
+   {
+    "label": "BALIMAN情報局：早安美芝城菜單與必點推薦",
+    "url": "https://baliman.tw/blog/post/macc-menu"
+   },
+   {
+    "label": "Uber Eats：早安美芝城活力安和路一段店",
+    "url": "https://www.ubereats.com/tw/store/%E6%97%A9%E5%AE%89%E7%BE%8E%E8%8A%9D%E5%9F%8E-%E6%B4%BB%E5%8A%9B%E5%AE%89%E5%92%8C%E8%B7%AF%E4%B8%80%E6%AE%B5%E5%BA%97/7E0PGS8mTWOyjbzxnV1_1g"
+   }
+  ],
+  "strength": "medium"
+ },
+ "zhajidashi": {
+  "checkedAt": "2026-12-31",
+  "how": "點去骨腿丁台式椒鹽口味；椒鹽辣味較明顯、份量不小，適合趁熱多人分享。",
+  "item": "臻寶炸雞（台式椒鹽去骨腿丁）",
+  "reason": "桃園觀光導覽網將臻寶炸雞列為招牌菜；食記實際點台式椒鹽臻寶去骨腿丁，指出多種口味可選且適合分享。",
+  "sources": [
+   {
+    "label": "桃園觀光導覽網：炸鷄大獅桃園車站店",
+    "url": "https://travel.tycg.gov.tw/zh-tw/consume/detail/2857"
+   },
+   {
+    "label": "Catherine：炸鷄大獅高雄三民店食記",
+    "url": "https://catherine98.blogspot.com/2025/02/fried-chicken-master.html"
+   }
+  ],
+  "strength": "medium"
+ },
+ "zhoudafu": {
+  "checkedAt": "2026-12-31",
+  "how": "點極品海鮮粥，可加小干貝、小卷等配料；內用取免費老油條、蔥花、芹菜與辣菜脯搭配。",
+  "item": "極品海鮮粥",
+  "reason": "鮮蔬雞骨慢熬雞湯為底，含小卷、蛤蜊、鮮蝦、鱸魚與溏心蛋，兩篇食記都實際推薦。",
+  "sources": [
+   {
+    "label": "瑋瑋美食萬歲頭份店食記",
+    "url": "https://vivawei.tw/joudafu-toufen-2026/"
+   },
+   {
+    "label": "京少竹東店食記",
+    "url": "https://3yboy.tw/joudafu-zhudong/"
+   }
+  ],
+  "strength": "strong"
  }
 }
