@@ -157,7 +157,7 @@ a.icon-btn { text-decoration: none; color: inherit; }
   font-weight: 700;
   cursor: pointer;
 }
-.month-hint { font-size: 11px; font-weight: 500; color: var(--ink-soft); opacity: .75; }
+.month-hint { min-width: 0; font-size: 11px; font-weight: 500; color: var(--ink-soft); opacity: .75; }
 
 /* 生日月模式面板 */
 .month-panel {
@@ -790,23 +790,22 @@ a.icon-btn { text-decoration: none; color: inherit; }
 }
 .back-btn[hidden], .show-all-btn[hidden] { display: none; }
 
-/* 此區最省提示（Van 2026-12-31 位置修正）：左上太擠（回到剛剛位置下方），
-   改放地圖下方：桌機左下避開縮放鈕；手機貼抽屜上方隨段位移動（見下方 media query） */
+/* 此區最省提示（Van 2026-12-31 位置修正）：放 header 生日月份列右側空白
+   （定位按鈕下方那排），不再是地圖 overlay，不擋 pins 與 popup */
 .max-savings-wrap {
-  position: absolute;
-  left: 56px;
-  bottom: 12px;
-  z-index: 550;
+  margin-left: auto;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 6px;
-  max-width: calc(100% - 68px);
-  transition: bottom .32s cubic-bezier(.22, .8, .28, 1);
+  min-width: 0;
+  flex: 1 1 auto;
 }
 .max-savings {
-  max-width: min(300px, calc(100vw - 110px));
-  min-height: 32px;
-  padding: 5px 12px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 4px 10px;
   border-radius: 999px;
   border: 1.5px solid var(--ink);
   background: #FFF0D6;
@@ -826,8 +825,8 @@ a.icon-btn { text-decoration: none; color: inherit; }
 /* 此區最省開關（Van 2026-12-31）：pill 旁小鈕，關閉後留小提示可再開啟 */
 .max-savings-toggle {
   flex: none;
-  min-height: 32px;
-  padding: 5px 10px;
+  min-height: 30px;
+  padding: 4px 9px;
   border-radius: 999px;
   border: 1.5px solid var(--ink);
   background: rgba(255, 247, 239, .92);
@@ -1188,8 +1187,13 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
   .top-actions { padding-top: 0; gap: 6px; }
   .icon-btn { padding: 6px 10px; font-size: 12px; }
   .toolbar { padding-bottom: 4px; }
-  .month-bar { padding: 0 12px 4px; font-size: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .month-bar::-webkit-scrollbar { display: none; }
+  .month-bar { padding: 0 12px 4px; font-size: 12px; flex-wrap: nowrap; }
+  .month-bar label, .month-bar select, .month-clear { flex: none; }
+  .month-label-my { display: none; }
+  .month-bar select { padding: 5px 7px; }
+  .max-savings { font-size: 11.5px; padding: 4px 8px; }
+  .max-savings-est { display: none; }
+  .max-savings-toggle { font-size: 11.5px; padding: 4px 8px; }
   .month-hint { display: none; }
   .chips { padding: 1px 12px 2px; }
   .chips.tags { padding-top: 3px; }
@@ -1206,15 +1210,6 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
   .sheet[data-snap="half"] { transform: translateY(48dvh); }
   .sheet[data-snap="full"] { transform: translateY(0); border-radius: 0; border-top: 0; }
   .sheet[data-snap="full"] .sheet-handle { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
-  /* 此區最省貼抽屜上方：half 露 52dvh、peek 露 128px（左移避開縮放鈕）、
-     full 抽屜蓋滿地圖直接隱藏，不蓋把手與右下 ⓘ */
-  .max-savings-wrap { left: 12px; bottom: calc(52dvh + 10px); max-width: calc(100% - 24px); }
-  .main:has(.sheet[data-snap="peek"]) .max-savings-wrap {
-    left: 56px;
-    bottom: calc(128px + var(--safe-b) + 10px);
-    max-width: calc(100% - 100px); /* 右留 ⓘ 授權標示位，不壓住 */
-  }
-  .main:has(.sheet[data-snap="full"]) .max-savings-wrap { display: none; }
 }
 
 /* ---------- 桌機修正 ----------

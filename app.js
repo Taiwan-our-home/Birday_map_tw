@@ -468,7 +468,7 @@
   function syncMaxSavingsToggle() {
     if (!maxSavingsToggleEl) return;
     maxSavingsToggleEl.setAttribute('aria-pressed', maxSavingsEnabled ? 'true' : 'false');
-    maxSavingsToggleEl.textContent = maxSavingsEnabled ? '關閉' : '此區最省已關閉，點按開啟';
+    maxSavingsToggleEl.textContent = maxSavingsEnabled ? '關閉' : '此區最省已關閉，開啟';
     maxSavingsToggleEl.classList.toggle('is-off', !maxSavingsEnabled);
   }
 
@@ -479,8 +479,10 @@
     var bounds = branchOnly ? null : visibleBounds();
     maxSavingsBest = bounds ? computeMaxSavings(lastItems, bounds) : null;
     if (!maxSavingsBest) { maxSavingsEl.hidden = true; return; }
-    maxSavingsEl.textContent = '此區最省：' + maxSavingsBest.offer.brand +
-      ' 約省 NT$' + maxSavingsBest.amount.toLocaleString('en-US') + '（估計）›';
+    // 金額放前面：header 窄寬截斷時先保金額，品牌尾巴可截（aria-label 有全名）；
+    // 手機隱藏（估計）span 讓品牌露前幾字
+    maxSavingsEl.innerHTML = '此區最省 NT$' + maxSavingsBest.amount.toLocaleString('en-US') +
+      '<span class="max-savings-est">（估計）</span>·' + esc(maxSavingsBest.offer.brand) + '›';
     maxSavingsEl.setAttribute('aria-label',
       '此區最省：' + maxSavingsBest.offer.brand + '，約省新台幣 ' + maxSavingsBest.amount + ' 元，估計值，點按看這間店');
     maxSavingsEl.hidden = false;
