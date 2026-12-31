@@ -157,12 +157,16 @@
 
   <div class="toolbar">
     <div class="month-bar">
-      <label for="monthSel">🎂 我的生日月份</label>
+      <label for="monthSel">🎂 <span class="month-label-my">我的</span>生日月份</label>
       <select id="monthSel" aria-label="選擇你的生日月份">
         <option value="">未設定</option>
       </select>
       <button id="monthClear" class="month-clear" type="button" hidden>清除</button>
       <span class="month-hint" id="monthHint">設定後看當月可領清單與提前加入提醒，只存在這台裝置</span>
+      <div class="max-savings-wrap">
+        <button class="max-savings" id="maxSavings" type="button" hidden aria-live="polite"></button>
+        <button class="max-savings-toggle" id="maxSavingsToggle" type="button" aria-pressed="true" aria-label="顯示此區最省提示">關閉</button>
+      </div>
     </div>
     <div class="chips" id="catChips" role="group" aria-label="優惠類別（可複選）"></div>
     <div class="chips tags" id="tagChips" aria-label="條件篩選"></div>
@@ -174,10 +178,6 @@
     <button class="map-pick" id="pickBtn" type="button" aria-label="在地圖上選一個地點排序" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>選位置</button>
     <button class="show-all-btn" id="showAllBtn" type="button" aria-label="回到顯示全部優惠" hidden><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>顯示全部優惠</button>
     <button class="back-btn" id="backBtn" type="button" aria-label="回到剛剛瀏覽的位置" hidden><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>回到剛剛位置</button>
-    <div class="max-savings-wrap">
-      <button class="max-savings" id="maxSavings" type="button" hidden aria-live="polite"></button>
-      <button class="max-savings-toggle" id="maxSavingsToggle" type="button" aria-pressed="true" aria-label="顯示此區最省提示">關閉</button>
-    </div>
 
     <section class="sheet" id="sheet" data-snap="half" aria-label="優惠清單">
       <button class="sheet-handle" id="sheetHandle" type="button" aria-label="拖曳或點按展開、收合清單" aria-expanded="true"><span></span></button>
