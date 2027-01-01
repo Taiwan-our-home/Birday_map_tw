@@ -418,7 +418,7 @@ console.log('contact text button in header no envelope',
   html.indexOf('id="contactTopBtn"') !== -1 &&
   html.indexOf('>聯絡我</span>') !== -1 &&
   appSrc.indexOf('contact-foot-btn') !== -1 &&
-  appSrc.indexOf("closest('#contactTopBtn, #contactBtn')") !== -1);
+  appSrc.indexOf("closest('#contactTopBtn, #contactBtn, #brandSubscribeBtn')") !== -1);
 
 
 // 說明與提醒單一 toggle（Van 2026-12-25）：全部文字收進一個，預設收合，內容仍在 DOM
@@ -548,3 +548,23 @@ console.log('subscribe form', !!subForm,
     workerSrc.indexOf('/api/unsubscribe') !== -1 &&
     workerSrc.indexOf('"subscribe"') !== -1 &&
     workerSrc.indexOf('token_hash') !== -1);
+
+// 品牌 footer／關於：靜態 DOM（SEO）、筆數由 data 推導、訂閱重用既有表單、不推陪跑/課程
+const brandFooter = window.document.querySelector('#sheetScroll .brand-footer');
+const pointTotal = D.reduce((s, o) => s + o.points.length, 0);
+console.log('brand footer', !!brandFooter,
+  '| heading', !!brandFooter && brandFooter.querySelector('h3').textContent.indexOf('這張地圖是 Joker 做的，每月查證 ' + D.length + ' 筆') !== -1,
+  '| counts derived', !!brandFooter &&
+    Array.prototype.every.call(brandFooter.querySelectorAll('.js-offer-count'), (el) => el.textContent === String(D.length)) &&
+    brandFooter.querySelector('.js-point-count').textContent === pointTotal.toLocaleString('en-US'),
+  '| verify rules', !!brandFooter &&
+    ['官方來源優先', '每筆附出處', '每月 5 號全量查證', '金額不確定就不顯示', '至少 2 個來源'].every((t) => brandFooter.textContent.indexOf(t) !== -1),
+  '| mail kept', !!brandFooter && !!brandFooter.querySelector('a[href="mailto:jokersohandsome@gmail.com"]'),
+  '| no course push', !!brandFooter && !/陪跑|課程|麥肯錫|TSMC|聯發科/.test(brandFooter.textContent),
+  '| after faq', html.indexOf('class="faq"') < html.indexOf('class="brand-footer"'));
+const brandSubBtn = window.document.getElementById('brandSubscribeBtn');
+if (brandSubBtn) brandSubBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('brand subscribe opens contact panel with existing form',
+  window.document.getElementById('contactPanel').classList.contains('show') &&
+  !!window.document.querySelector('#contactPanel #subscribeForm'));
+window.document.getElementById('contactClose').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
