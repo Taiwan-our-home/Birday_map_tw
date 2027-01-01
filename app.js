@@ -18,6 +18,17 @@
   }
 
   var DATA = window.BDAY_DATA;
+  // 品牌 footer 筆數由資料推導，避免寫死過期；index.html 的 681／6,616 只是 SEO／無 JS fallback
+  (function () {
+    var offerCount = DATA.offers.length;
+    var pointCount = DATA.offers.reduce(function (sum, o) { return sum + o.points.length; }, 0);
+    Array.prototype.forEach.call(document.querySelectorAll('.js-offer-count'), function (el) {
+      el.textContent = String(offerCount);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.js-point-count'), function (el) {
+      el.textContent = pointCount.toLocaleString('en-US');
+    });
+  })();
   var CATS = DATA.cats;
   var CATMAP = {};
   CATS.forEach(function (c) { CATMAP[c.id] = c; });
@@ -1489,6 +1500,11 @@
       contactPanel.classList.add('show');
       contactPanel.setAttribute('aria-hidden', 'false');
       document.getElementById('contactClose').focus();
+      // footer「訂閱免費電子報」重用聯絡面板裡既有的訂閱表單，直接捲到表單位置
+      if (opener && opener.id === 'brandSubscribeBtn') {
+        var sf = document.getElementById('subscribeForm');
+        if (sf && sf.scrollIntoView) setTimeout(function () { sf.scrollIntoView({ block: 'center' }); }, 50);
+      }
     }
     function closeContact() {
       if (!contactPanel.classList.contains('show')) return;
@@ -1502,7 +1518,7 @@
     // 聯絡入口：頂欄「聯絡我」文字鈕（不要信封 icon，Van 2026-12-25 更正）＋清單底部按鈕
     document.addEventListener('click', function (ev) {
       if (!ev.target.closest) return;
-      var opener = ev.target.closest('#contactTopBtn, #contactBtn');
+      var opener = ev.target.closest('#contactTopBtn, #contactBtn, #brandSubscribeBtn');
       if (opener) openContact(opener);
     });
     document.getElementById('contactClose').addEventListener('click', closeContact);
