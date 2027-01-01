@@ -536,9 +536,11 @@ console.log('recommend button on card', !!recBtn, '| text', recBtn && recBtn.tex
 const subForm = window.document.getElementById('subscribeForm');
 console.log('subscribe form', !!subForm,
   '| in contact panel', !!window.document.querySelector('#contactPanel #subscribeForm'),
-  '| van copy', subForm && subForm.textContent.indexOf('我一定沒有比你更厲害') !== -1 &&
-    subForm.textContent.indexOf('股票期貨投資') !== -1 &&
-    subForm.textContent.indexOf('jokersohandsome@gmail.com') !== -1,
+  '| van copy', subForm && subForm.textContent.indexOf('我是 Joker，半導體 IC 設計工程師') !== -1 &&
+    subForm.textContent.indexOf('申請過公司專利，輔導過 5 間企業與新創') !== -1 &&
+    subForm.textContent.indexOf('我一定沒有比你更厲害') !== -1 &&
+    subForm.textContent.indexOf('jokersohandsome@gmail.com') !== -1 &&
+    !/麥肯錫|TSMC|聯發科|Google|OpenAI/.test(subForm.textContent),
   '| month optional', !!window.document.querySelector('#subMonth option[value=""]'),
   '| consent checkbox', !!window.document.getElementById('subConsent'),
   '| honeypot', !!window.document.getElementById('subWebsite'),
