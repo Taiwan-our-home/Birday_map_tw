@@ -236,6 +236,25 @@
         <details><summary>這個生日優惠地圖免費嗎？資料多久更新？</summary><p>免費，不用註冊帳號。資料更新至 2026 年 12 月 23 日，2027 年 1 月 5 日起每月 5 號全量查證一次；每筆優惠附原始出處，查不到的標示不確定。</p></details>
         <details><summary>「約省金額」是怎麼算的？</summary><p>約省金額是估計值，依優惠面額、贈品的台灣常見價格或典型消費推估，卡片上有估計依據，實際省多少依店家條件為準。它適合拿來排序比較，不是要店家照這個金額給你。</p></details>
       </details>
+      <!-- 品牌 footer／關於：靜態文字供 SEO 與無 JS 時閱讀；681／6,616 是 fallback，
+           app.js 會以 data.js 實際筆數覆寫，資料筆數變動時請同步這裡與 title／meta。 -->
+      <footer class="brand-footer" aria-label="關於這張地圖">
+        <h3>這張地圖是 Joker 做的，每月查證 <span class="js-offer-count">681</span> 筆</h3>
+        <p>生日優惠散在各品牌官網和社群貼文裡，常常生日到了，才發現要提前加入會員。這張地圖把全台 <span class="js-offer-count">681</span> 個壽星優惠、<span class="js-point-count">6,616</span> 個門市點位整理成一張可以定位的地圖：先看附近有什麼、要不要提前加入、一個人能不能用，再決定去哪一家。</p>
+        <p><b>怎麼查證：</b></p>
+        <ul>
+          <li>官方來源優先：先查品牌官網與官方社群；非官方來源就誠實標示是貼文、部落格還是懶人包，不冒充官方。</li>
+          <li>每筆附出處：卡片上的「查看出處」連回原始來源，實際條件以店家公告為準。</li>
+          <li>每月查證：2027 年起每月 5 號全量查證 <span class="js-offer-count">681</span> 筆；查不到就標「查不到・不確定」，不假裝還有效。</li>
+          <li>金額不確定就不顯示：「約省金額」沒有可靠依據時直接不顯示，不拿猜的數字充數。</li>
+          <li>推薦至少兩個來源：「推薦怎麼點」要有至少 2 個來源都這樣說才會寫，只有一篇貼文說的不算。</li>
+        </ul>
+        <div class="brand-footer-actions">
+          <button class="brand-footer-btn" id="brandSubscribeBtn" type="button" aria-haspopup="dialog">訂閱免費電子報</button>
+          <a class="brand-footer-mail" href="mailto:jokersohandsome@gmail.com">jokersohandsome@gmail.com</a>
+        </div>
+        <p class="brand-footer-note">電子報可選不強迫，生日月份選填。發現新優惠或優惠已失效，點上方「聯絡我」告訴我，我會查證後補上。</p>
+      </footer>
       </div>
     </section>
   </main>
