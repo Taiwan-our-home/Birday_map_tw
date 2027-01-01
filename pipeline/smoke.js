@@ -524,7 +524,7 @@ console.log('max savings position header',
 
 // 推薦怎麼點（Van 2026-12-31）：pilot 20 + batch2 38 = 58 家（tea+fast）、至少兩出處、卡片按鈕、事件白名單
 const recOffers = D.filter((o) => o.recommend);
-console.log('recommend count', recOffers.length, '| at least 236', recOffers.length >= 236,
+console.log('recommend count', recOffers.length, '| at least 267', recOffers.length >= 267,
   '| >=2 sources', recOffers.every((o) => o.recommend.sources.length >= 2),
   '| worker event', workerSrc.indexOf('"recommend_click"') !== -1);
 click('[data-cat="tea"]');
