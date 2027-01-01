@@ -22,6 +22,7 @@
   "batch4": "2026-12-31 甜點麵包下一40家查證，新增33，尚無推薦7（GODIVA、一之軒、Aunt Stella、聖娜、自己做、涼食帖、花比麵包坊）",
   "batch5": "2026-12-31 甜點剩20+火鍋前20查證，新增36，尚無推薦4（蛋金固、甘單作DIY、転運棧、台北日常咖啡商行）",
   "batch7": "2026-12-31 火鍋剩18+燒肉前22查證，新增40，尚無推薦0",
+  "batch8": "2027-01-01 燒肉剩36+牛排前4查證，新增31，尚無推薦9（木村堂、烤狀猿、築間燒肉本命、燒肉同話、好客燒肉、尼匠燒肉、極野宴、大和園、小十TAKE）",
   "expansion": "最終覆蓋全餐飲品牌，見 recommend-pilot-log.md 批次計畫",
   "pilot": "2026-12-31 手搖飲咖啡 20 家",
   "purpose": "推薦怎麼點：至少兩邊一致證據才收錄，未列出=尚無推薦"
@@ -42,6 +43,23 @@
    }
   ],
   "strength": "strong"
+ },
+ "aikaoaidui": {
+  "checkedAt": "2027-01-01",
+  "how": "牛肉包剝皮辣椒一起烤，敢吃辣再點",
+  "item": "剝皮辣椒牛",
+  "reason": "食記稱敢吃辣推薦必點，另一篇也說驚豔",
+  "sources": [
+   {
+    "label": "jatravel：愛烤愛對囉士林食記",
+    "url": "https://jatravel.tw/shilin-bbq/"
+   },
+   {
+    "label": "yam蕃薯藤：愛烤愛對囉",
+    "url": "https://travel.yam.com/article/112515"
+   }
+  ],
+  "strength": "medium"
  },
  "ailidangaoellyfami": {
   "checkedAt": "2026-12-31",
@@ -115,6 +133,23 @@
   ],
   "strength": "strong"
  },
+ "babakoudingjishaor": {
+  "checkedAt": "2027-01-01",
+  "how": "699元方案起吃得到，別烤太熟，搭海鹽或蔥鹽吃原味",
+  "item": "手切上等橫膈膜牛肉",
+  "reason": "官方粉專列為招牌，食記說必點、續點好幾回",
+  "sources": [
+   {
+    "label": "八八口官方粉專",
+    "url": "https://www.facebook.com/Barbacoa.KH"
+   },
+   {
+    "label": "跟著尼力：八八口食記",
+    "url": "https://nellydyu.tw/blog/post/barbacoa"
+   }
+  ],
+  "strength": "medium"
+ },
  "badoushifu": {
   "checkedAt": "2026-12-31",
   "how": "壽喜燒桌邊爆香，牛肉可先撈起配白飯或沾蛋液；另一鍋煮蔬菜海鮮，加點名店火鍋料如基隆三記魚餃",
@@ -131,6 +166,23 @@
    }
   ],
   "strength": "medium"
+ },
+ "baheheniushaorouzh": {
+  "checkedAt": "2027-01-01",
+  "how": "須提前預定，烤至微焦、約7分熟，保留彈性",
+  "item": "限量厚切牛舌",
+  "reason": "兩篇都點名限量厚切牛舌須預定，烤至微焦7分熟",
+  "sources": [
+   {
+    "label": "gurunews：八和和牛燒肉",
+    "url": "https://gurunews.tw/baho-yakiniku-restaurant/"
+   },
+   {
+    "label": "Bella：八和和牛燒肉",
+    "url": "https://www.bella.tw/articles/travel&foodies/40064"
+   }
+  ],
+  "strength": "strong"
  },
  "bbqchicken": {
   "checkedAt": "2026-12-31",
@@ -179,6 +231,23 @@
    {
     "label": "Jeremy以食為天：本村韓食炸雞高雄新光左營店",
     "url": "https://jeremyfoodie.tw/bonchon-chicken-kh-zuoying/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "bengehewu": {
+  "checkedAt": "2027-01-01",
+  "how": "烤到微脆軟嫩就起鍋，別烤過頭變柴",
+  "item": "鳥松板（雞松阪）",
+  "reason": "食記稱老饕必點，食尚玩家引網友說必點程度與和牛同等級",
+  "sources": [
+   {
+    "label": "ningl：本格和牛食記",
+    "url": "https://ningl.tw/honkakuwagyu/"
+   },
+   {
+    "label": "食尚玩家：燒肉吃到飽推薦",
+    "url": "https://supertaste.tvbs.com.tw/esg/360940"
    }
   ],
   "strength": "strong"
@@ -339,6 +408,23 @@
    }
   ],
   "strength": "strong"
+ },
+ "chenggongniupai": {
+  "checkedAt": "2027-01-01",
+  "how": "熟度可選3、5、7分或全熟，配黑胡椒醬；加麵不用錢",
+  "item": "嫩煎沙朗牛排",
+  "reason": "食記稱招牌人氣有沙朗牛排，另一篇說嫩煎沙朗原肉紮實、黑胡椒醬夠味",
+  "sources": [
+   {
+    "label": "fullfenblog：成功牛排宜蘭食記",
+    "url": "https://fullfenblog.tw/success-steak-yilan/"
+   },
+   {
+    "label": "tripperway：成功牛排中壢食記",
+    "url": "https://tw.tripperway.com/article.php?t=%E6%88%90%E5%8A%9F%E7%89%9B%E6%8E%92%E4%B8%AD%E5%A3%A2%E5%BA%97%E7%94%A8%E9%A4%90%E9%AB%94%E9%A9%97"
+   }
+  ],
+  "strength": "medium"
  },
  "chengzhenkafei": {
   "checkedAt": "2026-12-31",
@@ -798,6 +884,23 @@
   ],
   "strength": "medium"
  },
+ "farrow": {
+  "checkedAt": "2027-01-01",
+  "how": "請店員代烤，把臀蓋立起逼油，烤到外層焦香、中心軟嫩",
+  "item": "澳洲和牛臀蓋",
+  "reason": "菜單整理列為極推，食記也點名臀蓋立起逼油的烤法",
+  "sources": [
+   {
+    "label": "BALIMAN：發肉菜單",
+    "url": "https://baliman.tw/blog/post/follow-yakiniku-menu"
+   },
+   {
+    "label": "愛食記：發肉食記",
+    "url": "https://ifoodie.tw/post/6b1036402d6cc708744e5c80"
+   }
+  ],
+  "strength": "strong"
+ },
  "fushengting": {
   "checkedAt": "2026-12-31",
   "how": "第一次先點里肌開運豬排；內用可免費續加白飯、高麗菜絲與味噌湯，食量大先添飯不必直接升級厚切。",
@@ -1078,6 +1181,23 @@
   ],
   "strength": "medium"
  },
+ "haohaochirou": {
+  "checkedAt": "2027-01-01",
+  "how": "烤到雙面金黃剪小塊，配DIY韓式拌飯一起吃",
+  "item": "原味豬五花",
+  "reason": "食尚玩家推烤五花配DIY拌飯，高雄食記說原味豬五花一補貨就被搶光",
+  "sources": [
+   {
+    "label": "食尚玩家：好好吃肉一中店",
+    "url": "https://supertaste.tvbs.com.tw/hot/340062"
+   },
+   {
+    "label": "hoolee：好好吃肉高雄食記",
+    "url": "https://hoolee.tw/hao-hao-korean-bbq/"
+   }
+  ],
+  "strength": "medium"
+ },
  "haoluosuo": {
   "checkedAt": "2026-12-31",
   "how": "依口味選柳州重口味或台灣味湯頭調整辣度；虎皮豬腳先炸後滷，讓酥皮吸附湯汁後再吃。",
@@ -1111,6 +1231,23 @@
    }
   ],
   "strength": "strong"
+ },
+ "haoxiangshaorou": {
+  "checkedAt": "2027-01-01",
+  "how": "配自製鹽蔥吃，是霸氣三牛裡最受好評的一款",
+  "item": "帶骨牛小排",
+  "reason": "兩篇高雄食記都鍾愛帶骨牛小排，配鹽蔥絕配",
+  "sources": [
+   {
+    "label": "fishmelonfamily：好想燒肉食記",
+    "url": "http://fishmelonfamily.blogspot.com/2026/01/Hao-Yakinku.html"
+   },
+   {
+    "label": "黃尖尼：好想燒肉",
+    "url": "https://huangjenny625.tw/p-1034079915/"
+   }
+  ],
+  "strength": "medium"
  },
  "harou": {
   "checkedAt": "2026-12-31",
@@ -1439,6 +1576,23 @@
   ],
   "strength": "strong"
  },
+ "jinhuanyuan": {
+  "checkedAt": "2027-01-01",
+  "how": "選尊饗方案或加購，龍蝦肉厚脆彈，別烤太久",
+  "item": "龍蝦（尊饗方案）",
+  "reason": "食記點名龍蝦肉厚脆彈，Bella也說尊饗方案可品嚐龍蝦",
+  "sources": [
+   {
+    "label": "rocky：金洹苑食記",
+    "url": "https://rocky.tw/kinkanen/"
+   },
+   {
+    "label": "Bella：金洹苑",
+    "url": "https://www.bella.tw/articles/travel&foodies/44338"
+   }
+  ],
+  "strength": "medium"
+ },
  "jitangdashu": {
   "checkedAt": "2026-12-31",
   "how": "入座先試飲湯頭；選白蘭地燉雞湯，湯滾後倒入附的白蘭地，想吃酒香的肉趁開鍋初期涮；主餐配雪花牛",
@@ -1634,6 +1788,23 @@
   ],
   "strength": "medium"
  },
+ "kazama": {
+  "checkedAt": "2027-01-01",
+  "how": "配油花重的和牛解膩；開車改點無酒精沙士版",
+  "item": "奶油啤酒",
+  "reason": "食記稱人人必點的靈魂品項，台中燒肉整理也常提起奶油啤酒",
+  "sources": [
+   {
+    "label": "demimonde：燒肉風間老虎城",
+    "url": "https://demimondetw.com/kazama_tiger_city/"
+   },
+   {
+    "label": "tyaward：台中燒肉整理",
+    "url": "https://tyaward.com.tw/%e7%be%8e%e9%a3%9f/%e7%87%92%e8%82%89%e5%ba%97%e5%8f%b0%e4%b8%ad/"
+   }
+  ],
+  "strength": "medium"
+ },
  "kebukeshuchenghong": {
   "checkedAt": "2026-12-31",
   "how": "一分糖至微糖、微冰；搭配肉類料理、火鍋或燒烤",
@@ -1808,6 +1979,23 @@
   ],
   "strength": "strong"
  },
+ "laojing": {
+  "checkedAt": "2027-01-01",
+  "how": "訂位時先預訂（須提前2天、時價），烤到外層微焦、中心鮮彈多汁再剪段分食",
+  "item": "30公分厚切牛舌",
+  "reason": "食尚玩家列為招牌必吃，菜單整理也說牛舌是招牌、30公分厚切須預訂",
+  "sources": [
+   {
+    "label": "食尚玩家：老井招牌必吃",
+    "url": "https://supertaste.tvbs.com.tw/food/350813"
+   },
+   {
+    "label": "BALIMAN：老井菜單整理",
+    "url": "https://baliman.tw/blog/post/laojing-menu"
+   }
+  ],
+  "strength": "strong"
+ },
  "laolaichazhan": {
   "checkedAt": "2026-12-31",
   "how": "微糖微冰",
@@ -1872,6 +2060,23 @@
    {
     "label": "阿mon台灣趴趴走：老四川公益店",
     "url": "https://amonblog.com/blog/post/12218983"
+   }
+  ],
+  "strength": "strong"
+ },
+ "laoyebbg": {
+  "checkedAt": "2027-01-01",
+  "how": "橫隔膜醃製，單吃就夠味，不用再沾醬",
+  "item": "秘制壺漬牛",
+  "reason": "食記列為必點，ETtoday也說一吃難忘",
+  "sources": [
+   {
+    "label": "貪吃鬼熊熊：老爺燒肉",
+    "url": "https://bearlovefood.com/blog/post/laoyeshaorou"
+   },
+   {
+    "label": "ETtoday：老爺燒肉",
+    "url": "https://travel.ettoday.net/amp/amp_news.php7?news_id=2272704"
    }
   ],
   "strength": "strong"
@@ -2036,6 +2241,23 @@
    }
   ],
   "strength": "strong"
+ },
+ "luerdaoshaorouzhua": {
+  "checkedAt": "2027-01-01",
+  "how": "必點經典款，烤到微焦保留脆彈",
+  "item": "澳洲牛舌（牛舌芯）",
+  "reason": "兩篇食記都說一定要點牛舌",
+  "sources": [
+   {
+    "label": "paulyear：鹿兒島燒肉食記",
+    "url": "https://paulyear.com/2016-07-02-1812/"
+   },
+   {
+    "label": "PChome個人新聞台：鹿兒島燒肉",
+    "url": "https://mypaper.pchome.com.tw/joli0608/post/1381832575"
+   }
+  ],
+  "strength": "medium"
  },
  "lurenkafei": {
   "checkedAt": "2026-12-31",
@@ -2334,6 +2556,23 @@
   ],
   "strength": "strong"
  },
+ "moshangxintiebanli": {
+  "checkedAt": "2027-01-01",
+  "how": "套餐裡先吃，蒸蛋濕潤滑順，趁熱吃",
+  "item": "松露烏魚子蒸蛋",
+  "reason": "兩篇食記都特別推薦松露蒸蛋",
+  "sources": [
+   {
+    "label": "mibaoma：墨賞食記",
+    "url": "https://mibaoma.tw/mosun/"
+   },
+   {
+    "label": "hana-lifestyle：墨賞食記",
+    "url": "https://hana-lifestyle.blogspot.com/2018/10/7.html"
+   }
+  ],
+  "strength": "medium"
+ },
  "movempick": {
   "checkedAt": "2026-12-31",
   "how": "喜歡濃郁口感先點提拉米蘇，想一次試多味可選多球組合分著吃；搭伯爵茶等茶飲較能平衡甜膩。",
@@ -2576,6 +2815,23 @@
   ],
   "strength": "medium"
  },
+ "qianbingwei": {
+  "checkedAt": "2027-01-01",
+  "how": "必點續點，外層微熟、中心嫩就起鍋",
+  "item": "北海道干貝",
+  "reason": "食記列為必點續點，另一篇也說干貝鮮甜",
+  "sources": [
+   {
+    "label": "lanlan：千兵衛食記",
+    "url": "https://lanlan.tw/qianbingwei/"
+   },
+   {
+    "label": "xoxo7522：千兵衛食記",
+    "url": "https://xoxo7522.com/post-1600/"
+   }
+  ],
+  "strength": "medium"
+ },
  "qiandourishishuans": {
   "checkedAt": "2026-12-31",
   "how": "先選免費的經典日式昆布湯底，再選主鍋肉品並指定B餐；同價下B餐小菜盤配8盎司肉盤，想多吃菜才選A餐大菜盤配5盎司肉盤",
@@ -2640,6 +2896,23 @@
    {
     "label": "美食好芃友：橋山鵲邸台南",
     "url": "https://angelala.tw/jonson-sukiyaki/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "qinghuayuan": {
+  "checkedAt": "2027-01-01",
+  "how": "999元方案才有，可丟鰹魚昆布湯煮或烤，剛熟就起鍋別烤太久",
+  "item": "帝王鮮草蝦（999元方案）",
+  "reason": "食記推薦丟湯煮的吃法，高雄燒肉整理也列為必點",
+  "sources": [
+   {
+    "label": "貪吃鬼熊熊：慶花苑999方案",
+    "url": "https://bearlovefood.com/blog/post/chinghuayuan"
+   },
+   {
+    "label": "Vocus星盤慢讀：高雄燒肉整理",
+    "url": "https://vocus.cc/article/6b2ea869fd89780001736c9f"
    }
   ],
   "strength": "medium"
@@ -2767,6 +3040,23 @@
   ],
   "strength": "strong"
  },
+ "sanqi": {
+  "checkedAt": "2027-01-01",
+  "how": "角切慢慢翻烤到外焦內汁，雪花兩面變色就好，搭玫瑰鹽吃原味",
+  "item": "1,388元A5和牛饗宴（日本A5和牛角切）",
+  "reason": "兩篇近期食記都推1,388元A5和牛饗宴，角切被點名可多點幾輪",
+  "sources": [
+   {
+    "label": "布雷克：三柒燒肉中壢食記",
+    "url": "https://blake.com.tw/blog/post/37-shao-rou"
+   },
+   {
+    "label": "PEACE：三柒大安敦化食記",
+    "url": "https://peaceo2.pixnet.net/blog/posts/975652872773306921"
+   }
+  ],
+  "strength": "medium"
+ },
  "sanshangzhaji": {
   "checkedAt": "2026-12-31",
   "how": "一人先點2塊；想吃成一餐選個人獨享餐A搭配薯條與飲料。炸雞部位不挑選，多人再改點6塊分享。",
@@ -2780,6 +3070,23 @@
    {
     "label": "Uber Eats：三商炸雞裕誠店",
     "url": "https://www.ubereats.com/tw-en/store/%E4%B8%89%E5%95%86%E7%82%B8%E9%9B%9E-%E8%A3%95%E8%AA%A0%E5%BA%97-8511/FMOZ49O2SHGZaq3fw7pNxA"
+   }
+  ],
+  "strength": "medium"
+ },
+ "sanshanshaorou": {
+  "checkedAt": "2027-01-01",
+  "how": "套餐附的甜點，中心有黑糖凍，燒肉吃完最後吃解膩",
+  "item": "黑糖剉冰",
+  "reason": "兩篇食記都點名尖塔黑糖剉冰，洗去燒肉的濃重",
+  "sources": [
+   {
+    "label": "buuz：三山燒肉食記",
+    "url": "https://buuz.tw/sanshantc/"
+   },
+   {
+    "label": "Vocus：三山燒肉食記",
+    "url": "https://vocus.cc/article/6b264165fd897800018e9a8f"
    }
   ],
   "strength": "medium"
@@ -2873,6 +3180,23 @@
   ],
   "strength": "strong"
  },
+ "shangjishaorou": {
+  "checkedAt": "2027-01-01",
+  "how": "訂位時先電話預留或備註，晚到常賣完",
+  "item": "厚切牛舌（舌根，每日限量）",
+  "reason": "官方招牌餐點每日限量，食記也說很快賣完、建議先預留",
+  "sources": [
+   {
+    "label": "上吉燒肉官方：招牌餐點",
+    "url": "https://jokichiyakiniku.pixnet.net/blog/posts/963725648721057763"
+   },
+   {
+    "label": "fooday：上吉燒肉食記",
+    "url": "https://fooday.app/en/reviews/LHcTy6a8nFcbB3NdMPFbpM"
+   }
+  ],
+  "strength": "medium"
+ },
  "shanguowu": {
   "checkedAt": "2026-12-31",
   "how": "第一次先從經典原味可麗露入手，外脆內軟帶蘭姆酒香；送禮再挑綜合禮盒，含酒品項先確認食用者適合",
@@ -2907,6 +3231,23 @@
   ],
   "strength": "medium"
  },
+ "shanjing": {
+  "checkedAt": "2027-01-01",
+  "how": "加價升級點，炸至6到7分熟鎖肉汁，趁熱吃",
+  "item": "炸A5和牛吐司",
+  "reason": "食記稱絕對必點，另一篇說每次必加價點",
+  "sources": [
+   {
+    "label": "nanai：山鯨燒肉食記",
+    "url": "https://nanai.tw/yamakujira/"
+   },
+   {
+    "label": "taiwan17go：山鯨燒肉",
+    "url": "https://taiwan17go.com/yamakujirasa/"
+   }
+  ],
+  "strength": "strong"
+ },
  "shaopingzi": {
   "checkedAt": "2026-12-31",
   "how": "點單人熔岩三重奏，一次吃安格斯嫩肩牛、牛胸腹與雪花松阪豬；嫩肩牛輕涮保留粉嫩即起鍋",
@@ -2920,6 +3261,23 @@
    {
     "label": "蘋果小姐：燒瓶子員林店",
     "url": "https://apple07105.tw/yuanlin-burnthebottles01/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "shaoroushan": {
+  "checkedAt": "2027-01-01",
+  "how": "台中店限定套餐的暖食，趁熱吃，東泉辣椒醬用滴管自己加",
+  "item": "咖哩燉和牛泡芙（台中限定套餐暖食）",
+  "reason": "食尚玩家與食記都點名咖哩燉和牛泡芙，熟食趁熱吃",
+  "sources": [
+   {
+    "label": "食尚玩家：台中燒肉整理",
+    "url": "https://supertaste.tvbs.com.tw/esg/350420"
+   },
+   {
+    "label": "shihyilin：燒肉中山食記",
+    "url": "https://shihyilin.tw/2024-12-17-1520/"
    }
   ],
   "strength": "strong"
@@ -3200,6 +3558,23 @@
   ],
   "strength": "strong"
  },
+ "taobanwu": {
+  "checkedAt": "2027-01-01",
+  "how": "套餐甜點經典款，冰涼紫米粥，長輩也愛",
+  "item": "冷月紫米",
+  "reason": "食記稱長輩最愛的經典甜點，另一篇也說不錯吃",
+  "sources": [
+   {
+    "label": "taiwan17go：陶板屋食記",
+    "url": "https://taiwan17go.com/202605wlwo/"
+   },
+   {
+    "label": "QQ的懶骨頭：陶板屋食記",
+    "url": "https://qqblog.tw/blog/post/30192450"
+   }
+  ],
+  "strength": "medium"
+ },
  "taojinguowu": {
   "checkedAt": "2026-12-31",
   "how": "點個人鴛鴦鍋一次選兩種湯底，壽喜燒那邊涮牛豬肉片，胡椒豬骨那邊煮蔬菜、海鮮與火鍋料；基本費用含自助吧與一杯手搖飲，熟食與冰品先少量拿",
@@ -3264,6 +3639,40 @@
    {
     "label": "壽司羊美食旅行：天鍋雙湯底",
     "url": "https://sushigraffiti.com/tangomala-03/"
+   }
+  ],
+  "strength": "strong"
+ },
+ "tianjifaye": {
+  "checkedAt": "2027-01-01",
+  "how": "沾鹽吃原味，或搭泡菜解膩；油花多別烤太熟",
+  "item": "極上澳洲和牛（988元方案）",
+  "reason": "食尚玩家與台中食記都點名極上澳洲和牛，油花漂亮",
+  "sources": [
+   {
+    "label": "食尚玩家：田季發爺",
+    "url": "https://supertaste.tvbs.com.tw/food/351780"
+   },
+   {
+    "label": "ieatcandy：田季發爺台中食記",
+    "url": "https://ieatcandy.tw/taichungfood147/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "tianjingshaorou": {
+  "checkedAt": "2027-01-01",
+  "how": "套餐附一大鍋山藥烏骨雞湯，可加湯，吃不完可打包",
+  "item": "香菇蛤蜊雞湯（套餐附）",
+  "reason": "兩篇食記都把雞湯列為最暖記憶點、首推",
+  "sources": [
+   {
+    "label": "hanblog：天町燒肉食記",
+    "url": "https://hanblog.tw/tianting/"
+   },
+   {
+    "label": "stancylife：天町燒肉食記",
+    "url": "https://stancylife.com/tianting/"
    }
   ],
   "strength": "strong"
@@ -3374,6 +3783,23 @@
   ],
   "strength": "strong"
  },
+ "waku": {
+  "checkedAt": "2027-01-01",
+  "how": "套餐甜點，輕甜暖胃，燒肉吃完最後吃",
+  "item": "紅豆紫米粥",
+  "reason": "兩篇食記都愛紅豆紫米粥",
+  "sources": [
+   {
+    "label": "QQ的懶骨頭：瓦庫燒肉",
+    "url": "https://qqblog.tw/blog/post/wowcool"
+   },
+   {
+    "label": "fullfenblog：瓦庫燒肉",
+    "url": "https://fullfenblog.tw/wow-cool/"
+   }
+  ],
+  "strength": "medium"
+ },
  "wanbodaoyuhongcha": {
   "checkedAt": "2026-12-31",
   "how": "一分糖至微糖、微冰，加杏仁凍",
@@ -3425,6 +3851,23 @@
   ],
   "strength": "strong"
  },
+ "waqi": {
+  "checkedAt": "2027-01-01",
+  "how": "吃到飽方案直接多點幾輪，烤到蝦殼變紅、肉質鮮甜就好",
+  "item": "天使紅蝦",
+  "reason": "兩篇食記都列天使紅蝦為必點，鮮甜",
+  "sources": [
+   {
+    "label": "papago：瓦崎西門町食記",
+    "url": "https://papago.tw/%e5%8f%b0%e5%8c%97%e7%87%92%e7%83%a4%e5%90%83%e5%88%b0%e9%a3%bd%e6%8e%a6%e8%96%a6%e8%a5%bf%e9%96%80%e7%94%ba%e3%80%8e%e7%93%a6%e5%b4%8e%e7%87%92%e7%83%a4%e7%81%ab%e9%8d%8b%e5%90%83%e5%88%b0%e9%a3%bd/"
+   },
+   {
+    "label": "twsala40：瓦崎食記",
+    "url": "https://twsala40.com/2025-01-06-1686/"
+   }
+  ],
+  "strength": "strong"
+ },
  "weilexianjing": {
   "checkedAt": "2026-12-31",
   "how": "湯底選原味昆布吃食材原味；雙人點套餐，海鮮優先鯛魚蛤蜊蝦生蠔再搭肉片",
@@ -3472,6 +3915,23 @@
    {
     "label": "美食佳堯：温野菜台中站前秀泰店",
     "url": "https://shengyao.tw/%e5%8f%b0%e4%b8%ad%e6%9d%b1%e5%8d%80%e3%81%97%e3%82%83%e3%81%b6%e3%81%97%e3%82%83%e3%81%b6%e6%b8%a9%e9%87%8e%e8%8f%9c-%e5%8f%b0%e4%b8%ad%e7%ab%99%e5%89%8d%e7%a7%80%e6%b3%b0%e5%ba%97%e6%97%a5/"
+   }
+  ],
+  "strength": "medium"
+ },
+ "wojianiupai": {
+  "checkedAt": "2027-01-01",
+  "how": "自助吧標配，先夾一塊，配麻油雞與麻辣鴨血",
+  "item": "滷豬腳（自助吧）",
+  "reason": "食記列為前三大必吃，近期平鎮食記也說滷豬腳不錯",
+  "sources": [
+   {
+    "label": "yam蕃薯藤：我家牛排板橋",
+    "url": "https://travel.yam.com/article/134282"
+   },
+   {
+    "label": "PTT中壢板：我家牛排平鎮食記",
+    "url": "https://www.ptt.cc/bbs/ChungLi/M.1796740018.A.02D.html"
    }
   ],
   "strength": "medium"
@@ -3714,6 +4174,23 @@
   ],
   "strength": "medium"
  },
+ "xidiniupai": {
+  "checkedAt": "2027-01-01",
+  "how": "撕麵包沾焗烤蘑菇趁熱吃；麵包別續太多，後面主餐會吃不下",
+  "item": "焗烤蘑菇配方塊麵包",
+  "reason": "兩篇食記都稱經典，沾醬趁熱吃最濃郁",
+  "sources": [
+   {
+    "label": "Vocus：西堤牛排食記",
+    "url": "https://vocus.cc/article/6b268b7afd897800019f3e1e"
+   },
+   {
+    "label": "haocuoo：西堤牛排食記",
+    "url": "https://haocuoo.com/tasty-steak-solo-birthday-review/"
+   }
+  ],
+  "strength": "strong"
+ },
  "xienxiang": {
   "checkedAt": "2026-12-31",
   "how": "依序選湯底、套餐、附餐，蔬菜與鍋料不用另外配菜盤，直接到自助吧挑；花枝漿自己挖取下鍋，另拿凍豆腐、虱目魚羹與大甲芋心，海鮮配昆布大骨湯、肉片配麻辣湯",
@@ -3888,6 +4365,40 @@
   ],
   "strength": "medium"
  },
+ "yitouniu": {
+  "checkedAt": "2027-01-01",
+  "how": "招牌拼盤一次吃三國和牛，油花重的先吃原味",
+  "item": "三國和牛",
+  "reason": "食記列為必點，另一篇也稱招牌拼盤",
+  "sources": [
+   {
+    "label": "shin：一頭牛食記",
+    "url": "https://shin.tw/cow-yakiniku/"
+   },
+   {
+    "label": "udn部落格：一頭牛食記",
+    "url": "https://blog.udn.com/kxk81xx38k/184255331"
+   }
+  ],
+  "strength": "medium"
+ },
+ "yoloniku": {
+  "checkedAt": "2027-01-01",
+  "how": "招牌品項直接點，干貝趁熱吃",
+  "item": "海味干貝漢堡",
+  "reason": "食記與LINE Today整理都列為招牌推薦",
+  "sources": [
+   {
+    "label": "47life：肉你好食記",
+    "url": "https://47life.tw/yoloniku/"
+   },
+   {
+    "label": "LINE Today：肉你好招牌推薦",
+    "url": "https://today.line.me/tw/v3/article/wJzO6nr"
+   }
+  ],
+  "strength": "strong"
+ },
  "youzhiheniuguowufa": {
   "checkedAt": "2026-12-31",
   "how": "川香麻辣加奶香或胡椒豚骨；澳洲和牛燙到粉紅就起鍋；黑咖哩先盛小碗",
@@ -4037,6 +4548,23 @@
    {
     "label": "凡凡的開箱筆記：湛盧經典 V21",
     "url": "https://fanfan-select.pixnet.net/blog/posts/929707871015417493"
+   }
+  ],
+  "strength": "medium"
+ },
+ "zhaoritangshaorou": {
+  "checkedAt": "2027-01-01",
+  "how": "請店員代烤，沾青梅醬吃；整體評價普通，衝著和牛再點套餐",
+  "item": "日本A5和牛（套餐）",
+  "reason": "食記說A5上肩胛沾青梅醬代烤超多汁，另一篇稱愛吃和牛必點",
+  "sources": [
+   {
+    "label": "threethree：昭日堂食記",
+    "url": "https://threethree.tw/%e3%80%90%e5%8f%b0%e4%b8%ad-%e5%8d%97%e5%b1%af%e5%8d%80%e3%80%91%e6%98%ad%e6%97%a5%e5%a0%82%e7%87%92%e8%82%89x%e4%b8%9b%e5%9c%8b%e5%92%8c%e7%89%9b%e5%a5%97%e9%a4%90x%e4%b8%80%e6%ac%a1%e5%93%81/"
+   },
+   {
+    "label": "13blog：昭日堂食記",
+    "url": "https://13blog.tw/shounichi/"
    }
   ],
   "strength": "medium"
