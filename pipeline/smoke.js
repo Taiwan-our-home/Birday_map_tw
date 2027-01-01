@@ -201,9 +201,48 @@ console.log('panel cleared', !window.document.querySelector('.month-panel'),
   '| localStorage cleared', window.localStorage.getItem('bday-month') === null,
   '| cards', window.document.querySelectorAll('.card').length, 'expected', D.length);
 
+// ---------- 「這個月來得及嗎」三組 ----------
+// 口徑：ok＝practical noAdvanceJoin；advance＝advanceJoin；unknown＝其餘；三組加總＝總筆數
+const okN = D.filter((o) => (o.practical || []).indexOf('noAdvanceJoin') !== -1).length;
+const unknownN = D.length - okN - advanceN;
+const curMonth = new Date().getMonth() + 1;
+const intimeRow = window.document.getElementById('intimeRow');
+console.log('intime row hidden without month', intimeRow.hidden === true);
+monthSel.value = String(curMonth);
+monthSel.dispatchEvent(new window.Event('change', { bubbles: true }));
+const chipTxt = (b) => window.document.querySelector('[data-intime="' + b + '"]').textContent;
+console.log('intime chips current month', intimeRow.hidden === false,
+  '| ok', chipTxt('ok').indexOf('現在加還來得及') !== -1, chipTxt('ok').indexOf(String(okN)) !== -1,
+  '| advance 可能來不及', chipTxt('advance').indexOf('需提前・可能來不及') !== -1, chipTxt('advance').indexOf(String(advanceN)) !== -1,
+  '| unknown', chipTxt('unknown').indexOf('時機不明') !== -1, chipTxt('unknown').indexOf(String(unknownN)) !== -1,
+  '| sum', okN + advanceN + unknownN, 'expected', D.length);
+console.log('intime panel rule current', window.document.querySelector('.month-panel').textContent.indexOf('這個月才加可能來不及') !== -1,
+  '| summary', window.document.getElementById('infoSummary').textContent.indexOf('可能來不及 ' + advanceN) !== -1);
+click('[data-intime="ok"]');
+console.log('intime ok cards', window.document.querySelectorAll('.card').length, 'expected', okN,
+  '| counts unchanged while filtered', chipTxt('advance').indexOf(String(advanceN)) !== -1,
+  '| clear btn', !!window.document.querySelector('[data-intime=""]'));
+click('[data-intime="ok"]');
+console.log('intime toggle off cards', window.document.querySelectorAll('.card').length, 'expected', D.length);
+click('[data-intime="advance"]');
+console.log('intime advance cards', window.document.querySelectorAll('.card').length, 'expected', advanceN);
+click('[data-intime=""]');
+console.log('intime clear cards', window.document.querySelectorAll('.card').length, 'expected', D.length);
+// 未來月份：需提前改判「現在加來得及」
+monthSel.value = String(curMonth % 12 + 1);
+monthSel.dispatchEvent(new window.Event('change', { bubbles: true }));
+console.log('intime future label', chipTxt('advance').indexOf('需提前・現在加來得及') !== -1,
+  '| panel rule future', window.document.querySelector('.month-panel').textContent.indexOf('現在先加就趕得上') !== -1);
+click('[data-intime="unknown"]');
+console.log('intime unknown cards', window.document.querySelectorAll('.card').length, 'expected', unknownN);
+// 清除月份：chip 列消失、篩選重置
+window.document.getElementById('monthClear').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+console.log('intime cleared with month', intimeRow.hidden === true,
+  '| cards', window.document.querySelectorAll('.card').length, 'expected', D.length);
+
 // ---------- 流量統計端點（靜態檢查） ----------
 const workerSrc = fs.readFileSync(path.join(ROOT, 'worker', 'index.js'), 'utf8');
-console.log('worker events', ['pageview', 'join_click', 'month_mode'].every((e) => workerSrc.indexOf('"' + e + '"') !== -1));
+console.log('worker events', ['pageview', 'join_click', 'month_mode', 'intime_filter'].every((e) => workerSrc.indexOf('"' + e + '"') !== -1));
 console.log('app tracks month_mode', fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').indexOf("track('month_mode'") !== -1);
 
 // ---------- 卡片瀏覽已移除（2026-12-24，card_browse 僅 1 次點擊）＋圖釘聚合 ----------
@@ -432,7 +471,7 @@ console.log('single info toggle collapsed',
   !!infoT.querySelector('.month-panel') && !!infoT.querySelector('.note-card') &&
   infoT.textContent.indexOf('懶人包') !== -1 && infoT.textContent.indexOf('提前加入提醒') !== -1 &&
   infoT.textContent.indexOf('領取前先看') !== -1 && infoT.textContent.indexOf('資料更新') !== -1,
-  '| summary one line', window.document.getElementById('infoSummary').textContent.indexOf('4 月壽星模式') !== -1,
+  '| summary one line', window.document.getElementById('infoSummary').textContent.indexOf('4 月壽星') !== -1,
   '| cards still rendered', window.document.querySelectorAll('.card').length === D.length,
   '| toggle before list', html.indexOf('id="infoToggle"') < html.indexOf('id="list"'));
 window.document.getElementById('monthClear').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));

@@ -26,6 +26,7 @@ const EVENTS = new Set([
   "menu_click",
   "maps_click",
   "month_mode",
+  "intime_filter",
   "max_savings_click",
   "recommend_click",
   "sort_savings",
@@ -120,6 +121,10 @@ async function handleEvent(request, env) {
       const m = Number(body.month);
       if (!Number.isInteger(m) || m < 1 || m > 12) return noContent;
       dim = String(m);
+    } else if (event === "intime_filter") {
+      // 「來得及嗎」分組點擊：只記選了哪一組（ok／advance／unknown／clear），不記月份
+      if (body.dim !== "ok" && body.dim !== "advance" && body.dim !== "unknown" && body.dim !== "clear") return noContent;
+      dim = body.dim;
     } else if (event === "sheet_snap") {
       // 手機底部抽屜吸附段的聚合計數（peek／half／full）
       if (body.snap !== "peek" && body.snap !== "half" && body.snap !== "full") return noContent;
