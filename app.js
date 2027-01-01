@@ -1445,6 +1445,37 @@
       if (opener) openContact(opener);
     });
     document.getElementById('contactClose').addEventListener('click', closeContact);
+    // 免費電子報訂閱：可選、不強迫（Van 2027-01-01）。生日月份選填。
+    var subForm = document.getElementById('subscribeForm');
+    if (subForm) subForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var status = document.getElementById('subStatus');
+      var btn = document.getElementById('subSubmit');
+      var email = document.getElementById('subEmail').value.trim();
+      var month = document.getElementById('subMonth').value;
+      function fail(msg) { status.textContent = msg; status.className = 'sub-status err'; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fail('Email 好像少了什麼，再檢查一下。'); return; }
+      if (!document.getElementById('subConsent').checked) { fail('要勾選同意訂閱，我才會寄給你喔。'); return; }
+      btn.disabled = true; status.textContent = '送出中…'; status.className = 'sub-status';
+      fetch('/api/subscribe', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          birth_month: month === '' ? null : Number(month),
+          consent: true,
+          website: document.getElementById('subWebsite').value
+        })
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+        .then(function (res) {
+          btn.disabled = false;
+          if (res.j && res.j.ok) {
+            status.textContent = res.j.already ? '你已經訂閱過了，不用重複訂。' : '訂閱完成，謝謝你。開始寄送時會寄到你的信箱。';
+            status.className = 'sub-status ok';
+            subForm.reset();
+          } else if (res.status === 429) { fail('送太多次了，等一分鐘再試。'); }
+          else { fail('送出失敗，稍後再試，或直接寄信給我。'); }
+        }).catch(function () { btn.disabled = false; fail('網路好像不通，稍後再試，或直接寄信給我。'); });
+    });
     contactPanel.addEventListener('click', function (ev) {
       if (ev.target === contactPanel) closeContact();
     });

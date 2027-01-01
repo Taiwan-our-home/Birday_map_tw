@@ -34,6 +34,14 @@
         "limit": 60,
         "period": 60
       }
+    },
+    {
+      "name": "SUBSCRIBE_LIMITER",
+      "namespace_id": "2303",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
     }
   ],
   // 匿名流量統計的聚合計數存 D1（只存日期／事件／品牌次數，不存個資）。

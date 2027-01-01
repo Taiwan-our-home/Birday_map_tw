@@ -283,6 +283,26 @@
       <a class="contact-opt" href="https://substack.com/@sharendou" target="_blank" rel="noopener noreferrer">
         <span class="contact-text"><b>更了解我（電子報）</b><span>Joker 的電子報，寫給發現我的人的提醒</span></span>
       </a>
+      <form class="subscribe-form" id="subscribeForm" novalidate>
+        <b>免費電子報（不強迫，自己選）</b>
+        <p>我一定沒有比你更厲害，但如果有對於如何學習、業務、溝通、管理、心理學、營運、產品、工程、AI、數位工具、創業、股票期貨投資等等的有興趣，那我想我應該多少幫的上忙。可能會很無聊，但也儘量整理自己的經驗，是我自己的碎碎念。</p>
+        <p>有興趣歡迎寄信或私訊：<a href="mailto:jokersohandsome@gmail.com">jokersohandsome@gmail.com</a>，或在下面留下 Email 訂閱。</p>
+        <label class="sub-label" for="subEmail">Email</label>
+        <input id="subEmail" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required />
+        <label class="sub-label" for="subMonth">生日月份（選填，填了之後生日月提醒用得上）</label>
+        <select id="subMonth" name="birth_month">
+          <option value="">不填也可以</option>
+          <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
+          <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
+          <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option>
+          <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option>
+        </select>
+        <input id="subWebsite" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="sub-honeypot" />
+        <label class="sub-consent"><input id="subConsent" type="checkbox" /> 我同意訂閱免費電子報</label>
+        <button class="sub-submit" id="subSubmit" type="submit">訂閱</button>
+        <p class="sub-status" id="subStatus" role="status" aria-live="polite"></p>
+        <p class="contact-note">只存 Email 與生日月份（選填），不賣個資；每封信都可以退訂。電子報整理中，開始寄送時會寄到你留的信箱。</p>
+      </form>
       <a class="contact-opt" href="https://vocus.cc/pay/donate/@jokerandsharen?donateSourceType=exclusiveLink" target="_blank" rel="noopener noreferrer">
         <span class="contact-text"><b>支持地圖維護</b><span>地圖免費開放，贊助支持維護與每月查證，金額用途公開</span></span>
       </a>

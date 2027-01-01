@@ -1041,6 +1041,34 @@ button.contact-opt { font: inherit; color: inherit; text-align: left; width: 100
 .contact-go { font-size: 22px; font-weight: 700; color: var(--coral); flex: none; }
 .contact-note { margin: 2px 2px 0; font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; }
 
+/* 免費電子報訂閱（可選、不強迫，Van 2027-01-01） */
+.subscribe-form {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 14px; background: var(--card);
+  border: 1.5px solid var(--ink); border-radius: 14px; box-shadow: 0 2px 0 var(--ink);
+}
+.subscribe-form b { font-size: 14px; }
+.subscribe-form p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); }
+.subscribe-form a { color: var(--coral); }
+.sub-label { font-size: 12px; font-weight: 700; }
+.subscribe-form input[type="email"], .subscribe-form select {
+  font: inherit; font-size: 14px; padding: 10px 12px; width: 100%; box-sizing: border-box;
+  border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink);
+}
+.sub-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.sub-consent { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+.sub-consent input { width: 18px; height: 18px; flex: none; }
+.sub-submit {
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  padding: 11px; border: 1.5px solid var(--ink); border-radius: 999px;
+  background: var(--ink); color: #fff; box-shadow: 0 2px 0 var(--ink);
+}
+.sub-submit:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.sub-submit:disabled { opacity: .55; cursor: default; }
+.sub-status { font-size: 13px; font-weight: 700; min-height: 1em; }
+.sub-status.ok { color: #1a7f4b; }
+.sub-status.err { color: var(--coral); }
+
 .top-actions { align-items: flex-start; }
 .top-actions .icon-btn { white-space: nowrap; }
 
