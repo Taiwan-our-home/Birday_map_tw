@@ -71,7 +71,8 @@
     sel: null,
     picking: false,
     sortSavings: false, // 約省金額排序（高→低，無法估的排最後）
-    month: 0 // 生日月份 1–12，0＝未設定；只存 localStorage，不離開裝置
+    month: 0, // 生日月份 1–12，0＝未設定；只存 localStorage，不離開裝置
+    intime: '' // 「來得及嗎」分組篩選：''＝全部／ok／advance／unknown；只在生日月模式生效，不存檔
   };
   try {
     var savedMonth = parseInt(window.localStorage.getItem('bday-month'), 10);
@@ -957,43 +958,91 @@
       '</div>';
   }
 
+  // 「這個月來得及嗎」三組（全清單口徑，三組加總＝篩選後總筆數）：
+  // ok＝不用提前加入（免會員或當月加入就來得及，practical 的 noAdvanceJoin）；
+  // advance＝明示需提前加入（advanceJoin，cond 明示）；unknown＝其餘，入會時機未明示，不編造期限。
+  function intimeBucket(o) {
+    if (o.advanceJoin) return 'advance';
+    if (o.practical && o.practical.indexOf('noAdvanceJoin') !== -1) return 'ok';
+    return 'unknown';
+  }
+  // 距生日月還有幾個月：0＝就是這個月；1–11＝未來（上個月生日的人視為明年同月，照下一次算）。
+  function monthsUntilBirthday() {
+    return (state.month - (new Date().getMonth() + 1) + 12) % 12;
+  }
+  // 判定規則：生日月還沒到（≥1 個月後）→ 現在加入就趕在生日月之前，需提前那組也來得及；
+  // 就是這個月 → 需提前那組可能來不及（只知道月份不知道日子，所以說「可能」不說「一定」）。
+  function intimeLabel(bucket) {
+    if (bucket === 'ok') return '現在加還來得及';
+    if (bucket === 'advance') return monthsUntilBirthday() === 0 ? '需提前・可能來不及' : '需提前・現在加來得及';
+    return '時機不明';
+  }
+  function intimeCounts(items) {
+    var c = { ok: 0, advance: 0, unknown: 0 };
+    items.forEach(function (it) { c[intimeBucket(it.o)]++; });
+    return c;
+  }
+  // 清單上方的三組 chip（只在生日月模式出現）：點一組只看那組，再點一次回到全部。
+  // 筆數以其他篩選（類別／條件／搜尋）後的清單為準，三組加總＝該清單總筆數，選了哪組都不變，方便切換比較。
+  function renderIntimeRow(baseItems) {
+    var row = document.getElementById('intimeRow');
+    if (!row) return;
+    if (!state.month) { row.hidden = true; row.innerHTML = ''; return; }
+    var c = intimeCounts(baseItems);
+    row.hidden = false;
+    row.innerHTML = ['ok', 'advance', 'unknown'].map(function (b) {
+      var on = state.intime === b;
+      return '<button type="button" class="intime-chip intime-' + b + (on ? ' is-on' : '') +
+        '" data-intime="' + b + '" aria-pressed="' + on + '">' +
+        esc(intimeLabel(b)) + ' <b>' + c[b] + '</b></button>';
+    }).join('') + (state.intime
+      ? '<button type="button" class="intime-chip intime-clear" data-intime="">看全部 ' + baseItems.length + ' 筆</button>'
+      : '');
+  }
+
   // 生日月模式面板：多數優惠是「生日當月／當日」制，不分月份，所以這裡不篩掉任何優惠，
   // 而是把當月可領清單（下方卡片，篩選照常疊加）與提前加入提醒講清楚。
-  // 需提前＝cond 明示（advanceJoin）；時機不明＝需會員但文字沒講，不編造期限。
+  // items＝其他篩選後、未套「來得及嗎」分組的清單，三組筆數以它為準加總對齊。
   function monthPanelHTML(items) {
     if (!state.month) return '';
     var member = items.filter(function (it) { return it.o.tags.indexOf('member') !== -1; });
-    var advance = member.filter(function (it) { return it.o.advanceJoin; });
-    var unknown = member.filter(function (it) {
-      return !it.o.advanceJoin && (!it.o.practical || it.o.practical.indexOf('noAdvanceJoin') === -1);
-    });
-    var noAdvance = member.length - advance.length - unknown.length;
-    var now = new Date();
-    var cur = now.getMonth() + 1;
-    var when = state.month === cur ? '就是這個月' :
-      ((state.month - cur + 12) % 12) + ' 個月後';
+    var advance = items.filter(function (it) { return it.o.advanceJoin; });
+    var c = intimeCounts(items);
+    var until = monthsUntilBirthday();
+    var when = until === 0 ? '就是這個月' : until + ' 個月後';
     var names = advance.slice(0, 8).map(function (it) { return esc(it.o.brand); }).join('、');
+    var rule = until === 0
+      ? '你的生日月就是這個月：<b>' + c.ok + ' 筆現在加還來得及</b>（不用提前加入）；<b>' + c.advance +
+        ' 筆明示需提前加入，這個月才加可能來不及</b>；' + c.unknown + ' 筆入會時機未明示，不確定，越早加越保險。'
+      : '距離你的生日月還有 ' + until + ' 個月：<b>' + c.ok + ' 筆現在加還來得及</b>（不用提前加入）；<b>' + c.advance +
+        ' 筆明示需提前加入，現在先加就趕得上</b>，拖到生日月才加可能來不及；' + c.unknown +
+        ' 筆入會時機未明示，不確定，現在先加最保險。';
     return '<div class="month-panel">' +
       '<b>🎂 ' + state.month + ' 月壽星模式</b>（' + when + '）' +
       '<p>下方清單就是 ' + state.month + ' 月可領的優惠，共 ' + items.length + ' 筆（類別／條件／搜尋篩選照常疊加）。' +
       '多數是生日當月或當日使用，卡片條件會寫明，實際以店家公告為準。</p>' +
+      '<p><b>這個月來得及嗎：</b>' + rule +
+      '清單上方三個按鈕可以只看其中一組，三組加起來就是共 ' + items.length + ' 筆。</p>' +
       '<p><b>提前加入提醒：</b>清單裡需會員的共 ' + member.length + ' 筆，其中 ' +
       '<b>' + advance.length + ' 筆明示要提前加入</b>' + (names ? '（' + names + (advance.length > 8 ? ' 等' : '') + '）' : '') +
-      '，建議生日前一個月就先加入；' + unknown.length + ' 筆入會時機未明示，當月才註冊可能領不到生日券，保險起見也提早加入；' +
-      noAdvance + ' 筆當月加入也來得及。點卡片上的「加入會員」可直接前往官方入會頁。</p>' +
+      '，建議生日前一個月就先加入。點卡片上的「加入會員」可直接前往官方入會頁。</p>' +
       '<p class="month-privacy">生日月份只存在這台裝置的瀏覽器，不會上傳。</p>' +
       '</div>';
   }
 
   function render() {
-    var items = visibleOffers();
+    var baseItems = visibleOffers();
+    var items = (state.month && state.intime)
+      ? baseItems.filter(function (it) { return intimeBucket(it.o) === state.intime; })
+      : baseItems;
+    renderIntimeRow(baseItems);
     lastItems = items;
     drawPins(items);
     updateMaxSavings();
     var withStores = items.filter(function (it) { return it.near; });
     var noStores = items.filter(function (it) { return !it.near; });
     var html = '';
-    var infoHtml = monthPanelHTML(items);
+    var infoHtml = monthPanelHTML(baseItems);
     infoHtml += '<div class="note-card"><b>領取前先看：</b>這些是「生日當月／生日當天」的壽星優惠，不分哪個月份生日都能用；多數品牌要「提前加入會員」才收得到生日券，當月才註冊常會領不到，到店記得帶證件。<b>紅框卡片與紅圈釘子＝明示需提前加入會員</b>，生日前先辦好。每張卡片下方的「查看出處」會直接連到提到這項優惠的貼文或文章，實際內容以店家公告為準。本站只做匿名流量統計（例如各品牌被查看、入會連結被點擊的次數），不收集個人資料。' + (DATA.updated ? '<br><small>資料更新：' + esc(DATA.updated) + '</small>' : '') + '</div>';
     withStores.forEach(function (item, i) { html += cardHTML(item, i + 1); });
     if (!items.length) html += '<p class="empty">' + (state.q ? '找不到符合的優惠，換個關鍵字試試。' : '這個組合沒有符合的優惠，換個條件試試。') + '</p>';
@@ -1017,15 +1066,18 @@
     if (infoEl) infoEl.innerHTML = infoHtml;
     var sumEl = document.getElementById('infoSummary');
     if (sumEl) {
-      var advN = items.filter(function (it) { return it.o.advanceJoin; }).length;
+      var ic = intimeCounts(baseItems);
       sumEl.textContent = state.month
-        ? '🎂 ' + state.month + ' 月壽星模式 · ' + advN + ' 筆需提前加入 · 說明與提醒'
+        ? '🎂 ' + state.month + ' 月壽星 · 來得及 ' + ic.ok + ' · ' +
+          (monthsUntilBirthday() === 0 ? '可能來不及 ' : '需提前 ') + ic.advance +
+          ' · 時機不明 ' + ic.unknown + ' · 說明'
         : '說明與提醒：懶人包 · 提前加入 · 領取前先看';
     }
 
     listTitle.textContent = state.sortSavings ? '約省金額高→低' : (state.located ? '離你最近' : '離' + state.refName + '最近');
     var catTxt = activeCatsList().map(function (id) { return CATMAP[id].label; }).join('、');
     listSub.textContent = '共 ' + withStores.length + ' 個優惠' +
+      (state.month && state.intime ? '（只看「' + intimeLabel(state.intime) + '」）' : '') +
       (catTxt ? ' · 已選類型：' + catTxt : '') +
       ' · 點卡片看地圖' + (noStores.length ? ' · 另有 ' + noStores.length + ' 個無門市優惠在下方' : '');
   }
@@ -1151,11 +1203,12 @@
       sel.value = state.month ? String(state.month) : '';
       if (clearBtn) clearBtn.hidden = !state.month;
       if (hint) hint.textContent = state.month
-        ? '已設定 ' + state.month + ' 月，清單上方有當月可領與提前加入提醒'
+        ? '已設定 ' + state.month + ' 月，清單上方有「來得及嗎」分組與提前加入提醒'
         : '設定後看當月可領清單與提前加入提醒，只存在這台裝置';
     }
     sel.addEventListener('change', function () {
       state.month = parseInt(sel.value, 10) || 0;
+      state.intime = ''; // 換月份重新判定，先回到看全部
       try {
         if (state.month) window.localStorage.setItem('bday-month', String(state.month));
         else window.localStorage.removeItem('bday-month');
@@ -1269,6 +1322,14 @@
       if (sb) {
         ev.preventDefault(); ev.stopPropagation();
         shareOffer(DATA.offers.filter(function (o) { return o.id === sb.getAttribute('data-share-offer'); })[0]);
+        return;
+      }
+      var ib = ev.target.closest ? ev.target.closest('[data-intime]') : null;
+      if (ib) {
+        var bucket = ib.getAttribute('data-intime');
+        state.intime = (bucket && state.intime !== bucket) ? bucket : '';
+        track('intime_filter', { dim: state.intime || 'clear' });
+        render();
         return;
       }
       var a = ev.target.closest ? ev.target.closest('[data-track]') : null;
